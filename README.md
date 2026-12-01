@@ -48,9 +48,18 @@ carries a `root_code` like `19247.42.1` (root מלכ, "the king" form, first
 vocalization). Strong's numbers are kept as a foreign key into the
 public-domain lexicons.
 
-Coverage: 259,743 of 264,217 words carry a Strong's number (98.3067%),
-every one of those has at least one gloss. 208,380 words (78.8670%) have a
-KJV rendering — raised from 207,312 (78.4628%) by the STRONGS-BLANK-6008
+Coverage: 259,896 of 264,217 words carry a Strong's number (98.3646%),
+every one of those has at least one gloss. 208,439 words (78.8893%) have a
+KJV rendering — raised from 208,380 (78.8670%) by the
+SPLIT-MULTI-KJV-CONVERSION (2026-12-01, NOTATION_LEDGER.md §12): the 135
+maqqef-chain words whose Strong's was filled as a composite value under
+the §12 split_multi_strongs ruling had never had a KJV conversion run;
+matching component-wise against the KJV words in the same verse repaired
+59 of them (+188 `kjv_renderings` rows labeled `method='split-multi'`),
+and the remaining 76 are the documented remainder — their components
+appear on no KJV word in the verse (the KJV-tagger-mismatch class), never
+guessed. Before that, coverage had been raised from 207,312 (78.4628%) by
+the STRONGS-BLANK-6008
 repair (2026-10-16, NOTATION_LEDGER.md U-10): 1,534 of the 6,008
 blank-Strong's words were filled from unique OSHB evidence (16 exact
 crosswalk misses, 1,515 maqqef-split words with a sole numbered component,

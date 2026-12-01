@@ -401,3 +401,40 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   SB4+SB3s awaits Kit's ruling. YLT remains COMPUTED best-effort, NOT
   authoritative; 'computed' labels unchanged; website still opens the
   DB read-only.
+
+## 2026-12-01 — SPLIT-MULTI-KJV-CONVERSION: KJV follow-through for the 135 split_multi_strongs words
+
+- Gap (verified live on `bible_v2.db`): the §12 split_multi_strongs ruling
+  filled composite Strong's (e.g. `H3605,H834`, source `oshb-split`) for
+  135 maqqef-chain words, but no KJV conversion ever ran for them — all
+  135/135 had zero `kjv_renderings` rows and zero `ylt_renderings` rows.
+- Conversion (`convert_split_multi_kjv.py`, modeled on
+  `convert_strongs_fill_kjv.py` with one deliberate change: COMPONENT-WISE
+  matching — any ordered component of the composite appearing in the
+  normalized Strong's set of a `kjv_words` row in the same verse; the
+  U-10 whole-string test can never fire on a composite). Dry-run
+  reproduced the read-only probe exactly (59/135 repaired, +188 rows,
+  76 no-match) before any write; slice-tested `--limit 20` on a DB copy;
+  backup `bible_v2.db.bak-splitmulti-kjv-pre`.
+- Applied: +188 `kjv_renderings` rows, `method='split-multi'`, 0
+  collisions, 0 new `strongs` entities. Lexicon
+  (`repair_split_multi_lexicon.py`, `build_lexicon.py` cell computation,
+  procedure pre-proven on 300/300 unaffected groups): 58 affected groups
+  rewritten, all empty→filled (186 `lexicon_kjv_rendering` rows); groups
+  with ≥1 KJV rendering 113,529 → 113,587 of 126,966.
+- Verified (`verify_split_multi_kjv.py`, exit 0, ALL PASS): all 635,280
+  pre-existing `kjv_renderings` triples preserved (multiset; new total
+  635,468); every new row re-checked for component Strong's-sharing
+  (bad=0) and equal to an independent re-derivation (188 = 188); all
+  other tables hash-identical to the backup; `quick_check` ok;
+  `foreign_key_check` unchanged (176,042 pre-existing `kjv_words` rows,
+  0 new); 15/15 spot-checks against the CrossWire KJV+Strong's source
+  text as ingested in `kjv_words`.
+- Coverage: KJV 208,380/264,217 = 78.8670% → **208,439/264,217 =
+  78.8893%** (of Strong's-carrying words 208,439/259,896 = 80.2009%).
+  Remaining 76 words documented unrepairable — their components appear
+  on no KJV word in the verse (KJV-tagger-mismatch class, as U-8/U-10);
+  never guessed.
+- YLT bridge NOT re-run (separate gated step): `ylt_renderings`
+  unchanged; 'computed' honesty labels unchanged. Website still opens
+  the DB read-only. Local only — no laptop/PostgreSQL ship, no push.
