@@ -438,3 +438,22 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
 - YLT bridge NOT re-run (separate gated step): `ylt_renderings`
   unchanged; 'computed' honesty labels unchanged. Website still opens
   the DB read-only. Local only — no laptop/PostgreSQL ship, no push.
+
+## 2026-12-02 — SPLIT-MULTI-YLT-CONVERSION: ABORTED AT GATE (no DB change)
+
+- Gap re-verified live on `bible_v2.db`: all 135/135 split-multi
+  composite Strong's words still have zero `ylt_renderings` rows;
+  totals unchanged at 357,574 rows / 176,470 distinct Hebrew words hit
+  / 346,020 distinct bridged YLT token positions.
+- Backup `bible_v2.db.bak-splitmulti-ylt-pre` written and md5-verified
+  identical to the live DB (re-verified after the abort; DB unchanged).
+- Gate (`build_ylt_align.py --eval` on `eval/ylt_gold.tsv`, now expanded
+  to 42 verses / 438 words / 991 pairs): anchored precision **0.7810**
+  (460/589), recall 0.4642, H3068 drift 0 — precision is below the
+  required >= 0.7923 Kit-accepted v2 baseline, so the conversion was
+  NOT run (no converter write, no lexicon rebuild, R2/R3 not re-applied).
+- Status: OPEN, awaiting Kit's call (accept 0.7810 on the expanded gold
+  set as a new baseline, investigate the drop, or leave undone). YLT
+  remains COMPUTED best-effort, NOT authoritative; 'computed' labels
+  unchanged; website still opens the DB read-only. Local only — no
+  laptop/PostgreSQL ship, no push.
