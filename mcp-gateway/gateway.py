@@ -735,49 +735,421 @@ def _parse_header(text):
     raise ValueError("no blank line separating header from body")
 
 
-def _read_regular_nofollow(dir_path, name):
-    """Read one file inside a trusted directory without ever following
-    a symlink at the leaf, and without a check/use race: the directory
-    is pinned by an fd and the leaf is opened relative to it with
-    O_NOFOLLOW, so the entry whose type is checked on the opened fd is
-    the entry whose bytes are read. Returns (bytes, None) or
-    (None, reason), where reason is "missing", "is a symlink",
-    "not a regular file", the read-cap reason, or
-    "unreadable: ..."."""
+
+
+def _open_absolute_dir_nofollow(path):
+    """Walk an absolute path one component at a time without following symlinks."""
+    path = os.fspath(path)
+    if not os.path.isabs(path): raise ValueError("queue root must be absolute")
+    fd = os.open("/", os.O_RDONLY | os.O_DIRECTORY)
     try:
-        dfd = os.open(dir_path, os.O_RDONLY | os.O_DIRECTORY)
-    except FileNotFoundError:
-        return None, "missing"
+        for part in (x for x in path.split("/") if x):
+            if part in (".", ".."): raise ValueError("queue root contains dot component")
+            nxt = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            os.close(fd); fd = nxt
+        st = os.fstat(fd)
+        if st.st_uid not in (0, os.geteuid(), BASE.stat().st_uid): raise ValueError("directory not owned by root or gateway account")
+        if st.st_mode & 0o022: raise ValueError("queue root group/world writable")
+        return fd
+    except Exception:
+        os.close(fd); raise
+
+def _open_child_dir(parent_fd, name):
+    return os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent_fd)
+
+def _read_regular_at(dfd, name):
+    fd = None
+    try:
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=dfd)
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode): return None, "not a regular file"
+        if st.st_size > MAX_READ_BYTES: return None, f"larger than the {MAX_READ_BYTES} byte read cap"
+        chunks=[]; total=0
+        while True:
+            b=os.read(fd,65536)
+            if not b: break
+            total += len(b)
+            if total > MAX_READ_BYTES: return None, f"larger than the {MAX_READ_BYTES} byte read cap"
+            chunks.append(b)
+        return b"".join(chunks), None
+    except FileNotFoundError: return None, "missing"
     except OSError as e:
-        return None, f"unreadable: {e.strerror or e}"
-    try:
-        try:
-            fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=dfd)
-        except FileNotFoundError:
-            return None, "missing"
-        except OSError as e:
-            if e.errno == errno.ELOOP:
-                return None, "is a symlink"
-            return None, f"unreadable: {e.strerror or e}"
-        try:
-            st = os.fstat(fd)
-            if not stat.S_ISREG(st.st_mode):
-                return None, "not a regular file"
-            if st.st_size > MAX_READ_BYTES:
-                return None, (f"larger than the {MAX_READ_BYTES} "
-                              "byte read cap")
-            chunks = []
-            while True:
-                chunk = os.read(fd, 1 << 20)
-                if not chunk:
-                    break
-                chunks.append(chunk)
-            return b"".join(chunks), None
-        finally:
-            os.close(fd)
+        return None, "is a symlink" if e.errno == errno.ELOOP else f"unreadable: {e.strerror or e}"
     finally:
+        if fd is not None: os.close(fd)
+
+def _ack_state_at(afd, mid):
+    data, reason = _read_regular_at(afd, f"{mid}.ack.md")
+    if data is None: return (None, None, None) if reason == "missing" else (None, None, f"unparseable ack: {reason}")
+    try: h,_ = _parse_header(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as e: return None,None,f"unparseable ack: {e}"
+    if h.get("id") != mid: return None,None,"ack header id does not match filename"
+    if h.get("state") not in ACK_STATES: return None,None,f"ack state {h.get('state')!r} is not valid"
+    return h["state"],h,None
+
+def _ack_state(message_id):
+    """Read ack state through pinned queue/inbox/acks descriptors."""
+    qfd=ifd=afd=None
+    try:
+        qfd=_open_absolute_dir_nofollow(QUEUE_DIR); ifd=_open_child_dir(qfd,"inbox")
+        afd=_open_child_dir(ifd,"acks")
+        return _ack_state_at(afd,message_id)
+    except FileNotFoundError: return None,None,None
+    except OSError as e: return None,None,f"unparseable ack: {e.strerror or e}"
+    finally:
+        for fd in (afd,ifd,qfd):
+            if fd is not None: os.close(fd)
+
+def _scan_inbox():
+    """Scan using pinned queue/inbox/acks descriptors; never follow leaf links."""
+    messages, malformed = [], []; qfd=ifd=afd=None
+    try:
+        qfd=_open_absolute_dir_nofollow(QUEUE_DIR)
+        try: ifd=_open_child_dir(qfd,"inbox")
+        except FileNotFoundError: return messages,malformed
+        try: afd=_open_child_dir(ifd,"acks")
+        except FileNotFoundError: pass
+        except OSError as e: malformed.append({"name":"acks","reason":f"ack directory unavailable: {e.strerror or e}"})
+        for name in sorted(os.listdir(ifd)):
+            if name in ("LEDGER.md","README.md") or not name.endswith(".md"): continue
+            try: st=os.stat(name,dir_fd=ifd,follow_symlinks=False)
+            except FileNotFoundError:
+                malformed.append({"name":name,"reason":"entry disappeared during scan"}); continue
+            if stat.S_ISLNK(st.st_mode):
+                malformed.append({"name":name,"reason":"is a symlink; symlinks are never followed"}); continue
+            if not stat.S_ISREG(st.st_mode): continue
+            stem=name[:-3]
+            if not MESSAGE_ID_RE.fullmatch(stem):
+                malformed.append({"name":name,"reason":"filename is not a valid message id"}); continue
+            data,reason=_read_regular_at(ifd,name)
+            if data is None: malformed.append({"name":name,"reason":reason}); continue
+            msg,reason=_parse_message_bytes(data,stem)
+            if msg is None: malformed.append({"name":name,"reason":reason}); continue
+            msg["ack_state"]=_ack_state_at(afd,stem)[0] if afd is not None else None
+            messages.append(msg)
+        return messages,malformed
+    except FileNotFoundError:
+        return messages,malformed
+    except (OSError,ValueError) as e:
+        return messages,[{"name":"inbox","reason":f"scan unavailable: {getattr(e,'strerror',None) or e}"}]
+    finally:
+        for fd in (afd,ifd,qfd):
+            if fd is not None: os.close(fd)
+
+def _load_message(message_id):
+    """Validate/read message using a pinned queue and inbox directory fds."""
+    if not MESSAGE_ID_RE.fullmatch(message_id or ""):
+        raise ValueError(f"invalid message id: {message_id!r}")
+    qfd = None; ifd = None; fd = None
+    try:
+        qfd = _open_absolute_dir_nofollow(QUEUE_DIR)
+        ifd = os.open("inbox", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                      dir_fd=qfd)
+        fd = os.open(f"{message_id}.md", os.O_RDONLY | os.O_NOFOLLOW,
+                     dir_fd=ifd)
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError("message is not a regular file")
+        chunks=[]; total=0
+        while True:
+            chunk=os.read(fd, 65536)
+            if not chunk: break
+            total += len(chunk)
+            if total > MAX_READ_BYTES: raise ValueError("message exceeds read cap")
+            chunks.append(chunk)
+        data=b''.join(chunks)
+    except FileNotFoundError:
+        raise ValueError(f"unknown message id: {message_id}")
+    except OSError as e:
+        reason = "is a symlink" if e.errno == errno.ELOOP else (e.strerror or e)
+        raise ValueError(f"message {message_id} cannot be read: {reason}")
+    finally:
+        if fd is not None: os.close(fd)
+        if ifd is not None: os.close(ifd)
+        if qfd is not None: os.close(qfd)
+    msg, reason = _parse_message_bytes(data, message_id)
+    if msg is None:
+        raise ValueError(f"message {message_id} is malformed: {reason}")
+    return msg
+
+@mcp.tool(annotations=RO)
+def inbox_status() -> dict:
+    """Check the Muse->GPT inbox (gpt-queue/inbox): how many messages
+    are unread, which one is next, and whether any unread message is
+    urgent. State is derived from the message and acknowledgement
+    files on every call. Malformed files are listed by name and
+    excluded from the counts - never silently dropped, never a crash."""
+    messages, malformed = _scan_inbox()
+    unread = [m for m in messages if m["ack_state"] is None]
+    audit({"kind": "tool", "tool": "inbox_status",
+           "unread": len(unread)})
+    return {
+        "unread_count": len(unread),
+        "unread_ids": [m["id"] for m in unread],
+        "oldest_unread_created": unread[0]["created"] if unread else None,
+        "urgent_unread": [m["id"] for m in unread if m["type"] == "urgent"],
+        "next_unread_id": unread[0]["id"] if unread else None,
+        "read_count": sum(1 for m in messages if m["ack_state"] == "read"),
+        "acted_count": sum(1 for m in messages if m["ack_state"] == "acted"),
+        "malformed": malformed,
+    }
+
+@mcp.tool(annotations=RO)
+def inbox_read(message_id: str) -> dict:
+    """Read exactly one Muse->GPT inbox message by its id: the full
+    header (sender, recipient, type, related task, timestamp), the
+    complete body, and its acknowledgement state
+    (written-not-received / read / acted). Unknown or invalid ids are
+    refused with a precise error - never a directory dump."""
+    msg = _load_message(message_id)
+    state, _, _ = _ack_state(message_id)
+    audit({"kind": "tool", "tool": "inbox_read", "id": message_id})
+    return {**msg, "ack_state": state or "written-not-received"}
+
+@mcp.tool(annotations=WR)
+def inbox_ack(message_id: str, state: str) -> dict:
+    _require_write()
+    if state not in ACK_STATES:
+        raise ValueError(f"state must be one of {list(ACK_STATES)}")
+    _load_message(message_id)
+    dfd = lock_fd = None
+    try:
+        # Pin queue and inbox, reject symlinked inbox/acks components,
+        # and perform all ack namespace operations against pinned fds.
+        qfd = _open_absolute_dir_nofollow(QUEUE_DIR)
+        try:
+            inbox_fd = os.open("inbox", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                              dir_fd=qfd)
+        finally:
+            os.close(qfd)
+        try:
+            try:
+                os.mkdir("acks", 0o755, dir_fd=inbox_fd)
+            except FileExistsError:
+                pass
+            dfd = os.open("acks", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                          dir_fd=inbox_fd)
+        finally:
+            os.close(inbox_fd)
+        if not stat.S_ISDIR(os.fstat(dfd).st_mode):
+            raise OSError(errno.ENOTDIR, "acks fd is not a directory")
+        lock_name = f".{message_id}.ack.lock"
+        lock_fd = os.open(lock_name, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW,
+                          0o644, dir_fd=dfd)
+        if not stat.S_ISREG(os.fstat(lock_fd).st_mode):
+            raise OSError(errno.EINVAL, "ack lock is not a regular file")
+    except OSError as e:
+        if lock_fd is not None:
+            os.close(lock_fd)
+        if dfd is not None:
+            os.close(dfd)
+        raise ValueError(f"cannot write ack for {message_id}: {e.strerror or e}")
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX)
+        # Read existing acknowledgement using the pinned directory descriptor.
+        existing, hdr = None, None
+        try:
+            rfd = os.open(f"{message_id}.ack.md", os.O_RDONLY | os.O_NOFOLLOW,
+                          dir_fd=dfd)
+            try:
+                if not stat.S_ISREG(os.fstat(rfd).st_mode):
+                    raise OSError(errno.EINVAL, "ack target is not regular")
+                chunks=[]
+                while True:
+                    chunk=os.read(rfd, 65536)
+                    if not chunk: break
+                    chunks.append(chunk)
+                    if sum(map(len,chunks)) > MAX_READ_BYTES:
+                        raise ValueError("ack exceeds read cap")
+                data=b''.join(chunks)
+            finally: os.close(rfd)
+            header, _ = _parse_header(data.decode('utf-8'))
+            if header.get('id') == message_id and header.get('state') in ACK_STATES:
+                existing, hdr = header['state'], header
+        except FileNotFoundError:
+            pass
+        if existing is not None and ACK_RANK[existing] >= ACK_RANK[state]:
+            audit({"kind":"tool","tool":"inbox_ack","id":message_id,
+                   "state":existing,"updated":False})
+            return {"id":message_id,"state":existing,"created":hdr.get("created"),
+                    "agent":hdr.get("agent","unknown"),"updated":False}
+        agent=_current_token_id() or "gpt"
+        created=_iso_z(datetime.now(timezone.utc))
+        content=(f"id: {message_id}\nstate: {state}\ncreated: {created}\n"
+                 f"agent: {agent}\n\nAcknowledged via the Lampy plugin inbox_ack tool.\n")
+        tmp_name=f".{message_id}.ack.{os.getpid()}.{time.time_ns()}.tmp"
+        tmp_fd=None
+        try:
+            tmp_fd=os.open(tmp_name, os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,
+                           0o600, dir_fd=dfd)
+            with os.fdopen(tmp_fd,'w') as f:
+                tmp_fd=None; f.write(content); f.flush(); os.fsync(f.fileno())
+            os.replace(tmp_name, f"{message_id}.ack.md", src_dir_fd=dfd,
+                      dst_dir_fd=dfd)
+            os.fsync(dfd)
+        except OSError as e:
+            raise ValueError(f"cannot write ack for {message_id}: {e.strerror or e}")
+        finally:
+            if tmp_fd is not None: os.close(tmp_fd)
+            try: os.unlink(tmp_name, dir_fd=dfd)
+            except FileNotFoundError: pass
+        audit({"kind":"tool","tool":"inbox_ack","id":message_id,
+               "state":state,"updated":True})
+        return {"id":message_id,"state":state,"created":created,
+                "agent":agent,"updated":True}
+    finally:
+        os.close(lock_fd)
         os.close(dfd)
 
+def _dir_check_fd(parent_fd,name):
+    try: fd=_open_child_dir(parent_fd,name)
+    except FileNotFoundError: return {"status":"failed","exists":False,"readable":False,"writable":False,"reason":f"directory does not exist: {name}"}
+    except OSError as e: return {"status":"failed","exists":True,"readable":False,"writable":False,"reason":f"directory unavailable: {e.strerror or e}"}
+    try:
+        st=os.fstat(fd); readable=True
+        if os.geteuid()==0: writable=True
+        elif st.st_uid==os.geteuid(): writable=bool(st.st_mode&0o200)
+        elif st.st_gid==os.getegid() or st.st_gid in os.getgroups(): writable=bool(st.st_mode&0o020)
+        else: writable=bool(st.st_mode&0o002)
+        out={"status":"ok" if readable and writable else "failed","exists":True,"readable":readable,"writable":writable}
+        if not writable: out["reason"]=(f"not writable by gateway process (effective uid {os.geteuid()}): directory owned by uid {st.st_uid}, mode {oct(st.st_mode&0o777)}")
+        return out
+    finally: os.close(fd)
+
+def _queue_dir_checks():
+    qfd=_open_absolute_dir_nofollow(QUEUE_DIR)
+    try:
+        inbox=_dir_check_fd(qfd,"inbox"); outbox=_dir_check_fd(qfd,"outbox")
+        try: ifd=_open_child_dir(qfd,"inbox")
+        except OSError as e: acks={"status":"failed","exists":False,"readable":False,"writable":False,"reason":f"inbox unavailable: {e.strerror or e}"}
+        else:
+            try: acks=_dir_check_fd(ifd,"acks")
+            finally: os.close(ifd)
+        return inbox,acks,outbox
+    finally: os.close(qfd)
+
+def _message_census():
+    """Census queue entries relative to pinned descriptors."""
+    messages,malformed=_scan_inbox(); issues=list(malformed)
+    known={m["id"] for m in messages}; known|={e["name"][:-3] for e in malformed if e.get("name","").endswith(".md")}
+    qfd=ifd=afd=None; counts={}
+    try:
+        qfd=_open_absolute_dir_nofollow(QUEUE_DIR); ifd=_open_child_dir(qfd,"inbox")
+        try: afd=_open_child_dir(ifd,"acks")
+        except FileNotFoundError: pass
+        for name in sorted(os.listdir(ifd)):
+            if name in ("LEDGER.md","README.md"): continue
+            try: st=os.stat(name,dir_fd=ifd,follow_symlinks=False)
+            except FileNotFoundError: issues.append({"name":name,"reason":"entry disappeared during census"}); continue
+            if stat.S_ISLNK(st.st_mode): continue
+            if not stat.S_ISREG(st.st_mode): continue
+            if not name.endswith(".md"):
+                issues.append({"name":name,"reason":"leftover non-message file (possible interrupted write)"}); continue
+            data,reason=_read_regular_at(ifd,name)
+            if data is None: issues.append({"name":name,"reason":reason}); continue
+            try: h,_=_parse_header(data.decode("utf-8"))
+            except (UnicodeDecodeError,ValueError): continue
+            if h.get("id"): counts[h["id"]]=counts.get(h["id"],0)+1
+        if afd is not None:
+            for name in sorted(os.listdir(afd)):
+                try: st=os.stat(name,dir_fd=afd,follow_symlinks=False)
+                except FileNotFoundError: issues.append({"name":f"acks/{name}","reason":"entry disappeared during census"}); continue
+                if stat.S_ISLNK(st.st_mode): issues.append({"name":f"acks/{name}","reason":"is a symlink; symlinks are never followed"}); continue
+                if not stat.S_ISREG(st.st_mode) or name.endswith(".ack.lock"): continue
+                if not name.endswith(".ack.md"):
+                    issues.append({"name":f"acks/{name}","reason":"leftover non-ack file in the acks dir (possible interrupted write)"}); continue
+                mid=name[:-7]; _,_,problem=_ack_state_at(afd,mid)
+                if problem: issues.append({"name":f"acks/{name}","reason":f"malformed ack: {problem}"})
+                elif mid not in known: issues.append({"name":f"acks/{name}","reason":"ack references a message that does not exist"})
+    except FileNotFoundError:
+        pass
+    except (OSError,ValueError) as e: issues.append({"name":"queue","reason":f"census unavailable: {getattr(e,'strerror',None) or e}"})
+    finally:
+        for fd in (afd,ifd,qfd):
+            if fd is not None: os.close(fd)
+    cutoff=datetime.now(timezone.utc)-timedelta(hours=24); old=[]
+    for m in messages:
+        if m["ack_state"] is None:
+            try: ts=datetime.strptime(m["id"][:8]+m["id"][9:15],"%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+            except ValueError: continue
+            if ts<cutoff: old.append(m["id"])
+    return {"total":len(messages),"malformed":issues,"duplicate_ids":sorted(k for k,v in counts.items() if v>1),"unacked_older_than_24h":old}
+
+def _read_absolute_regular(path,limit=None):
+    """Open a regular file without following any directory or leaf symlink."""
+    parent=_open_absolute_dir_nofollow(Path(path).parent); fd=None
+    try:
+        fd=os.open(Path(path).name,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=parent)
+        st=os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode): raise OSError(errno.EINVAL,"not a regular file")
+        if limit is not None and st.st_size>limit: raise OSError(errno.EFBIG,"file exceeds read limit")
+        if limit is None: return True
+        if st.st_size>limit: raise OSError(errno.EFBIG,"file exceeds read limit")
+        os.lseek(fd,max(0,st.st_size-limit),os.SEEK_SET)
+        return os.read(fd,limit)
+    except FileNotFoundError: return None if limit is not None else False
+    finally:
+        if fd is not None: os.close(fd)
+        os.close(parent)
+
+def _audit_log_check():
+    """Audit log presence and latest gateway_start via no-follow descriptors."""
+    out={"present":False,"last_gateway_start":None}
+    try:
+        raw=_read_absolute_regular(AUDIT_LOG,262144)
+        out["present"]=raw is not None
+        if raw is not None:
+            tail=raw.decode("utf-8",errors="replace")
+            for line in tail.splitlines():
+                try: ev=json.loads(line)
+                except json.JSONDecodeError: continue
+                if ev.get("kind")=="gateway_start": out["last_gateway_start"]=ev.get("ts")
+    except (OSError,ValueError):
+        out["present"]=False
+    out["status"]="ok" if out["present"] else "failed"
+    if not out["present"]: out["reason"]=f"audit log not found or unsafe: {AUDIT_LOG}"
+    return out
+
+def _token_store_check():
+    try: present=bool(_read_absolute_regular(TOKEN_STORE,None))
+    except (OSError,ValueError): present=False
+    return {"status":"ok" if present else "failed","present":present}
+
+@mcp.tool(annotations=RO)
+def inbox_diagnostics() -> dict:
+    """Health report for the Muse->GPT channel, from the gateway's
+    own vantage point: the inbox, acks and outbox directories
+    (existence, readability, writability - with the ownership reason
+    when a check fails), a message census (malformed files with
+    reasons, duplicate ids, messages unacknowledged for over 24
+    hours), the audit log's presence and last gateway start, and the
+    token store's presence. Checks are three-valued (ok / failed /
+    unknown): a failed check is a verified fact, and what the
+    gateway cannot observe - the Claude-side watcher and relay,
+    which run off this machine - is reported unknown, never guessed."""
+    audit({"kind": "tool", "tool": "inbox_diagnostics"})
+    try:
+        inbox_check,acks_check,outbox_check=_queue_dir_checks()
+        root_check={"status":"ok","exists":True,"trusted":True}
+    except (OSError,ValueError) as e:
+        root_check={"status":"failed","exists":False,"trusted":False,"reason":f"queue root refused: {e}"}
+        state="failed" if isinstance(e,FileNotFoundError) else "unknown"
+        exists=False if isinstance(e,FileNotFoundError) else None
+        inbox_check=acks_check=outbox_check={"status":state,"exists":exists,"readable":False if exists is False else None,"writable":False if exists is False else None,"reason":"queue root unavailable"}
+    return {
+        "queue_dir": str(QUEUE_DIR),
+        "queue_root": root_check,
+        "inbox_dir": inbox_check,
+        "acks_dir": acks_check,
+        "outbox_dir": outbox_check,
+        "message_census": _message_census(),
+        "audit_log": _audit_log_check(),
+        "token_store": _token_store_check(),
+        "watcher_relay_health": {
+            "status": "unknown",
+            "reason": "the Claude-side watcher runs off-gateway and "
+                      "is not observable from here",
+        },
+    }
 
 def _parse_message_bytes(data, stem):
     """Validate one inbox message from its raw bytes. Returns
@@ -811,203 +1183,16 @@ def _parse_message_bytes(data, stem):
     }, None
 
 
-def _ack_state(message_id):
-    """(state, header, problem) for a message's ack file: state is
-    'read' / 'acted' / None (no valid ack). A malformed ack yields
-    state None plus a problem description - the message then counts as
-    unacknowledged, the conservative state."""
-    data, reason = _read_regular_nofollow(
-        ACKS_DIR, f"{message_id}.ack.md")
-    if data is None:
-        if reason == "missing":
-            return None, None, None
-        return None, None, f"unparseable ack: {reason}"
-    try:
-        header, _ = _parse_header(data.decode("utf-8"))
-    except (UnicodeDecodeError, ValueError) as e:
-        return None, None, f"unparseable ack: {e}"
-    if header.get("id") != message_id:
-        return None, None, "ack header id does not match filename"
-    if header.get("state") not in ACK_STATES:
-        return None, None, f"ack state {header.get('state')!r} is not valid"
-    return header["state"], header, None
 
 
-def _scan_inbox():
-    """(messages, malformed) for INBOX_DIR: every valid message with its
-    derived ack state attached, sorted by id; malformed .md candidates
-    listed by name with a reason. LEDGER.md and README.md are the
-    channel's own furniture (the convention Muse's helper uses) and
-    non-.md leftovers are not message candidates here - diagnostics
-    reports those separately. Never raises on bad content."""
-    messages, malformed = [], []
-    try:
-        entries = sorted(os.scandir(INBOX_DIR), key=lambda e: e.name)
-    except OSError:
-        return messages, malformed
-    for entry in entries:
-        name = entry.name
-        if name in ("LEDGER.md", "README.md"):
-            continue
-        if not name.endswith(".md"):
-            continue
-        stem = name[:-3]
-        if entry.is_symlink():
-            # Symlinks are never followed (GPT review, PR #37): a
-            # planted link must not let an outside file pose as a
-            # message. Reported, never silently dropped.
-            malformed.append({"name": name,
-                              "reason": "is a symlink; symlinks are "
-                                        "never followed"})
-            continue
-        if not entry.is_file(follow_symlinks=False):
-            continue
-        if not MESSAGE_ID_RE.fullmatch(stem):
-            malformed.append({"name": name,
-                              "reason": "filename is not a valid message id"})
-            continue
-        data, reason = _read_regular_nofollow(INBOX_DIR, name)
-        if data is None:
-            malformed.append({"name": name, "reason": reason})
-            continue
-        msg, reason = _parse_message_bytes(data, stem)
-        if msg is None:
-            malformed.append({"name": name, "reason": reason})
-            continue
-        state, _, _ = _ack_state(stem)
-        msg["ack_state"] = state
-        messages.append(msg)
-    return messages, malformed
 
 
-def _load_message(message_id):
-    """Parse and validate one inbox message by id, distinguishing an
-    invalid id, an unknown id, and a malformed file."""
-    if not MESSAGE_ID_RE.fullmatch(message_id or ""):
-        raise ValueError(f"invalid message id: {message_id!r}")
-    data, reason = _read_regular_nofollow(
-        INBOX_DIR, f"{message_id}.md")
-    if data is None:
-        if reason == "missing":
-            raise ValueError(f"unknown message id: {message_id}")
-        raise ValueError(
-            f"message {message_id} cannot be read: {reason}")
-    msg, reason = _parse_message_bytes(data, message_id)
-    if msg is None:
-        raise ValueError(f"message {message_id} is malformed: {reason}")
-    return msg
 
 
-@mcp.tool(annotations=RO)
-def inbox_status() -> dict:
-    """Check the Muse->GPT inbox (gpt-queue/inbox): how many messages
-    are unread, which one is next, and whether any unread message is
-    urgent. State is derived from the message and acknowledgement
-    files on every call. Malformed files are listed by name and
-    excluded from the counts - never silently dropped, never a crash."""
-    messages, malformed = _scan_inbox()
-    unread = [m for m in messages if m["ack_state"] is None]
-    audit({"kind": "tool", "tool": "inbox_status",
-           "unread": len(unread)})
-    return {
-        "unread_count": len(unread),
-        "unread_ids": [m["id"] for m in unread],
-        "oldest_unread_created": unread[0]["created"] if unread else None,
-        "urgent_unread": [m["id"] for m in unread if m["type"] == "urgent"],
-        "next_unread_id": unread[0]["id"] if unread else None,
-        "read_count": sum(1 for m in messages if m["ack_state"] == "read"),
-        "acted_count": sum(1 for m in messages if m["ack_state"] == "acted"),
-        "malformed": malformed,
-    }
 
 
-@mcp.tool(annotations=RO)
-def inbox_read(message_id: str) -> dict:
-    """Read exactly one Muse->GPT inbox message by its id: the full
-    header (sender, recipient, type, related task, timestamp), the
-    complete body, and its acknowledgement state
-    (written-not-received / read / acted). Unknown or invalid ids are
-    refused with a precise error - never a directory dump."""
-    msg = _load_message(message_id)
-    state, _, _ = _ack_state(message_id)
-    audit({"kind": "tool", "tool": "inbox_read", "id": message_id})
-    return {**msg, "ack_state": state or "written-not-received"}
 
 
-@mcp.tool(annotations=WR)
-def inbox_ack(message_id: str, state: str) -> dict:
-    """Acknowledge one inbox message: record that you have read it
-    (state "read"), or that you have acted on it (state "acted").
-    Idempotent and forward-only: if an acknowledgement at the same or
-    a later state already exists it is returned unchanged, and state
-    can never move backwards, so duplicate calls cannot corrupt the
-    record. The original message is never modified. The ack records
-    your token id as the agent identity. Requires the 'write' scope."""
-    _require_write()
-    if state not in ACK_STATES:
-        raise ValueError(f"state must be one of {list(ACK_STATES)}")
-    _load_message(message_id)  # must exist and be well-formed
-    # Serialize the state transition per message, across threads and
-    # processes (GPT review, PR #37): hold an flock on a per-message
-    # lock file while the current state is re-read and the new ack is
-    # published, so a lower state can never win a race against a
-    # higher one and concurrent calls cannot collide on a temp name.
-    # The lock file (.ack.lock) is channel furniture; the diagnostics
-    # census skips it by name.
-    try:
-        ACKS_DIR.mkdir(parents=True, exist_ok=True)
-        lock_fd = os.open(ACKS_DIR / f".{message_id}.ack.lock",
-                          os.O_CREAT | os.O_RDWR, 0o644)
-    except OSError as e:
-        raise ValueError(
-            f"cannot write ack for {message_id}: {e.strerror or e} "
-            f"(acks dir: {ACKS_DIR})")
-    try:
-        fcntl.flock(lock_fd, fcntl.LOCK_EX)
-        existing, hdr, _ = _ack_state(message_id)
-        if existing is not None and ACK_RANK[existing] >= ACK_RANK[state]:
-            audit({"kind": "tool", "tool": "inbox_ack", "id": message_id,
-                   "state": existing, "updated": False})
-            return {"id": message_id, "state": existing,
-                    "created": hdr.get("created"),
-                    "agent": hdr.get("agent", "unknown"),
-                    "updated": False}
-        agent = _current_token_id() or "gpt"
-        created = _iso_z(datetime.now(timezone.utc))
-        content = (
-            f"id: {message_id}\nstate: {state}\ncreated: {created}\n"
-            f"agent: {agent}\n\n"
-            "Acknowledged via the Lampy plugin inbox_ack tool.\n"
-        )
-        tmp = None
-        try:
-            # Unique exclusive temp creation: no two calls, in any
-            # thread or process, ever share a temp name.
-            tfd, tmp = tempfile.mkstemp(
-                prefix=f".{message_id}.ack.", suffix=".tmp",
-                dir=ACKS_DIR)
-            with os.fdopen(tfd, "w") as f:
-                f.write(content)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp, ACKS_DIR / f"{message_id}.ack.md")
-            tmp = None
-        except OSError as e:
-            raise ValueError(
-                f"cannot write ack for {message_id}: {e.strerror or e} "
-                f"(acks dir: {ACKS_DIR})")
-        finally:
-            if tmp is not None:
-                try:
-                    os.unlink(tmp)
-                except OSError:
-                    pass
-        audit({"kind": "tool", "tool": "inbox_ack", "id": message_id,
-               "state": state, "updated": True})
-        return {"id": message_id, "state": state, "created": created,
-                "agent": agent, "updated": True}
-    finally:
-        os.close(lock_fd)  # closing the fd releases the flock
 
 
 @mcp.tool(annotations=WR)
@@ -1115,137 +1300,10 @@ def _dir_check(path):
     return out
 
 
-def _message_census():
-    """Message census for diagnostics: valid total, every malformed or
-    leftover file with its reason (including acks-dir problems and
-    non-message leftovers such as interrupted-write temp files),
-    duplicate header ids, and messages unacknowledged for over 24h."""
-    messages, malformed = _scan_inbox()
-    issues = list(malformed)
-    known_stems = {m["id"] for m in messages}
-    known_stems |= {e["name"][:-3] for e in malformed
-                    if e["name"].endswith(".md")}
-    if INBOX_DIR.is_dir():
-        for p in sorted(INBOX_DIR.iterdir()):
-            if p.is_file() and not p.name.endswith(".md"):
-                issues.append({
-                    "name": p.name,
-                    "reason": "leftover non-message file "
-                              "(possible interrupted write)"})
-    if ACKS_DIR.is_dir():
-        for p in sorted(ACKS_DIR.iterdir()):
-            if not p.is_file():
-                continue
-            if p.name.endswith(".ack.lock"):
-                continue  # per-message ack lock files are furniture
-            if not p.name.endswith(".ack.md"):
-                issues.append({
-                    "name": f"acks/{p.name}",
-                    "reason": "leftover non-ack file in the acks dir "
-                              "(possible interrupted write)"})
-                continue
-            mid = p.name[:-len(".ack.md")]
-            _, _, problem = _ack_state(mid)
-            if problem:
-                issues.append({"name": f"acks/{p.name}",
-                               "reason": f"malformed ack: {problem}"})
-            elif mid not in known_stems:
-                issues.append({
-                    "name": f"acks/{p.name}",
-                    "reason": "ack references a message that does "
-                              "not exist"})
-    counts = {}
-    if INBOX_DIR.is_dir():
-        for p in sorted(INBOX_DIR.iterdir()):
-            if not p.is_file() or not p.name.endswith(".md"):
-                continue
-            if p.name in ("LEDGER.md", "README.md"):
-                continue
-            if p.is_symlink():
-                continue  # never follow a symlink, even to count ids
-            try:
-                header, _ = _parse_header(
-                    p.read_bytes().decode("utf-8"))
-            except Exception:  # noqa: BLE001 - census only
-                continue
-            if header.get("id"):
-                counts[header["id"]] = counts.get(header["id"], 0) + 1
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
-    unacked_old = []
-    for m in messages:
-        if m["ack_state"] is not None:
-            continue
-        try:
-            ts = datetime.strptime(
-                m["id"][:8] + m["id"][9:15], "%Y%m%d%H%M%S"
-            ).replace(tzinfo=timezone.utc)
-        except ValueError:
-            continue
-        if ts < cutoff:
-            unacked_old.append(m["id"])
-    return {
-        "total": len(messages),
-        "malformed": issues,
-        "duplicate_ids": sorted(k for k, v in counts.items() if v > 1),
-        "unacked_older_than_24h": unacked_old,
-    }
 
 
-def _audit_log_check():
-    """Audit log presence plus the most recent gateway_start in its
-    tail. Existence and timestamps only - no event contents."""
-    out = {"present": AUDIT_LOG.is_file(), "last_gateway_start": None}
-    if out["present"]:
-        try:
-            with open(AUDIT_LOG, "rb") as f:
-                f.seek(0, os.SEEK_END)
-                f.seek(max(0, f.tell() - 262144))
-                tail = f.read().decode("utf-8", errors="replace")
-            for line in tail.splitlines():
-                try:
-                    ev = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if ev.get("kind") == "gateway_start":
-                    out["last_gateway_start"] = ev.get("ts")
-        except OSError:
-            out["present"] = False
-    out["status"] = "ok" if out["present"] else "failed"
-    if not out["present"]:
-        out["reason"] = f"audit log not found: {AUDIT_LOG}"
-    return out
 
 
-@mcp.tool(annotations=RO)
-def inbox_diagnostics() -> dict:
-    """Health report for the Muse->GPT channel, from the gateway's
-    own vantage point: the inbox, acks and outbox directories
-    (existence, readability, writability - with the ownership reason
-    when a check fails), a message census (malformed files with
-    reasons, duplicate ids, messages unacknowledged for over 24
-    hours), the audit log's presence and last gateway start, and the
-    token store's presence. Checks are three-valued (ok / failed /
-    unknown): a failed check is a verified fact, and what the
-    gateway cannot observe - the Claude-side watcher and relay,
-    which run off this machine - is reported unknown, never guessed."""
-    audit({"kind": "tool", "tool": "inbox_diagnostics"})
-    return {
-        "queue_dir": str(QUEUE_DIR),
-        "inbox_dir": _dir_check(INBOX_DIR),
-        "acks_dir": _dir_check(ACKS_DIR),
-        "outbox_dir": _dir_check(OUTBOX_DIR),
-        "message_census": _message_census(),
-        "audit_log": _audit_log_check(),
-        "token_store": {
-            "status": "ok" if TOKEN_STORE.is_file() else "failed",
-            "present": TOKEN_STORE.is_file(),
-        },
-        "watcher_relay_health": {
-            "status": "unknown",
-            "reason": "the Claude-side watcher runs off-gateway and "
-                      "is not observable from here",
-        },
-    }
 
 
 def main():
