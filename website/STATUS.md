@@ -452,8 +452,43 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   (460/589), recall 0.4642, H3068 drift 0 — precision is below the
   required >= 0.7923 Kit-accepted v2 baseline, so the conversion was
   NOT run (no converter write, no lexicon rebuild, R2/R3 not re-applied).
-- Status: OPEN, awaiting Kit's call (accept 0.7810 on the expanded gold
-  set as a new baseline, investigate the drop, or leave undone). YLT
-  remains COMPUTED best-effort, NOT authoritative; 'computed' labels
-  unchanged; website still opens the DB read-only. Local only — no
-  laptop/PostgreSQL ship, no push.
+- Status: RULED 2026-12-04 (Kit): the gate is lifted — anchored
+  precision 0.7810 on the expanded gold set stands as the accepted
+  measurement for this conversion, and the split-multi YLT conversion
+  for the 135 words is to proceed and finish on the daily workflow's
+  next run. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged; website still opens the DB read-only.
+  Local only — no laptop/PostgreSQL ship, no push.
+
+## 2026-12-04 — SPLIT-MULTI-YLT-CONVERSION: EXECUTED (gate lifted by Kit's ruling)
+
+- Converter `convert_split_multi_ylt.py` written on the established
+  pattern: anchored-bridge machinery of `build_ylt_align.py` restricted
+  to the 135 composite words, component-wise matching, insert-only,
+  never steal a held YLT token position, H3068 guard retained, new rows
+  labeled 'bridged'. Fresh backup
+  `bible_v2.db.bak-splitmulti-ylt-2026-12-04-pre` md5-verified identical
+  to live. Dry-run + slice test (`--limit 20`) + full run on a DB copy
+  first — copy verified ALL PASS before the live run; live stats
+  identical. R2/R3 NOT re-applied; gold-set gate NOT re-run (0.7810 is
+  the accepted measurement of record).
+- Result: **40/135 words repaired, +84 `ylt_renderings` rows** (99
+  candidates; 15 withheld because their YLT token position was already
+  held). Remaining 95 words are the documented tagger-mismatch
+  remainder — no component maps in-verse to an unheld YLT token
+  position; never guessed.
+- Lexicon: `lexicon_ylt_rendering` rebuilt for the 40 affected groups
+  only (`rebuild_lexicon_ylt_v2.py` procedure, first proven to
+  reproduce the stored table 98,090/98,090 groups exactly); groups with
+  ≥1 YLT rendering 98,090 → 98,130.
+- Verification (`verify_split_multi_ylt.py`, ALL PASS): all 357,574
+  pre-existing rows preserved as a multiset; new rows equal an
+  independent anchored-bridge re-derivation (84 = 84); all other tables
+  hash-identical to the backup; `PRAGMA quick_check` ok;
+  `foreign_key_check` on touched tables 0 rows.
+- Coverage (honest re-measurement): `ylt_renderings` 357,574 →
+  **357,658 rows**; distinct Hebrew words hit 176,470 → **176,510 /
+  264,217 = 66.8049%**; distinct bridged YLT token positions 346,020 →
+  **346,104**. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged; website still opens the DB read-only.
+  Local only — no laptop/PostgreSQL ship, no push.

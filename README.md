@@ -235,6 +235,22 @@ YLT renderings were rebuilt from it, and both tables were synced to the
 website database. YLT remains computed best-effort, NOT authoritative — see
 `NOTATION_LEDGER.md` §10 for the full record.
 
+**Split-multi YLT conversion (2026-12-04, NOTATION_LEDGER.md §12).** The
+135 maqqef-chain words whose Strong's was filled as a composite value
+under the §12 split_multi_strongs ruling received their YLT follow-through
+(`convert_split_multi_ylt.py`: the anchored bridge of `build_ylt_align.py`
+restricted to those words, matching component-wise, insert-only, never
+stealing a held YLT token position, H3068 guard retained; gold-set gate
+lifted by Kit's 2026-12-04 ruling — anchored precision 0.7810 on the
+expanded gold set is the accepted measurement). 40 of the 135 words were
+repaired (+84 `ylt_renderings` rows labeled 'bridged'); the remaining 95
+are the documented tagger-mismatch remainder (no component maps in-verse
+to an unheld YLT token position), never guessed. Honest coverage,
+re-measured: `ylt_renderings` 357,574 → **357,658 rows**; distinct Hebrew
+words hit 176,470 → **176,510 of 264,217 (66.8049%)**; distinct bridged
+YLT token positions 346,020 → **346,104**. YLT remains COMPUTED
+best-effort, NOT authoritative; 'computed' labels unchanged.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.
