@@ -492,3 +492,30 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   **346,104**. YLT remains COMPUTED best-effort, NOT authoritative;
   'computed' labels unchanged; website still opens the DB read-only.
   Local only — no laptop/PostgreSQL ship, no push.
+
+## 2026-12-05 — U-11: YLT alignment recall pass (EXECUTED AND CLOSED)
+
+- Bridged previously uncovered Hebrew words by matching still-unclaimed
+  in-verse YLT tokens against Strong's/BDB gloss headwords and KJV
+  rendering stems (`build_ylt_recall_pass.py`): one-to-one only,
+  relative-position window cap 0.20, H3068 guard retained, never steals
+  a held token position; blank-Strong's words attempted only via KJV
+  stem evidence; new rows labeled `gloss-bridge`.
+- Fresh backup `bible_v2.db.bak-u11-pre` taken (md5-verified identical
+  to the pre-pass live DB). Gold-set gate on a DB copy passed first:
+  combined precision 0.7994 ≥ 0.7923 v2 baseline, H3068 drift 0;
+  `--limit 50` dry-run slice test passed. Lexicon rebuild procedure
+  first proven to reproduce the stored `lexicon_ylt_rendering` exactly
+  (SHA-256 identical) before use.
+- Measured result: +23,907 `gloss-bridge` rows for 23,907 words;
+  `ylt_renderings` 357,658 → 381,565 rows; distinct Hebrew words hit
+  176,510 → 200,417 of 264,217 = 75.8532% (was 66.8049%);
+  `lexicon_ylt_rendering` 234,215 → 248,794 rows. 63,800 words remain
+  uncovered — no matching unclaimed in-verse token; never guessed.
+- Verification (`verify_u11.py`, ALL PASS on copy and live): all
+  357,658 pre-existing rows preserved as a multiset; new rows equal an
+  independent re-derivation (23,907 = 23,907); all other tables
+  hash-identical; `PRAGMA quick_check` ok; FK check on touched tables
+  0 rows. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged. Local only — no push today (weekly
+  Sunday push).

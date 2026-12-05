@@ -251,6 +251,22 @@ words hit 176,470 → **176,510 of 264,217 (66.8049%)**; distinct bridged
 YLT token positions 346,020 → **346,104**. YLT remains COMPUTED
 best-effort, NOT authoritative; 'computed' labels unchanged.
 
+**YLT alignment recall pass (2026-12-05, U-11, NOTATION_LEDGER.md §10).**
+`build_ylt_recall_pass.py` bridged Hebrew words with zero YLT renderings
+by matching still-unclaimed YLT tokens in the same verse against the
+word's Strong's/BDB gloss headwords and its KJV rendering stems —
+one-to-one only, position-window cap 0.20, H3068 guard retained, new
+rows labeled `gloss-bridge`. Gold-set gate passed on a DB copy first
+(combined anchored precision 0.7994 ≥ 0.7923 v2 baseline, H3068 drift
+0); verification (`verify_u11.py`) ALL PASS on copy and live DB. Honest
+coverage, re-measured: `ylt_renderings` 357,658 → **381,565 rows**;
+distinct Hebrew words hit 176,510 → **200,417 of 264,217 (75.8532%)**;
+distinct bridged YLT token positions 346,104 → **370,011**; per-book
+hit-rate range 51.57%–88.22%. 63,800 words remain uncovered (no
+in-verse evidence match), never guessed. YLT remains COMPUTED
+best-effort, NOT authoritative; 'computed' labels unchanged. Local DB
+only — no laptop/PostgreSQL ship, no GitHub push.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.
