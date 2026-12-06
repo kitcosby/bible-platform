@@ -1112,6 +1112,11 @@ def chapter(n, c):
 def verse(n, c, v):
     trans = current_translation()
     b = bible()
+    verse_exists = b.execute(
+        'SELECT 1 FROM verses WHERE book_id=%s AND chapter=%s AND verse=%s',
+        (n, c, v)).fetchone()
+    if verse_exists is None:
+        return 'Verse not found', 404
     words = b.execute(f'''SELECT {WORD_COLS} {WORD_JOINS}
         JOIN verses vv ON vv.verse_id=w.verse_id
         WHERE vv.book_id=%s AND vv.chapter=%s AND vv.verse=%s
