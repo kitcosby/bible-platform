@@ -7,26 +7,46 @@ workstream; every new book goes through the project's standing pipeline
 discipline (backup → trial on a copy → gate/readback → apply → verify →
 record in the ledger). Public-domain / openly licensed sources only.
 
-## Step 0 — count reconciliation (before any ingestion)
+## Step 0 — count reconciliation — SETTLED 2026-12-06 (ledger §15)
 
-Enumerating the scope doc's Tier 1 list item by item yields **20** named
-books, not the 22 its table asserts:
+Enumerating the scope doc's Tier 1 list item by item yielded **20** named
+books against its table's 22. Settled from the traditions and the dataset
+on record, with two recorded conventions:
 
-Tobit, Judith, Wisdom, Sirach, Baruch, Epistle of Jeremiah (6);
-1, 2, 3, 4 Maccabees (10); 1 Esdras, 2 Esdras (12); Esther additions (13);
-Susanna (14); Bel and the Dragon (15); Prayer of Azariah / Song of the
-Three (16); Psalm 151 (17); Prayer of Manasseh (18); Psalms of Solomon
-(19); Odes (20).
+1. **Prayer of Azariah** and **Song of the Three Holy Children** are two
+   books — distinct titled units inside Daniel 3 (DanTh/Dan ch. 3 = 97 vv
+   vs MT 30).
+2. **Tobit promotes in both complete editions** (BA and S — two full,
+   independent editions, separate `lxx_books`). Rule: two complete
+   editions of a whole book both promote; variant forms of a short piece
+   (Susanna, Bel) promote in the received Theodotion form only, OG stays
+   witness data.
 
-Reconcile against the traditions and record the exact Tier 1 set (or the
-corrected tier arithmetic) so the four tiers sum to exactly 100 as ruled.
-Candidates the reconciliation should weigh, all present in the LXX tables:
-Tobit exists in two recensions (BA/S) — one book, not two; the dataset's
-2 Esdras (672 vv) must be identified from its text (LXX Esdras B ≈
-Ezra–Nehemiah Greek, which would duplicate corpus books, vs the appendix
-sense of 2 Esdras/4 Ezra, which is not in the LXX at all). No silent
-adjustment: whatever the reconciliation concludes is recorded in the
-ledger with its reasoning.
+And one identity correction: the dataset's `2Esdr` is **Esdras B**
+(opens with Cyrus's decree, Ezra 1:1) — NOT promoted (would duplicate
+Ezra/Nehemiah). Tier 1's 2 Esdras is the appendix book (4 Ezra complex),
+public-domain acquisition.
+
+**Settled Tier 1 (book_ids 67–88):** 67 Tobit (BA), 68 Tobit (S),
+69 Judith, 70 Wisdom, 71 Sirach, 72 Baruch, 73 Epistle of Jeremiah,
+74–77 Maccabees 1–4, 78 1 Esdras, 79 2 Esdras (appendix, acquisition),
+80 Esther Additions (extraction), 81 Susanna (Th), 82 Bel and the
+Dragon (Th), 83 Prayer of Azariah (extraction), 84 Song of the Three
+(extraction), 85 Psalm 151 (extraction), 86 Prayer of Manasseh
+(extraction), 87 Psalms of Solomon, 88 Odes.
+Totals: 66 + 22 + 2 + 5 + 5 = **100** as ruled.
+
+Promotion mechanics (grid layer): `promote_tier1_book.py` — `books` row
+(Greek title in name_he, per NT pattern), `verses` grid rows appended in
+LXX order, `lxx_crosswalk` links (relation `lxx_only`, basis
+`tier1-promotion-2026-12-06`). Rendering ingest and alignment follow per
+book. Status 2026-12-06: **Tobit (BA) = book 67 and Tobit (Sinaiticus)
+= book 68 are LIVE** (grid layer; verified by independent read-back —
+books 68, verses 31,791, original grid intact, FK baseline unchanged at
+176,042, backup `bible_v2.db.bak-tier1-tobit-pre`). The FK gate is
+"no new violations" against that measured baseline (all pre-existing
+violations are `kjv_words.strongs`). Next: Judith (69), then the rest of
+the settled order; rendering ingest per book follows the grid layer.
 
 ## Tier 1 — union of traditions (66 → 88)
 
@@ -44,34 +64,65 @@ verification. Modeling decisions to record per book:
   (inside Greek Daniel ch. 3).
 - **2 Esdras**: identity check per Step 0 before promotion.
 
-## Tier 2 — Thomas + Mary (88 → 90)
+## Tier 2 — Thomas + Mary (88 → 90) — ACQUISITION SETTLED 2026-12-06
 
-Not in `sources/`. Acquisition research first: identify a genuinely
-public-domain or openly licensed English translation for each, with
-provenance recorded (most standard translations — Lambdin, Meyer,
-MacDermot — are copyrighted and are NOT usable). Mary is fragmentary
-(pages 1–6 and 11–14 of the Berlin Codex are lost) and is carried
-honestly as a fragment — the gaps are data, not defects to fill.
-Thomas survives complete in Coptic with Greek fragments.
+Both books ACQUIRABLE: Mark M. Mattison's translations (gospels.net)
+carry the translator's explicit public-domain dedication; texts are in
+hand at `sources/thomas/` and `sources/mary/` with `PROVENANCE.md`
+(dedication line verified in both files). Thomas complete (114
+sayings); Greek fragments (Grenfell & Hunt 1897/1904) also in hand.
+Mary is a **fragment** (Berlin Codex pp. 7–19; pages 1–6 and 11–14
+lost) and is carried honestly as one — the gaps are data, not defects
+to fill. Copyrighted translations (Lambdin, Meyer, King, Tuckett, …)
+and Grondin's all-rights-reserved interlinear were checked and
+rejected. Full record: `acquisition/tier2-thomas-mary.md`. Ingest
+(English-text books, no LXX grid source) follows the Tier 1 grid
+pattern with the Mattison text as the book's text layer.
 
-## Tier 3 — Ethiopic uniques (90 → 95)
+## Tier 3 — Ethiopic uniques (90 → 95) — ACQUISITION SETTLED 2026-12-06
 
-Enoch (complete only in Ge'ez; Charles 1917 English is public domain),
-Jubilees (Charles 1917, public domain), Meqabyan I–III counted as three
-books (Ge'ez tradition; English translation scarce — the known hard
-acquisition case of this tier; record what is actually obtainable
-before promising ingest dates).
+Enoch (Charles 1917) and Jubilees (Charles 1902/1917): PD texts in hand
+at `sources/enoch/`, `sources/jubilees/`. Meqabyan I–III: **excluded
+set** — no PD English exists (first modern-language translations are
+2000s, all in copyright). Record: `acquisition/tier3-ethiopic.md`.
 
-## Tier 4 — early-church books (95 → 100)
+## Tier 4 — early-church books (95 → 100) — ACQUISITION SETTLED 2026-12-06
 
-2 Enoch (Slavonic; Charles 1913 PD), Ascension of Isaiah (Charles 1900
-PD), Apocalypse of Peter (Greek Akhmim fragment + Ethiopic form differ;
-translation provenance verified per fragment), Shepherd of Hermas and
-Epistle of Barnabas (ANF / Lightfoot translations, PD). Flagged in the
-scope doc and in the app wherever they surface: this tier is anchored
-in no living canon; it is in the list only to reach Kit's stated ~100
-target. Hermas and Barnabas stand in Codex Sinaiticus; the Apocalypse
-of Peter was treated as scripture by Clement of Alexandria.
+All five ACQUIRABLE, texts in hand with provenance: 2 Enoch (APOT II
+1913), Ascension of Isaiah (Charles 1900 complete), Apocalypse of Peter
+(James 1924 — Greek Akhmim fragment and complete Ethiopic form both in
+the extract, not interchangeable), Hermas (ANF II 1885), Barnabas
+(ANF I 1885). Plus Tier 1 book 79's source: 4 Ezra (Box, APOT II 1913).
+Flagged wherever they surface: this tier is anchored in no living
+canon; it is in the list only to reach Kit's stated ~100 target. All
+files are raw scan OCR awaiting cleanup before ingestion. Record:
+`acquisition/tier4-early-church.md`.
+
+**Acquisition phase complete (2026-12-06).** Every non-excluded book
+now has a provenance-recorded PD text in hand or a verified LXX source.
+Excluded set: Meqabyan I–III only. This round's merge ceiling: **97
+books**. Remaining work is ingestion: Tier 1 grid promotions continue
+(Judith next), then per-book rendering/alignment, then the English-text
+books (Tiers 2–4 + 4 Ezra) on the same grid pattern.
+
+## Exclusion rule (Kit, 2026-12-06)
+
+Any book with no public-domain text in hand is EXCLUDED from this merge
+round and held by name in the excluded set below until a public-domain
+text is found. No copyrighted translation is ever substituted. The
+merged corpus therefore lands below 100 by exactly the excluded books.
+
+**Excluded set (confirmed 2026-12-06):** Meqabyan I, Meqabyan II,
+Meqabyan III. Tier 3 research established that no public-domain English
+text exists — the books were first translated into a modern language in
+the 2000s and every English edition is in copyright (Selassie 2008;
+Curtin 2018/2023; Lumpkin 2026). Held by name per Kit's rule; entries
+move off this list only with a provenance-recorded PD text in hand.
+**This round's ceiling is therefore 97 books** (100 − 3 excluded);
+Tier 3 otherwise settled: Enoch (Charles 1917) and Jubilees (Charles
+1902/1917) texts are in hand at `sources/enoch/` and
+`sources/jubilees/` with provenance. Full record:
+`acquisition/tier3-ethiopic.md`.
 
 ## Sequencing
 

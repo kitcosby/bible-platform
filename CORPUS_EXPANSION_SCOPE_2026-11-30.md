@@ -5,8 +5,11 @@ The ingestion workstream is open; plan and step order in
 `CORPUS_EXPANSION_WORKSTREAM.md`, ruling recorded in NOTATION_LEDGER.md §15.
 One correction flagged at workstream opening: enumerating the Tier 1 list
 below item by item yields 20 named books (Daniel additions counted as 3),
-not 22 — the tier arithmetic must be reconciled as step 0 so the final
-total is exactly 100 as ruled (see the workstream plan).
+not 22. **Step 0 reconciliation SETTLED 2026-12-06** (ledger §15): the
+Prayer of Azariah and the Song of the Three count as two books, and Tobit
+promotes in both complete editions (BA + S) — Tier 1 = 22 exactly, total
+100 as ruled. Also settled there: the dataset's "2 Esdras" is Esdras B and
+is not promoted; Tier 1's 2 Esdras is the appendix book (acquisition).
 
 Kit's directives (2026-11-30, main chat):
 - Include the apocryphal books; he believes the total is closer to 100 than 66.
