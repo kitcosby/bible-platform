@@ -401,3 +401,121 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   SB4+SB3s awaits Kit's ruling. YLT remains COMPUTED best-effort, NOT
   authoritative; 'computed' labels unchanged; website still opens the
   DB read-only.
+
+## 2026-12-01 — SPLIT-MULTI-KJV-CONVERSION: KJV follow-through for the 135 split_multi_strongs words
+
+- Gap (verified live on `bible_v2.db`): the §12 split_multi_strongs ruling
+  filled composite Strong's (e.g. `H3605,H834`, source `oshb-split`) for
+  135 maqqef-chain words, but no KJV conversion ever ran for them — all
+  135/135 had zero `kjv_renderings` rows and zero `ylt_renderings` rows.
+- Conversion (`convert_split_multi_kjv.py`, modeled on
+  `convert_strongs_fill_kjv.py` with one deliberate change: COMPONENT-WISE
+  matching — any ordered component of the composite appearing in the
+  normalized Strong's set of a `kjv_words` row in the same verse; the
+  U-10 whole-string test can never fire on a composite). Dry-run
+  reproduced the read-only probe exactly (59/135 repaired, +188 rows,
+  76 no-match) before any write; slice-tested `--limit 20` on a DB copy;
+  backup `bible_v2.db.bak-splitmulti-kjv-pre`.
+- Applied: +188 `kjv_renderings` rows, `method='split-multi'`, 0
+  collisions, 0 new `strongs` entities. Lexicon
+  (`repair_split_multi_lexicon.py`, `build_lexicon.py` cell computation,
+  procedure pre-proven on 300/300 unaffected groups): 58 affected groups
+  rewritten, all empty→filled (186 `lexicon_kjv_rendering` rows); groups
+  with ≥1 KJV rendering 113,529 → 113,587 of 126,966.
+- Verified (`verify_split_multi_kjv.py`, exit 0, ALL PASS): all 635,280
+  pre-existing `kjv_renderings` triples preserved (multiset; new total
+  635,468); every new row re-checked for component Strong's-sharing
+  (bad=0) and equal to an independent re-derivation (188 = 188); all
+  other tables hash-identical to the backup; `quick_check` ok;
+  `foreign_key_check` unchanged (176,042 pre-existing `kjv_words` rows,
+  0 new); 15/15 spot-checks against the CrossWire KJV+Strong's source
+  text as ingested in `kjv_words`.
+- Coverage: KJV 208,380/264,217 = 78.8670% → **208,439/264,217 =
+  78.8893%** (of Strong's-carrying words 208,439/259,896 = 80.2009%).
+  Remaining 76 words documented unrepairable — their components appear
+  on no KJV word in the verse (KJV-tagger-mismatch class, as U-8/U-10);
+  never guessed.
+- YLT bridge NOT re-run (separate gated step): `ylt_renderings`
+  unchanged; 'computed' honesty labels unchanged. Website still opens
+  the DB read-only. Local only — no laptop/PostgreSQL ship, no push.
+
+## 2026-12-02 — SPLIT-MULTI-YLT-CONVERSION: ABORTED AT GATE (no DB change)
+
+- Gap re-verified live on `bible_v2.db`: all 135/135 split-multi
+  composite Strong's words still have zero `ylt_renderings` rows;
+  totals unchanged at 357,574 rows / 176,470 distinct Hebrew words hit
+  / 346,020 distinct bridged YLT token positions.
+- Backup `bible_v2.db.bak-splitmulti-ylt-pre` written and md5-verified
+  identical to the live DB (re-verified after the abort; DB unchanged).
+- Gate (`build_ylt_align.py --eval` on `eval/ylt_gold.tsv`, now expanded
+  to 42 verses / 438 words / 991 pairs): anchored precision **0.7810**
+  (460/589), recall 0.4642, H3068 drift 0 — precision is below the
+  required >= 0.7923 Kit-accepted v2 baseline, so the conversion was
+  NOT run (no converter write, no lexicon rebuild, R2/R3 not re-applied).
+- Status: RULED 2026-12-04 (Kit): the gate is lifted — anchored
+  precision 0.7810 on the expanded gold set stands as the accepted
+  measurement for this conversion, and the split-multi YLT conversion
+  for the 135 words is to proceed and finish on the daily workflow's
+  next run. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged; website still opens the DB read-only.
+  Local only — no laptop/PostgreSQL ship, no push.
+
+## 2026-12-04 — SPLIT-MULTI-YLT-CONVERSION: EXECUTED (gate lifted by Kit's ruling)
+
+- Converter `convert_split_multi_ylt.py` written on the established
+  pattern: anchored-bridge machinery of `build_ylt_align.py` restricted
+  to the 135 composite words, component-wise matching, insert-only,
+  never steal a held YLT token position, H3068 guard retained, new rows
+  labeled 'bridged'. Fresh backup
+  `bible_v2.db.bak-splitmulti-ylt-2026-12-04-pre` md5-verified identical
+  to live. Dry-run + slice test (`--limit 20`) + full run on a DB copy
+  first — copy verified ALL PASS before the live run; live stats
+  identical. R2/R3 NOT re-applied; gold-set gate NOT re-run (0.7810 is
+  the accepted measurement of record).
+- Result: **40/135 words repaired, +84 `ylt_renderings` rows** (99
+  candidates; 15 withheld because their YLT token position was already
+  held). Remaining 95 words are the documented tagger-mismatch
+  remainder — no component maps in-verse to an unheld YLT token
+  position; never guessed.
+- Lexicon: `lexicon_ylt_rendering` rebuilt for the 40 affected groups
+  only (`rebuild_lexicon_ylt_v2.py` procedure, first proven to
+  reproduce the stored table 98,090/98,090 groups exactly); groups with
+  ≥1 YLT rendering 98,090 → 98,130.
+- Verification (`verify_split_multi_ylt.py`, ALL PASS): all 357,574
+  pre-existing rows preserved as a multiset; new rows equal an
+  independent anchored-bridge re-derivation (84 = 84); all other tables
+  hash-identical to the backup; `PRAGMA quick_check` ok;
+  `foreign_key_check` on touched tables 0 rows.
+- Coverage (honest re-measurement): `ylt_renderings` 357,574 →
+  **357,658 rows**; distinct Hebrew words hit 176,470 → **176,510 /
+  264,217 = 66.8049%**; distinct bridged YLT token positions 346,020 →
+  **346,104**. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged; website still opens the DB read-only.
+  Local only — no laptop/PostgreSQL ship, no push.
+
+## 2026-12-05 — U-11: YLT alignment recall pass (EXECUTED AND CLOSED)
+
+- Bridged previously uncovered Hebrew words by matching still-unclaimed
+  in-verse YLT tokens against Strong's/BDB gloss headwords and KJV
+  rendering stems (`build_ylt_recall_pass.py`): one-to-one only,
+  relative-position window cap 0.20, H3068 guard retained, never steals
+  a held token position; blank-Strong's words attempted only via KJV
+  stem evidence; new rows labeled `gloss-bridge`.
+- Fresh backup `bible_v2.db.bak-u11-pre` taken (md5-verified identical
+  to the pre-pass live DB). Gold-set gate on a DB copy passed first:
+  combined precision 0.7994 ≥ 0.7923 v2 baseline, H3068 drift 0;
+  `--limit 50` dry-run slice test passed. Lexicon rebuild procedure
+  first proven to reproduce the stored `lexicon_ylt_rendering` exactly
+  (SHA-256 identical) before use.
+- Measured result: +23,907 `gloss-bridge` rows for 23,907 words;
+  `ylt_renderings` 357,658 → 381,565 rows; distinct Hebrew words hit
+  176,510 → 200,417 of 264,217 = 75.8532% (was 66.8049%);
+  `lexicon_ylt_rendering` 234,215 → 248,794 rows. 63,800 words remain
+  uncovered — no matching unclaimed in-verse token; never guessed.
+- Verification (`verify_u11.py`, ALL PASS on copy and live): all
+  357,658 pre-existing rows preserved as a multiset; new rows equal an
+  independent re-derivation (23,907 = 23,907); all other tables
+  hash-identical; `PRAGMA quick_check` ok; FK check on touched tables
+  0 rows. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged. Local only — no push today (weekly
+  Sunday push).
