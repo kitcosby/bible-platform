@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build Your Own Translation</title>
+<meta name="theme-color" content="#2B2118">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BYOT">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  --parchment:#FFFCF0; --papyrus:#E8D5A3; --bronze:#B89B5E; --gold:#8C6D2F;
+  --ink:#2B2118; --slate:#5D6D7E; --card:#FFFDF6; --line:#D9C48D;
+}
+*{box-sizing:border-box}
+/* One control style for every select, button and text field: app font,
+   44px minimum height, same border, radius and padding. Specific rules
+   below change only colour or layout, never font or height. */
+button,select,input[type=text]{font-family:Inter,system-ui,sans-serif;font-size:.92rem;line-height:1.25;
+  min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--bronze);
+  border-radius:8px;padding:.45rem .55rem}
+/* Custom arrow: the text area is exactly the padding box, so the selected
+   label is never clipped by a native arrow zone. */
+select{appearance:none;-webkit-appearance:none;padding-right:1.8rem;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232B2118' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .6rem center;background-size:12px 8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--parchment);color:var(--ink);
+  font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.45}
+a{color:var(--gold)}
+.site-nav{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--parchment);
+  display:flex;align-items:center;gap:1rem;padding:max(.55rem, env(safe-area-inset-top)) 1rem .55rem;flex-wrap:wrap}
+.site-nav .brand{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:1.05rem;color:var(--parchment);text-decoration:none}
+.site-nav nav{display:flex;gap:.9rem;margin-left:auto}
+.site-nav nav a{color:var(--papyrus);text-decoration:none;font-size:.92rem;
+  display:inline-block;padding:.75rem .3rem;margin:-.75rem -.1rem}
+.site-nav nav a:hover{color:#fff;text-decoration:underline}
+.text-nav{position:sticky;top:45px;z-index:40;background:var(--papyrus);
+  border-bottom:1px solid var(--bronze);display:flex;gap:.5rem;align-items:center;
+  padding:.4rem 1rem;flex-wrap:wrap;font-size:.9rem}
+.text-nav [data-act=bsel]{flex:1 1 7rem;min-width:0}
+.text-nav [data-act=csel]{width:4.6rem}
+.text-nav [data-act=vsel]{width:6.2rem}
+.text-nav .steps{display:flex;gap:.5rem;flex:1 0 100%}
+.text-nav .steps button{flex:1 1 0}
+.text-nav button:disabled,.text-nav select:disabled{opacity:.45}
+.text-nav .pos{color:var(--slate);margin:0 auto}
+.text-nav a.btn{text-decoration:none}
+main{max-width:1020px;margin:0 auto;padding:1.2rem 1rem 3rem}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif}
+.hero{text-align:center;padding:2.2rem 0 1rem}
+.hero h1{font-size:2.2rem;margin:.2rem 0}
+.hero p{color:var(--slate);max-width:560px;margin:.4rem auto}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.4rem 0}
+@media(max-width:640px){.doors{grid-template-columns:1fr}}
+.door{display:block;background:var(--card);border:1px solid var(--bronze);border-radius:14px;
+  padding:1.4rem;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(43,33,24,.08)}
+.door:hover{border-color:var(--gold)}
+.door .heb{font-family:"Frank Ruhl Libre",serif;font-size:2.4rem;color:var(--gold);direction:rtl}
+.door h2{margin:.3rem 0}
+.door p{color:var(--slate);margin:.2rem 0}
+.searchbar{display:flex;gap:.5rem;max-width:560px;margin:1rem auto}
+.searchbar input{flex:1;padding:.7rem 1rem;border:1px solid var(--bronze);border-radius:999px;
+  font:inherit;background:#fff}
+.searchbar select{padding:.7rem .9rem;border:1px solid var(--bronze);border-radius:999px;
+  font:inherit;background:#fff;color:var(--ink);max-width:11rem}
+.searchbar button,.btn{padding:.7rem 1.3rem;border:none;border-radius:999px;background:var(--gold);
+  color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.verse-sec{margin:2rem 0;border-top:2px solid var(--line);padding-top:1rem}
+.verse-head{display:flex;align-items:baseline;gap:.8rem}
+.verse-num{font-family:"Frank Ruhl Libre",serif;font-size:2rem;color:var(--gold);font-weight:700}
+.verse-head h2{margin:0;font-size:1.25rem}
+.frame-ref{margin:.1rem 0 .3rem;font-size:1.25rem}
+.jump-row{display:flex;gap:.5rem;margin:.6rem 0 0}
+.jump-row button{cursor:pointer}
+.word-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:.7rem;direction:rtl;margin:1rem 0}
+/* Phones: two columns. An odd last card spans the full row, so no frame is stranded. */
+@media (max-width:560px){
+  .word-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-left:-.35rem;margin-right:-.35rem}
+  .word-row>.word-card:last-child:nth-child(odd){grid-column:1/-1}
+}
+.word-card{direction:rtl;min-width:0;background:var(--card);border:1px solid var(--bronze);
+  border-radius:12px;padding:.5rem;display:flex;flex-direction:column;gap:.3rem}
+.word-card .heb{font-family:"Frank Ruhl Libre",serif;font-size:1.55rem;line-height:1.2}
+.word-card .tr{font-size:.82rem;color:var(--slate);direction:ltr;text-align:left}
+.word-card .gloss{font-weight:600;direction:ltr;text-align:left}
+.word-card .grammar{font-size:.76rem;color:var(--slate);direction:ltr;text-align:left}
+.word-card label{font-size:.72rem;color:var(--slate);direction:ltr;text-align:left}
+.word-card select,.word-card input[type=text]{width:100%;min-width:0;border-color:var(--line);direction:ltr}
+.sentence{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:8px;padding:.8rem 1rem;font-family:"Frank Ruhl Libre",serif;font-size:1.12rem}
+.sentence .cap{font-family:Inter,sans-serif;font-size:.75rem;color:var(--slate);
+  text-transform:uppercase;letter-spacing:.06em}
+.witness{margin-top:1rem}
+.witness h3{font-size:1rem;margin:.4rem 0}
+.wnote{display:flex;gap:.6rem;align-items:baseline;background:#F4EDD8;border:1px solid var(--line);
+  border-radius:8px;padding:.5rem .8rem;margin:.4rem 0;font-size:.93rem}
+.chip{background:var(--slate);color:#fff;border-radius:999px;padding:.1rem .6rem;
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.splash{background:var(--card);border:1px solid var(--bronze);border-radius:14px;padding:1.2rem;margin-bottom:1.6rem}
+.splash .anchors{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.splash select{min-width:0}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.4rem}
+.book-grid a,.book-grid span{padding:.35rem .5rem;border-radius:6px;font-size:.92rem}
+.book-grid a{background:#F4EDD8;text-decoration:none}
+.book-grid span{color:var(--slate)}
+.testament{font-size:.95rem;font-weight:600;color:var(--gold);margin:1rem 0 .4rem;letter-spacing:.02em}
+.testament .count{color:var(--slate);font-weight:400;margin-left:.3rem}
+.tag{font-size:.7rem;background:var(--papyrus);border-radius:999px;padding:.05rem .45rem;margin-left:.3rem}
+.read-text{font-family:"Frank Ruhl Libre",serif;font-size:1.22rem;line-height:1.75}
+.read-text p{margin:.7rem 0}
+.read-text .vn{color:var(--gold);font-weight:700;font-size:.95rem;vertical-align:super;margin-right:.2rem}
+.read-text a{color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold)}
+.read-text a:hover{text-decoration:underline}
+.note{color:var(--slate);font-size:.9rem}
+.results{max-width:680px;margin:1.4rem auto;text-align:left}
+.result{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.result .ref{color:var(--gold);font-weight:600}
+.result .txt{font-family:"Frank Ruhl Libre",serif;font-size:1.08rem}
+.result .score{color:var(--slate);font-size:.85rem}
+.wordpage .heb-big{font-family:"Frank Ruhl Libre",serif;font-size:3rem;direction:rtl;text-align:right}
+.frame-foot{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.frame-foot .pos{color:var(--slate);font-size:.9rem}
+.frame-foot button:disabled{opacity:.45}
+.toc{margin-top:1.6rem}
+.seealso li{margin:.25rem 0}
+.wcard{background:var(--card);border:1px solid var(--bronze);border-radius:14px;
+  padding:1.1rem 1.2rem;box-shadow:0 1px 3px rgba(43,33,24,.08)}
+.wcard .heb-big{font-family:"Frank Ruhl Libre",serif;font-size:2.9rem;line-height:1.15;
+  direction:rtl;text-align:right;color:var(--ink)}
+.wcard .meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:baseline;margin-top:.3rem}
+.wcard .meta .tr{font-size:1.15rem;font-weight:600}
+.wcard .meta .snum{color:var(--gold);font-weight:600}
+.wcard .glossline{font-size:1.05rem;margin-top:.2rem}
+.wcard .grammar{color:var(--slate);font-size:.9rem;margin-top:.15rem}
+.wcard .controls{border-top:1px solid var(--line);margin-top:.9rem;padding-top:.8rem;
+  display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.wcard .controls label{font-size:.8rem;color:var(--slate);text-transform:uppercase;letter-spacing:.05em}
+.wcard .controls select,.wcard .controls input[type=text]{border-color:var(--line)}
+.panel{border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-top:1rem;background:#fff}
+.panel h3{margin:.1rem 0 .5rem;font-size:1.02rem}
+.panel p{margin:.2rem 0}
+.rchips{display:flex;flex-wrap:wrap;gap:.35rem}
+.rchip{background:#F4EDD8;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.92rem}
+.rlab{font-size:.75rem;color:var(--slate);text-transform:uppercase;letter-spacing:.06em;margin:.5rem 0 .3rem}
+footer{color:var(--slate);font-size:.82rem;text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--line)}
+.banner{background:var(--papyrus);border:1px solid var(--bronze);border-left:4px solid var(--gold);border-radius:6px;padding:.55rem .8rem;margin:.8rem 0;font-family:Inter,sans-serif;font-size:.85rem}
+.state{font-family:Inter,sans-serif;color:var(--slate);text-align:center;margin:2rem 0}
+.state.err{color:var(--ink)}
+.auth-form{display:grid;gap:.7rem;max-width:440px}.auth-form label{display:grid;gap:.25rem}.auth-form input{width:100%;font:inherit;padding:.65rem;border:1px solid var(--bronze);border-radius:8px;background:#fff}.auth-form input[type=password]{min-height:44px}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="#/">Build Your Own Translation</a>
+  <nav>
+    <a href="#/">Home</a><a href="#/interlinear">Study</a>
+    <a href="#/read">Read</a><a href="#/search">Search</a><a href="#/about">About</a><a href="#/account">Account</a>
+  </nav>
+</header>
+<div id="textnav"></div>
+<main id="view"></main>
+<footer id="appfoot">Reads from the Bible database when it is reachable; otherwise a labeled built-in sample (Genesis 1:1–5). Young's renderings are computed alignments, labeled as such.</footer>
+
+<script>
+"use strict";
+/* ============ DATA MODULE (the single corpus source) ============
+   All corpus content lives here as typed constants. A full corpus
+   export replaces this block without touching the UI code.
+   Word:      {h,t,s,g,gr,kjv,ylt,yp,kp}  hebrew, transliteration, strongs,
+              gloss, grammar, kjv rendering, youngs rendering,
+              yp = its phrase inside the Young's verse text (or null),
+              kp = its phrase inside the KJV verse text (or null)
+   Verse:     {n, kjvText, youngsText, words:[Word], notes:[WitnessNote]}
+   WitnessNote:{witness, text}
+   SearchResult:{ref, text, score} — the contract for the project's own
+              search engine: semantic search over the Bible database's
+              verse embeddings (nomic-embed-text, 768-dim) served by the
+              project API later; the bundled samples implement the same
+              shape so the live endpoint swaps in with no UI change.   */
+const CORPUS = {
+  verses: [
+    { n:1,
+      kjvText:"In the beginning God created the heavens and the earth.",
+      youngsText:"In the beginning of God's preparing the heavens and the earth —",
+      notes:[
+        {witness:"SP", text:"Samaritan Pentateuch: no variant in this verse."},
+        {witness:"Syr", text:"Peshitta verse text available for this verse — tap to compare at verse scale."}],
+      words:[
+        {h:"בְּרֵאשִׁית",t:"bereshit",s:"H7225",g:"in beginning",gr:"preposition + noun · feminine · singular · construct",kjv:"In the beginning",ylt:"In the beginning",yp:"In the beginning",kp:"In the beginning"},
+        {h:"בָּרָא",t:"bara",s:"H1254",g:"created",gr:"verb · Qal perfect · 3rd masculine singular",kjv:"created",ylt:"preparing",yp:"preparing",kp:"created"},
+        {h:"אֱלֹהִים",t:"Elohim",s:"H430",g:"God",gr:"noun · masculine · plural · absolute",kjv:"God",ylt:"God",yp:"God",kp:"God"},
+        {h:"אֵת",t:"et",s:"H853",g:"(object marker)",gr:"direct object marker",kjv:"(untranslated)",ylt:"(untranslated)",yp:null,kp:null},
+        {h:"הַשָּׁמַיִם",t:"hashamayim",s:"H8064",g:"the heavens",gr:"definite article + noun · masculine · plural · absolute",kjv:"the heavens",ylt:"the heavens",yp:"the heavens",kp:"the heavens"},
+        {h:"וְאֵת",t:"ve'et",s:"H853",g:"and + (object marker)",gr:"conjunction + direct object marker",kjv:"and",ylt:"and",yp:"and",kp:"and"},
+        {h:"הָאָרֶץ",t:"ha'aretz",s:"H776",g:"the earth",gr:"definite article + noun · singular · absolute",kjv:"the earth",ylt:"the earth",yp:"the earth",kp:"the earth"}
+      ]},
+    { n:2,
+      kjvText:"And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
+      youngsText:"the earth hath existed waste and void, and darkness [is] on the face of the deep, and the Spirit of God fluttering on the face of the waters,",
+      notes:[],
+      words:[
+        {h:"וְהָאָרֶץ",t:"veha'aretz",s:"H776",g:"and the earth",gr:"conjunction + article + noun · singular · absolute",kjv:"And the earth",ylt:"the earth",yp:"the earth",kp:"And the earth"},
+        {h:"הָיְתָה",t:"hayetah",s:"H1961",g:"was",gr:"verb · Qal perfect · 3rd feminine singular",kjv:"was",ylt:"hath existed",yp:"hath existed",kp:"was"},
+        {h:"תֹהוּ",t:"tohu",s:"H8414",g:"waste, formlessness",gr:"noun · masculine · singular · absolute",kjv:"without form",ylt:"waste",yp:"waste",kp:"without form"},
+        {h:"וָבֹהוּ",t:"vavohu",s:"H922",g:"and emptiness",gr:"conjunction + noun · masculine · singular · absolute",kjv:"and void",ylt:"and void",yp:"and void",kp:"and void"},
+        {h:"וְחֹשֶׁךְ",t:"vechoshekh",s:"H2822",g:"and darkness",gr:"conjunction + noun · masculine · singular · absolute",kjv:"and darkness",ylt:"and darkness",yp:"and darkness",kp:"and darkness"},
+        {h:"עַל־פְּנֵי",t:"al-penei",s:"H6440",g:"upon the face of",gr:"noun · plural · construct",kjv:"upon the face of",ylt:"on the face of",yp:"on the face of",kp:"upon the face of"},
+        {h:"תְהוֹם",t:"tehom",s:"H8415",g:"the deep",gr:"noun · singular · absolute",kjv:"the deep",ylt:"the deep",yp:"the deep",kp:"the deep"},
+        {h:"וְרוּחַ",t:"veruach",s:"H7307",g:"and the Spirit",gr:"conjunction + noun · singular · construct",kjv:"And the Spirit",ylt:"and the Spirit",yp:"the Spirit",kp:"And the Spirit"},
+        {h:"אֱלֹהִים",t:"Elohim",s:"H430",g:"God",gr:"noun · masculine · plural · absolute",kjv:"God",ylt:"God",yp:"God",kp:"God"},
+        {h:"מְרַחֶפֶת",t:"merachefet",s:"H7363",g:"hovering",gr:"verb · Piel participle · feminine singular",kjv:"moved",ylt:"fluttering",yp:"fluttering",kp:"moved"},
+        {h:"עַל־פְּנֵי",t:"al-penei",s:"H6440",g:"upon the face of",gr:"noun · plural · construct",kjv:"upon the face of",ylt:"on the face of",yp:"on the face of",kp:"upon the face of"},
+        {h:"הַמָּיִם",t:"hamayim",s:"H4325",g:"the waters",gr:"definite article + noun · masculine · plural · absolute",kjv:"the waters",ylt:"the waters",yp:"the waters",kp:"the waters"}
+      ]},
+    { n:3,
+      kjvText:"And God said, Let there be light: and there was light.",
+      youngsText:"and God saith, 'Let light be;' and light is.",
+      notes:[],
+      words:[
+        {h:"וַיֹּאמֶר",t:"vayomer",s:"H559",g:"and he said",gr:"conjunction + verb · Qal wayyiqtol · 3rd masculine singular",kjv:"said",ylt:"saith",yp:"saith",kp:"said"},
+        {h:"אֱלֹהִים",t:"Elohim",s:"H430",g:"God",gr:"noun · masculine · plural · absolute",kjv:"God",ylt:"God",yp:"God",kp:"God"},
+        {h:"יְהִי",t:"yehi",s:"H1961",g:"let there be",gr:"verb · Qal jussive · 3rd masculine singular",kjv:"Let there be",ylt:"Let be",yp:"Let light be",kp:"Let there be"},
+        {h:"אוֹר",t:"'or",s:"H216",g:"light",gr:"noun · singular · absolute",kjv:"light",ylt:"light",yp:"light",kp:"light"},
+        {h:"וַיְהִי־אוֹר",t:"vayehi-'or",s:"H216",g:"and there was light",gr:"combined graphic word: verb Qal wayyiqtol 3rd masc. sg. + noun \"light\"",kjv:"and there was light",ylt:"and light is",yp:"and light is",kp:"and there was light"}
+      ]}
+  ],
+  readExtra: [
+    { n:4, segs:[
+      {x:"And "},{x:"God",href:"#/word/elohim",s:"H430"},{x:" saw "},{x:"the "},
+      {x:"light",href:"#/interlinear",scroll:"card-H216-3-3",s:"H216"},
+      {x:", that it was good: and "},{x:"God",href:"#/word/elohim",s:"H430"},
+      {x:" divided "},{x:"the "},
+      {x:"light",href:"#/interlinear",scroll:"card-H216-3-3",s:"H216"},
+      {x:" from the "},
+      {x:"darkness",href:"#/interlinear",scroll:"card-H2822-2-4",s:"H2822"},{x:"."}]},
+    { n:5, segs:[
+      {x:"And "},{x:"God",href:"#/word/elohim",s:"H430"},{x:" called "},{x:"the "},
+      {x:"light",href:"#/interlinear",scroll:"card-H216-3-3",s:"H216"},
+      {x:" Day, and the "},
+      {x:"darkness",href:"#/interlinear",scroll:"card-H2822-2-4",s:"H2822"},
+      {x:" he called Night. And the evening and the morning were the first day."}]}
+  ],
+  wordPages: {
+    elohim: { h:"אֱלֹהִים", t:"Elohim", s:"H430", pos:"noun masculine plural",
+      kjvList:["God","god","gods","judges","angels"], yltList:["God","gods"],
+      notes:[{witness:"1QIsa-a", text:"Addition: אוֹר 'light' after יִרְאֶה — Dead Sea Scrolls, Isaiah 53:11."}],
+      occurrences:[{ref:"Genesis 1:1",verse:1},{ref:"Genesis 1:2",verse:2},
+        {ref:"Genesis 1:3",verse:3},{ref:"Genesis 1:4",read:4},
+        {ref:"Genesis 1:5",read:5},{ref:"Genesis 1:6",verse:null}] }
+  },
+  books: ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth",
+    "1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah",
+    "Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Songs","Isaiah","Jeremiah",
+    "Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum",
+    "Habakkuk","Zephaniah","Haggai","Zechariah","Malachi",
+    // New Testament (book_id 40–66, KJV order)
+    "Matthew",
+    "Mark",
+    "Luke",
+    "John",
+    "Acts",
+    "Romans",
+    "1 Corinthians",
+    "2 Corinthians",
+    "Galatians",
+    "Ephesians",
+    "Philippians",
+    "Colossians",
+    "1 Thessalonians",
+    "2 Thessalonians",
+    "1 Timothy",
+    "2 Timothy",
+    "Titus",
+    "Philemon",
+    "Hebrews",
+    "James",
+    "1 Peter",
+    "2 Peter",
+    "1 John",
+    "2 John",
+    "3 John",
+    "Jude",
+    "Revelation"],
+  searchSamples: [
+    {ref:"Genesis 1:3", text:"And God said, Let there be light: and there was light.", score:0.91},
+    {ref:"Psalm 27:1", text:"The LORD is my light and my salvation; whom shall I fear?", score:0.86},
+    {ref:"Isaiah 9:2", text:"The people that walked in darkness have seen a great light…", score:0.84},
+    {ref:"Isaiah 60:1", text:"Arise, shine; for thy light is come…", score:0.81}
+  ]
+};
+
+/* ============ CHOICES STORE (shared, keyed by Strong's) ============ */
+const store = {
+  mem: {},
+  load(){ try{ this.mem = JSON.parse(localStorage.getItem("byotChoices")||"{}") || {}; }
+           catch(e){ this.mem = {}; } },
+  save(){ try{ localStorage.setItem("byotChoices", JSON.stringify(this.mem)); }catch(e){} },
+  get(s){ return (s && this.mem[s]) || null; },
+  set(s, choice){ if(choice) this.mem[s]=choice; else delete this.mem[s]; this.save(); }
+};
+store.load();
+
+/* ============ VARIANT DEFAULTS (sticky; per-word overrides) ============
+   OT traditions: Masoretic (base), Samaritan Pentateuch (witness "SP"),
+   Dead Sea Scrolls (scroll sigla). NT: Textus Receptus (base),
+   Byzantine, SBLGNT. The page-level dropdown sets the default; a word
+   card's own Variant select overrides it for that Strong's number. */
+const OT_VARIANTS = [["mt","Masoretic"],["sp","Samaritan Pentateuch"],["dss","Dead Sea Scrolls"]];
+const NT_VARIANTS = [["tr","Textus Receptus"],["byz","Byzantine"],["sbl","SBLGNT"]];
+const variantStore = {
+  d: {ot:"mt", nt:"tr"}, w: {},
+  load(){ try{ Object.assign(this.d, JSON.parse(localStorage.getItem("byotVariantDefaults")||"{}") || {});
+               this.w = JSON.parse(localStorage.getItem("byotVariantWords")||"{}") || {}; }catch(e){} },
+  saveD(){ try{ localStorage.setItem("byotVariantDefaults", JSON.stringify(this.d)); }catch(e){} },
+  saveW(){ try{ localStorage.setItem("byotVariantWords", JSON.stringify(this.w)); }catch(e){} },
+  def(t){ return t==="NT" ? this.d.nt : this.d.ot; },
+  setDef(t, k){ if(t==="NT") this.d.nt = k; else this.d.ot = k; this.saveD(); },
+  forWord(s, t){ return (s && this.w[s]) || this.def(t); },
+  setWord(s, t, k){ if(!s) return; if(k === this.def(t)) delete this.w[s]; else this.w[s] = k; this.saveW(); }
+};
+variantStore.load();
+
+/* ============ BASE TEXT (KJV <-> Young's), per view, sticky ============ */
+const baseStore = {
+  v: {study: "ylt", read: "kjv"},
+  load(){ try{ Object.assign(this.v, JSON.parse(localStorage.getItem("byotBase")||"{}") || {}); }catch(e){} },
+  save(){ try{ localStorage.setItem("byotBase", JSON.stringify(this.v)); }catch(e){} },
+  get(ctx){ return this.v[ctx] || (ctx === "read" ? "kjv" : "ylt"); },
+  set(ctx, k){ this.v[ctx] = k; this.save(); }
+};
+baseStore.load();
+function baseToggleHtml(ctx){
+  const curB = baseStore.get(ctx);
+  return `<label>Base <select data-act="base" data-ctx="${ctx}">
+    <option value="ylt" ${curB === "ylt" ? "selected" : ""}>Young's (computed)</option>
+    <option value="kjv" ${curB === "kjv" ? "selected" : ""}>King James</option>
+  </select></label>`;
+}
+/* The verse's Young's text with the reader's renderings substituted at
+   each word's own Young's phrase (ctx picks the precedence chain). */
+function yltSubstHtml(v, ctx){
+  const subs = [];
+  const used = [];
+  v.words.forEach((w, i) => {
+    if(!w.ylt) return;
+    if(!w.s || !store.get(w.s)) return;  // only explicit choices substitute
+    const eff = effective(w, ctx);
+    if(eff == null || eff === "" || eff === w.ylt) return;
+    let from = 0, idx = -1;
+    while(true){
+      idx = v.yltText.indexOf(w.ylt, from);
+      if(idx < 0) break;
+      if(!used.some(([a, b2]) => idx < b2 && idx + w.ylt.length > a)) break;
+      from = idx + 1;
+    }
+    if(idx < 0) return;
+    used.push([idx, idx + w.ylt.length]);
+    subs.push({idx, len: w.ylt.length, eff, w, pos: i + 1});
+  });
+  subs.sort((a, b2) => a.idx - b2.idx);
+  let html = "", cursor = 0;
+  for(const s of subs){
+    html += esc(v.yltText.slice(cursor, s.idx));
+    html += s.w.s
+      ? `<a href="#/word/${esc(s.w.s)}/${v.book}/${v.ch}/${v.n}/${s.pos}">${esc(s.eff)}</a>`
+      : esc(s.eff);
+    cursor = s.idx + s.len;
+  }
+  html += esc(v.yltText.slice(cursor));
+  return html;
+}
+/* The KJV base sentence from kjv_sentence spans. Spans are per-token;
+   the runs of consecutive tokens sharing one anchor word are that
+   word's KJV phrase. A reader's rendering replaces a run ONLY when
+   the run's joined text is exactly the word's KJV phrase (a clean
+   run); noisy runs keep the KJV text token by token, so alignment
+   noise can never lose or duplicate words. */
+function kjvBaseHtml(v, ctx){
+  const parts = [];
+  let i = 0;
+  while(i < v.sent.length){
+    const g = v.sent[i];
+    if(g.pos == null){
+      parts.push(g.supplied ? `<i>${esc(g.text)}</i>` : esc(g.text));
+      i++;
+      continue;
+    }
+    let j = i;
+    const toks = [];
+    while(j < v.sent.length && v.sent[j].pos === g.pos){ toks.push(v.sent[j].text); j++; }
+    const w = v.words[g.pos-1];
+    const joined = toks.join(" ");
+    let substituted = false;
+    if(w && w.kjv && joined === w.kjv && w.s && store.get(w.s)){
+      const eff = effective(w, ctx);
+      if(eff !== null && eff !== ""){
+        parts.push(`<a href="#/word/${esc(w.s)}/${v.book}/${v.ch}/${v.n}/${g.pos}">${esc(eff)}</a>`);
+        substituted = true;
+      }
+    }
+    if(!substituted){
+      for(const tk of toks)
+        parts.push(w && w.s ? `<a href="#/word/${esc(w.s)}/${v.book}/${v.ch}/${v.n}/${g.pos}">${esc(tk)}</a>` : esc(tk));
+    }
+    i = j;
+  }
+  return parts.join(" ");
+}
+/* The word's single-token textual variant row for a tradition, or null.
+   Phrase-length variant texts (e.g. Samaritan additions) are listed in
+   the variants panel but never swapped in as a word form. */
+function wordVariantRow(w, key){
+  if(!w || !Array.isArray(w.variants)) return null;
+  for(const x of w.variants){
+    if(x.kind !== "textual" || !x.text || x.text.includes(" ")) continue;
+    if(key === "sp" && x.witness === "SP") return x;
+    if(key === "dss" && x.witness && x.witness !== "SP" && x.witness !== "MT") return x;
+  }
+  return null;
+}
+function defaultVariantHtml(t){
+  const opts = t === "NT" ? NT_VARIANTS : OT_VARIANTS;
+  const curD = variantStore.def(t);
+  return `<div style="margin:.5rem 0"><label>Default variant <select data-act="defvar" data-t="${t}">` +
+    opts.map(([k,l]) => `<option value="${k}" ${k===curD ? "selected" : ""}>${l}</option>`).join("") +
+    `</select></label></div>`;
+}
+
+/* A rendering in parentheses, e.g. "(untranslated)", is not a translation. */
+function isUntranslated(s){ return typeof s==="string" && /^\(.*\)$/.test(s.trim()); }
+
+/* The rendering a word shows. Study: choice -> Young's (computed) -> gloss.
+   Read: choice -> KJV -> gloss. Custom choices are the user's own text.
+   Returns null when the word has no rendering to show (untranslated). */
+function effective(w, ctx){
+  if(authState.user&&authoringState.activeId&&Number(authoringState.activeId)>2&&w&&w.wid!=null){
+    const saved=authoringState.byWordId.get(Number(w.wid));
+    if(saved){
+      if(saved.rendering) return saved.rendering;
+      const base=baseStore.get(ctx)==="kjv"?w.kjv:w.ylt;
+      const fallback=base==null||base===""?(w.g||""):base;
+      return isUntranslated(fallback)?null:fallback;
+    }
+  }
+  const c=store.get(w.s);
+  if(c&&c.mode==="custom") return c.text??"";
+  const mode=c?c.mode:(ctx==="read"?"kjv":"youngs");
+  let base=mode==="kjv"?w.kjv:w.ylt;
+  if(base==null||base==="") base=w.g||"";
+  if(isUntranslated(base)) return null;
+  return base;
+}
+function esc(s){
+  return (s==null ? "" : String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function arr(x){ return Array.isArray(x) ? x : []; }
+
+/* ============ API (read-only GET) ============
+   The core API base is deployment-configured in config.js. No Lampy
+   hostname or network fallback list is embedded in this client.
+   Rules: non-JSON responses are unreachable; JSON {"error":"not found"}
+   with 404 is authoritative. Only successful results are memoized. */
+const API_BASE = String(window.BIBLEAPP_API_BASE || "/bible").replace(/\/+$/, "");
+
+const AUTH_BASE = String(window.BIBLEAPP_AUTH_BASE || API_BASE).replace(/\/+$/, "");
+const AUTHORING_API_BASE = String(window.BIBLEAPP_AUTHORING_API_BASE || "/api").replace(/\/+$/, "");
+const authState = {
+  csrfToken: null, user: null, accessToken: null, tokenExpiresAt: 0
+};
+const authoringState = {
+  translations: [], activeId: null, detail: null,
+  byWordId: new Map(), wordsById: new Map(), message: ""
+};
+let authMessage = "";
+
+async function refreshAuthState(){
+  let data;
+  try{
+    const response = await fetch(AUTH_BASE + "/api/auth/bootstrap", {
+      method:"GET", credentials:"include", cache:"no-store",
+      headers:{Accept:"application/json"}
+    });
+    data = await response.json();
+    if(!response.ok) throw new Error(data.error || "Authentication service unavailable");
+  }catch(e){
+    authState.csrfToken = null;
+    authState.user = null;
+    authState.accessToken = null;
+    authState.tokenExpiresAt = 0;
+    return;
+  }
+  authState.csrfToken = data.csrf_token || null;
+  authState.user = data.authenticated ? data.user : null;
+  authState.accessToken = null;
+  authState.tokenExpiresAt = 0;
+  if(authState.user){
+    try{ await exchangeIdentityToken(); await loadTranslations(); }
+    catch(e){ authMessage=e&&e.message?e.message:"API identity exchange unavailable."; }
+  }else{
+    authoringState.translations=[]; authoringState.activeId=null; authoringState.detail=null;
+    authoringState.byWordId.clear(); authoringState.wordsById.clear();
+  }
+}
+
+async function authPost(action, payload){
+  if(!authState.csrfToken) await refreshAuthState();
+  if(!authState.csrfToken) throw new Error("Could not establish a secure session. Try again.");
+  const response = await fetch(AUTH_BASE + "/api/auth/" + action, {
+    method:"POST", credentials:"include", cache:"no-store",
+    headers:{
+      Accept:"application/json", "Content-Type":"application/json",
+      "X-CSRF-Token":authState.csrfToken
+    },
+    body:JSON.stringify(payload || {})
+  });
+  const data = await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error || "Authentication request failed");
+  if(data.csrf_token) authState.csrfToken = data.csrf_token;
+  authState.user = data.authenticated ? data.user : null;
+  return data;
+}
+
+async function exchangeIdentityToken(){
+  if(!authState.user) return null;
+  if(!authState.csrfToken) await refreshAuthState();
+  const response = await fetch(AUTH_BASE + "/api/auth/token", {
+    method:"POST", credentials:"include", cache:"no-store",
+    headers:{Accept:"application/json", "X-CSRF-Token":authState.csrfToken}
+  });
+  const data = await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error || "Could not obtain an API session");
+  authState.accessToken = data.access_token;
+  authState.tokenExpiresAt = Date.now() + Math.max(1, Number(data.expires_in || 300) - 20) * 1000;
+  return authState.accessToken;
+}
+
+/* Authenticated Express calls use a short-lived in-memory bearer token.
+   No credentials or tokens are persisted in browser storage. */
+async function apiAuthoringFetch(path, options){
+  if(!authState.user) throw new Error("Sign in to use your translations.");
+  if(!authState.accessToken || Date.now() >= authState.tokenExpiresAt)
+    await exchangeIdentityToken();
+  const headers = new Headers((options && options.headers) || {});
+  headers.set("Authorization", "Bearer " + authState.accessToken);
+  if(!headers.has("Accept")) headers.set("Accept", "application/json");
+  return fetch(AUTHORING_API_BASE + path, {
+    ...(options || {}), headers, credentials:"omit", cache:"no-store"
+  });
+}
+
+const API_TIMEOUT_MS = 8000;
+const API_COOLDOWN_MS = 30000;
+const apiDownUntil = new Map();   // path -> time when it may be tried again
+const apiMemo = new Map();
+let liveDataConfirmed = false;    // latest data outcome: has the API actually answered?
+// API base is deployment configuration, not a probe/fallback list.
+async function apiTry(base, path){
+  const ctrl = new AbortController();
+  const timeoutMs = path.startsWith("/api/search/variants?") ? 45000 : API_TIMEOUT_MS;
+  const timer = setTimeout(()=>ctrl.abort(), timeoutMs);
+  let res, text;
+  try{
+    res = await fetch(base+path, {method:"GET", headers:{Accept:"application/json"}, signal:ctrl.signal});
+    text = await res.text();
+  }catch(e){
+    return {ok:false, reason:"down"};
+  }finally{ clearTimeout(timer); }
+  let data;
+  try{ data = JSON.parse(text); }
+  catch(e){ return {ok:false, reason:"down"}; }
+  if(res.status===404 && data && data.error==="not found") return {ok:false, reason:"notfound"};
+  if(!res.ok) return {ok:false, reason:"down"};
+  return {ok:true, data,
+    semanticUnavailable:res.headers.get("X-Hebrew-Semantic-Search")==="unavailable"};
+}
+async function apiGet(path){
+  if(apiMemo.has(path)) return apiMemo.get(path);
+  if(Date.now() < (apiDownUntil.get(path) || 0)) return {ok:false, reason:"down"};
+  const r = await apiTry(API_BASE, path);
+  if(r.ok){
+    liveDataConfirmed = true;
+    apiMemo.set(path, r);
+    return r;
+  }
+  if(r.reason==="notfound"){ liveDataConfirmed = true; return r; }   // the API's own answer; authoritative
+  liveDataConfirmed = false;
+  apiDownUntil.set(path, Date.now()+API_COOLDOWN_MS);
+  return {ok:false, reason:"down"};
+}
+/* One data call. Returns {data, sample} or {notFound} or {unavailable}.
+   `fallback` returns the built-in sample value, or null when the sample has
+   nothing for this request. Nothing is invented beyond the sample. */
+async function fromApi(path, fallback){
+  const r = await apiGet(path);
+  if(r.ok) return {data:r.data, sample:false,
+    semanticUnavailable:!!r.semanticUnavailable};
+  if(r.reason==="notfound") return {data:null, sample:false, notFound:true};
+  const s = fallback ? fallback() : null;
+  if(s==null) return {data:null, sample:true, unavailable:true};
+  return {data:s, sample:true};
+}
+
+
+async function loadTranslations(){
+  const response = await apiAuthoringFetch("/bible/translations");
+  const data = await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error || "Could not load translations");
+  authoringState.translations = arr(data.translations);
+  if(authoringState.activeId && !authoringState.translations.some(t=>Number(t.translation_id)===Number(authoringState.activeId)))
+    authoringState.activeId = null;
+  if(!authoringState.activeId){
+    const firstPrivate = authoringState.translations.find(t=>Number(t.translation_id)>2);
+    if(firstPrivate) authoringState.activeId = Number(firstPrivate.translation_id);
+  }
+  if(authoringState.activeId) await loadTranslationDetail(authoringState.activeId);
+  else authoringState.detail = null;
+}
+async function loadTranslationDetail(id){
+  const response = await apiAuthoringFetch("/bible/translations/"+encodeURIComponent(id));
+  const data = await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error || "Could not load translation");
+  authoringState.detail=data; authoringState.activeId=Number(id);
+  authoringState.byWordId.clear(); authoringState.wordsById.clear();
+  return data;
+}
+async function setActiveTranslation(id){
+  authoringState.message=""; authoringState.activeId=id?Number(id):null;
+  authoringState.detail=null; authoringState.byWordId.clear(); authoringState.wordsById.clear();
+  if(authoringState.activeId) await loadTranslationDetail(authoringState.activeId);
+}
+function authoringPhraseOptions(phrases,here,source,prefix){
+  const ordered=[]; if(here) ordered.push(here);
+  for(const phrase of arr(phrases)) if(phrase && phrase!==here) ordered.push(phrase);
+  return ordered.slice(0,12).map(text=>({label:prefix+": "+text,text,source,optionId:null}));
+}
+function authoringOptionsForWord(word, data){
+  data=data||{};
+  const options=[{label:"— default —",text:null,source:0,optionId:null}];
+  options.push(...authoringPhraseOptions(data.kjv_phrases,word.kjv,1,"KJV"));
+  options.push(...authoringPhraseOptions(data.ylt_phrases,word.ylt,2,"Young's"));
+  for(const other of arr(authoringState.detail&&authoringState.detail.otherOptions))
+    options.push({label:"Other: "+other.text,text:other.text,source:3,optionId:Number(other.option_id)});
+  return options.slice(0,255);
+}
+function authoringSelection(options, storedChoice, lemmaDefault){
+  let selectedIndex=storedChoice;
+  let rendering=storedChoice>0&&options[storedChoice]?options[storedChoice].text:null;
+  if(!rendering&&lemmaDefault){
+    // A lemma default remains authoritative even if corpus frequency changes
+    // move its phrase outside the current top-12 shortlist.
+    const found=options.findIndex((option,index)=>index>0&&option.text===lemmaDefault.rendering);
+    if(found>0) selectedIndex=found;
+    rendering=lemmaDefault.rendering;
+  }
+  if(!options[selectedIndex]) selectedIndex=0;
+  return {choiceIndex:selectedIndex,rendering};
+}
+async function prepareAuthoringVerses(verses, includeControls=true){
+  if(!authState.user || !authoringState.activeId || Number(authoringState.activeId)<=2) return;
+  if(!authoringState.detail || Number(authoringState.detail.translation.translation_id)!==Number(authoringState.activeId))
+    await loadTranslationDetail(authoringState.activeId);
+  const words=arr(verses).flatMap(v=>arr(v.words))
+    .filter(w=>w&&Number.isSafeInteger(Number(w.wid))&&Number(w.wid)>0);
+  const ids=[...new Set(words.map(w=>Number(w.wid)))], stored=new Map(), corpusById=new Map();
+  for(let i=0;i<ids.length;i+=100){
+    const batch=ids.slice(i,i+100);
+    const choicesResponse=await apiAuthoringFetch(
+      "/bible/translations/"+authoringState.activeId+"/choices?wordIds="+batch.join(",")
+    );
+    const choicesData=await choicesResponse.json().catch(()=>({}));
+    if(!choicesResponse.ok) throw new Error(choicesData.error||"Could not load saved word choices");
+    for(const row of arr(choicesData.choices)) stored.set(Number(row.word_id),Number(row.choice));
+
+    // Choice bytes are positional. Fetch the matching phrase lists directly
+    // from Flask without browser/service-worker cache so stale option ordering
+    // can never cause a different rendering to be saved.
+    const corpusResponse=await fetch(
+      API_BASE+"/api/word-options?wordIds="+batch.join(","),
+      {method:"GET",cache:"no-store",headers:{Accept:"application/json"}}
+    );
+    const corpusData=await corpusResponse.json().catch(()=>({}));
+    if(!corpusResponse.ok||!Array.isArray(corpusData.words))
+      throw new Error(corpusData.error||"Live corpus phrase data is unavailable");
+    for(const row of corpusData.words) corpusById.set(Number(row.wid),row);
+  }
+  for(const wid of ids)
+    if(!corpusById.has(wid)) throw new Error("A requested Hebrew word is missing from the live corpus.");
+
+  const needsOptions=words.filter(word=>{
+    const wid=Number(word.wid), corpus=corpusById.get(wid);
+    const hasExplicit=(stored.get(wid)||0)>0;
+    const hasLemmaDefault=arr(authoringState.detail.lemmaDefaults).some(row=>
+      row.lemma===corpus.lemma&&wid>=Number(row.from_word_id));
+    return includeControls||hasExplicit||hasLemmaDefault;
+  });
+  const optionsByWordId=new Map();
+  for(const word of needsOptions)
+    optionsByWordId.set(Number(word.wid),authoringOptionsForWord(word,corpusById.get(Number(word.wid))));
+  for(const word of words){
+    const wid=Number(word.wid), corpus=corpusById.get(wid), savedWord={...word,lemmaKey:corpus.lemma};
+    const storedChoice=stored.get(wid)||0;
+    const options=optionsByWordId.get(wid)||[{label:"— default —",text:null,source:0,optionId:null}];
+    const ld=arr(authoringState.detail.lemmaDefaults).find(row=>
+      row.lemma===savedWord.lemmaKey&&wid>=Number(row.from_word_id));
+    const selection=authoringSelection(options,storedChoice,ld);
+    authoringState.byWordId.set(wid,{options,...selection,storedChoice});
+    authoringState.wordsById.set(wid,savedWord);
+  }
+}
+async function saveAuthoringChoice(select){
+  const wid=Number(select.dataset.wid), choice=Number(select.value);
+  const entry=authoringState.byWordId.get(wid), word=authoringState.wordsById.get(wid);
+  if(!entry||!word||!Number.isInteger(choice)||choice<0||choice>=entry.options.length)
+    throw new Error("This word's translation options are unavailable.");
+  const payload={choice};
+  if(choice>0){
+    const option=entry.options[choice];
+    if(!word.lemmaKey||!option||!option.text) throw new Error("This word cannot be saved with the current corpus data.");
+    payload.lemmaDefault={lemma:word.lemmaKey,rendering:option.text,fromWordId:wid,source:option.source,otherOptionId:option.optionId};
+  }
+  const response=await apiAuthoringFetch("/bible/translations/"+authoringState.activeId+"/choices/"+wid,{
+    method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error||"Could not save this word choice");
+  await loadTranslationDetail(authoringState.activeId);
+  await prepareAuthoringVerses([{words:[word]}]);
+  authoringState.message="Saved to "+(authoringState.detail.translation.name||"your translation")+".";
+}
+async function createAuthoringTranslation(form){
+  const values=new FormData(form);
+  const response=await apiAuthoringFetch("/bible/translations",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:values.get("name"),description:values.get("description")})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error||"Could not create translation");
+  authoringState.activeId=Number(data.translation.translation_id);
+  await loadTranslations(); await setActiveTranslation(authoringState.activeId);
+  authoringState.message="Translation created. Existing browser-local choices have not been imported.";
+}
+async function createAuthoringOption(form){
+  const values=new FormData(form), text=String(values.get("text")||"").trim();
+  if(!text) throw new Error("Enter an Other rendering first.");
+  const response=await apiAuthoringFetch("/bible/translations/"+authoringState.activeId+"/options",{
+    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error||"Could not add Other rendering");
+  await loadTranslationDetail(authoringState.activeId);
+  authoringState.message=data.existing?"That Other rendering already exists.":"Other rendering added.";
+}
+
+/* ============ SAMPLE FALLBACK (Genesis 1:1–5 only) ============ */
+const sampleBooks = () => CORPUS.books.map((name,i)=>({book_id:i+1, name_en:name, testament: i<39?"OT":"NT"}));
+/* OT = book_id 1–39, NT = 40–66. The server sends "testament"; this covers an older server. */
+const testamentOf = b => b.testament || (b.book_id<=39 ? "OT" : "NT");
+/* <option> list grouped by testament. */
+function bookOptions(books, selectedId){
+  const label1 = b => esc(b.name_en) + (b.pending ? " (not yet loaded)" : "");
+  const group = (label, list) => list.length
+    ? `<optgroup label="${label}">${list.map(b=>opt(b.book_id, label1(b), b.book_id===selectedId)).join("")}</optgroup>` : "";
+  const bs = arr(books);
+  return group("Old Testament", bs.filter(b=>testamentOf(b)==="OT")) +
+         group("New Testament", bs.filter(b=>testamentOf(b)==="NT"));
+}
+/* Table-of-contents grid, split into the two testaments. */
+function bookGrid(books, sample){
+  const cell = b => {
+    const off = b.pending ? `<span class="tag">not yet loaded</span>`
+      : sample && b.book_id!==1 ? `<span class="tag">not in sample</span>` : "";
+    return `<a href="#/read" data-book="${b.book_id}">${esc(b.name_en)}${off}</a>`;
+  };
+  const section = (label, list) => list.length
+    ? `<h3 class="testament">${label} <span class="count">${list.length}</span></h3><div class="book-grid">${list.map(cell).join("")}</div>` : "";
+  const bs = arr(books);
+  return section("Old Testament", bs.filter(b=>testamentOf(b)==="OT")) +
+         section("New Testament", bs.filter(b=>testamentOf(b)==="NT"));
+}
+function sampleVerse(b, c, v){
+  if(b!==1 || c!==1) return null;
+  const full = CORPUS.verses.find(x=>x.n===v);
+  if(full) return full;
+  const ro = CORPUS.readExtra.find(x=>x.n===v);
+  return ro ? {n:v, kjvText: ro.segs.map(s=>s.x).join(""), youngsText:null, notes:[], words:[], segs:ro.segs} : null;
+}
+function sampleWord(s){
+  const hits = [];
+  for(const v of CORPUS.verses) for(const w of v.words) if(w.s===s) hits.push({n:v.n, w});
+  if(!hits.length) return null;
+  noteRenderings(hits.map(x=>x.w));
+  const f = hits[0].w;
+  const occ = [...new Map(hits.map(x=>[x.n, x])).values()].map(x=>({book_id:1, chapter:1, verse:x.n, ref:`Genesis 1:${x.n}`, to:"study"}));
+  for(const x of CORPUS.readExtra) for(const seg of x.segs) if(seg.s===s && !occ.some(o=>o.verse===x.n))
+    occ.push({book_id:1, chapter:1, verse:x.n, ref:`Genesis 1:${x.n}`, to:"read"});
+  occ.sort((a,b)=>a.verse-b.verse);
+  return {s, h:f.h, t:f.t, g:f.g, gr:f.gr, occ};
+}
+function sampleSearch(q){
+  const needle = q.toLowerCase();
+  return CORPUS.searchSamples
+    .filter(x=>x.text.toLowerCase().includes(needle))
+    .map(x=>({ref:x.ref, text:x.text, score:x.score, source:"sample"}));
+}
+
+/* ============ DATA LAYER (API shapes -> the view's model) ============ */
+let bookList = [];
+/* The canon is 66 books. A live list that lacks some (the server may not have
+   loaded them yet) is completed with the canonical names, marked "pending" so
+   the UI says "not yet loaded". Names are canon, not text; no verses are added. */
+function withCanon(list){
+  const have = new Map(arr(list).map(b=>[b.book_id, b]));
+  const out = [];
+  for(let id=1; id<=CORPUS.books.length; id++){
+    const b = have.get(id);
+    out.push(b ? {...b, testament: testamentOf({book_id:id, testament:b.testament})}
+               : {book_id:id, name_en:CORPUS.books[id-1], testament:id<=39?"OT":"NT", pending:true});
+  }
+  return out;
+}
+async function getBooks(){
+  const r = await fromApi("/api/books", sampleBooks);
+  if(!r.sample && arr(r.data).length){ r.data = withCanon(r.data); }
+  if(arr(r.data).length) bookList = r.data;
+  return r;
+}
+function bookName(id){
+  const b = bookList.find(x=>x.book_id===id);
+  return b ? b.name_en : (CORPUS.books[id-1] || `Book ${id}`);
+}
+const getChapters = (b) => fromApi(`/api/chapters/${b}`, ()=> b===1 ? [1] : null);
+const getVerseNums = (b,c) => fromApi(`/api/verses/${b}/${c}`, ()=> (b===1&&c===1) ? [1,2,3,4,5] : null);
+
+/* Word-level renderings seen so far, by Strong's number. The word page draws
+   its Renderings panel from these. */
+const wordRenderings = new Map();
+function noteRenderings(words){
+  for(const w of arr(words)){
+    if(!w.s) continue;
+    let m = wordRenderings.get(w.s);
+    if(!m){ m = {kjv:new Set(), ylt:new Set()}; wordRenderings.set(w.s, m); }
+    if(w.kjv && !isUntranslated(w.kjv)) m.kjv.add(w.kjv);
+    if(w.ylt && !isUntranslated(w.ylt)) m.ylt.add(w.ylt);
+  }
+}
+function renderingsFor(s){
+  const m = wordRenderings.get(s);
+  return m ? {kjv:[...m.kjv], ylt:[...m.ylt]} : {kjv:[], ylt:[]};
+}
+/* Live verse payload -> model. words keep Strong's, KJV and computed Young's.
+   sent groups the KJV sentence tokens by their Hebrew word, in English
+   order — the Read page renders from it, never from the Hebrew-order chain. */
+function normVerse(p, b, c, n){
+  const greek = arr(p.greek_words).length > 0;
+  let words = greek
+    ? arr(p.greek_words).map(w=>({
+        wid: null, s: w.strongs || null, h: w.greek || "", t: w.translit ?? null,
+        g: w.gloss || "", gr: w.morph || "", kjv: w.kjv ?? null, ylt: w.ylt ?? null,
+        supplied: false, variants: null, lemma: w.lemma || null, greek: true
+      }))
+    : arr(p.words).map(w=>({
+        wid: w.wid, s: w.strongs || null, h: w.hebrew || "", t: w.xlit ?? null,
+        g: w.gloss || "", gr: w.morph || "", kjv: w.kjv ?? null, ylt: w.ylt ?? null,
+        supplied: !!w.supplied, variants: w.variants || null
+      }));
+  /* The alignment anchors ONE KJV token per Hebrew (or Greek) word; the
+     word's span runs from its anchor to just before the next anchor. */
+  let sent = [];
+  for(const tok of arr(p.kjv_sentence)){
+    const anchor = tok.heb_pos != null ? tok.heb_pos : tok.greek_pos;
+    const last = sent[sent.length-1];
+    if(anchor != null)
+      sent.push({pos: anchor, text: tok.word, supplied: !!tok.supplied});
+    else if(last)
+      last.text += " " + tok.word;
+    else
+      sent.push({pos: null, text: tok.word, supplied: !!tok.supplied});
+  }
+  /* NT default variant: swap the TR frames for the chosen tradition's
+     words. The KJV sentence is anchored to the TR, so it is dropped;
+     Read then falls back to the word chain for this tradition. */
+  let tradNote = null;
+  if(greek && p.greek_words_variants){
+    const dk = variantStore.def("NT");
+    const alt = dk !== "tr" ? p.greek_words_variants[dk] : null;
+    if(Array.isArray(alt) && alt.length){
+      words = alt.map(w=>({
+        wid: null, s: w.strongs || null, h: w.greek || "", t: w.translit ?? null,
+        g: w.gloss || "", gr: w.morph || "", kjv: w.kjv ?? null, ylt: w.ylt ?? null,
+        supplied: false, variants: null, lemma: w.lemma || null,
+        greek: true, trad: dk
+      }));
+      sent = [];
+      tradNote = {witness: dk === "byz" ? "Byzantine text" : "SBLGNT",
+        text: "The word frames show this tradition's text (assembled from word data), and the King James and computed Young's phrases are this tradition's own, carried by its alignment bridge to the Textus Receptus."};
+    }
+  }
+  const notes = arr(p.witnesses).map(x=>({witness:x.witness, text:x.note || x.text || ""}));
+  if(p.lxx) notes.push({witness:`Septuagint (${p.lxx.osis})`, text:p.lxx.text || ""});
+  if(p.lxx_alt) notes.push({witness:`Septuagint (${p.lxx_alt.osis})`, text:p.lxx_alt.text || ""});
+  if(greek){
+    const gv = arr(p.greek_variants);
+    for(const x of gv){
+      const label = x.tradition === "byz" ? "Byzantine text" : "SBLGNT";
+      if(x.status === "variant")
+        notes.push({witness: label, text: `${x.detail ? x.detail + " — " : ""}${x.text || ""}`});
+      else if(x.status === "absent")
+        notes.push({witness: label, text: "This verse is not present in this tradition."});
+    }
+    if(gv.length && gv.every(x=>x.status === "same"))
+      notes.push({witness: "Greek witnesses", text: "The Byzantine text and the SBLGNT read the same text as the Textus Receptus here."});
+  }
+  if(tradNote) notes.push(tradNote);
+  return {live:true, book:b, ch:c, n: p.verse ?? n, words, sent, greek, notes,
+    yltText: p.ylt_text || null};
+}
+async function getVerse(b, c, v){
+  const r = await fromApi(`/api/verse/${b}/${c}/${v}`, ()=>sampleVerse(b, c, v));
+  if(r.data && !r.sample) r.data = normVerse(r.data, b, c, v);
+  if(r.data) noteRenderings(r.data.words);
+  return r;
+}
+async function getChapter(b, c){
+  const r = await fromApi(`/api/chapter/${b}/${c}`, ()=> (b===1&&c===1) ? [1,2,3,4,5].map(n=>sampleVerse(1,1,n)) : null);
+  if(r.data){
+    r.data = r.sample ? r.data : arr(Array.isArray(r.data) ? r.data : r.data.verses).map(p=>normVerse(p, b, c, p.verse));
+    r.data.forEach(v=>noteRenderings(v.words));
+  }
+  return r;
+}
+async function getWordPage(s){
+  const r = await fromApi(`/api/word/${encodeURIComponent(s)}`, ()=>sampleWord(s));
+  if(r.data && !r.sample){
+    const p = r.data;
+    const occ = arr(p.occurrences).map(o=>({book_id:o.book_id, chapter:o.chapter, verse:o.verse, ref:o.ref, to:"study"}));
+    if(p.greek != null || /^G\d+$/.test(p.strongs || s)){
+      r.data = {s: p.strongs || s, h: p.greek || "", t: null, g: p.gloss || "",
+        gr: p.lemma ? `lemma: ${p.lemma}` : "", greek: true,
+        kjvList: arr(p.kjv_phrases), yltList: arr(p.ylt_phrases),
+        lxxOcc: p.lxx_occurrence_count ?? null, occ};
+    } else {
+      r.data = {s: p.strongs || s, h: p.hebrew || "", t: p.xlit ?? null, g: p.gloss || "", gr: p.morph || "",
+        kjvList: arr(p.kjv_phrases), yltList: arr(p.ylt_phrases),
+        variants: arr(p.variants), occ};
+    }
+  }
+  return r;
+}
+function searchApiPath(q, mode){
+  const endpoint = mode === "hebrew" ? "/api/search/variants" : "/api/search";
+  return endpoint + "?q=" + encodeURIComponent(q);
+}
+function searchResultLabel(result, mode){
+  if(mode === "hebrew"){
+    if(result.match_type === "exact") return "exact spelling";
+    return result.score != null
+      ? `embedding similarity ${Number(result.score).toFixed(2)}`
+      : "Hebrew variant embedding";
+  }
+  return result.source === "ylt-computed" ? "Young's (computed) text"
+    : result.source === "sample" ? "offline sample (King James)" : "";
+}
+function isHebrewSearchQuery(q){
+  return /[\u05D0-\u05EA\u05F0-\u05F4]/.test(q || "");
+}
+async function search(q, mode = "passages"){
+  if(mode === "hebrew" && !isHebrewSearchQuery(q))
+    return {data:[],sample:false,error:"Enter a Hebrew-script word or spelling."};
+  const r = await fromApi(searchApiPath(q, mode),
+    ()=> mode === "passages" && /light/i.test(q) ? sampleSearch(q) : null);
+  if(r.data && !r.sample) r.data = Array.isArray(r.data) ? r.data : arr(r.data.results);
+  return r;
+}
+
+/* ============ RENDERING PIECES ============ */
+const cur = { book:1, ch:1, v:1 };  // current reference, shared by Study and Read
+const navState = { verses: [] };     // verse numbers of the chapter on screen
+const verseCache = new Map();        // "v<n>" -> verse shown in Study
+const ctlWords = new Map();          // Strong's -> word for the controls on screen
+let lastQuery = null;
+let lastSearchMode = "passages";
+let pendingScroll = null;
+function navTo(hash, scrollId){
+  pendingScroll = scrollId||null;
+  if(location.hash===hash) render(); else location.hash = hash;
+}
+function applyScroll(){
+  if(pendingScroll){
+    const el = document.getElementById(pendingScroll);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    pendingScroll = null;
+  }
+}
+const SAMPLE_NOTE = "Showing built-in sample data: the Bible database is unreachable, so this shows only the Genesis 1:1–5 sample where it applies. Nothing here is made up.";
+function bannerFor(sample){ return sample ? `<div class="banner" role="status">${SAMPLE_NOTE}</div>` : ""; }
+/* Footer follows the data state: the fallback explanation only belongs
+   on screen while sample data is actually being shown (Kit's ruling).
+   Three states, honestly labeled (D11): sample being shown; live data
+   confirmed by an actual API answer; and not yet known — a view that
+   has not fetched must not claim a connection. */
+function footerNote(sample, live){
+  if(sample)
+    return "Showing the built-in sample (Genesis 1:1–5) — the Bible database is unreachable right now. Young's renderings are computed alignments, labeled as such.";
+  if(live)
+    return "Connected to the Bible database. Young's renderings are computed alignments, labeled as such.";
+  return "Reads from the Bible database when it is reachable; otherwise a labeled built-in sample (Genesis 1:1–5). Young's renderings are computed alignments, labeled as such.";
+}
+function setFooter(sample){
+  if(!document.getElementById) return;
+  const f = document.getElementById("appfoot");
+  if(f) f.textContent = footerNote(sample, liveDataConfirmed);
+}
+function errorBlock(msg){
+  return `<div class="state err"><p>${esc(msg)}</p>
+    <button class="btn" data-act="retry" type="button">Try again</button></div>`;
+}
+function unavailableMsg(what){
+  return `${what} is not in the built-in sample, and the Bible database is unreachable right now.`;
+}
+function loadingHtml(){ return `<p class="state">Loading…</p>`; }
+function renderingControls(word, ctx, bare, label){
+  ctlWords.set(word.s, word);
+  if(authState.user&&authoringState.activeId&&Number(authoringState.activeId)>2&&word.wid!=null&&authoringState.byWordId.has(Number(word.wid))){
+    const saved=authoringState.byWordId.get(Number(word.wid));
+    return `${bare?"":`<label>${esc(label||"Translation")}</label>`}
+      <select data-act="authoring-choice" data-wid="${Number(word.wid)}">
+        ${saved.options.map((option,index)=>`<option value="${index}" ${index===saved.choiceIndex?"selected":""}>${esc(option.label)}</option>`).join("")}
+      </select>`;
+  }
+  const mode=choiceMode(word), c=store.get(word.s);
+  const val=c&&c.mode==="custom"?c.text:(effective(word,ctx)??"");
+  return `${bare?"":`<label>${esc(label||"Translation")}</label>`}
+    <select data-act="tsel" data-s="${esc(word.s)}" data-ctx="${ctx}">
+      <option value="youngs" ${mode==="youngs"?"selected":""}>Young's</option>
+      <option value="kjv" ${mode==="kjv"?"selected":""}>King James</option>
+      <option value="custom" ${mode==="custom"?"selected":""}>Custom…</option>
+    </select>
+    ${mode==="custom"?`<input type="text" data-act="custom" data-s="${esc(word.s)}" value="${esc(val)}" placeholder="Your rendering…">`:""}`;
+}
+/* The source the card's rendering comes from, using effective()'s order:
+   reader's choice, then Young's (computed) or King James, then the gloss. */
+function sourceLabel(w, ctx){
+  const c = store.get(w.s);
+  if(c && c.mode==="custom") return "Your rendering";
+  const mode = c ? c.mode : (ctx==="read" ? "kjv" : "youngs");
+  const who = mode==="kjv" ? "King James" : "Young's (computed)";
+  const raw = mode==="kjv" ? w.kjv : w.ylt;
+  if(raw==null || raw==="") return `Gloss fallback: no ${who} rendering`;
+  const pre = c ? "Your choice · " : "";
+  return isUntranslated(raw) ? `${pre}${who}, untranslated` : pre + who;
+}
+function choiceMode(word){
+  const c = store.get(word.s);
+  return c ? c.mode : "youngs";
+}
+function variantsHtml(vs){
+  if(!Array.isArray(vs) || !vs.length) return "";
+  return `<div class="variants">${vs.map(x=> typeof x==="string" ? esc(x)
+    : `${esc(x.witness||"")}: ${esc(x.note||x.text||"")}`).join("<br>")}</div>`;
+}
+function wordCard(w, verseN, idx){
+  const cid = `card-${esc(w.s)}-${verseN}-${idx}`;
+  const trans = w.t ? `${esc(w.t)} · ${esc(w.s||"")}` : esc(w.s||"");
+  if(w.greek){
+    return `<div class="word-card" id="${cid}">
+    <div class="heb" lang="el">${esc(w.h)}</div>
+    ${w.trad ? `<div class="tag">${w.trad === "byz" ? "Byzantine" : "SBLGNT"} text</div>` : ""}
+    <div class="tr">${trans}</div>
+    <div class="gloss">${esc(w.g)}</div>
+    <div class="grammar">${esc(w.gr)}${w.lemma ? ` · lemma: ${esc(w.lemma)}` : ""}</div>
+    ${renderingControls(w, "study", false, sourceLabel(w, "study"))}
+  </div>`;
+  }
+  const vk = variantStore.forWord(w.s, "OT");
+  const vx = vk !== "mt" ? wordVariantRow(w, vk) : null;
+  const hasOpts = ["mt"];
+  if(wordVariantRow(w, "sp")) hasOpts.push("sp");
+  if(wordVariantRow(w, "dss")) hasOpts.push("dss");
+  const variantCtl = hasOpts.length > 1
+    ? `<label>Variant</label>
+    <select data-act="variant" data-s="${esc(w.s)}" data-t="OT">
+      ${OT_VARIANTS.filter(([k])=>hasOpts.includes(k)).map(([k,l])=>`<option value="${k}" ${k===vk ? "selected" : ""}>${l}</option>`).join("")}
+    </select>` : "";
+  return `<div class="word-card" id="${cid}">
+    <div class="heb" lang="he" dir="rtl">${esc(vx ? vx.text : w.h)}</div>
+    ${vx ? `<div class="tag">${vk === "sp" ? "Samaritan" : "Dead Sea Scrolls"} reading · ${esc(vx.witness || "")}</div>` : ""}
+    <div class="tr">${trans}</div>
+    <div class="gloss">${esc(w.g)}</div>
+    <div class="grammar">${esc(w.gr)}</div>
+    ${variantsHtml(w.variants)}
+    ${variantCtl}
+    ${renderingControls(w, "study", false, sourceLabel(w, "study"))}
+  </div>`;
+}
+function witnessBlock(notes){
+  if(!notes || !notes.length) return "";
+  return `<div class="witness"><h3>Verse scale — witnesses &amp; notes</h3>` +
+    notes.map(n=>`<div class="wnote"><span class="chip">${esc(n.witness)}</span><span>${esc(n.text)}</span></div>`).join("") +
+    `</div>`;
+}
+function opt(value, label, selected){
+  return `<option value="${value}" ${selected?"selected":""}>${label}</option>`;
+}
+function textNav(kind, books, chapters, verses){
+  const i = verses.indexOf(cur.v);
+  const bOpts = bookOptions(books, cur.book);
+  const cOpts = chapters.map(n=>opt(n, n, n===cur.ch)).join("");
+  const vOpts = verses.map(n=>opt(n, `Verse ${n}`, n===cur.v)).join("");
+  return `<div class="text-nav">
+    <strong>${kind==="study"?"Study":"Read"}</strong>
+    <select data-act="bsel" aria-label="Book">${bOpts}</select>
+    <select data-act="csel" aria-label="Chapter">${cOpts}</select>
+    <select data-act="vsel" aria-label="Verse">${vOpts}</select>
+    <div class="steps">
+      <button data-act="vprev" ${i<=0?"disabled":""}>‹ Prev</button>
+      <button data-act="vnext" ${i<0||i>=verses.length-1?"disabled":""}>Next ›</button>
+    </div>
+  </div>`;
+}
+/* Sample verses: substitute each word's phrase in the base text, in order. */
+function sampleAssemble(v, kind){
+  let out = kind==="yp" ? v.youngsText : v.kjvText;
+  if(!out) return null;
+  for(const w of v.words||[]){
+    const phrase = w[kind];
+    if(!phrase) continue;
+    const eff = effective(w, kind==="yp" ? "study" : "read");
+    const def = kind==="yp" ? w.ylt : w.kjv;
+    if(eff===null || eff===def) continue;
+    const i = out.indexOf(phrase);
+    if(i>=0) out = out.slice(0,i)+eff+out.slice(i+phrase.length);
+  }
+  return out;
+}
+/* Live verses: word by word, supplied words italic, untranslated words skipped. */
+function liveWordsHtml(v, ctx, link){
+  const parts = [];
+  let prev = null, prevChoice = false;
+  for(const w of v.words){
+    const r = effective(w, ctx);
+    if(r===null) continue;
+    const chosen = !!store.get(w.s);
+    if(r === prev && !chosen && !prevChoice) continue;
+    prev = r; prevChoice = chosen;
+    let piece = esc(r);
+    if(w.supplied) piece = `<i>${piece}</i>`;
+    parts.push(link && w.s ? `<a href="#/word/${esc(w.s)}">${piece}</a>` : piece);
+  }
+  return parts.join(" ");
+}
+function studySentence(v){
+  if(v.live){
+    /* Kit's rulings (2026-11-03): the Study sentence in English order
+       with the reader's choices applied, and the base toggleable
+       between Young's and KJV. Young's base: the verse's actual
+       Young's text with substitutions at each word's own Young's
+       phrase (yltSubstHtml). KJV base: kjv_sentence spans with
+       substitutions on clean spans only (kjvBaseHtml). A base whose
+       data is missing falls back to the other; a non-TR Greek
+       tradition (whose frames are the variant's own words) chains
+       the frames. */
+    const base = baseStore.get("study");
+    const cap = `<span class="cap">Your translation — ${base === "kjv" ? "King James" : "Young's (computed)"} base, your choices applied</span> ${baseToggleHtml("study")}<br>`;
+    if(!(v.words[0] && v.words[0].trad)){
+      if(base === "ylt" && v.yltText) return cap + yltSubstHtml(v, "study");
+      if(v.sent && v.sent.length) return cap + kjvBaseHtml(v, "study");
+      if(v.yltText) return cap + yltSubstHtml(v, "study");
+    }
+    return cap + liveWordsHtml(v, base === "kjv" ? "read" : "study", false);
+  }
+  const cap = `<span class="cap">Your translation — Young's (computed) base, your choices applied</span><br>`;
+  const t = sampleAssemble(v, "yp");
+  return t==null ? `<span class="note">Young's base text is not available for this verse.</span>` : cap + esc(t);
+}
+/* Live Read: the KJV sentence in its own English order. A Hebrew word's
+   phrase is one link; the reader's own choice replaces the phrase when it
+   differs from the KJV default; supplied words are italic. */
+function liveReadHtml(v){
+  if(!v.sent || !v.sent.length) return liveWordsHtml(v, "read", true);
+  const parts = [];
+  for(const g of v.sent){
+    if(g.pos == null){
+      parts.push(g.supplied ? `<i>${esc(g.text)}</i>` : esc(g.text));
+      continue;
+    }
+    const w = v.words[g.pos-1];
+    if(!w){ parts.push(esc(g.text)); continue; }
+    const eff = effective(w, "read");
+    const shown = (eff === null) ? g.text : (eff === "" ? "" : (eff !== w.kjv ? eff : g.text));
+    if(shown === "") continue;
+    parts.push(w.s ? `<a href="#/word/${esc(w.s)}/${v.book}/${v.ch}/${v.n}/${g.pos}">${esc(shown)}</a>` : esc(shown));
+  }
+  return parts.join(" ");
+}
+function readHtml(v){
+  if(v.live && baseStore.get("read") === "ylt" && v.yltText && !(v.words[0] && v.words[0].trad))
+    return yltSubstHtml(v, "read");
+  if(v.live) return liveReadHtml(v);
+  if(v.segs) return v.segs.map(seg=>{
+    if(!seg.s) return esc(seg.x);
+    const c = store.get(seg.s);
+    const disp = (c && c.mode==="custom") ? c.text : seg.x;
+    return `<a href="#/word/${seg.s}">${esc(disp)}</a>`;
+  }).join("");
+  if(!v.words || !v.words.length || !v.kjvText) return esc(v.kjvText||"");
+  let rest = v.kjvText, html = "";
+  for(let i=0; i<v.words.length; i++){
+    const w = v.words[i];
+    if(!w.kp) continue;
+    const idx = rest.indexOf(w.kp);
+    if(idx<0) continue;
+    html += esc(rest.slice(0, idx));
+    const eff = effective(w, "read");
+    const shown = eff===null ? w.kp : eff;
+    html += w.s ? `<a href="#/word/${w.s}/1/1/${v.n}/${i+1}">${esc(shown)}</a>` : esc(shown);
+    rest = rest.slice(idx + w.kp.length);
+  }
+  return html + esc(rest);
+}
+function emptyChapterMsg(sample){
+  return sample ? unavailableMsg(`${bookName(cur.book)} ${cur.ch}`)
+                : `${bookName(cur.book)} ${cur.ch} has no text in the database yet.`;
+}
+
+/* ============ VIEWS (each returns {html, nav, sample}) ============ */
+
+function viewAccount(){
+  const message=authMessage?`<p class="banner" role="status">${esc(authMessage)}</p>`:"";
+  if(authState.user){
+    const translations=authoringState.translations.map(t=>{
+      const id=Number(t.translation_id);
+      return `<option value="${id}" ${id===Number(authoringState.activeId)?"selected":""}>${esc(t.name)}${id<=2?" · read-only":""}</option>`;
+    }).join("");
+    const active=authoringState.translations.find(t=>Number(t.translation_id)===Number(authoringState.activeId));
+    const status=authoringState.message?`<p class="banner" role="status">${esc(authoringState.message)}</p>`:"";
+    return {sample:false,nav:"",html:message+`<h1>Account</h1>
+      <section class="panel"><h2>Signed in</h2>
+        <p>You are signed in as <strong>${esc(authState.user.display_name||authState.user.username)}</strong>.</p>
+        <p class="note">The Flask account remains the identity authority. API bearer tokens are short-lived and held only in memory.</p>
+        <form data-form="account-logout"><button class="btn" type="submit">Sign out</button></form>
+      </section>
+      <section class="panel"><h2>Your translations</h2>
+        <label>Active translation <select data-act="translation-select">
+          <option value="">No server translation selected</option>${translations}
+        </select></label>
+        ${active?`<p>Working on <strong>${esc(active.name)}</strong>.</p>`:`<p class="note">Create a translation to save word choices to your account.</p>`}
+        ${status}
+        <form data-form="account-create-translation" class="auth-form">
+          <label>New translation name <input name="name" type="text" maxlength="120" required></label>
+          <label>Description <input name="description" type="text" maxlength="2000"></label>
+          <button class="btn" type="submit">Create translation</button>
+        </form>
+        ${active&&Number(active.translation_id)>2?`<hr><h3>Add an Other rendering</h3>
+          <form data-form="account-add-option" class="auth-form">
+            <label>Shared Other option <input name="text" type="text" maxlength="2000" required></label>
+            <button class="btn" type="submit">Add option</button>
+          </form>`:""}
+        <p class="note">Server authoring currently covers the 264,217 Hebrew word IDs. Greek word-choice persistence is not yet implemented.</p>
+        <p class="note">Existing browser-local rendering choices are preserved but are not imported automatically.</p>
+      </section>`};
+  }
+  return {sample:false,nav:"",html:message+`<h1>Account</h1>
+    <p class="note">Sign in with your existing BibleApp account, or create an account. Existing accounts and passwords are preserved.</p>
+    <section class="panel"><h2>Sign in</h2>
+      <form data-form="account-login" class="auth-form">
+        <label>Username <input name="username" type="text" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+    </section>
+    <section class="panel"><h2>Create account</h2>
+      <form data-form="account-signup" class="auth-form">
+        <label>Username <input name="username" type="text" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required></label>
+        <p class="note">Use a password or passphrase between 12 and 1024 characters.</p>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+    </section>`};
+}
+async function viewHome(){
+  const bk = await getBooks();
+  const ch = await getChapters(cur.book);
+  const vs = await getVerseNums(cur.book, cur.ch);
+  const sample = bk.sample || ch.sample || vs.sample;
+  const nums = arr(vs.data);
+  if(!nums.includes(cur.v)) cur.v = nums[0] || 1;
+  const grid = bookGrid(bk.data, sample);
+  return {sample, nav:"", html: bannerFor(sample) + `<div class="hero">
+    <div class="heb" style="font-family:'Frank Ruhl Libre',serif;font-size:1.6rem;color:var(--gold)">בְּרֵאשִׁית</div>
+    <h1>Build Your Own Translation</h1>
+    <p>Read the Hebrew Bible word by word, weigh the manuscript witnesses,
+       and build your own translation from public-domain sources.</p>
+    <form class="searchbar" data-form="homesearch">
+      <input type="text" name="q" placeholder="Search the verses — try “light in the darkness”">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="doors">
+    <a class="door" href="#/interlinear">
+      <div class="heb">לָמַד</div><h2>Study</h2>
+      <p>Word-by-word interlinear: Hebrew, variants, and your own rendering choices.</p>
+    </a>
+    <a class="door" href="#/read">
+      <div class="heb">קָרָא</div><h2>Read</h2>
+      <p>Clean chapter reading — English only, no apparatus, in the translation you are building.</p>
+    </a>
+  </div>
+  <div class="splash toc">
+    <h2 style="margin-top:0">Table of contents</h2>
+    <div class="anchors">
+      <label>Book <select data-act="hbook">${bookOptions(bk.data, cur.book)}</select></label>
+      <label>Chapter <select data-act="hch">${arr(ch.data).map(n=>opt(n, n, n===cur.ch)).join("")}</select></label>
+      <label>Verse <select id="splash-verse">${nums.map(n=>opt(n, n, n===cur.v)).join("")}</select></label>
+      <button class="btn" data-act="splashgo" type="button">Go</button>
+    </div>
+    ${grid}
+  </div>`};
+}
+async function viewStudy(){
+  const bk = await getBooks();
+  const ch = await getChapters(cur.book);
+  const vs = await getVerseNums(cur.book, cur.ch);
+  const sample0 = bk.sample || ch.sample || vs.sample;
+  const nums = arr(vs.data);
+  navState.verses = nums;
+  const nav = textNav("study", arr(bk.data), arr(ch.data), nums);
+  if(vs.notFound) return {sample:false, nav, html: errorBlock(`${bookName(cur.book)} ${cur.ch} was not found in the database.`)};
+  if(!nums.length) return {sample:sample0, nav, html: bannerFor(sample0) + errorBlock(emptyChapterMsg(sample0))};
+  if(!nums.includes(cur.v)) cur.v = nums[0];
+  const i = nums.indexOf(cur.v);
+  const vr = await getVerse(cur.book, cur.ch, cur.v);
+  const s2 = sample0 || vr.sample;
+  const ref0 = `${esc(bookName(cur.book))} ${cur.ch}:${cur.v}`;
+  if(!vr.data) return {sample:s2, nav, html: bannerFor(s2) + errorBlock(vr.notFound
+    ? `Verse ${cur.v} was not found in the database.`
+    : `Verse ${cur.v} is not available: the database is unreachable, and the sample does not include ${ref0}.`)};
+  const v = vr.data;
+  if(authState.user&&authoringState.activeId&&Number(authoringState.activeId)>2&&!v.greek){
+    try{await prepareAuthoringVerses([v]);}
+    catch(e){authoringState.message="Server translation unavailable; displaying browser-local choices instead. "+(e.message||"");}
+  }
+  verseCache.set("v"+v.n, v);
+  const hasWords = v.words && v.words.length;
+  const authoringNotice=authoringState.message?`<p class="banner" role="status">${esc(authoringState.message)}</p>`:"";
+  const body = hasWords
+    ? authoringNotice+`<div class="word-row">${v.words.map((w,k)=>wordCard(w, v.n, k)).join("")}</div>
+       <div class="sentence">${studySentence(v)}</div>`
+    : `<p class="note">Word-level data is not available for this verse. Read shows its text.</p>`;
+  const ref = `${esc(bookName(cur.book))} ${cur.ch}:${v.n}`;
+  return {sample:s2, nav, html: bannerFor(s2) + `<h1 class="sr-only">Study — ${ref}</h1>
+    ${defaultVariantHtml(cur.book >= 40 ? "NT" : "OT")}
+    <section class="verse-sec" id="v${v.n}" style="border-top:none;margin-top:.6rem;padding-top:0">
+      <h2 class="frame-ref">${ref}</h2>
+      ${body}
+      ${witnessBlock(v.notes)}
+    </section>
+    <div class="frame-foot">
+      <button class="btn" data-act="sprev" ${i<=0?"disabled":""}>‹ Prev</button>
+      <span class="pos">Verse ${i+1} of ${nums.length} · ${esc(bookName(cur.book))} ${cur.ch}</span>
+      <button class="btn" data-act="snext" ${i>=nums.length-1?"disabled":""}>Next ›</button>
+    </div>`};
+}
+async function viewRead(){
+  const bk = await getBooks();
+  const ch = await getChapters(cur.book);
+  const chap = await getChapter(cur.book, cur.ch);
+  const verses = arr(chap.data);
+  const nums = verses.map(v=>v.n);
+  navState.verses = nums;
+  const nav = textNav("read", arr(bk.data), arr(ch.data), nums);
+  const sample = bk.sample || ch.sample || chap.sample;
+  if(chap.notFound) return {sample:false, nav, html: errorBlock(`${bookName(cur.book)} ${cur.ch} was not found in the database.`)};
+  if(!nums.length) return {sample, nav, html: bannerFor(sample) + errorBlock(emptyChapterMsg(sample))};
+  if(!nums.includes(cur.v)) cur.v = nums[0];
+  if(authState.user&&authoringState.activeId&&Number(authoringState.activeId)>2){
+    try{await prepareAuthoringVerses(verses,false);}
+    catch(e){authoringState.message="Server translation unavailable; displaying browser-local choices instead. "+(e.message||"");}
+  }
+  const paras = verses.map(v=>{
+    const html = readHtml(v);
+    return `<p id="rv${v.n}"><span class="vn">${v.n}</span>${html ||
+      `<span class="note">Text not available for this verse.</span>`}</p>`;
+  }).join("");
+  const authoringNotice=authoringState.message?`<p class="banner" role="status">${esc(authoringState.message)}</p>`:"";
+  return {sample, nav, html: bannerFor(sample) + authoringNotice + `<h1>Read — ${esc(bookName(cur.book))} ${cur.ch} (${baseStore.get("read") === "ylt" ? "Young's" : "King James"} base)</h1>
+  ${defaultVariantHtml(cur.book >= 40 ? "NT" : "OT")} ${baseToggleHtml("read")}
+  <div class="read-text">${paras}</div>
+  <p class="note">Every word or phrase links to its ${cur.book >= 40 ? "Greek" : "Hebrew"} card, where a “See also” list shows where the same word is also used. Your rendering choices apply here too — Read defaults: your choice, then ${baseStore.get("read") === "ylt" ? "Young's" : "King James"}.</p>`};
+}
+/* Word-card links may carry the verse they were tapped in:
+   #/word/<Strongs>/<book>/<chapter>/<verse>/<wordPos>. The context powers
+   a prev/next-word strip on the card; without it the card is unchanged. */
+function parseWordSlug(slug){
+  const parts = String(slug).split("/");
+  let s = parts[0];
+  if(s==="elohim") s = "H430";
+  let ctx = null;
+  if(parts.length >= 5){
+    const nums = parts.slice(1, 5).map(Number);
+    if(nums.every(Number.isFinite)) ctx = {b: nums[0], c: nums[1], v: nums[2], pos: nums[3]};
+  }
+  return {s, ctx};
+}
+/* Nearest words with a Strong's number on either side of pos (1-based);
+   Strong's-less words are skipped. */
+function wordNeighbors(words, pos){
+  let prev = null, next = null;
+  for(let i=pos-2; i>=0; i--)
+    if(words[i] && words[i].s){ prev = {s: words[i].s, pos: i+1}; break; }
+  for(let i=pos; i<words.length; i++)
+    if(words[i] && words[i].s){ next = {s: words[i].s, pos: i+1}; break; }
+  return {prev, next};
+}
+function wordNavStrip(ctx, words){
+  const {prev, next} = wordNeighbors(words, ctx.pos);
+  const href = nb => `#/word/${esc(nb.s)}/${ctx.b}/${ctx.c}/${ctx.v}/${nb.pos}`;
+  const prevHtml = prev
+    ? `<a class="btn" href="${href(prev)}">‹ Prev word</a>`
+    : `<span class="btn" style="opacity:.45">‹ Prev word</span>`;
+  const nextHtml = next
+    ? `<a class="btn" href="${href(next)}">Next word ›</a>`
+    : `<span class="btn" style="opacity:.45">Next word ›</span>`;
+  return `<div class="text-nav">${prevHtml}
+    <span class="pos"><a href="#/interlinear" data-b="${ctx.b}" data-c="${ctx.c}" data-v="${ctx.v}" data-to="study">${esc(bookName(ctx.b))} ${ctx.c}:${ctx.v}</a> · word ${ctx.pos} of ${words.length}</span>
+    ${nextHtml}</div>`;
+}
+async function viewWordPage(slug){
+  const {s, ctx} = parseWordSlug(slug);
+  const r = await getWordPage(s);
+  if(r.notFound) return {sample:false, nav:"", html: errorBlock(`No word with Strong's number ${s} is in the database.`)};
+  const w = r.data;
+  if(!w) return {sample:true, nav:"", html: bannerFor(true) + errorBlock(
+    `Word ${esc(s)} is not available: the database is unreachable, and the sample has no card for it.`)};
+  const sess = renderingsFor(s);
+  const mergeRend = (api, extra) => { const out = [...(api || [])];
+    for(const x of extra) if(!out.includes(x)) out.push(x); return out; };
+  const rend = {kjv: mergeRend(w.kjvList, sess.kjv), ylt: mergeRend(w.yltList, sess.ylt)};
+  const pseudo = {s, kjv: rend.kjv[0] ?? null, ylt: rend.ylt[0] ?? null, g: w.g};
+  const list = xs => xs.length
+    ? xs.map(x=>`<span class="rchip">${esc(x)}</span>`).join("")
+    : `<span class="note">Shown once a verse with this word has been opened.</span>`;
+  const occ = w.occ.map(o => o.verse!=null
+    ? `<li><a href="#/interlinear" data-b="${o.book_id||1}" data-c="${o.chapter||1}" data-v="${o.verse}" data-to="${o.to||"study"}">${esc(o.ref)}</a></li>`
+    : `<li>${esc(o.ref)}</li>`).join("");
+  let strip = "";
+  if(ctx){
+    const vr = await getVerse(ctx.b, ctx.c, ctx.v);
+    const verse = (vr && vr.data && vr.data.live) ? vr.data : null;
+    if(verse && verse.words[ctx.pos-1] && verse.words[ctx.pos-1].s === s)
+      strip = wordNavStrip(ctx, verse.words);
+  }
+  const wvk = w.greek ? "mt" : variantStore.forWord(s, "OT");
+  const wvx = (!w.greek && wvk !== "mt") ? wordVariantRow(w, wvk) : null;
+  return {sample:r.sample, nav:"", html: bannerFor(r.sample) + strip + `<div class="wordpage">
+    ${defaultVariantHtml(w.greek ? "NT" : "OT")}
+    <div class="wcard">
+      <div class="heb-big" lang="${w.greek ? "el" : "he"}">${esc(wvx ? wvx.text : w.h)}</div>
+      ${wvx ? `<div class="tag">${wvk === "sp" ? "Samaritan" : "Dead Sea Scrolls"} reading · ${esc(wvx.witness || "")}</div>` : ""}
+      <div class="meta"><span class="tr">${esc(w.t||"")}</span><span class="snum">${esc(s)}</span></div>
+      <div class="glossline">${esc(w.g)}</div>
+      <div class="grammar">${esc(w.gr)}</div>
+      ${w.greek && w.lxxOcc != null ? `<div class="note">Also ${w.lxxOcc} times in the Septuagint.</div>` : ""}
+      <div class="controls"><label>Your rendering</label>${renderingControls(pseudo, "study", true)}</div>
+    </div>
+    <div class="panel"><h3>Renderings</h3>
+      <div class="rlab">King James</div><div class="rchips">${list(rend.kjv)}</div>
+      <div class="rlab">Young's (computed)</div><div class="rchips">${list(rend.ylt)}</div>
+    </div>
+    <div class="panel"><h3>See also — where this word is also used</h3>
+      <ul class="seealso">${occ || `<li class="note">No other occurrences listed.</li>`}</ul></div>
+  </div>`};
+}
+function viewAbout(){
+  const lic = (name, detail) =>
+    `<p style="margin:.45rem 0"><strong>${name}</strong> — ${detail}</p>`;
+  return {nav:"", html: `
+  <h1>About</h1>
+  <section class="panel">
+    <p>Build Your Own Translation reads the Bible word by word —
+    Hebrew and Greek — with the manuscript witnesses side by side, and
+    lets you build your own rendering from public-domain and openly
+    licensed sources. Per-word Young's renderings are <em>computed</em>
+    alignments produced by this project and are labeled as such;
+    assembled Greek verse text is likewise labeled, never presented
+    as a printed edition.</p>
+  </section>
+  <h2>Source code</h2>
+  <section class="panel">
+    ${lic(`<a href="https://github.com/kitcosby/BibleApp-pwa" target="_blank" rel="noopener">kitcosby/BibleApp-pwa</a>`,
+      `this app. Released under <a href="https://unlicense.org/" target="_blank" rel="noopener">The Unlicense</a> (public domain).`)}
+    ${lic(`<a href="https://github.com/kitcosby/bible-project" target="_blank" rel="noopener">kitcosby/bible-project</a>`,
+      `the Bible database, loaders, and the API this app reads. Also released under The Unlicense.`)}
+  </section>
+  <h2>Texts &amp; licenses</h2>
+  <section class="panel">
+    ${lic("Hebrew Bible", "Westminster Leningrad Codex via the Open Scriptures Hebrew Bible (CC BY 4.0); the Kethiv/Qere readings come from the same source.")}
+    ${lic("King James Version", "public domain (text via CrossWire).")}
+    ${lic("Young's Literal Translation (1898)", "public domain. The per-word Young's phrases in Study are this project's computed alignments, not a published per-word edition.")}
+    ${lic("Septuagint", "Rahlfs 1935 in the CenterBLC Text-Fabric edition (dataset MIT; provenance CATSS &rarr; Eliran Wong &rarr; CenterBLC). Verse text is assembled from the word data.")}
+    ${lic("Samaritan Pentateuch", "DT-UCPH Text-Fabric edition (CC BY-NC 4.0).")}
+    ${lic("Dead Sea Scrolls", "ETCBC/dss Text-Fabric dataset (CC BY-NC 4.0).")}
+    ${lic("Syriac Peshitta", "ETCBC/peshitta Text-Fabric dataset (CC BY-NC 4.0).")}
+    ${lic("Greek New Testament (primary)", "Textus Receptus, parsed by Maurice A. Robinson — public domain.")}
+    ${lic("Byzantine text (witness)", "Robinson&ndash;Pierpont Majority Text — The Unlicense.")}
+    ${lic("SBLGNT (witness)", "SBL Greek New Testament, used under the SBLGNT EULA; morphology and lemmas by MorphGNT (CC BY-SA 3.0).")}
+    ${lic("Greek word helps", "lemmas and glosses on Greek words are derived by this project from the Septuagint word data (most frequent per Strong's number) and are labeled as derived.")}
+    <p class="note">Datasets under CC BY-NC terms are used here non-commercially, with the attribution above.</p>
+  </section>`};
+}
+async function viewSearch(q){
+  const mode = lastSearchMode === "hebrew" ? "hebrew" : "passages";
+  const placeholder = mode === "hebrew"
+    ? "Enter a Hebrew spelling — e.g. בראשית"
+    : "Search by meaning — e.g. light in the darkness";
+  const head = `<div style="text-align:center;padding-top:2rem">
+    <h1>Search the Bible</h1>
+    <form class="searchbar" data-form="search">
+      <select name="mode" data-act="search-mode" aria-label="Search type">
+        <option value="passages" ${mode==="passages"?"selected":""}>Passage meaning</option>
+        <option value="hebrew" ${mode==="hebrew"?"selected":""}>Hebrew spelling</option>
+      </select>
+      <input type="text" name="q" placeholder="${placeholder}" value="${q?esc(q):""}">
+      <button type="submit">Search</button>
+    </form>
+    <p class="note">${mode==="hebrew"
+      ? "Searches Hebrew spelling variants; similarity is model proximity, not proof of textual equivalence."
+      : "Searches YLT passages by semantic similarity."}</p></div>`;
+  if(!q) return {sample:false, nav:"", html: head};
+  const r = await search(q, mode);
+  let body;
+  if(r.error) body = errorBlock(r.error);
+  else if(r.unavailable) body = errorBlock(mode === "hebrew"
+    ? "Hebrew spelling search is unavailable right now."
+    : "Passage search needs the Bible database and embedding service.");
+  else if(!r.data.length) body = `<p class="note" style="text-align:center;margin-top:1.4rem">${r.sample
+    ? `No matches in the offline sample (Genesis 1:1–5 only) for “${esc(q)}”.`
+    : `No ${mode==="hebrew"?"Hebrew spelling":"passage"} matches for “${esc(q)}”.`}</p>`;
+  else if(mode === "hebrew") body = `<h2>Hebrew spelling matches</h2><div class="results">` + r.data.map(x=>{
+    const ref = x.verse!=null && x.book_id!=null
+      ? `<a href="#/interlinear" data-b="${x.book_id}" data-c="${x.chapter||1}" data-v="${x.verse}" data-to="study">${esc(x.ref)}</a>`
+      : esc(x.ref);
+    const details = [
+      x.pointed ? `base ${x.pointed}` : "",
+      x.strongs ? `Strong's ${x.strongs}` : "",
+      x.variant_source ? `source ${x.variant_source}` : "",
+      x.witness ? `witness ${x.witness}` : ""
+    ].filter(Boolean).join(" · ");
+    return `<div class="result"><div class="ref">${ref}</div>
+      <div class="txt"><span class="heb" dir="rtl">${esc(x.spelling || "")}</span></div>
+      <div class="score">${esc(searchResultLabel(x, mode))}${details ? " · " + esc(details) : ""}</div></div>`;
+  }).join("") + `</div>`;
+  else body = `<h2>Passage matches</h2><div class="results">` + r.data.map(x=>{
+    const ref = x.verse!=null && x.book_id!=null
+      ? `<a href="#/interlinear" data-b="${x.book_id}" data-c="${x.chapter||1}" data-v="${x.verse}" data-to="study">${esc(x.ref)}</a>`
+      : esc(x.ref);
+    return `<div class="result"><div class="ref">${ref}</div>
+      <div class="txt">${esc(x.snippet ?? x.text ?? "")}</div>
+      <div class="score">${x.score!=null ? `similarity ${Number(x.score).toFixed(2)}` : ""}${searchResultLabel(x, mode) ? " · " + esc(searchResultLabel(x, mode)) : ""}</div></div>`;
+  }).join("") + `</div>`;
+  const semanticWarning = r.semanticUnavailable
+    ? `<p class="banner" role="status">Exact spelling matches are shown; semantic similarity results are temporarily unavailable.</p>`
+    : "";
+  return {sample:r.sample, nav:"", html: head + bannerFor(r.sample) + semanticWarning + body};
+}
+
+/* ============ ROUTER + EVENTS ============ */
+const viewEl = document.getElementById("view");
+const textnavEl = document.getElementById("textnav");
+let renderSeq = 0;
+async function render(){
+  const seq = ++renderSeq;
+  const h = location.hash || "#/";
+  viewEl.innerHTML = loadingHtml();
+  textnavEl.innerHTML = "";
+  let out;
+  try{
+    if(h.startsWith("#/interlinear")) out = await viewStudy();
+    else if(h.startsWith("#/read")) out = await viewRead();
+    else if(h.startsWith("#/word/")) out = await viewWordPage(decodeURIComponent(h.slice("#/word/".length)));
+    else if(h.startsWith("#/about")) out = viewAbout();
+    else if(h.startsWith("#/account")) out = viewAccount();
+    else if(h.startsWith("#/search")){
+      let q = lastQuery;
+      try{
+        const p = sessionStorage.getItem("byotPendingQuery");
+        if(p){ q = p; sessionStorage.removeItem("byotPendingQuery"); lastQuery = p; }
+        const m = sessionStorage.getItem("byotPendingSearchMode");
+        if(m){ lastSearchMode = m; sessionStorage.removeItem("byotPendingSearchMode"); }
+      }catch(e){}
+      out = await viewSearch(q);
+    }
+    else out = await viewHome();
+  }catch(e){
+    out = {nav:"", html: errorBlock("Something went wrong loading this page. Try again.")};
+  }
+  if(seq!==renderSeq) return;
+  if(out && out.sample !== undefined) setFooter(!!out.sample);
+  viewEl.innerHTML = out.html;
+  textnavEl.innerHTML = out.nav || "";
+  if(pendingScroll) applyScroll(); else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", ()=>render());
+document.addEventListener("click", e=>{
+  if(e.target.closest("[data-act='retry']")){ render(); return; }
+  const bk = e.target.closest("[data-book]");
+  if(bk){ e.preventDefault(); cur.book = +bk.getAttribute("data-book"); cur.ch = 1; cur.v = 1; navTo("#/read"); return; }
+  const oc = e.target.closest("[data-to]");
+  if(oc){
+    e.preventDefault();
+    cur.book = +oc.dataset.b || 1; cur.ch = +oc.dataset.c || 1; cur.v = +oc.dataset.v || 1;
+    const read = oc.dataset.to==="read";
+    navTo(read ? "#/read" : "#/interlinear", read ? "rv"+cur.v : null);
+    return;
+  }
+  if(e.target.closest("[data-act='splashgo']")){
+    cur.v = +document.getElementById("splash-verse").value;
+    navTo("#/read", "rv"+cur.v);
+    return;
+  }
+  const step = e.target.closest("[data-act='sprev'],[data-act='snext'],[data-act='vprev'],[data-act='vnext']");
+  if(step){
+    const list = navState.verses;
+    if(!list.length) return;
+    const i = list.indexOf(cur.v);
+    const d = /next/.test(step.getAttribute("data-act")) ? 1 : -1;
+    cur.v = list[Math.max(0, Math.min(list.length-1, i+d))];
+    if(location.hash.startsWith("#/read")){
+      const sel = textnavEl.querySelector("[data-act='vsel']");
+      if(sel) sel.value = String(cur.v);
+      const el = document.getElementById("rv"+cur.v);
+      if(el) el.scrollIntoView({behavior:"smooth"});
+    } else render();
+  }
+});
+function handleSearchModeChange(mode, query){
+  if(query !== null && query !== undefined) lastQuery = query;
+  lastSearchMode = mode === "hebrew" ? "hebrew" : "passages";
+  return render();
+}
+document.addEventListener("change", async e=>{
+  const t=e.target;
+  if(t.matches("[data-act='search-mode']")){
+    const queryInput = t.form && t.form.querySelector("input[name='q']");
+    handleSearchModeChange(t.value, queryInput ? queryInput.value : null);
+    return;
+  }
+  if(t.matches("[data-act='translation-select']")){
+    try{await setActiveTranslation(t.value?Number(t.value):null);}
+    catch(err){authoringState.message=err.message||"Could not select translation.";}
+    render(); return;
+  }
+  if(t.matches("[data-act='authoring-choice']")){
+    authoringState.message="";
+    try{await saveAuthoringChoice(t);}
+    catch(err){authoringState.message=err.message||"Could not save word choice.";}
+    render(); return;
+  }
+  if(t.matches("[data-act='tsel']")){
+    const s = t.getAttribute("data-s");
+    const word = ctlWords.get(s) || {s, kjv:null, ylt:null, g:""};
+    if(t.value==="custom") store.set(s, {mode:"custom", text: effective(word, "study") ?? ""});
+    else store.set(s, {mode:t.value});
+    render().then(()=>{
+      if(t.value==="custom"){
+        const inp = viewEl.querySelector(`input[data-act='custom'][data-s='${s}']`);
+        if(inp){ inp.focus(); inp.select(); }
+      }
+    });
+    return;
+  }
+  if(t.matches("[data-act='defvar']")){ variantStore.setDef(t.getAttribute("data-t"), t.value); render(); return; }
+  if(t.matches("[data-act='base']")){ baseStore.set(t.getAttribute("data-ctx"), t.value); render(); return; }
+  if(t.matches("[data-act='variant']")){ variantStore.setWord(t.getAttribute("data-s"), t.getAttribute("data-t"), t.value); render(); return; }
+  if(t.matches("[data-act='bsel']") || t.matches("[data-act='hbook']")){ cur.book = +t.value; cur.ch = 1; cur.v = 1; render(); return; }
+  if(t.matches("[data-act='csel'],[data-act='hch']")){ cur.ch = +t.value; cur.v = 1; render(); return; }
+  if(t.matches("[data-act='vsel']")){
+    cur.v = +t.value;
+    if(location.hash.startsWith("#/read")){
+      const el = document.getElementById("rv"+cur.v);
+      if(el) el.scrollIntoView({behavior:"smooth"});
+    } else render();
+  }
+});
+document.addEventListener("input", e=>{
+  const t = e.target;
+  if(t.matches("input[data-act='custom']")){
+    store.set(t.getAttribute("data-s"), {mode:"custom", text: t.value});
+    document.querySelectorAll(".verse-sec").forEach(sec=>{
+      const v = verseCache.get(sec.id), el = sec.querySelector(".sentence");
+      if(v && el) el.innerHTML = studySentence(v);
+    });
+  }
+});
+document.addEventListener("submit", async e=>{
+  const f = e.target.closest("form[data-form]");
+  if(!f) return;
+  e.preventDefault();
+  const kind = f.getAttribute("data-form");
+  if(kind === "account-login" || kind === "account-signup"){
+    const values = new FormData(f);
+    authMessage = "";
+    try{
+      await authPost(kind === "account-login" ? "login" : "signup", {
+        username: values.get("username"), password: values.get("password")
+      });
+      await exchangeIdentityToken();
+      await loadTranslations();
+      authMessage = "You are signed in.";
+    }catch(err){
+      authMessage = err && err.message ? err.message : "Authentication failed.";
+    }
+    render();
+    return;
+  }
+  if(kind === "account-logout"){
+    authMessage="";
+    try{
+      await authPost("logout",{});
+      authState.accessToken=null; authState.tokenExpiresAt=0;
+      authoringState.translations=[]; authoringState.activeId=null; authoringState.detail=null;
+      authoringState.byWordId.clear(); authoringState.wordsById.clear();
+      authMessage="You are signed out.";
+    }catch(err){authMessage=err&&err.message?err.message:"Sign out failed.";}
+    render(); return;
+  }
+  if(kind==="account-create-translation"){
+    authoringState.message="";
+    try{await createAuthoringTranslation(f);}
+    catch(err){authoringState.message=err.message||"Could not create translation.";}
+    render(); return;
+  }
+  if(kind==="account-add-option"){
+    authoringState.message="";
+    try{await createAuthoringOption(f);}
+    catch(err){authoringState.message=err.message||"Could not add Other option.";}
+    render(); return;
+  }
+  const q = f.querySelector("input[name='q']").value;
+  lastQuery = q;
+  const modeField = f.querySelector("select[name='mode']");
+  if(modeField) lastSearchMode = modeField.value === "hebrew" ? "hebrew" : "passages";
+  if(f.getAttribute("data-form")==="homesearch"){
+    lastSearchMode = "passages";
+    try{
+      sessionStorage.setItem("byotPendingQuery", q);
+      sessionStorage.setItem("byotPendingSearchMode", "passages");
+    }catch(err){}
+    navTo("#/search");
+  } else {
+    render();
+  }
+});
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+refreshAuthState().finally(()=>render());
+</script>
