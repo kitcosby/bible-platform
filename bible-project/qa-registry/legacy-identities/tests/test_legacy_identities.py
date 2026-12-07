@@ -46,6 +46,17 @@ class LegacyIdentityTests(unittest.TestCase):
             source_instance="snapshot:sha256:abc", source_record_key="QA-0008")
         self.assertEqual(result["targets"], ["QA-0042"])
 
+    def test_event_revisions_are_monotonic_across_multiple_relations(self):
+        for target in ("QA-0042", "QA-0043"):
+            rel = li.propose_relation(self.con, identity_pk=self.identity, canonical_public_id=target,
+                relation_type="SPLIT_INTO", rationale="split candidate", reviewer="reviewer",
+                source_evidence_locator="evidence.md", source_evidence_sha256=self.sha)
+            li.verify_relation(self.con, relation_pk=rel, reviewer="independent-reviewer", rationale="verified")
+        revisions = [r[0] for r in self.con.execute(
+            "SELECT identity_revision FROM legacy_identity_events WHERE identity_pk=? ORDER BY event_pk",
+            (self.identity,)).fetchall()]
+        self.assertEqual(revisions, list(range(1, len(revisions) + 1)))
+
     def test_duplicate_source_key_rejected(self):
         with self.assertRaises(sqlite3.IntegrityError):
             li.record_identity(self.con, source_system="legacy-tracker", source_instance="snapshot:sha256:abc",
