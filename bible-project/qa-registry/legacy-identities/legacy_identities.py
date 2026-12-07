@@ -118,7 +118,7 @@ def propose_relation(con: sqlite3.Connection, *, identity_pk: int, canonical_pub
           VALUES(?,?,?,?,?,?,?,?,?)""",
           (identity_pk, target, relation_type, relation_state, rationale, reviewer, locator, digest, now))
         pk = int(cur.lastrowid)
-        _event(con, identity_pk, "RELATION_PROPOSED", reviewer, 2,
+        _event(con, identity_pk, "RELATION_PROPOSED", reviewer, _next_revision(con, identity_pk),
           {"relation_pk": pk, "canonical_public_id": target, "relation_type": relation_type,
            "relation_state": relation_state, "rationale": rationale,
            "source_evidence_locator": locator, "source_evidence_sha256": digest}, now, locator, digest)
