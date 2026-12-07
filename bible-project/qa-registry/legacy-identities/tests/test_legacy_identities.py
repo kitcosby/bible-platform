@@ -57,6 +57,13 @@ class LegacyIdentityTests(unittest.TestCase):
             (self.identity,)).fetchall()]
         self.assertEqual(revisions, list(range(1, len(revisions) + 1)))
 
+    def test_new_relation_must_start_as_candidate(self):
+        with self.assertRaises(ValueError):
+            li.propose_relation(self.con, identity_pk=self.identity, canonical_public_id="QA-0042",
+                relation_type="ALIASES", rationale="direct verified insert forbidden", reviewer="reviewer",
+                source_evidence_locator="evidence.md", source_evidence_sha256=self.sha,
+                relation_state="VERIFIED")
+
     def test_duplicate_source_key_rejected(self):
         with self.assertRaises(sqlite3.IntegrityError):
             li.record_identity(self.con, source_system="legacy-tracker", source_instance="snapshot:sha256:abc",
