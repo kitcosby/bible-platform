@@ -10,7 +10,6 @@ class LegacyIdentityTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.con = sqlite3.connect(Path(self.tmp.name) / "prototype.db")
-        self.con.row_factory = sqlite3.Row
         li.initialize(self.con)
         self.sha = "a" * 64
         self.identity = li.record_identity(self.con, source_system="legacy-tracker",
