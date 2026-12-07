@@ -103,8 +103,8 @@ def propose_relation(con: sqlite3.Connection, *, identity_pk: int, canonical_pub
     """Append a relation proposal. A proposal is never a resolved mapping."""
     if relation_type not in VALID_RELATIONS:
         raise ValueError("invalid relation_type")
-    if relation_state not in {"CANDIDATE", "REJECTED", "SUPERSEDED"}:
-        raise ValueError("proposals cannot directly set VERIFIED")
+    if relation_state != "CANDIDATE":
+        raise ValueError("new relations must begin as CANDIDATE")
     target = _text(canonical_public_id, "canonical_public_id")
     reviewer = _text(reviewer, "reviewer")
     rationale = _text(rationale, "rationale")
