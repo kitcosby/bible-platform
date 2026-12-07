@@ -27,7 +27,10 @@ def initialize(con: sqlite3.Connection, schema_path: str | Path | None = None) -
     path = Path(schema_path) if schema_path else Path(__file__).with_name("schema.sql")
     sql = path.read_text(encoding="utf-8")
     checksum = hashlib.sha256(sql.encode("utf-8")).hexdigest()
+    con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys=ON")
+    if con.execute("PRAGMA foreign_keys").fetchone()[0] != 1:
+        raise RuntimeError("SQLite foreign-key enforcement unavailable")
     con.executescript("BEGIN IMMEDIATE;\n" + sql)
     prior = con.execute("SELECT checksum FROM legacy_schema_migrations WHERE version=?", (SCHEMA_VERSION,)).fetchone()
     if prior and prior[0] != checksum:
