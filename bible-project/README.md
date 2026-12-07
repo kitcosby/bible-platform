@@ -107,6 +107,16 @@ unpushed export flag-for-research commit.)
 items in `NOTATION_LEDGER.md`; the deployment-verification gap is tracked in
 [issue #4](https://github.com/cosbykit-afk/bible-project/issues/4).
 
+**Corpus expansion, Tier 1 promotions (2026-12-06/07).** The grid layer of
+`bible_v2.db` now holds 70 books / 32,566 verses: Tobit (BA) = 67, Tobit
+(Sinaiticus) = 68, Judith = 69, and Wisdom of Solomon = 70 (435 verses,
+19 chapters), each promoted from the LXX tables by `promote_tier1_book.py`
+with `lxx_crosswalk` links (relation `lxx_only`, basis
+`tier1-promotion-2026-12-06`) and the no-new-FK-violations gate held at the
+176,042 pre-existing baseline. English-rendering ingest and word alignment
+for books 67–70 are later per-book steps, not yet done. Full record:
+`NOTATION_LEDGER.md` §15.
+
 **Kethiv/Qere coverage (2026-10-15, KQ-NO-WORD-91).** `word_variants` in
 `bible_v2.db` now holds 529,769 rows: 528,565 spelling variants (unchanged)
 plus 1,204 textual MT qere rows (up from 1,127). A verse-local

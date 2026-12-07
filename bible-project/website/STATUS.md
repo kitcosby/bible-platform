@@ -519,3 +519,24 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   0 rows. YLT remains COMPUTED best-effort, NOT authoritative;
   'computed' labels unchanged. Local only — no push today (weekly
   Sunday push).
+
+## 2026-12-07 — TIER1-WISDOM-70: Wisdom of Solomon promoted as book 70 (grid layer)
+
+- Wisdom of Solomon promoted to book 70 in `bible_v2.db` via
+  `promote_tier1_book.py` (Tier 1 corpus expansion, NOTATION_LEDGER.md §15):
+  435 grid verses in 19 chapters and 435 `lxx_crosswalk` links (relation
+  `lxx_only`, basis `tier1-promotion-2026-12-06`). Corpus now 70 books /
+  32,566 verses (was 69 / 32,131). Greek title Σοφία Σαλωμῶντος (Rahlfs LXX)
+  stored in `books.name_he`.
+- Trial on a copy passed the full gate first (3600s timeout; double-promotion
+  refusal verified: `ABORT: book_id 70 already exists`); pre-apply backup
+  `bible_v2.db.bak-tier1-wisdom-pre` md5 `a19d382030ab5e56451c9184a0ce927c`,
+  identical to the pre-state live DB.
+- Independent read-back on the live DB: pre-existing books ≤69 grid rows
+  byte-unchanged (ordered-row md5 `a92eacce53212fdb78092064e3e809ef`);
+  FK violations 176,042 → 176,042 (no new); `PRAGMA quick_check` ok.
+- Remaining for Wisdom (later per-book steps, not yet done): English-rendering
+  ingest (KJV Apocrypha Wisdom) and word alignment — likewise still owed for
+  books 67–69. Next in the settled order: Sirach (71). Local DB only — no
+  PostgreSQL ship; committed locally only, GitHub push held for the Sunday
+  weekly push.
