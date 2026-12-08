@@ -85,16 +85,29 @@ def list_pending():
         print("no authorize requests recorded")
 
 
-def set_pending(req_id, status):
+def set_pending(req_id, status, grant=None):
     data = _load_pending()
     rec = data["requests"].get(req_id)
     if rec is None:
         print("no such request id")
         return
+    if status == "approved" and grant is not None:
+        # The approval chooses the connection's privilege tier
+        # (Kit, 2026-12-08): "full" adds the write scope to whatever
+        # was requested; "read" pins the grant to read-only. The
+        # granted scope is stored on the request, so the issued code,
+        # access tokens, and every refresh rotation carry exactly
+        # this tier - a limited connection stays limited.
+        parts = (rec.get("scope") or "read").split()
+        if grant == "full" and "write" not in parts:
+            parts.append("write")
+        elif grant == "read" and "write" in parts:
+            parts.remove("write")
+        rec["scope"] = " ".join(parts)
     rec["status"] = status
     PENDING.write_text(json.dumps(data, indent=2))
     PENDING.chmod(0o600)
-    print(f"request {req_id} -> {status}")
+    print(f"request {req_id} -> {status}  scope={rec.get('scope')}")
 
 
 def grant(token_id, scope):
@@ -177,7 +190,11 @@ if __name__ == "__main__":
     elif args[0] == "pending":
         list_pending()
     elif args[0] == "approve":
-        set_pending(args[1], "approved")
+        level = args[2] if len(args) > 2 else "full"
+        if level not in ("full", "read"):
+            print("approve level must be 'full' or 'read'")
+            sys.exit(2)
+        set_pending(args[1], "approved", grant=level)
     elif args[0] == "deny":
         set_pending(args[1], "denied")
     else:

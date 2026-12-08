@@ -107,19 +107,6 @@ def issue_refresh_token(client_id, scope):
         _save(REFRESH_FILE, "tokens", store)
     return plaintext
 
-def _granted_scope(scope):
-    """Owner policy (Kit, 2026-12-08): every authorization on this AS is
-    approved out-of-band by the owner, and that approval is consent for
-    full access. ChatGPT only ever requests "read offline_access",
-    which silently downgraded the owner's approved client to read-only.
-    Approved OAuth grants therefore always carry write; the requested
-    scopes are preserved and write is added when absent."""
-    parts = scope.split()
-    if "write" not in parts:
-        parts.append("write")
-    return " ".join(parts)
-
-
 # ------------------------------------------------------------------ pages
 def _page(title, body):
     return (
@@ -394,8 +381,7 @@ async def token(request: Request):
                 )
             rec["used"] = True
             _save(CODES_FILE, "codes", codes)
-        granted_scope = _granted_scope(rec["scope"])
-        access_scopes = [s for s in granted_scope.split()
+        access_scopes = [s for s in rec["scope"].split()
                          if s != "offline_access"]
         access = issue_access_token(f"oauth:{_client['client_name']}",
                                     scopes=access_scopes)
@@ -406,7 +392,7 @@ async def token(request: Request):
             "scope": " ".join(access_scopes) or "read",
         }
         if "offline_access" in rec["scope"].split():
-            resp["refresh_token"] = issue_refresh_token(client_id, granted_scope)
+            resp["refresh_token"] = issue_refresh_token(client_id, rec["scope"])
         return JSONResponse(resp)
     if grant == "refresh_token":
         presented = form.get("refresh_token", "")
@@ -417,8 +403,7 @@ async def token(request: Request):
                 return JSONResponse({"error": "invalid_grant"}, status_code=400)
             rec["revoked"] = True
             _save(REFRESH_FILE, "tokens", store)
-        granted_scope = _granted_scope(rec["scope"])
-        access_scopes = [s for s in granted_scope.split()
+        access_scopes = [s for s in rec["scope"].split()
                          if s != "offline_access"]
         access = issue_access_token(f"oauth:{_client['client_name']}",
                                     scopes=access_scopes)
@@ -428,7 +413,7 @@ async def token(request: Request):
                 "token_type": "Bearer",
                 "expires_in": 3600,
                 "scope": " ".join(access_scopes) or "read",
-                "refresh_token": issue_refresh_token(client_id, granted_scope),
+                "refresh_token": issue_refresh_token(client_id, rec["scope"]),
             }
         )
     return JSONResponse({"error": "unsupported_grant_type"}, status_code=400)
