@@ -990,12 +990,6 @@ async def pg_restore_verify(dump_id: str) -> dict:
         count_sql = (
             "SELECT count(*) FROM pg_tables WHERE schemaname NOT IN "
             "('pg_catalog','information_schema')")
-        rows_sql = (
-            "SELECT COALESCE(SUM(c),0) FROM (SELECT (xpath("
-            "'//row/c/text()', query_to_xml(format('SELECT count(*) "
-            "AS c FROM %I.%I', schemaname, tablename), false, true, "
-            "'')))[1]::text::bigint AS c FROM pg_tables WHERE "
-            "schemaname NOT IN ('pg_catalog','information_schema')) s")
         script = f"""#!/bin/bash
 RUN="/usr/sbin/runuser -u postgres --"
 cp {dump_path} {copy_path}
@@ -1003,7 +997,9 @@ $RUN {pgbin}/createdb {scratch}
 $RUN {pgbin}/pg_restore -d {scratch} {copy_path} > {log_path} 2>&1
 EXIT=$?
 TABLES=$($RUN {pgbin}/psql -d {scratch} -t -A -c "{count_sql}")
-ROWS=$($RUN {pgbin}/psql -d {scratch} -t -A -c "{rows_sql}")
+SUMSQL="SELECT 0"
+for T in $($RUN {pgbin}/psql -d {scratch} -t -A -c "SELECT format('%I.%I', schemaname, tablename) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema')"); do SUMSQL="$SUMSQL + (SELECT count(*) FROM $T)"; done
+ROWS=$($RUN {pgbin}/psql -d {scratch} -t -A -c "$SUMSQL")
 printf '{{"restore_exit": %s, "restored_tables": %s, "total_rows": %s}}\n' "$EXIT" "${{TABLES:-0}}" "${{ROWS:-0}}" > {result_path}
 $RUN {pgbin}/dropdb --if-exists --force {scratch}
 rm -f {copy_path}
