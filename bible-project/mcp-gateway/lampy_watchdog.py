@@ -23,6 +23,9 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Protocol
+
+from release_manifest import (canonical_manifest_document, canonical_json,
+                              manifest_digest, verify_release_metadata)
 from urllib.parse import urlsplit
 
 try:
@@ -45,14 +48,11 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def canonical_manifest(tools: list[dict]) -> tuple[str, str]:
-    names = [x.get("name") for x in tools]
-    if any(not isinstance(n, str) or not n for n in names) or len(names) != len(set(names)):
-        raise ValueError("tool names must be nonempty and unique")
-    normalized = sorted(tools, key=lambda x: x["name"])
-    payload = json.dumps({"manifest_schema_version": 1, "tools": normalized},
-                         sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return payload, hashlib.sha256(payload.encode("utf-8")).hexdigest()
+def canonical_manifest(tools: list[dict],
+                       release_identity: dict | None = None) -> tuple[str, str]:
+    document = canonical_manifest_document(tools, release_identity)
+    payload = canonical_json(document)
+    return payload, manifest_digest(document)
 
 
 @dataclass
@@ -64,9 +64,12 @@ class Policy:
     log_path: Path
     supervisor_program: str
     supervisor_config: Path = Path("/tmp/lampy-watchdog-disposable/supervisord.conf")
+    supervisor_binary: Path = Path("/tmp/lampy-watchdog-disposable/bin/supervisorctl")
     expected_manifest_sha256: str | None = None
     expected_tool_count: int | None = None
     release_id: str | None = None
+    release_identity: dict | None = None
+    release_metadata_path: Path | None = None
     git_sha: str | None = None
     build_timestamp: str | None = None
     mcp_protocol_version: str | None = None
@@ -95,7 +98,8 @@ class Policy:
             raise ValueError("disposable Supervisor target must be mcp-gateway-test")
         sandbox_root = Path("/tmp/lampy-watchdog-disposable").resolve()
         for candidate in (self.snapshot_path, self.lock_path, self.log_path,
-                          self.supervisor_config, self.maintenance_path):
+                          self.supervisor_config, self.supervisor_binary,
+                          self.maintenance_path, self.release_metadata_path):
             if candidate is None:
                 continue
             try:
@@ -116,15 +120,35 @@ class Supervisor(Protocol):
 
 
 class LocalSupervisor:
-    def __init__(self, config: Path, binary: str = "/usr/bin/supervisorctl"):
-        self.binary = binary
+    def __init__(self, config: Path, binary: Path):
+        self.binary = str(binary)
         self.config = config
+        self.process_start_time: str | None = None
 
     def state(self) -> str:
         p = subprocess.run([self.binary, "-c", str(self.config),
                             "status", "mcp-gateway-test"],
                            capture_output=True, text=True, timeout=2, check=False)
-        return "RUNNING" if p.returncode == 0 and "RUNNING" in p.stdout else "STOPPED"
+        running = p.returncode == 0 and "RUNNING" in p.stdout
+        self.process_start_time = self._process_start_time(p.stdout) if running else None
+        return "RUNNING" if running else "STOPPED"
+
+    @staticmethod
+    def _process_start_time(status_output: str) -> str | None:
+        match = re.search(r"\bpid\s+(\d+)", status_output)
+        if not match:
+            return None
+        try:
+            pid = int(match.group(1))
+            stat_fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+            start_ticks = int(stat_fields[19])
+            boot_line = next(x for x in Path("/proc/stat").read_text().splitlines()
+                             if x.startswith("btime "))
+            boot_epoch = int(boot_line.split()[1])
+            started = boot_epoch + start_ticks / os.sysconf("SC_CLK_TCK")
+            return datetime.fromtimestamp(started, timezone.utc).isoformat()
+        except Exception:
+            return None
 
     def restart(self, program: str) -> None:
         if program != "mcp-gateway-test":
@@ -356,7 +380,8 @@ class Watchdog:
             "mcp_protocol_version": self.state.mcp_protocol_version or self.p.mcp_protocol_version,
             "mcp_server_version": self.state.mcp_server_version,
             "configuration_schema_version": self.p.configuration_schema_version,
-            "gateway_process_start_time": self.p.gateway_process_start_time,
+            "gateway_process_start_time": (self.p.gateway_process_start_time or
+                                            getattr(self.supervisor, "process_start_time", None)),
             "public_mcp_state": "UNAVAILABLE",
             "last_failure_category": self.state.last_failure_category,
             "latency_ms": self.state.latency_ms,
@@ -404,7 +429,7 @@ class Watchdog:
         try:
             if not isinstance(tools, list):
                 raise ValueError("tools/list response did not include a tools array")
-            _, digest = canonical_manifest(tools)
+            _, digest = canonical_manifest(tools, self.p.release_identity)
         except Exception as e:
             self._failure("MALFORMED_RESPONSE")
             return
@@ -518,11 +543,24 @@ def read_status_snapshot(path: Path, now: float | None = None) -> dict:
 
 def load_config(path: Path) -> Watchdog:
     config = json.loads(path.read_text(encoding="utf-8"))
-    for key in ("snapshot_path", "lock_path", "log_path", "maintenance_path", "supervisor_config"):
+    for key in ("snapshot_path", "lock_path", "log_path", "maintenance_path",
+                "supervisor_config", "supervisor_binary", "release_metadata_path"):
         if config.get(key):
             config[key] = Path(config[key])
+    if config.get("release_metadata_path"):
+        metadata = json.loads(config["release_metadata_path"].read_text(encoding="utf-8"))
+        verify_release_metadata(metadata)
+        config.setdefault("expected_manifest_sha256", metadata["canonical_manifest_sha256"])
+        config.setdefault("expected_tool_count", metadata["expected_tool_count"])
+        config.setdefault("release_id", metadata["release_id"])
+        config.setdefault("git_sha", metadata["git_sha"])
+        config.setdefault("build_timestamp", metadata["build_timestamp_utc"])
+        config.setdefault("mcp_protocol_version", metadata["mcp_protocol_version"])
+        config.setdefault("configuration_schema_version",
+                           metadata["configuration_schema_version"])
+        config.setdefault("release_identity", metadata["canonical_manifest"]["release_identity"])
     policy = Policy(**config)
-    return Watchdog(policy, LocalSupervisor(policy.supervisor_config))
+    return Watchdog(policy, LocalSupervisor(policy.supervisor_config, policy.supervisor_binary))
 
 
 def main() -> int:

@@ -1,5 +1,6 @@
 """Real-SDK MCP wedge and recovery drill using disposable loopback only."""
 import json
+import signal
 import os
 import socket
 import subprocess
@@ -101,6 +102,77 @@ def main():
             results.append(("real MCP protocol and server identity captured",
                             bool(wd.state.mcp_protocol_version) and
                             bool(wd.state.mcp_server_version)))
+
+            # Run independent watchdog processes with a disposable Supervisor CLI stub.
+            binary = root / "bin" / "supervisorctl"
+            binary.parent.mkdir(parents=True, exist_ok=True)
+            binary.write_text(
+                "#!/usr/bin/python3\nimport sys\n"
+                "a=sys.argv[1:]\n"
+                "print('mcp-gateway-test RUNNING pid 99 uptime 0:01')\n"
+                "sys.exit(0)\n")
+            binary.chmod(0o755)
+            process_config = root / "process-watchdog.json"
+            process_config.write_text(json.dumps({
+                "environment": "disposable", "url": policy.url,
+                "snapshot_path": str(root / "process-status.json"),
+                "lock_path": str(root / "process.lock"),
+                "log_path": str(root / "process-events.jsonl"),
+                "maintenance_path": str(root / "process-maintenance.json"),
+                "supervisor_config": str(root / "supervisord.conf"),
+                "supervisor_binary": str(binary),
+                "supervisor_program": "mcp-gateway-test",
+                "expected_tool_count": 1, "interval_seconds": 15,
+                "enable_restart": False,
+            }))
+            first = subprocess.Popen(
+                [VENV_PYTHON, str(Path(__file__).with_name("lampy_watchdog.py")),
+                 "--config", str(process_config)],
+                cwd=str(Path(__file__).parent), stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+            try:
+                deadline = time.monotonic() + 12
+                while time.monotonic() < deadline and not (root / "process-status.json").exists():
+                    if first.poll() is not None:
+                        raise RuntimeError("first watchdog process exited prematurely")
+                    time.sleep(.1)
+                results.append(("watchdog runs as an independent process",
+                                (root / "process-status.json").exists()))
+                duplicate = subprocess.run(
+                    [VENV_PYTHON, str(Path(__file__).with_name("lampy_watchdog.py")),
+                     "--config", str(process_config)],
+                    cwd=str(Path(__file__).parent), capture_output=True, text=True,
+                    timeout=5, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+                results.append(("second watchdog process cannot acquire controller lock",
+                                duplicate.returncode != 0 and "another watchdog" in duplicate.stderr))
+                before = json.loads((root / "process-status.json").read_text())["observed_at"]
+                first.kill()
+                first.wait(timeout=5)
+                replacement_process = subprocess.Popen(
+                    [VENV_PYTHON, str(Path(__file__).with_name("lampy_watchdog.py")),
+                     "--config", str(process_config)],
+                    cwd=str(Path(__file__).parent), stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+                try:
+                    deadline = time.monotonic() + 12
+                    after = before
+                    while time.monotonic() < deadline and after == before:
+                        try:
+                            after = json.loads((root / "process-status.json").read_text())["observed_at"]
+                        except Exception:
+                            pass
+                        time.sleep(.1)
+                    results.append(("watchdog restarts after process crash and resumes snapshots",
+                                    after != before))
+                finally:
+                    replacement_process.kill()
+                    replacement_process.wait(timeout=5)
+            finally:
+                if first.poll() is None:
+                    first.kill()
+                    first.wait(timeout=5)
         finally:
             server.terminate()
             try:

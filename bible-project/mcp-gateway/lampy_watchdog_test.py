@@ -7,7 +7,8 @@ import time
 import unittest
 from pathlib import Path
 
-from lampy_watchdog import Policy, Watchdog, ProbeError, canonical_manifest, read_status_snapshot
+from lampy_watchdog import Policy, Watchdog, ProbeError, canonical_manifest, read_status_snapshot, load_config
+from release_manifest import create_release_metadata, write_immutable
 
 
 TOOLS = [{"name": "probe", "description": "safe", "inputSchema": {"type": "object"}}]
@@ -57,6 +58,7 @@ class WatchdogTests(unittest.TestCase):
             environment="disposable", url="http://127.0.0.1:18765/mcp",
             snapshot_path=root / "status.json", lock_path=root / "watchdog.lock",
             log_path=root / "watchdog.jsonl", supervisor_program="mcp-gateway-test",
+            supervisor_binary=root / "bin" / "supervisorctl",
             expected_tool_count=1, enable_restart=True, maintenance_path=root / "maintenance.json")
         self.wd = Watchdog(self.policy, self.sup, probe=lambda: PROBE_RESULT,
                            clock=self.clock, sleep=lambda _: None, random_fn=lambda: .5)
@@ -173,6 +175,36 @@ class WatchdogTests(unittest.TestCase):
         snap = read_status_snapshot(self.policy.snapshot_path, now=time.time() + 61)
         self.assertEqual(snap["snapshot_status"], "STALE")
         self.assertEqual(snap["local_mcp_state"], "STALE")
+
+    def test_release_metadata_drives_expected_manifest_identity(self):
+        metadata = create_release_metadata(
+            tools=TOOLS, semantic_version="1.2.3", git_sha="c" * 40,
+            build_timestamp_utc="2026-12-08T12:00:00Z",
+            mcp_protocol_version="2025-03-26", configuration_schema_version=1)
+        metadata_path = self.policy.snapshot_path.parent / "release.json"
+        write_immutable(metadata_path, metadata)
+        config_path = self.policy.snapshot_path.parent / "watchdog.json"
+        config_path.write_text(json.dumps({
+            "environment": "disposable",
+            "url": "http://127.0.0.1:18765/mcp",
+            "snapshot_path": str(self.policy.snapshot_path),
+            "lock_path": str(self.policy.lock_path),
+            "log_path": str(self.policy.log_path),
+            "maintenance_path": str(self.policy.maintenance_path),
+            "supervisor_config": str(self.policy.supervisor_config),
+            "supervisor_binary": str(self.policy.supervisor_binary),
+            "supervisor_program": "mcp-gateway-test",
+            "release_metadata_path": str(metadata_path),
+        }))
+        watchdog = load_config(config_path)
+        watchdog.supervisor = self.sup
+        self.assertEqual(watchdog.p.expected_manifest_sha256,
+                         metadata["canonical_manifest_sha256"])
+        self.assertEqual(watchdog.p.expected_tool_count, 1)
+        self.assertEqual(watchdog.p.release_id, metadata["release_id"])
+        watchdog._success({"tools": TOOLS, "mcp_protocol_version": "2025-03-26",
+                           "mcp_server_version": "test"}, 0.1)
+        self.assertEqual(watchdog.state.manifest_status, "MATCH")
 
     def test_notification_failure_does_not_break_monitoring(self):
         def fail(_):
