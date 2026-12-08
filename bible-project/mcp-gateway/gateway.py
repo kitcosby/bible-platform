@@ -31,11 +31,13 @@ import hmac
 import json
 import os
 import re
+import secrets
 import socket
 import sqlite3
 import stat
 import subprocess
 import tempfile
+import threading
 import time
 import urllib.request
 import urllib.error
@@ -56,6 +58,8 @@ TOKEN_STORE = SECRETS / "tokens.json"
 PG_CRED_FILE = SECRETS / "pg_mcp_ro.password"
 PG_RW_CRED_FILE = SECRETS / "pg_mcp_rw.password"
 PG_WRITE_STATE_FILE = SECRETS / "pg_write_state.json"
+PG_DUMP_BIN = "/usr/local/pgsql/bin/pg_dump"
+DUMP_DIR = BASE / "dumps"
 AUDIT_LOG = BASE / "logs" / "audit.jsonl"
 WATCHDOG_STATUS_PATH = Path("/run/lampy/watchdog/status.json")
 HOST = os.environ.get("MCPGW_HOST", "127.0.0.1")
@@ -790,6 +794,107 @@ def pg_write(database: str, sql: str) -> dict:
         conn.close()
         audit({"kind": "tool", "tool": "pg_write", "database": database,
                "statement": stmt[:500]})
+
+
+@mcp.tool(annotations=WR)
+def pg_dump(database: str, format: str = "custom",
+            schema_only: bool = False) -> dict:
+    """Start a pg_dump of an allowlisted database into the gateway's
+    dumps directory, running as the read-only mcp_ro role in a
+    background thread - poll pg_dump_status for completion. Requires
+    the 'write' scope: a dump is a full copy of the data. Formats:
+    custom (compressed, pg_restore-ready) or plain (SQL text)."""
+    _require_write()
+    if database not in PG_DATABASES:
+        raise ValueError(
+            f"database {database!r} not allowlisted; choose from {PG_DATABASES}"
+        )
+    if format not in ("custom", "plain"):
+        raise ValueError("format must be 'custom' or 'plain'")
+    DUMP_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        DUMP_DIR.chmod(0o700)
+    except OSError:
+        pass
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    dump_id = f"{database}-{stamp}-{secrets.token_hex(2)}"
+    path = DUMP_DIR / (dump_id + (".dump" if format == "custom" else ".sql"))
+    sidecar = DUMP_DIR / (dump_id + ".json")
+    argv = [PG_DUMP_BIN, "-h", "127.0.0.1", "-U", "mcp_ro",
+            "-d", database, "-F", "c" if format == "custom" else "p",
+            "-f", str(path)]
+    if schema_only:
+        argv.append("--schema-only")
+    env = {**os.environ,
+           "PGPASSWORD": PG_CRED_FILE.read_text().strip()}
+    state = {
+        "dump_id": dump_id, "database": database, "format": format,
+        "schema_only": bool(schema_only), "path": str(path),
+        "status": "running",
+        "started_at": datetime.now(timezone.utc).isoformat(),
+        "finished_at": None, "size": None, "sha256": None,
+        "error": None, "gateway_pid": os.getpid(),
+    }
+    sidecar.write_text(json.dumps(state, indent=2))
+
+    def _run():
+        try:
+            proc = subprocess.run(argv, env=env, capture_output=True,
+                                  text=True, timeout=3600)
+            if proc.returncode == 0:
+                h = hashlib.sha256()
+                with open(path, "rb") as f:
+                    for chunk in iter(lambda: f.read(1 << 20), b""):
+                        h.update(chunk)
+                state.update(status="done", size=path.stat().st_size,
+                             sha256=h.hexdigest())
+            else:
+                state.update(status="failed",
+                             error=(proc.stderr or "")[:500])
+        except Exception as e:  # noqa: BLE001 - recorded, never hidden
+            state.update(status="failed", error=str(e)[:500])
+        state["finished_at"] = datetime.now(timezone.utc).isoformat()
+        try:
+            sidecar.write_text(json.dumps(state, indent=2))
+        except OSError:
+            pass
+
+    threading.Thread(target=_run, daemon=True).start()
+    audit({"kind": "tool", "tool": "pg_dump", "database": database,
+           "dump_id": dump_id, "format": format,
+           "schema_only": bool(schema_only)})
+    return {"dump_id": dump_id, "database": database, "path": str(path),
+            "status": "running"}
+
+
+@mcp.tool(annotations=RO)
+def pg_dump_status(dump_id: str = "") -> dict:
+    """Status of pg_dump jobs: one dump when dump_id is given, else the
+    20 most recent. A dump left 'running' by a gateway restart is
+    reported as interrupted - its partial file is not a backup."""
+    if not DUMP_DIR.is_dir():
+        return {"dumps": []}
+    if dump_id:
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", dump_id):
+            raise ValueError("invalid dump_id")
+        files = [DUMP_DIR / (dump_id + ".json")]
+    else:
+        files = sorted(DUMP_DIR.glob("*.json"),
+                       key=lambda f: f.stat().st_mtime, reverse=True)[:20]
+    out = []
+    for f in files:
+        try:
+            st = json.loads(f.read_text())
+        except Exception:  # noqa: BLE001 - skip unreadable sidecars
+            continue
+        if st.get("status") == "running" and \
+                st.get("gateway_pid") != os.getpid():
+            st = {**st, "status": "interrupted",
+                  "error": "gateway restarted while the dump was running"}
+        out.append(st)
+    audit({"kind": "tool", "tool": "pg_dump_status",
+           "dump_id": dump_id or None})
+    return {"dumps": out}
 
 
 @mcp.tool(annotations=WR)
