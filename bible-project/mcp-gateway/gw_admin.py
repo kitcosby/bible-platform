@@ -13,6 +13,7 @@ Tokens are stored hashed (sha256 of the secret part) in
 """
 import hashlib
 import json
+import os
 import secrets
 import sys
 import time
@@ -139,7 +140,15 @@ def pg_write_toggle(arg):
         "updated_by": "gw_admin",
     }
     PG_WRITE_STATE.write_text(json.dumps(state, indent=2))
-    PG_WRITE_STATE.chmod(0o600)
+    PG_WRITE_STATE.chmod(0o640)
+    try:
+        # The gateway runs as mcpgw and must be able to read the state
+        # file even when gw_admin runs as root: mirror the token
+        # store's ownership.
+        st = os.stat(STORE)
+        os.chown(PG_WRITE_STATE, st.st_uid, st.st_gid)
+    except OSError:
+        pass
     print("pg_write enabled" if arg == "on" else "pg_write disabled")
 
 
