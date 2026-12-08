@@ -1,0 +1,117 @@
+"""Real-SDK MCP wedge and recovery drill using disposable loopback only."""
+import json
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from lampy_watchdog import Policy, Watchdog, ProbeError
+
+PORT = 18765
+VENV_PYTHON = "/home/mcpgw/gateway/.venv/bin/python"
+
+
+class BlackholeHandler(BaseHTTPRequestHandler):
+    def do_POST(self):
+        self.rfile.read(int(self.headers.get("Content-Length", "0")))
+        # Keep the TCP listener responsive but do not complete MCP initialize.
+        time.sleep(7)
+
+    def log_message(self, *_args):
+        pass
+
+
+class FakeSupervisor:
+    def __init__(self):
+        self.restarts = []
+    def state(self):
+        return "RUNNING"
+    def restart(self, program):
+        self.restarts.append(program)
+
+
+def wait_tcp(timeout=8):
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        try:
+            with socket.create_connection(("127.0.0.1", PORT), timeout=.2):
+                return
+        except OSError:
+            time.sleep(.05)
+    raise RuntimeError("disposable test server did not bind")
+
+
+def main():
+    results = []
+    sandbox = Path("/tmp/lampy-watchdog-disposable")
+    sandbox.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="drill-", dir=str(sandbox)) as tmp:
+        root = Path(tmp)
+        policy = Policy(
+            environment="disposable", url=f"http://127.0.0.1:{PORT}/mcp",
+            snapshot_path=root / "state.json", lock_path=root / "lock",
+            log_path=root / "events.jsonl", supervisor_program="mcp-gateway-test",
+            expected_tool_count=1, enable_restart=True,
+            request_timeout_seconds=2, full_probe_timeout_seconds=8,
+            startup_timeout_seconds=0, maintenance_path=root / "maintenance.json")
+        supervisor = FakeSupervisor()
+        wd = Watchdog(policy, supervisor, sleep=lambda _: None, random_fn=lambda: .5)
+
+        blackhole = ThreadingHTTPServer(("127.0.0.1", PORT), BlackholeHandler)
+        blackhole.daemon_threads = True
+        thread = threading.Thread(target=blackhole.serve_forever, daemon=True)
+        thread.start()
+        wait_tcp()
+        # The process and TCP listener are present, but MCP initialize is wedged.
+        for _ in range(3):
+            wd.run_once()
+        results.append(("TCP stayed open while MCP initialize failed",
+                        wd.state.last_failure_category == "MCP_INITIALIZE_FAILED"))
+        results.append(("exactly one restart eligible for incident",
+                        supervisor.restarts == ["mcp-gateway-test"]))
+        events = [json.loads(x)["event"] for x in policy.log_path.read_text().splitlines()]
+        results.append(("diagnostics precede restart",
+                        "restart_diagnostics" in events and "restart_initiated" in events and
+                        events.index("restart_diagnostics") < events.index("restart_initiated")))
+        blackhole.shutdown()
+        blackhole.server_close()
+        thread.join(timeout=2)
+
+        server = subprocess.Popen(
+            [VENV_PYTHON, str(Path(__file__).with_name("lampy_watchdog_disposable_server.py"))],
+            cwd=str(Path(__file__).parent), stdout=subprocess.DEVNULL,
+            stderr=(root / "server.stderr").open("w"), env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        try:
+            wait_tcp()
+            if server.poll() is not None:
+                raise RuntimeError("disposable MCP server exited: " + (root / "server.stderr").read_text()[-1000:])
+            wd.run_once()
+            results.append(("first real MCP recovery probe remains RECOVERING",
+                            wd.state.state == "RECOVERING"))
+            wd.run_once()
+            results.append(("second real MCP initialize/tools-list confirms HEALTHY",
+                            wd.state.state == "HEALTHY" and wd.state.tool_count == 1))
+            results.append(("real manifest digest is available",
+                            bool(wd.state.manifest_sha256)))
+        finally:
+            server.terminate()
+            try:
+                server.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                server.kill()
+                server.wait(timeout=5)
+
+    for name, ok in results:
+        print(("PASS " if ok else "FAIL ") + name)
+    failed = [name for name, ok in results if not ok]
+    print(f"SUMMARY total={len(results)} pass={len(results)-len(failed)} fail={len(failed)}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

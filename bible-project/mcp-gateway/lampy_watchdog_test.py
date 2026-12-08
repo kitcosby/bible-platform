@@ -1,0 +1,186 @@
+"""Disposable policy and failure-transition tests for lampy_watchdog."""
+import json
+import fcntl
+import tempfile
+import time
+import time
+import unittest
+from pathlib import Path
+
+from lampy_watchdog import Policy, Watchdog, ProbeError, canonical_manifest, read_status_snapshot
+
+
+TOOLS = [{"name": "probe", "description": "safe", "inputSchema": {"type": "object"}}]
+
+
+class FakeSupervisor:
+    def __init__(self, status="RUNNING"):
+        self.status = status
+        self.restarts = []
+        self.events = []
+        self.fail_restart = False
+
+    def state(self):
+        self.events.append("state")
+        return self.status
+
+    def restart(self, program):
+        self.events.append("restart")
+        if self.fail_restart:
+            raise RuntimeError("disposable restart failure")
+        self.restarts.append(program)
+
+
+class FakeClock:
+    def __init__(self):
+        self.value = 1000.0
+
+    def __call__(self):
+        return self.value
+
+    def advance(self, seconds):
+        self.value += seconds
+
+
+class WatchdogTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path("/tmp/lampy-watchdog-disposable")
+        base.mkdir(parents=True, exist_ok=True)
+        self.tmp.cleanup()
+        self.tmp = tempfile.TemporaryDirectory(prefix="test-", dir=str(base))
+        root = Path(self.tmp.name)
+        self.clock = FakeClock()
+        self.sup = FakeSupervisor()
+        self.policy = Policy(
+            environment="disposable", url="http://127.0.0.1:18765/mcp",
+            snapshot_path=root / "status.json", lock_path=root / "watchdog.lock",
+            log_path=root / "watchdog.jsonl", supervisor_program="mcp-gateway-test",
+            expected_tool_count=1, enable_restart=True, maintenance_path=root / "maintenance.json")
+        self.wd = Watchdog(self.policy, self.sup, probe=lambda: TOOLS,
+                           clock=self.clock, sleep=lambda _: None, random_fn=lambda: .5)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_refuses_production_target_and_default_restart(self):
+        bad = Policy(**{**self.policy.__dict__, "environment": "production"})
+        with self.assertRaises(ValueError):
+            bad.validate()
+        bad = Policy(**{**self.policy.__dict__, "url": "http://127.0.0.1:8765/mcp"})
+        with self.assertRaises(ValueError):
+            bad.validate()
+        bad = Policy(**{**self.policy.__dict__, "snapshot_path": Path("/home/mcpgw/status.json")})
+        with self.assertRaises(ValueError):
+            bad.validate()
+
+    def test_manifest_is_stable_and_schema_sensitive(self):
+        _, d1 = canonical_manifest(TOOLS)
+        _, d2 = canonical_manifest(list(reversed(TOOLS)))
+        _, d3 = canonical_manifest([{"name": "probe", "description": "safe",
+                                    "inputSchema": {"type": "object", "additionalProperties": False}}])
+        self.assertEqual(d1, d2)
+        self.assertNotEqual(d1, d3)
+        with self.assertRaises(ValueError):
+            canonical_manifest(TOOLS + TOOLS)
+
+    def test_two_successes_required_for_healthy(self):
+        self.wd.run_once()
+        self.assertEqual(self.wd.state.state, "RECOVERING")
+        self.wd.run_once()
+        self.assertEqual(self.wd.state.state, "HEALTHY")
+        snap = json.loads(self.policy.snapshot_path.read_text())
+        self.assertEqual(snap["manifest_status"], "MATCH")
+        self.assertEqual(snap["registered_tool_count"], 1)
+
+    def test_failures_suspect_and_diagnostics_precede_restart(self):
+        self.wd.probe = lambda: (_ for _ in ()).throw(ProbeError("TCP_UNAVAILABLE"))
+        self.wd.run_once()
+        self.assertEqual(self.wd.state.state, "DEGRADED")
+        self.wd.run_once()
+        self.assertEqual(self.wd.state.state, "SUSPECT")
+        self.wd.run_once()
+        self.assertEqual(self.sup.restarts, ["mcp-gateway-test"])
+        events = [json.loads(x)["event"] for x in self.policy.log_path.read_text().splitlines()]
+        self.assertLess(events.index("restart_diagnostics"), events.index("restart_initiated"))
+
+    def test_authorization_failure_is_categorized_without_restart(self):
+        self.wd.probe = lambda: (_ for _ in ()).throw(ProbeError("PROBE_AUTHORIZATION_FAILED"))
+        for _ in range(3):
+            self.wd.run_once()
+        self.assertEqual(self.wd.state.last_failure_category, "PROBE_AUTHORIZATION_FAILED")
+        self.assertEqual(self.sup.restarts, [])
+
+    def test_manifest_drift_is_separate_failure(self):
+        self.wd.probe = lambda: TOOLS + [{"name": "extra", "description": "x",
+                                          "inputSchema": {"type": "object"}}]
+        self.wd.run_once()
+        self.assertEqual(self.wd.state.manifest_status, "DRIFT")
+        self.assertEqual(self.wd.state.last_failure_category, "MANIFEST_INCONSISTENCY")
+
+    def test_maintenance_suppresses_restart_and_expires(self):
+        self.policy.maintenance_path.write_text(json.dumps({
+            "actor": "test-owner", "reason": "drill", "started_at": "test",
+            "expires_epoch": time.time() + 30}))
+        self.wd.probe = lambda: (_ for _ in ()).throw(ProbeError("TCP_UNAVAILABLE"))
+        for _ in range(3):
+            self.wd.run_once()
+        self.assertFalse(self.sup.restarts)
+        data = json.loads(self.policy.maintenance_path.read_text())
+        data["expires_epoch"] = time.time() - 1
+        self.policy.maintenance_path.write_text(json.dumps(data))
+        self.wd.run_once()
+        self.assertFalse(self.policy.maintenance_path.exists())
+
+    def test_restart_budget_opens_circuit(self):
+        self.wd.probe = lambda: (_ for _ in ()).throw(ProbeError("TCP_UNAVAILABLE"))
+        delays = (60, 120, 240)
+        for incident in range(4):
+            for _ in range(3):
+                self.wd.run_once()
+            if incident < 3:
+                self.clock.advance(delays[incident])
+        self.assertEqual(len(self.sup.restarts), 3)
+        self.assertTrue(self.wd.state.circuit_breaker)
+        self.assertEqual(self.wd.state.state, "CIRCUIT_OPEN")
+
+    def test_lock_contention_blocks_duplicate_controller(self):
+        with self.policy.lock_path.open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaises(RuntimeError):
+                self.wd.run(stop=lambda: True)
+
+    def test_os_releases_lock_after_controller_process_exits(self):
+        with self.policy.lock_path.open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # Closing the file descriptor models process exit and releases flock.
+        self.wd.run(stop=lambda: True)
+
+    def test_restart_failure_is_recorded_without_claiming_restart(self):
+        self.sup.fail_restart = True
+        self.wd.probe = lambda: (_ for _ in ()).throw(ProbeError("TCP_UNAVAILABLE"))
+        for _ in range(3):
+            self.wd.run_once()
+        events = [json.loads(x)["event"] for x in self.policy.log_path.read_text().splitlines()]
+        self.assertIn("restart_failed", events)
+        self.assertEqual(self.wd.state.restart_count, 0)
+
+    def test_stale_snapshot_is_not_reported_current(self):
+        self.wd.run_once()
+        snap = read_status_snapshot(self.policy.snapshot_path, now=time.time() + 61)
+        self.assertEqual(snap["snapshot_status"], "STALE")
+        self.assertEqual(snap["local_mcp_state"], "STALE")
+
+    def test_notification_failure_does_not_break_monitoring(self):
+        def fail(_):
+            raise OSError("test alert failure")
+        self.wd.notifier = fail
+        self.wd.probe = lambda: (_ for _ in ()).throw(ProbeError("TCP_UNAVAILABLE"))
+        self.wd.run_once()
+        events = [json.loads(x)["event"] for x in self.policy.log_path.read_text().splitlines()]
+        self.assertIn("notification_failed", events)
+        self.assertEqual(self.wd.state.state, "DEGRADED")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
