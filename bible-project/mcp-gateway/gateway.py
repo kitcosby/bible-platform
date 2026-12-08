@@ -938,14 +938,17 @@ def pg_dump_delete(dump_id: str) -> dict:
 @mcp.tool(annotations=WR)
 async def pg_restore_verify(dump_id: str) -> dict:
     """Verify a custom-format dump by restoring it into a throwaway
-    database owned by mcp_rw, comparing the restored table count
-    against the dump's own table of contents, then dropping the
-    scratch database. Runs in the background; the outcome lands in
-    the dump's pg_dump_status record under 'verify'. 'passed' means
-    every table in the dump landed - the record also carries the
-    pg_restore exit code and any error text for judgement. Plain
-    (SQL) dumps are refused: restore them by hand. Requires the
-    'write' scope."""
+    database and comparing the restored table count against the
+    dump's own table of contents. The restore runs on the host as the
+    PostgreSQL superuser (a detached script the gateway launches and
+    polls), so extensions and ownership restore faithfully - a
+    non-superuser restore silently loses extension-dependent tables.
+    The scratch database is dropped by the script itself. Runs in
+    the background; the outcome lands in the dump's pg_dump_status
+    record under 'verify'. 'passed' means every table in the dump
+    landed; the record also carries the pg_restore exit code and the
+    restore log tail for judgement. Plain (SQL) dumps are refused.
+    Requires the 'write' scope."""
     _require_write()
     sidecar, st = _dump_record(dump_id)
     if st.get("status") != "done":
@@ -980,17 +983,32 @@ async def pg_restore_verify(dump_id: str) -> dict:
 
     def _run():
         pgbin = "/usr/local/pgsql/bin"
+        result_path = DUMP_DIR / (scratch + ".result.json")
+        log_path = DUMP_DIR / (scratch + ".log")
+        script_path = DUMP_DIR / (scratch + ".sh")
+        copy_path = f"/tmp/{scratch}.dump"
+        count_sql = (
+            "SELECT count(*) FROM pg_tables WHERE schemaname NOT IN "
+            "('pg_catalog','information_schema')")
+        rows_sql = (
+            "SELECT COALESCE(SUM(c),0) FROM (SELECT (xpath("
+            "'/row/c/text()', query_to_xml(format('SELECT count(*) "
+            "AS c FROM %I.%I', schemaname, tablename), false, true, "
+            "'')))[1]::text::bigint AS c FROM pg_tables WHERE "
+            "schemaname NOT IN ('pg_catalog','information_schema')) s")
+        script = f"""#!/bin/bash
+RUN="/usr/sbin/runuser -u postgres --"
+cp {dump_path} {copy_path}
+$RUN {pgbin}/createdb {scratch}
+$RUN {pgbin}/pg_restore -d {scratch} {copy_path} > {log_path} 2>&1
+EXIT=$?
+TABLES=$($RUN {pgbin}/psql -d {scratch} -t -A -c "{count_sql}")
+ROWS=$($RUN {pgbin}/psql -d {scratch} -t -A -c "{rows_sql}")
+printf '{{"restore_exit": %s, "restored_tables": %s, "total_rows": %s}}\n' "$EXIT" "${{TABLES:-0}}" "${{ROWS:-0}}" > {result_path}
+$RUN {pgbin}/dropdb --if-exists --force {scratch}
+rm -f {copy_path}
+"""
         try:
-            cres = _root_helper(
-                {"op": "exec",
-                 "command": f"/usr/sbin/runuser -u postgres -- "
-                            f"{pgbin}/createdb -O mcp_rw {scratch}",
-                 "cwd_root": "projects", "cwd_subpath": "",
-                 "timeout": 60}, 90)
-            if cres.get("exit_code") != 0:
-                raise ValueError(
-                    "createdb failed: "
-                    + (cres.get("stderr") or cres.get("stdout") or "")[:300])
             listing = subprocess.run(
                 [PG_RESTORE_BIN, "--list", dump_path],
                 capture_output=True, text=True, timeout=120)
@@ -999,51 +1017,44 @@ async def pg_restore_verify(dump_id: str) -> dict:
                 if "; " not in line:
                     continue
                 toks = line.split("; ", 1)[1].split()
-                if toks and toks[0] == "TABLE" and \
-                        (len(toks) < 2 or toks[1] != "DATA"):
+                desc = toks[2:]
+                if desc and desc[0] == "TABLE" and \
+                        (len(desc) < 2 or desc[1] != "DATA"):
                     expected += 1
-            env = {**os.environ,
-                   "PGPASSWORD": PG_RW_CRED_FILE.read_text().strip()}
-            proc = subprocess.run(
-                [PG_RESTORE_BIN, "-h", "127.0.0.1", "-U", "mcp_rw",
-                 "-d", scratch, "--no-owner", dump_path],
-                env=env, capture_output=True, text=True, timeout=3600)
-            rw_cred = PG_RW_CRED_FILE.read_text().strip()
-            conn = psycopg2.connect(
-                host="127.0.0.1", dbname=scratch, user="mcp_rw",
-                password=rw_cred,
-                connect_timeout=10)
-            try:
-                cur = conn.cursor()
-                cur.execute(
-                    "SELECT schemaname, tablename FROM pg_tables "
-                    "WHERE schemaname NOT IN ('pg_catalog', "
-                    "'information_schema')")
-                tables = cur.fetchall()
-                total = 0
-                for schema, table in tables:
-                    cur.execute(
-                        'SELECT count(*) FROM "%s"."%s"' % (schema, table))
-                    total += cur.fetchone()[0]
-            finally:
-                conn.close()
+            script_path.write_text(script)
+            script_path.chmod(0o700)
+            _root_helper({"op": "exec",
+                          "command": f"setsid /bin/bash {script_path} "
+                                     f"> /dev/null 2>&1 < /dev/null &",
+                          "cwd_root": "projects", "cwd_subpath": "",
+                          "timeout": 30}, 60)
+            deadline = time.time() + 3600
+            while time.time() < deadline:
+                if result_path.is_file():
+                    break
+                time.sleep(3)
+            if not result_path.is_file():
+                raise ValueError("verify script did not report in 3600s")
+            res = json.loads(result_path.read_text())
+            err = None
+            if log_path.is_file():
+                tail = log_path.read_text(errors="replace")[-500:]
+                err = tail or None
             _finish(
-                status="passed" if len(tables) == expected else "failed",
-                expected_tables=expected, restored_tables=len(tables),
-                total_rows=total, restore_exit=proc.returncode,
-                error=(proc.stderr or "")[:500] or None)
+                status="passed"
+                if res["restored_tables"] == expected else "failed",
+                expected_tables=expected,
+                restored_tables=res["restored_tables"],
+                total_rows=res["total_rows"],
+                restore_exit=res["restore_exit"], error=err)
         except Exception as e:  # noqa: BLE001 - recorded, never hidden
             _finish(status="failed", error=str(e)[:500])
         finally:
-            try:
-                _root_helper({"op": "exec",
-                              "command": f"/usr/sbin/runuser -u postgres -- "
-                                         f"{pgbin}/dropdb --if-exists "
-                                         f"--force {scratch}",
-                              "cwd_root": "projects", "cwd_subpath": "",
-                              "timeout": 60}, 90)
-            except Exception:  # noqa: BLE001 - scratch cleanup best effort
-                pass
+            for f in (script_path, result_path, log_path):
+                try:
+                    f.unlink()
+                except OSError:
+                    pass
 
     threading.Thread(target=_run, daemon=True).start()
     audit({"kind": "tool", "tool": "pg_restore_verify",
