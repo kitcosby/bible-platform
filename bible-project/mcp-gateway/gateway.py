@@ -54,6 +54,8 @@ BASE = Path("/home/mcpgw")
 SECRETS = BASE / "secrets"
 TOKEN_STORE = SECRETS / "tokens.json"
 PG_CRED_FILE = SECRETS / "pg_mcp_ro.password"
+PG_RW_CRED_FILE = SECRETS / "pg_mcp_rw.password"
+PG_WRITE_STATE_FILE = SECRETS / "pg_write_state.json"
 AUDIT_LOG = BASE / "logs" / "audit.jsonl"
 WATCHDOG_STATUS_PATH = Path("/run/lampy/watchdog/status.json")
 HOST = os.environ.get("MCPGW_HOST", "127.0.0.1")
@@ -550,6 +552,35 @@ def pg_query(database: str, sql: str) -> dict:
         audit({"kind": "tool", "tool": "pg_query", "database": database})
 
 
+SQL_WRITE_FORBIDDEN = re.compile(
+    r"\b(create|drop|alter|grant|revoke|truncate|copy|vacuum|analyze|call|do|"
+    r"merge|replace|lock|comment|reindex|cluster|refresh|security|definer)\b",
+    re.IGNORECASE,
+)
+
+
+def _pg_write_enabled() -> bool:
+    """Server-side pg_write toggle (Kit, 2026-12-08). Flipped only on
+    the host via gw_admin.py pg-write on|off; an absent or unreadable
+    state file means OFF."""
+    try:
+        return json.loads(PG_WRITE_STATE_FILE.read_text()).get("enabled") is True
+    except Exception:  # noqa: BLE001 - fail closed
+        return False
+
+
+def pg_write_connect(database):
+    if database not in PG_DATABASES:
+        raise ValueError(
+            f"database {database!r} not allowlisted; choose from {PG_DATABASES}"
+        )
+    cred = PG_RW_CRED_FILE.read_text().strip()
+    return psycopg2.connect(
+        host="127.0.0.1", dbname=database, user="mcp_rw", password=cred,
+        connect_timeout=10,
+    )
+
+
 def _watchdog_status_fields(path=WATCHDOG_STATUS_PATH) -> dict:
     """Read independent status; missing and stale data never imply health."""
     unavailable = {
@@ -713,6 +744,52 @@ def _root_helper(req, timeout=40):
     if not res.get("ok"):
         raise ValueError(res.get("error", "root helper error"))
     return res
+
+
+@mcp.tool(annotations=WR)
+def pg_write(database: str, sql: str) -> dict:
+    """Run ONE INSERT / UPDATE / DELETE against an explicitly named
+    allowlisted database, as the mcp_rw role. Triple-gated: the
+    caller's token must carry the 'write' scope, the server-side
+    pg-write toggle must be ON (gw_admin.py pg-write on, on the host;
+    default OFF), and the statement must be DML only - DDL and
+    administrative statements are refused. Commits on success and
+    returns the affected row count; the statement is audit-logged."""
+    _require_write()
+    if not _pg_write_enabled():
+        raise ValueError(
+            "pg_write is toggled OFF on the server "
+            "(gw_admin.py pg-write on enables it)"
+        )
+    stmt = sql.strip().rstrip(";").strip()
+    if ";" in stmt:
+        raise ValueError("a single statement only (no semicolons)")
+    if SQL_WRITE_FORBIDDEN.search(stmt):
+        raise ValueError("statement contains a forbidden keyword (DML only)")
+    if re.match(r"(?is)^(insert|update|delete)\b", stmt):
+        pass
+    elif re.match(r"(?is)^with\b", stmt) and re.search(
+        r"\)\s*(insert|update|delete)\b", stmt, re.IGNORECASE
+    ):
+        pass
+    else:
+        raise ValueError(
+            "only INSERT / UPDATE / DELETE statements are permitted"
+        )
+    conn = pg_write_connect(database)
+    try:
+        cur = conn.cursor()
+        cur.execute(stmt)
+        n = cur.rowcount
+        conn.commit()
+        return {"database": database, "rowcount": n, "committed": True}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+        audit({"kind": "tool", "tool": "pg_write", "database": database,
+               "statement": stmt[:500]})
 
 
 @mcp.tool(annotations=WR)
