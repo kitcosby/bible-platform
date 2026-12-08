@@ -981,11 +981,16 @@ async def pg_restore_verify(dump_id: str) -> dict:
     def _run():
         pgbin = "/usr/local/pgsql/bin"
         try:
-            _root_helper({"op": "exec",
-                          "command": f"runuser -u postgres -- "
-                                     f"{pgbin}/createdb -O mcp_rw {scratch}",
-                          "cwd_root": "projects", "cwd_subpath": "",
-                          "timeout": 60}, 90)
+            cres = _root_helper(
+                {"op": "exec",
+                 "command": f"/usr/sbin/runuser -u postgres -- "
+                            f"{pgbin}/createdb -O mcp_rw {scratch}",
+                 "cwd_root": "projects", "cwd_subpath": "",
+                 "timeout": 60}, 90)
+            if cres.get("exit_code") != 0:
+                raise ValueError(
+                    "createdb failed: "
+                    + (cres.get("stderr") or cres.get("stdout") or "")[:300])
             listing = subprocess.run(
                 [PG_RESTORE_BIN, "--list", dump_path],
                 capture_output=True, text=True, timeout=120)
@@ -1032,7 +1037,7 @@ async def pg_restore_verify(dump_id: str) -> dict:
         finally:
             try:
                 _root_helper({"op": "exec",
-                              "command": f"runuser -u postgres -- "
+                              "command": f"/usr/sbin/runuser -u postgres -- "
                                          f"{pgbin}/dropdb --if-exists "
                                          f"--force {scratch}",
                               "cwd_root": "projects", "cwd_subpath": "",
