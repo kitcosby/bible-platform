@@ -992,7 +992,7 @@ async def pg_restore_verify(dump_id: str) -> dict:
             "('pg_catalog','information_schema')")
         rows_sql = (
             "SELECT COALESCE(SUM(c),0) FROM (SELECT (xpath("
-            "'/row/c/text()', query_to_xml(format('SELECT count(*) "
+            "'//row/c/text()', query_to_xml(format('SELECT count(*) "
             "AS c FROM %I.%I', schemaname, tablename), false, true, "
             "'')))[1]::text::bigint AS c FROM pg_tables WHERE "
             "schemaname NOT IN ('pg_catalog','information_schema')) s")
