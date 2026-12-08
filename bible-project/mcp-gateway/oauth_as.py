@@ -468,7 +468,7 @@ AGENT_CARD = {
                     "measured_endpoints": [RESOURCE],
                     "conduct_record": (
                         GATE + "/history?endpoint="
-                        "https%3A%2F%2Flampy.taila7a335.ts.net%2Fmcp"
+                        + urllib.parse.quote(RESOURCE, safe="")
                     ),
                     "verdict_recipe": GATE + "/spec",
                     "witness_intake": "https://ledger.horizonshield.dev/witness",
