@@ -284,6 +284,14 @@ mcp = FastMCP(
         + [f"https://{h}" for h in ALLOWED_HOSTS],
     ),
 )
+# The gateway's own release version, reported as serverInfo.version
+# in the MCP initialize handshake (the SDK otherwise reports its own
+# package version there). v2.0.0 (2026-12-08): the full admin tool
+# set (31 tools) plus approval-time privilege tiers (full / data /
+# read) and the configurable public origin.
+GATEWAY_VERSION = "2.0.0"
+mcp._mcp_server.version = GATEWAY_VERSION
+
 RO = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
 
 
