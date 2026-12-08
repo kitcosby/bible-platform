@@ -1,1 +1,52 @@
-# CODEX Implementation Report — Lampy Access-Path Robustness\n\n**Status:** Implemented in isolation; awaiting independent review. Production-ready and production-approved status is not claimed.\n**Canonical repository:** `kitcosby/bible-platform`\n**Base commit:** `f3297ed92af41d6865a68720da10f08c0fbd8848`\n**Branch:** `codex/lampy-access-path-robustness`\n**Implementation checkpoint:** `fabcd426dc1e4a8b77cd7af29511f35789efe7b0`\n\n## Work completed\n\n- Phase 0 source reconnaissance is documented in `CODEX-SOURCE-RECONNAISSANCE.md`.\n- P0-A adds a separate watchdog with local TCP and real MCP initialize/tools/list checks, bounded requests, failure categories, atomic snapshots, bounded logs, single-instance locking, configurable recovery policy, maintenance expiry, backoff, and circuit breaking.\n- P0-B extends `svc_probe` additively while preserving the existing no-argument input schema and `tcp`/`http` output fields. It reads independent watchdog state and reports unavailable or stale state explicitly.\n- P1-A adds deterministic manifest generation, immutable release metadata verification, hash comparison, and connector-refresh preflight reporting.\n- P1-B adds bounded drain/deadline behavior and a stateless fresh-client recovery helper. No operation is automatically replayed; timeout/cancellation is recorded as `AMBIGUOUS_OUTCOME`.\n- P1-C adds a fail-closed direct-host allowlist for three catalog reads, with argument validation, source pinning, redaction, and implementation-level evidence records.\n- Implementation, test evidence, configuration, session, fallback, manifest, and open-question documents are in `docs/CODEX-*.md`.\n\n## Demonstrated in disposable environments\n\n- Release/watchdog unit suites: 25 passed.\n- Direct-host fallback suite: 7 passed against temporary data and a fake read-only PostgreSQL adapter.\n- Lifecycle suite: 4 passed.\n- Disposable MCP/watchdog failure drill: 13 checks passed, including an MCP wedge with TCP still open, one fake restart after diagnostics, two successful recovery probes, watchdog lock behavior, and stateless reinitialization.\n- `svc_probe` compatibility/status test passed with network probes stubbed.\n- Existing safe regressions passed: audit-tail and TOCTOU 29/29.\n- Python compilation checks passed for changed Python sources.\n\nExact commands, outputs, evidence boundaries, and classifications are in `docs/CODEX-TEST-EVIDENCE.md`.\n\n## Material discrepancies and remaining blockers\n\n- The tracked gateway source has 19 tools; the active deployment source inspected during reconnaissance has 24. A production release identity was therefore not generated, and source/release parity remains unresolved.\n- The installed MCP transport is stateless Streamable HTTP and emits no session ID in the disposable initialize probe. Stateful session invalidation was not invented.\n- The available Lampy general execution path runs as root. The fallback deliberately refuses root, so live direct-host execution remains blocked pending a verified non-root path.\n- Recovery tests use a fake Supervisor CLI adapter; no actual Supervisor service was installed or restarted.\n- Public Funnel state, a real external alert route, and ChatGPT connector cache state were not independently tested. The server cannot inspect the connector's cached inventory.\n- Production-sensitive legacy test batteries were not run.\n\n## Safety and review state\n\nNo production deployment, gateway restart, Supervisor configuration change, credential/token/grant change, database operation, connector reconnection, queue mutation, GitHub push, or merge occurred. The test MCP listener used loopback port 18765 and disposable resources only.\n\nThe work is **IMPLEMENTED IN ISOLATION — AWAITING INDEPENDENT REVIEW**. Kit retains all production authorization decisions.\n
+# CODEX Implementation Report — Lampy Access-Path Robustness
+
+**Status:** Implemented in isolation; Muse review was PASS-WITH-NOTES at disposable scope. Documentation and reconciliation notes were refreshed after that review. Independent review of the refreshed package remains pending. No production approval is implied.
+**Repository:** `kitcosby/bible-platform`
+**Base:** `f3297ed92af41d6865a68720da10f08c0fbd8848`
+**Branch:** `codex/lampy-access-path-robustness`
+**Current source tip at review:** `c7eab679a301f47257e7479b7fc9674cd4d7e5bd`
+
+## Work completed
+
+- Phase 0 source reconnaissance and addendum are recorded in `CODEX-SOURCE-RECONNAISSANCE.md`.
+- P0-A implements a separate watchdog with local TCP and MCP initialize/tools/list checks, bounded requests, failure categories, atomic snapshots, bounded logs, single-instance locking, configurable recovery policy, maintenance expiry, backoff, and circuit breaking.
+- P0-B extends `svc_probe` additively, preserving its existing input schema and `tcp`/`http` output fields while reporting independent watchdog state and stale/unavailable conditions.
+- P1-A implements deterministic tool manifests, immutable release metadata verification, hash comparison, and connector-refresh preflight.
+- P1-B implements bounded drain/deadline behavior and stateless fresh-client recovery. Calls are never automatically replayed; timeout/cancellation is reported as `AMBIGUOUS_OUTCOME`.
+- P1-C implements a fail-closed direct-host allowlist for three catalog reads with argument validation, source pinning, redaction, and implementation-level evidence.
+- Commit `c7eab67` ports the two legacy inbox readers, three catalog tools, and six helpers into repository `gateway.py`.
+
+## Reconciliation evidence
+
+- **VERIFIED:** AST inspection finds 24 registered tool names in both repository and deployed gateway source; the sorted name sets are identical.
+- **VERIFIED:** AST source-segment comparison confirms the five ported handlers and six supporting functions are identical to the deployed definitions.
+- **REPORTED BY KIT / NOT REPEATED HERE:** disposable live calls matched the deployed results for the cited catalog and legacy-inbox examples.
+- Repository source/deployment tool-set reconciliation is closed at branch scope. A deployment/release decision and production-parity acceptance remain Kit-authorized.
+
+## Verification rerun after the port
+
+All following commands completed with exit code 0 on the c7eab67 branch:
+
+- `/usr/bin/python3 -m unittest -v release_manifest_test lampy_watchdog_test` — 25 tests.
+- `/home/mcpgw/gateway/.venv/bin/python -m unittest -v gateway_lifecycle_test direct_host_fallback_test` — 11 tests.
+- `/home/mcpgw/gateway/.venv/bin/python lampy_watchdog_drill_test.py` — 13/13 checks.
+- `/usr/bin/python3 svc_probe_status_test.py` — passed.
+- `/usr/bin/python3 audit_tail_test.py` — passed.
+- `/usr/bin/python3 toctou_test.py` — 29/29 checks.
+
+Detailed commands, classifications, and boundaries are in `CODEX-TEST-EVIDENCE.md`.
+
+## Remaining limitations
+
+- No actual Supervisor service integration test was installed or run; recovery drills use a harmless fake CLI adapter.
+- The available Lampy general execution path runs as root. Live direct-host execution remains blocked because the wrapper refuses root and no non-root runner is verified.
+- Public Funnel status and an independent external alert route remain unverified.
+- No connector end-to-end refresh test was run. The server cannot inspect the GPT connector's cached tool list; a refresh/reconnect test requires Kit.
+- No production-sensitive legacy tests were run.
+- Release metadata was not generated or deployed. Tool-source parity at branch scope does not equal deployment acceptance.
+
+## Safety and review state
+
+Production services, Supervisor configuration, credentials/tokens/grants, databases, connector settings, queues, and deployments were not changed. The test MCP listener used loopback port 18765 and disposable resources. The branch remains unpushed and undeployed.
+
+**Result:** IMPLEMENTED IN ISOLATION — AWAITING INDEPENDENT REVIEW. Kit retains all production authorization decisions.

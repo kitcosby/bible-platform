@@ -1,1 +1,31 @@
-# Canonical Release Manifest\n\n`release_manifest.py` creates a stable canonical tool manifest and an immutable release metadata record. The manifest sorts tools by name and serializes JSON with sorted keys and compact separators. It includes each tool's description and full input schema plus a manifest schema version and release identity. The digest is SHA256 over that canonical document.\n\nA digest changes when a tool is added or removed, its description changes, its input schema changes, or release identity changes. The metadata record carries semantic version, Git SHA, UTC build timestamp, MCP protocol version, expected tool count, manifest digest, configuration schema version, and migration notes. It embeds the manifest so the record can verify its own count, identity, and digest.\n\n## Build a release record\n\nExport the proposed `tools/list` array to a JSON file, then run:\n\n```sh\npython3 release_manifest.py build \\n  --tools tools-list.json \\n  --version 1.2.3 \\n  --git-sha <40-or-64-character-commit-sha> \\n  --protocol-version 2025-03-26 \\n  --config-schema-version 1 \\n  --migration-note "Describe any configuration or behavior migration" \\n  --output release-1.2.3.json\n```\n\nThe output path is create-once: the writer uses an atomic create and refuses to overwrite an existing release record. Preserve the generated record as immutable release evidence. This command does not deploy or reconnect a connector.\n\n## Compare a proposed release\n\n```sh\npython3 release_manifest.py preflight \\n  --previous release-current.json \\n  --proposed release-1.2.3.json \\n  --output release-preflight.json\n```\n\nThe report lists added and removed tools, description and schema changes, count and hash changes, compatibility concerns, and the connector action. Tool changes advise refreshing/re-discovering the connector manifest. Metadata-only identity changes still require checking the server release identity; they do not claim the connector cache is readable by the server.\n\nThe watchdog can load a verified metadata file from a disposable configuration. It uses the recorded expected tool count/hash for the manifest comparison and includes the release identity in its own canonical digest. A missing or invalid release record must not be treated as a matching release.\n\n## Current reconciliation boundary\n\nThe repository version currently registers 19 tools, while the separately inspected deployment source registers 24. This implementation does not generate or bless a production release record from either inventory. The five deployment-only handlers and the source-of-truth release inventory need reconciliation before production-parity acceptance.\n\n\n
+# Canonical Release Manifest
+
+`release_manifest.py` creates a stable canonical tool manifest and immutable release metadata. The manifest sorts tools by name and serializes JSON with sorted keys and compact separators. It includes every tool description and full input schema, manifest schema version, and release identity. The digest is SHA256 over that canonical document.
+
+The digest changes when a tool is added or removed, its description or input schema changes, or release identity changes. Metadata contains semantic version, Git SHA, UTC build timestamp, MCP protocol version, expected tool count, manifest digest, configuration schema version, and migration notes. It embeds the manifest so it can verify its count, identity, and digest.
+
+## Build and compare a release
+
+```sh
+python3 release_manifest.py build \
+  --tools tools-list.json \
+  --version 1.2.3 \
+  --git-sha <40-or-64-character-commit-sha> \
+  --protocol-version 2025-03-26 \
+  --config-schema-version 1 \
+  --migration-note "Describe any configuration or behavior migration" \
+  --output release-1.2.3.json
+
+python3 release_manifest.py preflight \
+  --previous release-current.json \
+  --proposed release-1.2.3.json \
+  --output release-preflight.json
+```
+
+The output path is create-once and refuses overwrite. Preflight lists added/removed tools, description/schema changes, count/hash changes, compatibility concerns, and connector refresh guidance. Neither command deploys or reconnects a connector.
+
+## Reconciliation status
+
+At the initial reconnaissance, repository source had 19 tools and deployed source had 24. Commit `c7eab67` resolves that source-level mismatch. Current branch source and deployed source have identical sets of 24 tool names; AST source comparison confirms identity for the five ported handlers and six helpers.
+
+No production release record was generated or deployed. A release identity still needs to be generated and reviewed through the authorized release process. Tool-set parity at branch scope does not prove connector cache freshness, OAuth, production deployment, or end-to-end connector behavior.
