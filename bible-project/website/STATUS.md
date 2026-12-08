@@ -540,3 +540,29 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   books 67–69. Next in the settled order: Sirach (71). Local DB only — no
   PostgreSQL ship; committed locally only, GitHub push held for the Sunday
   weekly push.
+
+## 2026-12-08 — TIER1-SIRACH-71: Sirach promoted as book 71 (grid layer)
+
+- Sirach promoted to book 71 in `bible_v2.db` via `promote_tier1_book.py`
+  (Tier 1 corpus expansion, NOTATION_LEDGER.md §15): 1,402 grid verses in
+  52 chapter values (chs. 0–51; ch. 0 is the Prologue, 36 vv) and 1,402
+  `lxx_crosswalk` links (relation `lxx_only`, basis
+  `tier1-promotion-2026-12-06`). Corpus now 71 books / 33,968 verses
+  (was 70 / 32,566). Greek title Σοφία Σειράχ (Rahlfs LXX short title)
+  stored in `books.name_he`.
+- Trial on a copy passed the full gate first (double-promotion refusal
+  verified: `ABORT: book_id 71 already exists`, exit 1); pre-apply backup
+  `bible_v2.db.bak-tier1-sirach-pre` md5
+  `72fef149f957ef31650c038e6d59857d`, identical to the pre-state live DB.
+- Independent read-back on the live DB: pre-existing books ≤70 grid rows
+  byte-unchanged (ordered-row md5 `729d36583629d2a4e9e008bbbe00334d`);
+  book-71 grid sequence identical to the LXX `Sir` source sequence
+  (1,402 verses / 52 chapter values); FK violations 176,042 → 176,042
+  (no new, independently re-counted); `PRAGMA quick_check` ok
+  (independently re-verified). Disclosed: the improvement plan stated
+  "32 chapters" — the measured count is 52 chapter values (0–51).
+- Remaining for Sirach (later per-book steps, not yet done):
+  English-rendering ingest (KJV Apocrypha Sirach) and word alignment —
+  likewise still owed for books 67–70. Next in the settled order:
+  Baruch (72). Local DB only — no PostgreSQL ship, no GitHub push
+  (separate Kit-gated steps).
