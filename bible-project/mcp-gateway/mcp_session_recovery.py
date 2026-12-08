@@ -48,4 +48,4 @@ async def reinitialize_and_verify(url: str, *,
                         digest == expected_manifest_sha256),
                 }
     return await asyncio.wait_for(operation(),
-                                  timeout=min(8.0, request_timeout_seconds * 2 + 1))\n
+                                  timeout=min(8.0, request_timeout_seconds * 2 + 1))

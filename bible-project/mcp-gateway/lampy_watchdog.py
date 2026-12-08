@@ -96,6 +96,12 @@ class Policy:
     enable_restart: bool = False
 
     def validate(self) -> None:
+        if self.expected_manifest_sha256 is not None and not re.fullmatch(
+                r"[0-9a-f]{64}", self.expected_manifest_sha256):
+            raise ValueError("expected manifest digest must be a 64-character lowercase SHA256")
+        if self.expected_tool_count is not None and (
+                isinstance(self.expected_tool_count, bool) or self.expected_tool_count < 0):
+            raise ValueError("expected tool count must be a nonnegative integer")
         u = urlsplit(self.url)
         if self.environment != "disposable":
             raise ValueError("watchdog refuses non-disposable environment")
@@ -146,7 +152,10 @@ class LocalSupervisor:
         p = subprocess.run([self.binary, "-c", str(self.config),
                             "status", "mcp-gateway-test"],
                            capture_output=True, text=True, timeout=2, check=False)
-        running = p.returncode == 0 and "RUNNING" in p.stdout
+        status_tokens = p.stdout.split()
+        running = (p.returncode == 0 and self.config is not None and
+                   self.config.exists() and "mcp-gateway-test" in status_tokens and
+                   "RUNNING" in status_tokens)
         self.process_start_time = self._process_start_time(p.stdout) if running else None
         return "RUNNING" if running else "STOPPED"
 
@@ -635,15 +644,20 @@ def load_config(path: Path) -> Watchdog:
     if config.get("release_metadata_path"):
         metadata = json.loads(config["release_metadata_path"].read_text(encoding="utf-8"))
         verify_release_metadata(metadata)
-        config.setdefault("expected_manifest_sha256", metadata["canonical_manifest_sha256"])
-        config.setdefault("expected_tool_count", metadata["expected_tool_count"])
-        config.setdefault("release_id", metadata["release_id"])
-        config.setdefault("git_sha", metadata["git_sha"])
-        config.setdefault("build_timestamp", metadata["build_timestamp_utc"])
-        config.setdefault("mcp_protocol_version", metadata["mcp_protocol_version"])
-        config.setdefault("configuration_schema_version",
-                           metadata["configuration_schema_version"])
-        config.setdefault("release_identity", metadata["canonical_manifest"]["release_identity"])
+        release_values = {
+            "expected_manifest_sha256": metadata["canonical_manifest_sha256"],
+            "expected_tool_count": metadata["expected_tool_count"],
+            "release_id": metadata["release_id"],
+            "git_sha": metadata["git_sha"],
+            "build_timestamp": metadata["build_timestamp_utc"],
+            "mcp_protocol_version": metadata["mcp_protocol_version"],
+            "configuration_schema_version": metadata["configuration_schema_version"],
+            "release_identity": metadata["canonical_manifest"]["release_identity"],
+        }
+        for key, value in release_values.items():
+            if key in config and config[key] is not None and config[key] != value:
+                raise ValueError(f"watchdog config {key} conflicts with verified release metadata")
+            config[key] = value
     if isinstance(config.get("restart_backoff_seconds"), list):
         config["restart_backoff_seconds"] = tuple(config["restart_backoff_seconds"])
     policy = Policy(**config)

@@ -243,6 +243,11 @@ class WatchdogTests(unittest.TestCase):
                          metadata["canonical_manifest_sha256"])
         self.assertEqual(watchdog.p.expected_tool_count, 1)
         self.assertEqual(watchdog.p.release_id, metadata["release_id"])
+        conflict = json.loads(config_path.read_text())
+        conflict["expected_tool_count"] = 99
+        config_path.write_text(json.dumps(conflict))
+        with self.assertRaises(ValueError):
+            load_config(config_path)
         watchdog._success({"tools": TOOLS, "mcp_protocol_version": "2025-03-26",
                            "mcp_server_version": "test"}, 0.1)
         self.assertEqual(watchdog.state.manifest_status, "MATCH")
