@@ -44,6 +44,7 @@ from pathlib import Path
 import psycopg2
 from oauth_as import PUBLIC_PREFIXES, mount_oauth
 from mcp.server.fastmcp import FastMCP
+from gateway_lifecycle import AccessLifecycleMiddleware, GatewayLifecycle, make_uvicorn_server
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
@@ -56,6 +57,8 @@ AUDIT_LOG = BASE / "logs" / "audit.jsonl"
 WATCHDOG_STATUS_PATH = Path("/run/lampy/watchdog/status.json")
 HOST = os.environ.get("MCPGW_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MCPGW_PORT", "8765"))
+REQUEST_TIMEOUT_SECONDS = float(os.environ.get("MCPGW_REQUEST_TIMEOUT_SECONDS", "120"))
+ACCESS_LIFECYCLE = GatewayLifecycle()
 ALLOWED_HOSTS = os.environ.get(
     "MCPGW_ALLOWED_HOSTS", "127.0.0.1:*,localhost:*"
 ).split(",")
@@ -1367,9 +1370,22 @@ def main():
 
     app = mcp.streamable_http_app()
     mount_oauth(app)
+    # Add lifecycle first so auth remains the outer middleware. During drain,
+    # authenticated callers get retryable 503; in-flight MCP requests have a
+    # bounded deadline and ambiguous operations are never replayed here.
+    app.add_middleware(
+        AccessLifecycleMiddleware, lifecycle=ACCESS_LIFECYCLE,
+        request_timeout_seconds=REQUEST_TIMEOUT_SECONDS,
+        on_ambiguous=lambda: audit({
+            "kind": "request_outcome_unknown", "outcome": "AMBIGUOUS_OUTCOME",
+        }))
     app.add_middleware(AuthMiddleware)
     audit({"kind": "gateway_start", "host": HOST, "port": PORT})
-    uvicorn.run(app, host=HOST, port=PORT, log_level="warning")
+    server = make_uvicorn_server(
+        app, ACCESS_LIFECYCLE, host=HOST, port=PORT,
+        request_timeout_seconds=REQUEST_TIMEOUT_SECONDS,
+        graceful_shutdown_seconds=10, log_level="warning")
+    server.run()
 
 
 if __name__ == "__main__":

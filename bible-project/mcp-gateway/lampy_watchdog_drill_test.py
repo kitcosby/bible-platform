@@ -1,6 +1,8 @@
 """Real-SDK MCP wedge and recovery drill using disposable loopback only."""
 import json
+import asyncio
 import signal
+import urllib.request
 import os
 import socket
 import subprocess
@@ -12,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from lampy_watchdog import Policy, Watchdog, ProbeError
+from mcp_session_recovery import reinitialize_and_verify
 
 PORT = 18765
 VENV_PYTHON = "/home/mcpgw/gateway/.venv/bin/python"
@@ -91,6 +94,25 @@ def main():
             wait_tcp()
             if server.poll() is not None:
                 raise RuntimeError("disposable MCP server exited: " + (root / "server.stderr").read_text()[-1000:])
+            initialize = json.dumps({
+                "jsonrpc": "2.0", "id": 1, "method": "initialize",
+                "params": {"protocolVersion": "2025-03-26", "capabilities": {},
+                            "clientInfo": {"name": "stateless-test", "version": "1"}},
+            }).encode()
+            request = urllib.request.Request(
+                policy.url, data=initialize, method="POST",
+                headers={"Content-Type": "application/json",
+                         "Accept": "application/json, text/event-stream"})
+            with urllib.request.urlopen(request, timeout=5) as response:
+                results.append(("stateless initialize returns no session identifier",
+                                response.status == 200 and
+                                response.headers.get("Mcp-Session-Id") is None))
+            recovered = asyncio.run(reinitialize_and_verify(policy.url))
+            verified = asyncio.run(reinitialize_and_verify(
+                policy.url, expected_manifest_sha256=recovered["manifest_sha256"]))
+            results.append(("fresh client reinitializes and verifies listed manifest",
+                            verified["manifest_matches_expected"] is True and
+                            verified["tool_count"] == 1))
             wd.run_once()
             results.append(("first real MCP recovery probe remains RECOVERING",
                             wd.state.state == "RECOVERING"))
