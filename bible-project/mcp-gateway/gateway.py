@@ -32,6 +32,7 @@ import json
 import os
 import re
 import socket
+import sqlite3
 import stat
 import subprocess
 import tempfile
@@ -929,6 +930,359 @@ def _load_message(message_id):
     if msg is None:
         raise ValueError(f"message {message_id} is malformed: {reason}")
     return msg
+
+def _legacy_entry_at(dfd, name, namespace):
+    """Describe one non-canonical legacy entry without changing it."""
+    try:
+        st = os.stat(name, dir_fd=dfd, follow_symlinks=False)
+    except FileNotFoundError:
+        return {"namespace": namespace, "name": name,
+                "reason": "entry disappeared during scan"}
+    if stat.S_ISLNK(st.st_mode):
+        return {"namespace": namespace, "name": name,
+                "reason": "symlink; never followed", "kind": "symlink"}
+    if not stat.S_ISREG(st.st_mode):
+        return {"namespace": namespace, "name": name,
+                "reason": "not a regular file", "kind": "other"}
+    data, reason = _read_regular_at(dfd, name)
+    row = {"namespace": namespace, "name": name,
+           "size": st.st_size, "mtime_ns": st.st_mtime_ns,
+           "mode": oct(stat.S_IMODE(st.st_mode)),
+           "uid": st.st_uid, "gid": st.st_gid, "kind": "regular_file"}
+    if data is None:
+        row["reason"] = reason
+        return row
+    row["sha256"] = hashlib.sha256(data).hexdigest()
+    try:
+        decoded = data.decode("utf-8")
+    except UnicodeDecodeError:
+        row["reason"] = "not UTF-8 text"
+        return row
+    if namespace == "messages":
+        if not name.endswith(".md"):
+            row["reason"] = "not a markdown message filename"
+            return row
+        stem = name[:-3]
+        if not MESSAGE_ID_RE.fullmatch(stem):
+            row["reason"] = "filename is not a valid current message id"
+            return row
+        _, reason = _parse_message_bytes(data, stem)
+        if reason is None:
+            return None
+        row["reason"] = reason
+        return row
+    # Legacy acknowledgement files are checked against the current ack contract.
+    if not name.endswith(".ack.md"):
+        row["reason"] = "not an acknowledgement filename"
+        return row
+    stem = name[:-7]
+    try:
+        header, _ = _parse_header(decoded)
+    except ValueError as exc:
+        row["reason"] = f"ack header: {exc}"
+        return row
+    if header.get("id") != stem:
+        row["reason"] = "ack header id does not match filename"
+    elif header.get("state") not in ACK_STATES:
+        row["reason"] = f"ack state {header.get('state')!r} is not valid"
+    elif not header.get("created"):
+        row["reason"] = "ack missing created timestamp"
+    else:
+        return None
+    return row
+
+
+def _legacy_namespace_fd(namespace):
+    qfd = _open_absolute_dir_nofollow(QUEUE_DIR)
+    try:
+        ifd = _open_child_dir(qfd, "inbox")
+    finally:
+        os.close(qfd)
+    if namespace == "messages":
+        return ifd
+    if namespace == "acks":
+        try:
+            afd = _open_child_dir(ifd, "acks")
+        finally:
+            os.close(ifd)
+        return afd
+    os.close(ifd)
+    raise ValueError("namespace must be 'messages' or 'acks'")
+
+
+@mcp.tool(annotations=RO)
+def inbox_legacy_status(namespace: str = "messages", offset: int = 0,
+                        limit: int = 100) -> dict:
+    """Read-only inventory of historical inbox/ack files rejected by the
+    current canonical parser. Reports exact filenames, parser reason,
+    size, metadata and SHA-256; never edits files or infers missing fields.
+    Use offset/limit for pagination. namespace is messages or acks."""
+    if namespace not in ("messages", "acks"):
+        raise ValueError("namespace must be 'messages' or 'acks'")
+    if offset < 0 or not 1 <= limit <= 200:
+        raise ValueError("offset must be >= 0 and limit between 1 and 200")
+    dfd = _legacy_namespace_fd(namespace)
+    try:
+        names = sorted(os.listdir(dfd))
+        candidates = []
+        for name in names:
+            if name in ("README.md", "LEDGER.md") or name.startswith("."):
+                continue
+            if namespace == "messages":
+                if not name.endswith(".md") or name.endswith(".ack.md"):
+                    continue
+            elif not name.endswith(".ack.md"):
+                continue
+            row = _legacy_entry_at(dfd, name, namespace)
+            if row is not None:
+                candidates.append(row)
+        audit({"kind": "tool", "tool": "inbox_legacy_status",
+               "namespace": namespace, "issues": len(candidates)})
+        return {"namespace": namespace, "issue_count": len(candidates),
+                "offset": offset, "limit": limit,
+                "entries": candidates[offset:offset + limit],
+                "next_offset": (offset + limit if offset + limit < len(candidates) else None),
+                "read_only": True}
+    finally:
+        os.close(dfd)
+
+
+@mcp.tool(annotations=RO)
+def inbox_legacy_read(namespace: str, filename: str) -> dict:
+    """Read one exact legacy inbox or ack filename as-is. Returns its
+    byte hash and raw UTF-8 text (or base64 for non-UTF-8 bytes), without
+    parsing missing fields into invented metadata. Read-only; no ack writes."""
+    if namespace not in ("messages", "acks"):
+        raise ValueError("namespace must be 'messages' or 'acks'")
+    if (not isinstance(filename, str) or not filename or filename.startswith(".")
+            or "/" in filename or "\\" in filename or filename in (".", "..")
+            or not filename.endswith(".md")):
+        raise ValueError("filename must be one exact non-hidden .md basename")
+    if namespace == "acks" and not filename.endswith(".ack.md"):
+        raise ValueError("ack filename must end in .ack.md")
+    if namespace == "messages" and filename.endswith(".ack.md"):
+        raise ValueError("ack files belong to namespace='acks'")
+    dfd = _legacy_namespace_fd(namespace)
+    try:
+        data, reason = _read_regular_at(dfd, filename)
+        if data is None:
+            raise ValueError(f"legacy file unavailable: {reason}")
+        digest = hashlib.sha256(data).hexdigest()
+        try:
+            raw_text = data.decode("utf-8")
+            encoding = "utf-8"
+            raw_base64 = None
+        except UnicodeDecodeError:
+            raw_text = None
+            encoding = "binary"
+            raw_base64 = base64.b64encode(data).decode("ascii")
+        st = os.stat(filename, dir_fd=dfd, follow_symlinks=False)
+        audit({"kind": "tool", "tool": "inbox_legacy_read",
+               "namespace": namespace, "name": filename,
+               "sha256": digest})
+        return {"namespace": namespace, "filename": filename,
+                "size": len(data), "sha256": digest, "encoding": encoding,
+                "raw_text": raw_text, "raw_base64": raw_base64,
+                "mtime_ns": st.st_mtime_ns, "read_only": True}
+    finally:
+        os.close(dfd)
+
+
+def _load_message(message_id):
+    """Validate/read message using a pinned queue and inbox directory fds."""
+    if not MESSAGE_ID_RE.fullmatch(message_id or ""):
+        raise ValueError(f"invalid message id: {message_id!r}")
+    qfd = None; ifd = None; fd = None
+    try:
+        qfd = _open_absolute_dir_nofollow(QUEUE_DIR)
+        ifd = os.open("inbox", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                      dir_fd=qfd)
+        fd = os.open(f"{message_id}.md", os.O_RDONLY | os.O_NOFOLLOW,
+                     dir_fd=ifd)
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError("message is not a regular file")
+        chunks=[]; total=0
+        while True:
+            chunk=os.read(fd, 65536)
+            if not chunk: break
+            total += len(chunk)
+            if total > MAX_READ_BYTES: raise ValueError("message exceeds read cap")
+            chunks.append(chunk)
+        data=b''.join(chunks)
+    except FileNotFoundError:
+        raise ValueError(f"unknown message id: {message_id}")
+    except OSError as e:
+        reason = "is a symlink" if e.errno == errno.ELOOP else (e.strerror or e)
+        raise ValueError(f"message {message_id} cannot be read: {reason}")
+    finally:
+        if fd is not None: os.close(fd)
+        if ifd is not None: os.close(ifd)
+        if qfd is not None: os.close(qfd)
+    msg, reason = _parse_message_bytes(data, message_id)
+    if msg is None:
+        raise ValueError(f"message {message_id} is malformed: {reason}")
+    return msg
+
+# ---------------------------------------------------------------- artifact catalog
+CATALOG_DB = Path("/home/mcpgw/projects/artifact-catalog/catalog.db")
+OLLAMA_EMBED_URL = "http://127.0.0.1:11434/api/embeddings"
+EMBED_MODEL = "nomic-embed-text"
+
+
+def _catalog():
+    conn = sqlite3.connect(f"file:{CATALOG_DB}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def _catalog_pg():
+    cred = PG_CRED_FILE.read_text().strip()
+    conn = psycopg2.connect(
+        host="127.0.0.1", dbname="artifact_catalog", user="mcp_ro",
+        password=cred, connect_timeout=10,
+    )
+    conn.set_session(readonly=True)
+    return conn
+
+
+def _embed_text(text):
+    req = urllib.request.Request(
+        OLLAMA_EMBED_URL,
+        data=json.dumps({"model": EMBED_MODEL, "prompt": text}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read())["embedding"]
+
+
+@mcp.tool(annotations=RO)
+def catalog_find(query: str = "", source_system: str = "", kind: str = "",
+                 limit: int = 25) -> dict:
+    """Search the artifact catalog (GPT queue packages and files, CEG
+    graphs and suites, registry baselines, QA/CR evidence) by artifact
+    id, title, source path, or covered subject (a QA/CR id or a WP5
+    ordinal). Returns catalog references only, never file contents."""
+    limit = max(1, min(int(limit), 100))
+    q = f"%{query}%"
+    sql = """SELECT a.artifact_pk, a.public_id, a.source_system, a.source_key,
+                    a.kind, a.title, v.hash_basis, v.manifest_absent
+             FROM artifacts a
+             JOIN artifact_versions v ON v.artifact_fk = a.artifact_pk
+              AND v.revision = (SELECT MAX(revision) FROM artifact_versions
+                                WHERE artifact_fk = a.artifact_pk)
+             WHERE (a.public_id LIKE ? OR a.title LIKE ? OR a.source_key LIKE ?
+                    OR EXISTS (SELECT 1 FROM coverage c
+                               WHERE c.artifact_fk = a.artifact_pk
+                               AND c.subject_key LIKE ?))
+               AND (? = '' OR a.source_system = ?)
+               AND (? = '' OR a.kind = ?)
+             ORDER BY a.public_id LIMIT ?"""
+    out = []
+    with _catalog() as conn:
+        rows = conn.execute(sql, (q, q, q, q, source_system, source_system,
+                                  kind, kind, limit)).fetchall()
+        for r in rows:
+            covers = [f"{c[0]}:{c[1]}" for c in conn.execute(
+                "SELECT subject_type, subject_key FROM coverage "
+                "WHERE artifact_fk = ? LIMIT 8", (r["artifact_pk"],))]
+            out.append({"id": r["public_id"], "kind": r["kind"],
+                        "system": r["source_system"], "key": r["source_key"],
+                        "title": r["title"], "covers": covers,
+                        "hash_basis": r["hash_basis"],
+                        "manifest_absent": bool(r["manifest_absent"])})
+    audit({"kind": "tool", "tool": "catalog_find", "query": query,
+           "results": len(out)})
+    return {"count": len(out), "artifacts": out}
+
+
+@mcp.tool(annotations=RO)
+def catalog_show(artifact_id: str) -> dict:
+    """Full catalog record for one artifact: current version (SHA-256,
+    size, hash basis, location), every covered subject, and its
+    embedding chunk count. Unknown ids are refused, never a dump."""
+    with _catalog() as conn:
+        row = conn.execute(
+            "SELECT * FROM artifacts WHERE public_id = ?",
+            (artifact_id,)).fetchone()
+        if row is None:
+            raise ValueError(f"unknown artifact id: {artifact_id!r}")
+        ver = conn.execute(
+            "SELECT * FROM artifact_versions WHERE artifact_fk = ? "
+            "ORDER BY revision DESC LIMIT 1", (row["artifact_pk"],)).fetchone()
+        covers = [f"{c[0]}:{c[1]}" for c in conn.execute(
+            "SELECT subject_type, subject_key FROM coverage "
+            "WHERE artifact_fk = ?", (row["artifact_pk"],))]
+    pg = _catalog_pg()
+    try:
+        with pg.cursor() as cur:
+            cur.execute("SELECT count(*) FROM artifact_embedding_store "
+                        "WHERE artifact_id = %s", (artifact_id,))
+            chunks = cur.fetchone()[0]
+    finally:
+        pg.close()
+    audit({"kind": "tool", "tool": "catalog_show", "id": artifact_id})
+    return {"id": artifact_id, "kind": row["kind"],
+            "system": row["source_system"],
+            "instance": row["source_instance"], "key": row["source_key"],
+            "title": row["title"],
+            "version": {"revision": ver["revision"], "sha256": ver["sha256"],
+                        "size_bytes": ver["size_bytes"],
+                        "hash_basis": ver["hash_basis"],
+                        "manifest_absent": bool(ver["manifest_absent"]),
+                        "location": ver["location"],
+                        "captured_at": ver["captured_at"]},
+            "covers": covers, "embedding_chunks": chunks}
+
+
+@mcp.tool(annotations=RO)
+def catalog_neighbors(artifact_id: str = "", text: str = "",
+                      limit: int = 8) -> dict:
+    """Nearest artifacts by embedding (nomic-embed-text in pgvector).
+    Give exactly one of artifact_id (neighbors of that artifact) or
+    text (artifacts whose content is closest in meaning to the text).
+    Distances are cosine distances: smaller is closer."""
+    if bool(artifact_id) == bool(text):
+        raise ValueError("give exactly one of artifact_id or text")
+    limit = max(1, min(int(limit), 25))
+    pg = _catalog_pg()
+    try:
+        with pg.cursor() as cur:
+            if artifact_id:
+                cur.execute("SELECT count(*) FROM artifact_embedding_store "
+                            "WHERE artifact_id = %s AND chunk_seq = 0",
+                            (artifact_id,))
+                if cur.fetchone()[0] == 0:
+                    raise ValueError(
+                        f"unknown or unembedded artifact id: {artifact_id!r}")
+                cur.execute(
+                    "SELECT artifact_id, embedding <=> (SELECT embedding "
+                    "FROM artifact_embedding_store WHERE artifact_id = %s "
+                    "AND chunk_seq = 0) AS d FROM artifact_embedding_store "
+                    "WHERE chunk_seq = 0 AND artifact_id <> %s "
+                    "ORDER BY d LIMIT %s", (artifact_id, artifact_id, limit))
+            else:
+                vec = _embed_text(text)
+                lit = "[" + ",".join(repr(float(x)) for x in vec) + "]"
+                cur.execute(
+                    "SELECT artifact_id, embedding <=> %s::vector AS d "
+                    "FROM artifact_embedding_store WHERE chunk_seq = 0 "
+                    "ORDER BY d LIMIT %s", (lit, limit))
+            rows = cur.fetchall()
+    finally:
+        pg.close()
+    titles = {}
+    with _catalog() as conn:
+        for aid, _d in rows:
+            r = conn.execute("SELECT title FROM artifacts WHERE public_id = ?",
+                             (aid,)).fetchone()
+            titles[aid] = r["title"] if r else None
+    audit({"kind": "tool", "tool": "catalog_neighbors",
+           "artifact_id": artifact_id or None, "text_query": bool(text),
+           "results": len(rows)})
+    return {"neighbors": [{"id": aid, "title": titles.get(aid),
+                           "cosine_distance": round(float(d), 4)}
+                          for aid, d in rows]}
+
 
 @mcp.tool(annotations=RO)
 def inbox_status() -> dict:
