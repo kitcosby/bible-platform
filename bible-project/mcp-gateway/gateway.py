@@ -53,6 +53,7 @@ SECRETS = BASE / "secrets"
 TOKEN_STORE = SECRETS / "tokens.json"
 PG_CRED_FILE = SECRETS / "pg_mcp_ro.password"
 AUDIT_LOG = BASE / "logs" / "audit.jsonl"
+WATCHDOG_STATUS_PATH = Path("/run/lampy/watchdog/status.json")
 HOST = os.environ.get("MCPGW_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MCPGW_PORT", "8765"))
 ALLOWED_HOSTS = os.environ.get(
@@ -515,6 +516,60 @@ def pg_query(database: str, sql: str) -> dict:
         audit({"kind": "tool", "tool": "pg_query", "database": database})
 
 
+def _watchdog_status_fields(path=WATCHDOG_STATUS_PATH) -> dict:
+    """Read independent status; missing and stale data never imply health."""
+    unavailable = {
+        "gateway_process_state": "UNKNOWN", "local_mcp_state": "UNKNOWN",
+        "public_mcp_state": "UNAVAILABLE", "gateway_release_id": None,
+        "git_sha": None, "gateway_process_start_time": None,
+        "mcp_protocol_version": None, "mcp_server_version": None,
+        "registered_tool_count": None,
+        "canonical_tool_manifest_sha256": None, "expected_manifest_count": None,
+        "expected_manifest_sha256": None, "manifest_status": "UNAVAILABLE",
+        "watchdog_state": "UNAVAILABLE", "last_successful_full_probe": None,
+        "consecutive_failures": None, "watchdog_restart_count": None,
+        "circuit_breaker": None, "observation_timestamp": None,
+        "snapshot_age_seconds": None, "status_source": "independent_watchdog",
+    }
+    try:
+        if not Path(path).is_file() or Path(path).stat().st_size > 65536:
+            return unavailable
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        observed = datetime.fromisoformat(data["observed_at"]).timestamp()
+        age = max(0, int(time.time() - observed))
+        fields = {
+            "gateway_process_state": data.get("gateway_process_state", "UNKNOWN"),
+            "local_mcp_state": data.get("local_mcp_state", "UNKNOWN"),
+            "public_mcp_state": data.get("public_mcp_state", "UNAVAILABLE"),
+            "gateway_release_id": data.get("gateway_release_id"),
+            "git_sha": data.get("git_sha"),
+            "gateway_process_start_time": data.get("gateway_process_start_time"),
+            "mcp_protocol_version": data.get("mcp_protocol_version"),
+            "mcp_server_version": data.get("mcp_server_version"),
+            "registered_tool_count": data.get("registered_tool_count"),
+            "canonical_tool_manifest_sha256": data.get("manifest_sha256"),
+            "expected_manifest_count": data.get("expected_manifest_count"),
+            "expected_manifest_sha256": data.get("expected_manifest_sha256"),
+            "manifest_status": data.get("manifest_status", "UNAVAILABLE"),
+            "watchdog_state": data.get("watchdog_state", "UNKNOWN"),
+            "last_successful_full_probe": data.get("last_successful_full_probe"),
+            "consecutive_failures": data.get("consecutive_failures"),
+            "watchdog_restart_count": data.get("watchdog_restart_count"),
+            "circuit_breaker": data.get("circuit_breaker"),
+            "observation_timestamp": data.get("observed_at"),
+            "snapshot_age_seconds": age,
+            "status_source": "independent_watchdog",
+        }
+        if age > 60:
+            fields["local_mcp_state"] = "STALE"
+            fields["watchdog_state"] = "STALE"
+            if fields["manifest_status"] == "MATCH":
+                fields["manifest_status"] = "UNAVAILABLE"
+        return fields
+    except Exception:
+        return unavailable
+
+
 @mcp.tool(annotations=RO)
 def svc_probe() -> dict:
     """Availability probes for the Lampy service estate: TCP reachability
@@ -558,6 +613,7 @@ def svc_probe() -> dict:
                 "by-word/238432"
             ),
         },
+        "watchdog": _watchdog_status_fields(),
     }
 
 

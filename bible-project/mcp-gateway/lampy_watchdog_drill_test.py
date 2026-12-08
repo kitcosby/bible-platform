@@ -98,6 +98,9 @@ def main():
                             wd.state.state == "HEALTHY" and wd.state.tool_count == 1))
             results.append(("real manifest digest is available",
                             bool(wd.state.manifest_sha256)))
+            results.append(("real MCP protocol and server identity captured",
+                            bool(wd.state.mcp_protocol_version) and
+                            bool(wd.state.mcp_server_version)))
         finally:
             server.terminate()
             try:

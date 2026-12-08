@@ -66,6 +66,12 @@ class Policy:
     supervisor_config: Path = Path("/tmp/lampy-watchdog-disposable/supervisord.conf")
     expected_manifest_sha256: str | None = None
     expected_tool_count: int | None = None
+    release_id: str | None = None
+    git_sha: str | None = None
+    build_timestamp: str | None = None
+    mcp_protocol_version: str | None = None
+    configuration_schema_version: int | None = None
+    gateway_process_start_time: str | None = None
     probe_token_env: str | None = None
     interval_seconds: int = 15
     tcp_timeout_seconds: float = 2.0
@@ -163,6 +169,8 @@ class State:
     tool_count: int | None = None
     last_failure_category: str | None = None
     latency_ms: int | None = None
+    mcp_protocol_version: str | None = None
+    mcp_server_version: str | None = None
     restart_times: deque = field(default_factory=deque)
     healthy_since: float | None = None
     backoff_index: int = 0
@@ -199,7 +207,12 @@ async def mcp_probe(url: str, timeout: float, token: str | None,
                         "description": getattr(tool, "description", None) or "",
                         "inputSchema": getattr(tool, "inputSchema", None),
                     })
-                return records
+                server_info = getattr(info, "serverInfo", None)
+                return {
+                    "tools": records,
+                    "mcp_protocol_version": getattr(info, "protocolVersion", None),
+                    "mcp_server_version": getattr(server_info, "version", None),
+                }
 
     # asyncio.wait_for supports the deployment's Python 3.10 runtime.
     try:
@@ -334,7 +347,17 @@ class Watchdog:
             "circuit_breaker": self.state.circuit_breaker,
             "manifest_status": self.state.manifest_status,
             "manifest_sha256": self.state.manifest_sha256,
+            "expected_manifest_sha256": self.p.expected_manifest_sha256,
             "registered_tool_count": self.state.tool_count,
+            "expected_manifest_count": self.p.expected_tool_count,
+            "gateway_release_id": self.p.release_id,
+            "git_sha": self.p.git_sha,
+            "build_timestamp": self.p.build_timestamp,
+            "mcp_protocol_version": self.state.mcp_protocol_version or self.p.mcp_protocol_version,
+            "mcp_server_version": self.state.mcp_server_version,
+            "configuration_schema_version": self.p.configuration_schema_version,
+            "gateway_process_start_time": self.p.gateway_process_start_time,
+            "public_mcp_state": "UNAVAILABLE",
             "last_failure_category": self.state.last_failure_category,
             "latency_ms": self.state.latency_ms,
             "maintenance_active": self.maintenance_active,
@@ -372,9 +395,15 @@ class Watchdog:
             self._restart_if_eligible()
         self._snapshot()
 
-    def _success(self, tools: list[dict], elapsed: float) -> None:
+    def _success(self, tools: list[dict] | dict, elapsed: float) -> None:
         s = self.state
+        if isinstance(tools, dict):
+            s.mcp_protocol_version = tools.get("mcp_protocol_version")
+            s.mcp_server_version = tools.get("mcp_server_version")
+            tools = tools.get("tools")
         try:
+            if not isinstance(tools, list):
+                raise ValueError("tools/list response did not include a tools array")
             _, digest = canonical_manifest(tools)
         except Exception as e:
             self._failure("MALFORMED_RESPONSE")
@@ -481,6 +510,7 @@ def read_status_snapshot(path: Path, now: float | None = None) -> dict:
         data["snapshot_status"] = "STALE" if age > 60 else "CURRENT"
         if age > 60:
             data["local_mcp_state"] = "STALE"
+            data["watchdog_state"] = "STALE"
         return data
     except Exception:
         return {"snapshot_status": "UNAVAILABLE", "local_mcp_state": "UNKNOWN"}

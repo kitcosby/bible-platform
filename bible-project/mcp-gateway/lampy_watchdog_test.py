@@ -11,6 +11,7 @@ from lampy_watchdog import Policy, Watchdog, ProbeError, canonical_manifest, rea
 
 
 TOOLS = [{"name": "probe", "description": "safe", "inputSchema": {"type": "object"}}]
+PROBE_RESULT = {"tools": TOOLS, "mcp_protocol_version": "2025-03-26", "mcp_server_version": "test-1"}
 
 
 class FakeSupervisor:
@@ -57,7 +58,7 @@ class WatchdogTests(unittest.TestCase):
             snapshot_path=root / "status.json", lock_path=root / "watchdog.lock",
             log_path=root / "watchdog.jsonl", supervisor_program="mcp-gateway-test",
             expected_tool_count=1, enable_restart=True, maintenance_path=root / "maintenance.json")
-        self.wd = Watchdog(self.policy, self.sup, probe=lambda: TOOLS,
+        self.wd = Watchdog(self.policy, self.sup, probe=lambda: PROBE_RESULT,
                            clock=self.clock, sleep=lambda _: None, random_fn=lambda: .5)
 
     def tearDown(self):
@@ -92,6 +93,8 @@ class WatchdogTests(unittest.TestCase):
         snap = json.loads(self.policy.snapshot_path.read_text())
         self.assertEqual(snap["manifest_status"], "MATCH")
         self.assertEqual(snap["registered_tool_count"], 1)
+        self.assertEqual(snap["mcp_protocol_version"], "2025-03-26")
+        self.assertEqual(snap["mcp_server_version"], "test-1")
 
     def test_failures_suspect_and_diagnostics_precede_restart(self):
         self.wd.probe = lambda: (_ for _ in ()).throw(ProbeError("TCP_UNAVAILABLE"))
