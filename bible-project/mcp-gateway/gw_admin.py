@@ -6,6 +6,7 @@
   gw_admin.py list                      ids, labels, scopes, status (no secrets)
   gw_admin.py revoke <token-id>         mark a token revoked
   gw_admin.py grant <token-id> <scope>  add a scope (read|write) to a token
+  gw_admin.py pg-write on|off|status    server-side toggle for the pg_write tool
 
 Tokens are stored hashed (sha256 of the secret part) in
 /home/mcpgw/secrets/tokens.json; the plaintext exists only at mint time.
@@ -18,6 +19,7 @@ import time
 from pathlib import Path
 
 STORE = Path("/home/mcpgw/secrets/tokens.json")
+PG_WRITE_STATE = Path("/home/mcpgw/secrets/pg_write_state.json")
 
 
 def load():
@@ -121,6 +123,26 @@ def revoke(token_id):
     print("revoked" if hit else "no such token id")
 
 
+def pg_write_toggle(arg):
+    if arg == "status":
+        state = {}
+        if PG_WRITE_STATE.exists():
+            state = json.loads(PG_WRITE_STATE.read_text())
+        print("enabled" if state.get("enabled") is True else "disabled")
+        return
+    if arg not in ("on", "off"):
+        print("usage: gw_admin.py pg-write on|off|status")
+        sys.exit(2)
+    state = {
+        "enabled": arg == "on",
+        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "updated_by": "gw_admin",
+    }
+    PG_WRITE_STATE.write_text(json.dumps(state, indent=2))
+    PG_WRITE_STATE.chmod(0o600)
+    print("pg_write enabled" if arg == "on" else "pg_write disabled")
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if not args:
@@ -137,6 +159,8 @@ if __name__ == "__main__":
         mint(args[1], days, scopes)
     elif args[0] == "list":
         list_tokens()
+    elif args[0] == "pg-write":
+        pg_write_toggle(args[1] if len(args) > 1 else "status")
     elif args[0] == "revoke":
         revoke(args[1])
     elif args[0] == "grant":
