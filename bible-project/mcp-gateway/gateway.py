@@ -528,6 +528,59 @@ def pg_schema(database: str, table: str = "") -> dict:
     return {"database": database, "table": table or None, "columns": rows}
 
 
+def _sql_code_skeleton(stmt):
+    """The statement with string-literal, quoted-identifier, and
+    comment contents blanked to spaces. The keyword and semicolon
+    checks run against this skeleton, so prose stored as DATA (a
+    training lesson whose text mentions 'create', 'copy', or ';')
+    is not mistaken for SQL code, while every keyword in a code
+    position is still seen. PostgreSQL parses literals as data, so
+    a keyword inside one can never act as a statement keyword; the
+    scan keeps its full force exactly where execution could."""
+    out = []
+    i, n = 0, len(stmt)
+    while i < n:
+        c = stmt[i]
+        if c == "'" or c == '"':
+            quote = c
+            j = i + 1
+            while j < n:
+                if stmt[j] == quote:
+                    if j + 1 < n and stmt[j + 1] == quote:
+                        j += 2
+                        continue
+                    j += 1
+                    break
+                j += 1
+            out.append(quote + " " * max(0, j - i - 2) + quote)
+            i = j
+        elif c == "$":
+            m = re.match(r"\$[A-Za-z_][A-Za-z_0-9]*\$|\$\$", stmt[i:])
+            if m:
+                tag = m.group(0)
+                end = stmt.find(tag, i + len(tag))
+                j = n if end == -1 else end + len(tag)
+                out.append(" " * (j - i))
+                i = j
+            else:
+                out.append(c)
+                i += 1
+        elif stmt.startswith("--", i):
+            j = stmt.find("\n", i)
+            j = n if j == -1 else j
+            out.append(" " * (j - i))
+            i = j
+        elif stmt.startswith("/*", i):
+            j = stmt.find("*/", i + 2)
+            j = n if j == -1 else j + 2
+            out.append(" " * (j - i))
+            i = j
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
 SQL_FORBIDDEN = re.compile(
     r"\b(insert|update|delete|drop|alter|create|grant|revoke|truncate|copy|"
     r"vacuum|analyze|call|do|merge|replace|lock|comment|reindex|cluster|"
@@ -543,11 +596,12 @@ def pg_query(database: str, sql: str) -> dict:
     the read-only transaction default, and the mcp_ro role's grants.
     Rows capped at 200."""
     stmt = sql.strip().rstrip(";").strip()
-    if ";" in stmt:
+    code = _sql_code_skeleton(stmt)
+    if ";" in code:
         raise ValueError("a single statement only (no semicolons)")
-    if not re.match(r"(?is)^(select|with)\b", stmt):
+    if not re.match(r"(?is)^(select|with)\b", code):
         raise ValueError("only SELECT / WITH queries are permitted")
-    if SQL_FORBIDDEN.search(stmt):
+    if SQL_FORBIDDEN.search(code):
         raise ValueError("statement contains a forbidden keyword")
     conn = pg_connect(database)
     try:
@@ -790,14 +844,15 @@ def pg_write(database: str, sql: str) -> dict:
             "(gw_admin.py pg-write on enables it)"
         )
     stmt = sql.strip().rstrip(";").strip()
-    if ";" in stmt:
+    code = _sql_code_skeleton(stmt)
+    if ";" in code:
         raise ValueError("a single statement only (no semicolons)")
-    if SQL_WRITE_FORBIDDEN.search(stmt):
+    if SQL_WRITE_FORBIDDEN.search(code):
         raise ValueError("statement contains a forbidden keyword (DML only)")
-    if re.match(r"(?is)^(insert|update|delete)\b", stmt):
+    if re.match(r"(?is)^(insert|update|delete)\b", code):
         pass
-    elif re.match(r"(?is)^with\b", stmt) and re.search(
-        r"\)\s*(insert|update|delete)\b", stmt, re.IGNORECASE
+    elif re.match(r"(?is)^with\b", code) and re.search(
+        r"\)\s*(insert|update|delete)\b", code, re.IGNORECASE
     ):
         pass
     else:
