@@ -78,4 +78,4 @@
 
 **REPORTED IN THE 2026-12-08 Lampy inbox addendum, not independently repeated here:** disposable live calls through the branch returned the cited matching deployed results. The addendum reports all branch suites passed and production remained untouched.
 
-The original 19-versus-24 discrepancy describes the reconnaissance snapshot before c7eab67. Repository-source parity is resolved at branch scope. Deployment, release, and connector acceptance remain separate Kit-controlled decisions.
+The original 19-versus-24 discrepancy describes the reconnaissance snapshot before c7eab67. Repository-source parity is resolved at branch scope. Follow-up comparison against deployed behavior also found and fixed three compatibility gaps: optional microsecond timestamps in MESSAGE_ID_RE, queue-age parsing from the validated created header, and preserving qa0006_audit_tail in svc_probe while adding watchdog status. Regression suites passed after these fixes. Deployment, release, and connector acceptance remain separate Kit-controlled decisions.

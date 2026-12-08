@@ -83,17 +83,21 @@ Both exited 0. Audit-tail regression passed. The TOCTOU regression passed 29/29;
 
 Results establish isolated watchdog logic, manifest/preflight behavior, allowlist controls on disposable data, svc_probe compatibility under stubs, lifecycle policy, and local stateless MCP interoperability. They do not establish production health, actual Supervisor recovery, ChatGPT connector discovery, OAuth authorization, non-root direct-host access, or production recovery.
 
-## Verification rerun after handler port (c7eab67)
+## Verification after handler port and compatibility fixes
 
-The following were rerun against the current branch after the 24-tool source reconciliation; every command exited 0:
+The following commands were rerun against the post-reconciliation working tree; every final command exited 0:
 
+- `/home/mcpgw/gateway/.venv/bin/python inbox_tools_test.py` — 42/42 checks. The test checks 24 tool registrations, reads and acknowledges a microsecond ID emitted by inbox_send, and uses an old-looking ID with a current validated `created` timestamp to prove age derives from the header.
+- `/usr/bin/python3 svc_probe_status_test.py` — passed with network probes stubbed; verifies the QA-0006 audit-tail field is preserved alongside watchdog status.
 - `/usr/bin/python3 -m unittest -v release_manifest_test lampy_watchdog_test` — 25 passed.
 - `/home/mcpgw/gateway/.venv/bin/python -m unittest -v gateway_lifecycle_test direct_host_fallback_test` — 11 passed.
 - `/home/mcpgw/gateway/.venv/bin/python lampy_watchdog_drill_test.py` — 13/13 checks passed.
-- `/usr/bin/python3 svc_probe_status_test.py` — passed with network probes stubbed.
 - `/usr/bin/python3 audit_tail_test.py` — passed.
 - `/usr/bin/python3 toctou_test.py` — 29/29 checks passed in temporary roots.
+- `/usr/bin/python3 -m py_compile gateway.py gateway_lifecycle.py lampy_watchdog.py release_manifest.py direct_host_fallback.py mcp_session_recovery.py svc_probe_status_test.py inbox_tools_test.py` — passed.
 
-A static AST check independently confirmed the branch and deployed source each register 24 identical tool names. A second AST source-segment check confirmed exact equality for all five ported handlers and six helpers. This is source-level parity evidence, not connector-session or production-deployment evidence.
+The first inbox-suite attempt failed four restricted-user checks because its disposable subprocess fixture copied `gateway.py` but omitted the new `gateway_lifecycle.py` dependency. The fixture was corrected to stage that module; the repeat passed. After that, deployment-source comparison exposed and tests covered the microsecond ID, queue-age, and svc_probe compatibility fixes. The status fixture initially still asserted 19 registered tools after its sample snapshot was updated to 24; its expectation was corrected, and the final run passed 42/42.
 
-Kit's Lampy inbox addendum reports disposable live-result parity for the cited catalog and legacy-inbox examples; those live calls were not repeated in this verification run.
+Static AST comparison confirmed 24 identical registered tool names in the branch and deployed source. Source-segment comparison confirmed exact identity for the five ported handlers and six helpers. Review of the remaining differences found that queue-census age parsing still used the message ID and `svc_probe` replaced the QA-0006 audit-tail field. Both regressions were fixed and covered above.
+
+Kit's Lampy inbox addendum reports disposable live-result parity for the cited catalog and legacy-inbox examples; those live calls were not repeated in this verification run. Source parity is not connector-session or production-deployment evidence.

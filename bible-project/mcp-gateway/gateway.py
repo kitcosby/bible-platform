@@ -113,7 +113,7 @@ OUTBOX_DIR = QUEUE_DIR / "outbox"
 MESSAGE_TYPES = ("note", "question", "decision", "handoff", "blocker",
                  "urgent")
 MESSAGE_ID_RE = re.compile(
-    r"^\d{8}T\d{6}Z-(note|question|decision|handoff|blocker|urgent)"
+    r"^\d{8}T\d{6}(?:\d{6})?Z-(note|question|decision|handoff|blocker|urgent)"
     r"-[a-z0-9][a-z0-9-]{0,63}$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 TASK_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
@@ -617,6 +617,7 @@ def svc_probe() -> dict:
                 "by-word/238432"
             ),
         },
+        "qa0006_audit_tail": _audit_log_check(),
         "watchdog": _watchdog_status_fields(),
     }
 
@@ -1482,7 +1483,7 @@ def _message_census():
     cutoff=datetime.now(timezone.utc)-timedelta(hours=24); old=[]
     for m in messages:
         if m["ack_state"] is None:
-            try: ts=datetime.strptime(m["id"][:8]+m["id"][9:15],"%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+            try: ts=datetime.strptime(m["created"],"%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
             except ValueError: continue
             if ts<cutoff: old.append(m["id"])
     return {"total":len(messages),"malformed":issues,"duplicate_ids":sorted(k for k,v in counts.items() if v>1),"unacked_older_than_24h":old}

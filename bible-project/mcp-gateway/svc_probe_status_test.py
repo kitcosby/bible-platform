@@ -41,8 +41,8 @@ with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         "manifest_status": "MATCH",
         "manifest_sha256": "abc123",
         "expected_manifest_sha256": "abc123",
-        "registered_tool_count": 19,
-        "expected_manifest_count": 19,
+        "registered_tool_count": 24,
+        "expected_manifest_count": 24,
         "last_successful_full_probe": now,
         "consecutive_failures": 0,
         "watchdog_restart_count": 0,
@@ -56,15 +56,19 @@ with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
             request=types.SimpleNamespace(urlopen=lambda *a, **k: FakeResponse()),
             error=urllib.error),
         "audit": lambda _event: None,
+        "_audit_log_check": lambda: {"status": "ok", "present": True, "last_gateway_start": "test"},
     }
     exec(compile(ast.Module(body=nodes, type_ignores=[]), "gateway_status_helpers", "exec"), ns)
     status = ns["_watchdog_status_fields"]()
     assert status["watchdog_state"] == "HEALTHY"
     assert status["manifest_status"] == "MATCH"
-    assert status["registered_tool_count"] == 19
+    assert status["registered_tool_count"] == 24
 
     result = ns["svc_probe"]()
-    assert set(result) == {"tcp", "http", "watchdog"}
+    assert set(result) == {"tcp", "http", "qa0006_audit_tail", "watchdog"}
+    assert result["qa0006_audit_tail"] == {
+        "status": "ok", "present": True, "last_gateway_start": "test"
+    }
     assert len(result["tcp"]) == 7
     assert set(result["http"]) == {
         "flask_prod_books", "flask_staging_books", "express_prod_variant_noauth"
