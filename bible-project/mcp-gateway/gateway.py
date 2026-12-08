@@ -73,13 +73,43 @@ REPOS = {
     "bible-project": BASE / "projects" / "bible-project",
     "BibleApp": BASE / "projects" / "BibleApp",
 }
+# Kit, 2026-12-08: the Lampy tool may read every database on this
+# PostgreSQL instance. mcp_ro holds CONNECT + SELECT on all tables in all
+# schemas of each database below (templates excluded - not connectable
+# targets). New databases must be added here AND granted to mcp_ro.
 PG_DATABASES = [
+    "artifact_catalog",
     "bible",
     "bible_app",
+    "bible_app_debug",
+    "bible_app_pwa_stage_20261109",
+    "bible_dump_audit_20261112",
+    "bible_greek_bridge_test_20261106",
+    "bible_hebrew_variant_shadow_20261107",
+    "bible_reconcile_20261111",
+    "bible_restore_verify_20261106",
     "bible_search_prod_20261111",
     "bible_search_stage_20261109",
-    "bible_reconcile_20261111",
-    "bible_hebrew_variant_shadow_20261107",
+    "ceg_app_fixture_20261201",
+    "ceg_ddl_fixture_20261202",
+    "ceg_ddl_fixture_inc48_20261202",
+    "ceg_ddl_fixture_inc48b_20261202",
+    "ceg_ddl_fixture_inc49_20261202",
+    "ceg_ddl_fixture_inc49_export_20261202",
+    "ceg_fixture_20261201",
+    "ceg_inc50_20261202",
+    "ceg_inc50_replay_20261202",
+    "ceg_inc51_20261202",
+    "ceg_inc53_20261203",
+    "ceg_inc54_concurrency_20261203",
+    "ceg_inc55_real_source_20261203",
+    "ceg_inc56_annotation_boundary_20261203",
+    "forum",
+    "gwen_lab_bible",
+    "gwen_lab_rtheory",
+    "gwen_training",
+    "postgres",
+    "rtheory",
 ]
 DENY_COMPONENT = re.compile(
     r"((^|\.)env($|\.)|\.envrc$|secret|credential|\.key$|\.pem$"
