@@ -10,7 +10,8 @@ from typing import Mapping
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
-from release_manifest import canonical_manifest_document, manifest_digest
+from release_manifest import (canonical_manifest_document, manifest_digest,
+                               compare_visible_manifest)
 
 
 async def reinitialize_and_verify(url: str, *,
@@ -47,4 +48,4 @@ async def reinitialize_and_verify(url: str, *,
                         digest == expected_manifest_sha256),
                 }
     return await asyncio.wait_for(operation(),
-                                  timeout=min(8.0, request_timeout_seconds * 2 + 1))
+                                  timeout=min(8.0, request_timeout_seconds * 2 + 1))\n

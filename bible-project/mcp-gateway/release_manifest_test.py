@@ -6,6 +6,7 @@ from pathlib import Path
 from release_manifest import (
     canonical_manifest_document, manifest_digest, create_release_metadata,
     compare_releases, verify_release_metadata, write_immutable,
+    compare_visible_manifest,
 )
 
 SHA = "a" * 40
@@ -63,6 +64,27 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertEqual(report["changed_input_schemas"], ["zeta"])
         self.assertTrue(report["manifest_hash_changed"])
         self.assertTrue(report["compatibility_concerns"])
+
+    def test_simulated_stale_connector_inventory_detects_14_to_15_and_schema_drift(self):
+        identity = {"release_id": "1.0.0+" + SHA[:12]}
+        visible14 = [
+            {"name": f"tool_{i:02d}", "description": f"tool {i}",
+             "inputSchema": {"type": "object", "properties": {}}}
+            for i in range(14)
+        ]
+        server15 = visible14 + [{"name": "harmless_test_tool", "description": "test",
+                                 "inputSchema": {"type": "object", "properties": {}}}]
+        server_hash = manifest_digest(canonical_manifest_document(server15, identity))
+        stale = compare_visible_manifest(visible14, server_hash, identity)
+        self.assertEqual(stale["status"], "CONNECTOR_MANIFEST_STALE")
+        self.assertEqual(stale["visible_tool_count"], 14)
+        refreshed = compare_visible_manifest(server15, server_hash, identity)
+        self.assertEqual(refreshed["status"], "MATCH")
+        schema_changed = [dict(x) for x in server15]
+        schema_changed[0] = {**schema_changed[0], "inputSchema": {
+            "type": "object", "required": ["new_field"], "properties": {}}}
+        self.assertNotEqual(manifest_digest(canonical_manifest_document(schema_changed, identity)),
+                            server_hash)
 
     def test_immutable_write_refuses_overwrite(self):
         metadata = release()

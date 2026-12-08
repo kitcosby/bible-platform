@@ -7,7 +7,8 @@ import time
 import unittest
 from pathlib import Path
 
-from lampy_watchdog import Policy, Watchdog, ProbeError, canonical_manifest, read_status_snapshot, load_config
+from lampy_watchdog import (Policy, Watchdog, ProbeError, canonical_manifest,
+                             read_status_snapshot, load_config, activate_maintenance)
 from release_manifest import create_release_metadata, write_immutable
 
 
@@ -21,9 +22,12 @@ class FakeSupervisor:
         self.restarts = []
         self.events = []
         self.fail_restart = False
+        self.fail_state = False
 
     def state(self):
         self.events.append("state")
+        if self.fail_state:
+            raise OSError("disposable process-state failure")
         return self.status
 
     def restart(self, program):
@@ -65,6 +69,43 @@ class WatchdogTests(unittest.TestCase):
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def test_maintenance_activation_is_bounded_and_records_actor_reason_time(self):
+        record = activate_maintenance(
+            self.policy, actor="test-owner", reason="planned service test",
+            duration_seconds=30)
+        stored = json.loads(self.policy.maintenance_path.read_text())
+        self.assertEqual(stored, record)
+        self.assertEqual(stored["actor"], "test-owner")
+        self.assertIn("planned service test", stored["reason"])
+        secret_record = activate_maintenance(
+            self.policy, actor="test-owner", reason="Bearer dummy-token password=hidden",
+            duration_seconds=30)
+        self.assertNotIn("dummy-token", secret_record["reason"])
+        self.assertNotIn("hidden", secret_record["reason"])
+        self.assertTrue(stored["started_at"])
+        self.assertGreater(stored["expires_epoch"], time.time())
+        with self.assertRaises(ValueError):
+            activate_maintenance(self.policy, actor="test", reason="long",
+                                 duration_seconds=self.policy.maintenance_max_seconds + 1)
+
+    def test_thresholds_are_configurable_and_invalid_thresholds_rejected(self):
+        customized = Policy(**{**self.policy.__dict__, "suspect_failures": 1,
+                               "restart_failure_threshold": 2,
+                               "restart_budget_count": 2,
+                               "restart_window_seconds": 300,
+                               "healthy_reset_seconds": 600,
+                               "maintenance_max_seconds": 3600,
+                               "restart_backoff_seconds": (10, 20),
+                               "retry_jitter_fraction": 0.2})
+        customized.validate()
+        invalid = Policy(**{**self.policy.__dict__, "retry_jitter_fraction": 0.8})
+        with self.assertRaises(ValueError):
+            invalid.validate()
+        invalid = Policy(**{**self.policy.__dict__, "suspect_failures": 3,
+                            "restart_failure_threshold": 2})
+        with self.assertRaises(ValueError):
+            invalid.validate()
 
     def test_refuses_production_target_and_default_restart(self):
         bad = Policy(**{**self.policy.__dict__, "environment": "production"})
@@ -205,6 +246,21 @@ class WatchdogTests(unittest.TestCase):
         watchdog._success({"tools": TOOLS, "mcp_protocol_version": "2025-03-26",
                            "mcp_server_version": "test"}, 0.1)
         self.assertEqual(watchdog.state.manifest_status, "MATCH")
+
+    def test_supervisor_observation_failure_does_not_kill_watchdog(self):
+        self.sup.fail_state = True
+        self.wd.run_once()
+        self.assertEqual(self.wd.state.last_failure_category, "PROBE_INFRASTRUCTURE_FAILURE")
+        snapshot = json.loads(self.policy.snapshot_path.read_text())
+        self.assertEqual(snapshot["gateway_process_state"], "UNKNOWN")
+
+    def test_bounded_log_failure_is_observable_without_stopping_probes(self):
+        self.wd.log.write = lambda _event: (_ for _ in ()).throw(OSError("test log full"))
+        self.wd.probe = lambda: (_ for _ in ()).throw(ProbeError("TCP_UNAVAILABLE"))
+        self.wd.run_once()
+        self.assertTrue(self.wd.log_failed)
+        snapshot = json.loads(self.policy.snapshot_path.read_text())
+        self.assertEqual(snapshot["watchdog_log_state"], "DEGRADED")
 
     def test_notification_failure_does_not_break_monitoring(self):
         def fail(_):

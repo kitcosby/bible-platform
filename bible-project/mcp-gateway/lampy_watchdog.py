@@ -77,6 +77,15 @@ class Policy:
     gateway_process_start_time: str | None = None
     probe_token_env: str | None = None
     interval_seconds: int = 15
+    suspect_failures: int = 2
+    restart_failure_threshold: int = 3
+    restart_budget_count: int = 3
+    restart_window_seconds: int = 900
+    healthy_reset_seconds: int = 1800
+    maintenance_max_seconds: int = 86400
+    circuit_poll_seconds: int = 30
+    restart_backoff_seconds: tuple[int, ...] = (60, 120, 240, 600)
+    retry_jitter_fraction: float = 0.10
     tcp_timeout_seconds: float = 2.0
     request_timeout_seconds: float = 5.0
     full_probe_timeout_seconds: float = 8.0
@@ -108,9 +117,17 @@ class Policy:
                 raise ValueError("watchdog files must stay under /tmp/lampy-watchdog-disposable") from e
         if self.enable_restart and self.environment != "disposable":
             raise ValueError("restart authority is restricted to disposable tests")
+        if not (1 <= self.interval_seconds <= 3600 and
+                1 <= self.suspect_failures < self.restart_failure_threshold and
+                self.restart_budget_count >= 1 and self.restart_window_seconds >= 1 and
+                self.healthy_reset_seconds >= 1 and self.maintenance_max_seconds >= 1 and
+                self.circuit_poll_seconds >= 1 and self.restart_backoff_seconds and
+                all(isinstance(x, int) and x >= 1 for x in self.restart_backoff_seconds) and
+                0 <= self.retry_jitter_fraction <= 0.5):
+            raise ValueError("watchdog thresholds are invalid")
         if not (1 <= self.request_timeout_seconds <= 5 and
-                self.full_probe_timeout_seconds <= 8 and
-                self.tcp_timeout_seconds <= 2):
+                1 <= self.full_probe_timeout_seconds <= 8 and
+                1 <= self.tcp_timeout_seconds <= 2 and self.startup_timeout_seconds >= 0):
             raise ValueError("probe deadlines exceed policy")
 
 
@@ -184,6 +201,7 @@ class BoundedLog:
 @dataclass
 class State:
     state: str = "STARTING"
+    gateway_process_state: str = "UNKNOWN"
     last_success: str | None = None
     consecutive_failures: int = 0
     restart_count: int = 0
@@ -264,6 +282,7 @@ class Watchdog:
         self.notifier = notifier or (lambda event: None)
         self.clock, self.sleep, self.random_fn = clock, sleep, random_fn
         self.state = State()
+        self.log_failed = False
         self.maintenance_active = False
         self.maintenance_record: dict | None = None
         self.log = BoundedLog(policy.log_path, policy.log_max_bytes, policy.log_backup_count)
@@ -286,10 +305,15 @@ class Watchdog:
             tcp_future = pool.submit(tcp_check)
             try:
                 process_state = process_future.result(timeout=self.p.tcp_timeout_seconds)
+                self.state.gateway_process_state = process_state
                 if process_state != "RUNNING":
                     raise ProbeError("PROCESS_STOPPED")
                 tcp_future.result(timeout=self.p.tcp_timeout_seconds)
             except concurrent.futures.TimeoutError as e:
+                raise ProbeError("PROBE_INFRASTRUCTURE_FAILURE") from e
+            except ProbeError:
+                raise
+            except Exception as e:
                 raise ProbeError("PROBE_INFRASTRUCTURE_FAILURE") from e
         if process_state != "RUNNING":
             raise ProbeError("PROCESS_STOPPED")
@@ -332,10 +356,10 @@ class Watchdog:
                 self.maintenance_active = False
                 self.maintenance_record = None
                 return None
-            if expiry - time.time() > 24 * 3600:
-                raise ValueError("maintenance window exceeds 24 hours")
+            if expiry - time.time() > self.p.maintenance_max_seconds:
+                raise ValueError("maintenance window exceeds configured maximum")
             if not self.maintenance_active:
-                safe_reason = re.sub(r"(?i)bearer\s+\S+", "Bearer [REDACTED]", data["reason"])
+                safe_reason = _safe_maintenance_reason(data["reason"])
                 self._event("maintenance_started", actor=data["actor"],
                             started_at=data["started_at"], reason=safe_reason[:200],
                             expires_epoch=expiry)
@@ -352,17 +376,24 @@ class Watchdog:
 
     def _event(self, kind: str, **fields) -> None:
         event = {"timestamp": utc_now(), "event": kind, **fields}
-        self.log.write(event)
+        try:
+            self.log.write(event)
+        except Exception:
+            # Logging failure is surfaced in snapshots, but cannot stop probes.
+            self.log_failed = True
         try:
             self.notifier(event)
         except Exception:
-            self.log.write({"timestamp": utc_now(), "event": "notification_failed",
-                            "cause": kind})
+            try:
+                self.log.write({"timestamp": utc_now(), "event": "notification_failed",
+                                "cause": kind})
+            except Exception:
+                self.log_failed = True
 
     def _snapshot(self) -> None:
         payload = {
             "observed_at": utc_now(), "status_source": "independent_watchdog",
-            "gateway_process_state": self.supervisor.state(),
+            "gateway_process_state": self.state.gateway_process_state,
             "local_mcp_state": self.state.state,
             "watchdog_state": self.state.state,
             "last_successful_full_probe": self.state.last_success,
@@ -387,19 +418,29 @@ class Watchdog:
             "latency_ms": self.state.latency_ms,
             "maintenance_active": self.maintenance_active,
             "maintenance_window": self.maintenance_record,
+            "watchdog_log_state": "DEGRADED" if self.log_failed else "OK",
         }
         path = self.p.snapshot_path
-        path.parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=str(path.parent))
+        fd = None
+        tmp = None
         try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=str(path.parent))
             with os.fdopen(fd, "w", encoding="utf-8") as f:
+                fd = None
                 json.dump(payload, f, sort_keys=True)
                 f.flush()
                 os.fsync(f.fileno())
             os.replace(tmp, path)
+        except Exception:
+            self.log_failed = True
         finally:
-            with contextlib.suppress(FileNotFoundError):
-                os.unlink(tmp)
+            if fd is not None:
+                with contextlib.suppress(OSError):
+                    os.close(fd)
+            if tmp is not None:
+                with contextlib.suppress(FileNotFoundError):
+                    os.unlink(tmp)
 
     def _failure(self, category: str) -> None:
         if category not in FAILURES:
@@ -410,13 +451,13 @@ class Watchdog:
         s.recovery_successes = 0
         s.healthy_since = None
         s.state = ("CIRCUIT_OPEN" if s.circuit_breaker else
-                   "SUSPECT" if s.consecutive_failures >= 2 else "DEGRADED")
+                   "SUSPECT" if s.consecutive_failures >= self.p.suspect_failures else "DEGRADED")
         self._event("probe_failed", category=category,
                     consecutive_failures=s.consecutive_failures)
         restartable = category in {"PROCESS_STOPPED", "TCP_UNAVAILABLE",
                                   "MCP_INITIALIZE_FAILED", "MCP_TOOLS_LIST_FAILED",
                                   "MALFORMED_RESPONSE", "MANIFEST_INCONSISTENCY"}
-        if s.consecutive_failures >= 3 and restartable:
+        if s.consecutive_failures >= self.p.restart_failure_threshold and restartable:
             self._restart_if_eligible()
         self._snapshot()
 
@@ -452,7 +493,7 @@ class Watchdog:
             s.backoff_index = 0
             self._event("probe_succeeded", latency_ms=s.latency_ms,
                         manifest_sha256=digest, tool_count=len(tools))
-            if self.clock() - s.healthy_since >= 1800:
+            if self.clock() - s.healthy_since >= self.p.healthy_reset_seconds:
                 s.restart_times.clear()
                 s.circuit_breaker = False
         self._snapshot()
@@ -460,15 +501,16 @@ class Watchdog:
     def _restart_if_eligible(self) -> None:
         s = self.state
         now = self.clock()
-        while s.restart_times and now - s.restart_times[0] > 900:
+        while s.restart_times and now - s.restart_times[0] > self.p.restart_window_seconds:
             s.restart_times.popleft()
         if not self.p.enable_restart or s.circuit_breaker or self._maintenance():
             s.state = "MAINTENANCE" if self._maintenance() else s.state
             return
+        backoff = self.p.restart_backoff_seconds
         if (s.last_restart_attempt is not None and
-                now - s.last_restart_attempt < (60, 120, 240, 600)[min(s.backoff_index - 1, 3)]):
+                now - s.last_restart_attempt < backoff[min(max(s.backoff_index - 1, 0), len(backoff) - 1)]):
             return
-        if len(s.restart_times) >= 3:
+        if len(s.restart_times) >= self.p.restart_budget_count:
             s.circuit_breaker = True
             s.state = "CIRCUIT_OPEN"
             self._event("circuit_breaker_open", restart_count=s.restart_count)
@@ -486,7 +528,7 @@ class Watchdog:
             return
         s.restart_times.append(now)
         s.restart_count += 1
-        delays = (60, 120, 240, 600)
+        delays = self.p.restart_backoff_seconds
         delay = delays[min(s.backoff_index, len(delays) - 1)]
         s.backoff_index += 1
         self._event("restart_initiated", program=self.p.supervisor_program,
@@ -500,7 +542,9 @@ class Watchdog:
             if self.probe == self._probe:
                 tools = self._probe()
             else:
-                if self.supervisor.state() != "RUNNING":
+                process_state = self.supervisor.state()
+                self.state.gateway_process_state = process_state
+                if process_state != "RUNNING":
                     raise ProbeError("PROCESS_STOPPED")
                 tools = self.probe()
             self._success(tools, self.clock() - started)
@@ -519,8 +563,9 @@ class Watchdog:
             while not stop():
                 started = self.clock()
                 self.run_once()
-                jitter = 1 + (self.random_fn() * 0.2 - 0.1)
-                interval = 30 if self.state.circuit_breaker else self.p.interval_seconds
+                jitter = 1 + (self.random_fn() * 2 * self.p.retry_jitter_fraction -
+                              self.p.retry_jitter_fraction)
+                interval = self.p.circuit_poll_seconds if self.state.circuit_breaker else self.p.interval_seconds
                 self.sleep(max(1, interval * jitter - (self.clock() - started)))
 
 
@@ -541,6 +586,46 @@ def read_status_snapshot(path: Path, now: float | None = None) -> dict:
         return {"snapshot_status": "UNAVAILABLE", "local_mcp_state": "UNKNOWN"}
 
 
+def _safe_maintenance_reason(reason: str) -> str:
+    safe = re.sub(r"(?i)bearer\s+\S+", "Bearer [REDACTED]", reason)
+    return re.sub(r"(?i)(token|password|secret|api[_-]?key)\s*[:=]\s*\S+",
+                  r"\1=[REDACTED]", safe)[:200]
+
+
+def activate_maintenance(policy: Policy, *, actor: str, reason: str,
+                         duration_seconds: int) -> dict:
+    policy.validate()
+    if policy.maintenance_path is None:
+        raise ValueError("maintenance_path must be configured")
+    if not isinstance(actor, str) or not actor.strip() or len(actor) > 128:
+        raise ValueError("maintenance actor must be a nonempty string of at most 128 characters")
+    if not isinstance(reason, str) or not reason.strip() or len(reason) > 200:
+        raise ValueError("maintenance reason must be nonempty and at most 200 characters")
+    if isinstance(duration_seconds, bool) or not isinstance(duration_seconds, int) or not (
+            1 <= duration_seconds <= policy.maintenance_max_seconds):
+        raise ValueError("maintenance duration exceeds configured maximum")
+    now = time.time()
+    record = {
+        "actor": actor.strip(),
+        "started_at": utc_now(),
+        "reason": _safe_maintenance_reason(reason.strip()),
+        "expires_epoch": now + duration_seconds,
+    }
+    path = policy.maintenance_path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(record, f, sort_keys=True)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(tmp)
+    return record
+
+
 def load_config(path: Path) -> Watchdog:
     config = json.loads(path.read_text(encoding="utf-8"))
     for key in ("snapshot_path", "lock_path", "log_path", "maintenance_path",
@@ -559,6 +644,8 @@ def load_config(path: Path) -> Watchdog:
         config.setdefault("configuration_schema_version",
                            metadata["configuration_schema_version"])
         config.setdefault("release_identity", metadata["canonical_manifest"]["release_identity"])
+    if isinstance(config.get("restart_backoff_seconds"), list):
+        config["restart_backoff_seconds"] = tuple(config["restart_backoff_seconds"])
     policy = Policy(**config)
     return Watchdog(policy, LocalSupervisor(policy.supervisor_config, policy.supervisor_binary))
 
@@ -567,8 +654,22 @@ def main() -> int:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
+    ap.add_argument("--maintenance-start", action="store_true")
+    ap.add_argument("--actor")
+    ap.add_argument("--reason")
+    ap.add_argument("--duration-seconds", type=int)
     args = ap.parse_args()
     watchdog = load_config(Path(args.config))
+    if args.maintenance_start:
+        if not args.actor or not args.reason or args.duration_seconds is None:
+            ap.error("--maintenance-start requires --actor, --reason, and --duration-seconds")
+        record = activate_maintenance(
+            watchdog.p, actor=args.actor, reason=args.reason,
+            duration_seconds=args.duration_seconds)
+        print(json.dumps({"maintenance_started": record["started_at"],
+                          "expires_epoch": record["expires_epoch"],
+                          "actor": record["actor"]}, sort_keys=True))
+        return 0
     watchdog.run()
     return 0
 

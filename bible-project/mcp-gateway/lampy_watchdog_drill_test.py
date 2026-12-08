@@ -125,6 +125,22 @@ def main():
                             bool(wd.state.mcp_protocol_version) and
                             bool(wd.state.mcp_server_version)))
 
+            # A restart must create a new process and clients must initialize anew.
+            previous_hash = wd.state.manifest_sha256
+            old_pid = server.pid
+            server.terminate()
+            server.wait(timeout=5)
+            server = subprocess.Popen(
+                [VENV_PYTHON, str(Path(__file__).with_name("lampy_watchdog_disposable_server.py"))],
+                cwd=str(Path(__file__).parent), stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+            wait_tcp()
+            wd.run_once()
+            wd.run_once()
+            results.append(("gateway process restart accepts fresh MCP clients without stale sessions",
+                            server.pid != old_pid and wd.state.state == "HEALTHY" and
+                            wd.state.manifest_sha256 == previous_hash))
+
             # Run independent watchdog processes with a disposable Supervisor CLI stub.
             binary = root / "bin" / "supervisorctl"
             binary.parent.mkdir(parents=True, exist_ok=True)

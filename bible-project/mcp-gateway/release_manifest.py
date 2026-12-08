@@ -57,6 +57,19 @@ def manifest_digest(document: Mapping[str, Any]) -> str:
     return hashlib.sha256(canonical_json(document).encode("utf-8")).hexdigest()
 
 
+
+def compare_visible_manifest(visible_tools: list[Any], server_manifest_sha256: str,
+                             release_identity: Mapping[str, Any] | None = None) -> dict:
+    """Compare a connector/client inventory with the server's manifest digest."""
+    document = canonical_manifest_document(visible_tools, release_identity)
+    digest = manifest_digest(document)
+    return {
+        "status": "MATCH" if digest == server_manifest_sha256 else "CONNECTOR_MANIFEST_STALE",
+        "visible_tool_count": len(document["tools"]),
+        "visible_manifest_sha256": digest,
+        "server_manifest_sha256": server_manifest_sha256,
+    }
+
 def create_release_metadata(*, tools: list[Any], semantic_version: str,
                             git_sha: str, build_timestamp_utc: str,
                             mcp_protocol_version: str,
