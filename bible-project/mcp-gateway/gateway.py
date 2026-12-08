@@ -59,6 +59,8 @@ PG_CRED_FILE = SECRETS / "pg_mcp_ro.password"
 PG_RW_CRED_FILE = SECRETS / "pg_mcp_rw.password"
 PG_WRITE_STATE_FILE = SECRETS / "pg_write_state.json"
 PG_DUMP_BIN = "/usr/local/pgsql/bin/pg_dump"
+PG_RESTORE_BIN = "/usr/local/pgsql/bin/pg_restore"
+SUPERVISOR_CONF = "/etc/supervisor/conf.d/lampy.conf"
 DUMP_DIR = BASE / "dumps"
 AUDIT_LOG = BASE / "logs" / "audit.jsonl"
 WATCHDOG_STATUS_PATH = Path("/run/lampy/watchdog/status.json")
@@ -895,6 +897,243 @@ def pg_dump_status(dump_id: str = "") -> dict:
     audit({"kind": "tool", "tool": "pg_dump_status",
            "dump_id": dump_id or None})
     return {"dumps": out}
+
+
+def _dump_record(dump_id):
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", dump_id or ""):
+        raise ValueError("invalid dump_id")
+    sidecar = DUMP_DIR / (dump_id + ".json")
+    if not sidecar.is_file():
+        raise ValueError(f"unknown dump_id: {dump_id}")
+    return sidecar, json.loads(sidecar.read_text())
+
+
+def _write_sidecar(sidecar, state):
+    tmp = sidecar.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(state, indent=2))
+    tmp.replace(sidecar)
+
+
+@mcp.tool(annotations=WR)
+def pg_dump_delete(dump_id: str) -> dict:
+    """Delete a finished dump and its status record. Refuses dumps
+    still running. Requires the 'write' scope."""
+    _require_write()
+    sidecar, st = _dump_record(dump_id)
+    if st.get("status") == "running" and \
+            st.get("gateway_pid") == os.getpid():
+        raise ValueError("dump is still running")
+    path = Path(st["path"])
+    removed = []
+    for f in (path, sidecar):
+        try:
+            f.unlink()
+            removed.append(f.name)
+        except FileNotFoundError:
+            pass
+    audit({"kind": "tool", "tool": "pg_dump_delete", "dump_id": dump_id})
+    return {"dump_id": dump_id, "deleted": removed}
+
+
+@mcp.tool(annotations=WR)
+async def pg_restore_verify(dump_id: str) -> dict:
+    """Verify a custom-format dump by restoring it into a throwaway
+    database owned by mcp_rw, comparing the restored table count
+    against the dump's own table of contents, then dropping the
+    scratch database. Runs in the background; the outcome lands in
+    the dump's pg_dump_status record under 'verify'. 'passed' means
+    every table in the dump landed - the record also carries the
+    pg_restore exit code and any error text for judgement. Plain
+    (SQL) dumps are refused: restore them by hand. Requires the
+    'write' scope."""
+    _require_write()
+    sidecar, st = _dump_record(dump_id)
+    if st.get("status") != "done":
+        raise ValueError(f"dump is not complete (status {st.get('status')})")
+    if st.get("format") != "custom":
+        raise ValueError("only custom-format dumps can be restore-verified")
+    prev = st.get("verify") or {}
+    if prev.get("status") == "running" and \
+            prev.get("gateway_pid") == os.getpid():
+        raise ValueError("a verify is already running for this dump")
+    scratch = "restore_verify_" + datetime.now(timezone.utc).strftime(
+        "%Y%m%d%H%M%S")
+    verify = {"status": "running", "scratch_db": scratch,
+              "started_at": datetime.now(timezone.utc).isoformat(),
+              "finished_at": None, "expected_tables": None,
+              "restored_tables": None, "total_rows": None,
+              "restore_exit": None, "error": None,
+              "gateway_pid": os.getpid()}
+    st["verify"] = verify
+    _write_sidecar(sidecar, st)
+    dump_path = st["path"]
+
+    def _finish(**kw):
+        verify.update(kw)
+        verify["finished_at"] = datetime.now(timezone.utc).isoformat()
+        try:
+            _, fresh = _dump_record(dump_id)
+            fresh["verify"] = verify
+            _write_sidecar(sidecar, fresh)
+        except Exception:  # noqa: BLE001 - best effort record
+            pass
+
+    def _run():
+        pgbin = "/usr/local/pgsql/bin"
+        try:
+            _root_helper({"op": "exec",
+                          "command": f"runuser -u postgres -- "
+                                     f"{pgbin}/createdb -O mcp_rw {scratch}",
+                          "cwd_root": "projects", "cwd_subpath": "",
+                          "timeout": 60}, 90)
+            listing = subprocess.run(
+                [PG_RESTORE_BIN, "--list", dump_path],
+                capture_output=True, text=True, timeout=120)
+            expected = 0
+            for line in listing.stdout.splitlines():
+                if "; " not in line:
+                    continue
+                toks = line.split("; ", 1)[1].split()
+                if toks and toks[0] == "TABLE" and \
+                        (len(toks) < 2 or toks[1] != "DATA"):
+                    expected += 1
+            env = {**os.environ,
+                   "PGPASSWORD": PG_RW_CRED_FILE.read_text().strip()}
+            proc = subprocess.run(
+                [PG_RESTORE_BIN, "-h", "127.0.0.1", "-U", "mcp_rw",
+                 "-d", scratch, "--no-owner", dump_path],
+                env=env, capture_output=True, text=True, timeout=3600)
+            rw_cred = PG_RW_CRED_FILE.read_text().strip()
+            conn = psycopg2.connect(
+                host="127.0.0.1", dbname=scratch, user="mcp_rw",
+                password=rw_cred,
+                connect_timeout=10)
+            try:
+                cur = conn.cursor()
+                cur.execute(
+                    "SELECT schemaname, tablename FROM pg_tables "
+                    "WHERE schemaname NOT IN ('pg_catalog', "
+                    "'information_schema')")
+                tables = cur.fetchall()
+                total = 0
+                for schema, table in tables:
+                    cur.execute(
+                        'SELECT count(*) FROM "%s"."%s"' % (schema, table))
+                    total += cur.fetchone()[0]
+            finally:
+                conn.close()
+            _finish(
+                status="passed" if len(tables) == expected else "failed",
+                expected_tables=expected, restored_tables=len(tables),
+                total_rows=total, restore_exit=proc.returncode,
+                error=(proc.stderr or "")[:500] or None)
+        except Exception as e:  # noqa: BLE001 - recorded, never hidden
+            _finish(status="failed", error=str(e)[:500])
+        finally:
+            try:
+                _root_helper({"op": "exec",
+                              "command": f"runuser -u postgres -- "
+                                         f"{pgbin}/dropdb --if-exists "
+                                         f"--force {scratch}",
+                              "cwd_root": "projects", "cwd_subpath": "",
+                              "timeout": 60}, 90)
+            except Exception:  # noqa: BLE001 - scratch cleanup best effort
+                pass
+
+    threading.Thread(target=_run, daemon=True).start()
+    audit({"kind": "tool", "tool": "pg_restore_verify",
+           "dump_id": dump_id, "scratch_db": scratch})
+    return {"dump_id": dump_id, "verify_status": "running",
+            "scratch_db": scratch}
+
+
+async def _supervisor_status() -> dict:
+    res = await asyncio.to_thread(
+        _root_helper,
+        {"op": "exec",
+         "command": f"supervisorctl -c {SUPERVISOR_CONF} status",
+         "cwd_root": "projects", "cwd_subpath": "", "timeout": 30}, 60)
+    out = {}
+    for line in res["stdout"].splitlines():
+        parts = line.split(None, 2)
+        if len(parts) >= 2:
+            out[parts[0]] = line.strip()
+    return out
+
+
+@mcp.tool(annotations=WR)
+async def svc_control(program: str, action: str) -> dict:
+    """Control a supervisor program: action status, start, stop, or
+    restart. The program must exist in supervisor's live program list.
+    Stopping or restarting mcp-gateway through itself is refused -
+    the call would not survive its own restart; use the host path.
+    Requires the 'write' scope."""
+    _require_write()
+    if action not in ("status", "start", "stop", "restart"):
+        raise ValueError("action must be status, start, stop, or restart")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", program or ""):
+        raise ValueError("invalid program name")
+    live = await _supervisor_status()
+    if program not in live:
+        raise ValueError(
+            f"unknown program {program!r}; known: {sorted(live)}")
+    if program == "mcp-gateway" and action in ("stop", "restart"):
+        raise ValueError(
+            "refusing to stop/restart mcp-gateway through itself - "
+            "use the host path")
+    result = None
+    if action != "status":
+        res = await asyncio.to_thread(
+            _root_helper,
+            {"op": "exec",
+             "command": f"supervisorctl -c {SUPERVISOR_CONF} "
+                        f"{action} {program}",
+             "cwd_root": "projects", "cwd_subpath": "", "timeout": 60},
+            90)
+        result = (res["stdout"] or res["stderr"]).strip()[:300]
+        live = await _supervisor_status()
+    audit({"kind": "tool", "tool": "svc_control", "program": program,
+           "action": action})
+    return {"program": program, "action": action, "result": result,
+            "status_line": live.get(program)}
+
+
+@mcp.tool(annotations=RO)
+async def log_tail(source: str, lines: int = 50) -> dict:
+    """Tail a log. Sources: 'audit' for the gateway audit log, or
+    'svc:<program>' / 'svc:<program>:stderr' for a supervisor
+    program's log, read through supervisord so per-program log paths
+    are always right (supervisord's own tail window applies). Lines
+    capped at 500."""
+    n = max(1, min(int(lines), 500))
+    if source == "audit":
+        data = b""
+        if AUDIT_LOG.is_file():
+            with open(AUDIT_LOG, "rb") as f:
+                f.seek(0, os.SEEK_END)
+                size = f.tell()
+                f.seek(max(0, size - (1 << 20)))
+                data = f.read()
+        picked = data.decode("utf-8", "replace").splitlines()[-n:]
+        return {"source": source, "lines": picked}
+    m = re.fullmatch(r"svc:([A-Za-z0-9_.-]+)(?::(stderr))?", source or "")
+    if not m:
+        raise ValueError("source must be 'audit' or 'svc:<program>'")
+    program, stream = m.group(1), m.group(2) or "stdout"
+    live = await _supervisor_status()
+    if program not in live:
+        raise ValueError(
+            f"unknown program {program!r}; known: {sorted(live)}")
+    res = await asyncio.to_thread(
+        _root_helper,
+        {"op": "exec",
+         "command": f"supervisorctl -c {SUPERVISOR_CONF} tail "
+                    f"{program} {stream}",
+         "cwd_root": "projects", "cwd_subpath": "", "timeout": 30}, 60)
+    picked = res["stdout"].splitlines()[-n:]
+    audit({"kind": "tool", "tool": "log_tail", "source": source})
+    return {"source": source, "lines": picked,
+            "truncated": bool(res.get("stdout_truncated"))}
 
 
 @mcp.tool(annotations=WR)
