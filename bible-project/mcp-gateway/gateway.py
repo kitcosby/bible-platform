@@ -720,6 +720,20 @@ def _require_write():
         )
 
 
+def _require_data_write():
+    """Data-tier write gate (Kit, 2026-12-08): connections approved
+    at the 'data' tier (scope 'data') may use the data-write tools -
+    pg_write, pg_dump, fs_write, fs_edit, inbox_send, inbox_ack -
+    but not the host-administration tools, which keep requiring the
+    full 'write' scope via _require_write()."""
+    scopes = _current_scopes()
+    if "write" not in scopes and "data" not in scopes:
+        raise ValueError(
+            "this tool requires the 'write' or 'data' scope "
+            f"(token scopes: {scopes or 'none'})"
+        )
+
+
 def _current_token_id():
     """Id of the token on the in-flight request, as the AuthMiddleware
     recorded it. This is the strongest caller identity the gateway has:
@@ -756,12 +770,12 @@ def _root_helper(req, timeout=40):
 def pg_write(database: str, sql: str) -> dict:
     """Run ONE INSERT / UPDATE / DELETE against an explicitly named
     allowlisted database, as the mcp_rw role. Triple-gated: the
-    caller's token must carry the 'write' scope, the server-side
+    caller's token must carry the 'write' or 'data' scope, the server-side
     pg-write toggle must be ON (gw_admin.py pg-write on, on the host;
     default OFF), and the statement must be DML only - DDL and
     administrative statements are refused. Commits on success and
     returns the affected row count; the statement is audit-logged."""
-    _require_write()
+    _require_data_write()
     if not _pg_write_enabled():
         raise ValueError(
             "pg_write is toggled OFF on the server "
@@ -804,9 +818,9 @@ def pg_dump(database: str, format: str = "custom",
     """Start a pg_dump of an allowlisted database into the gateway's
     dumps directory, running as the read-only mcp_ro role in a
     background thread - poll pg_dump_status for completion. Requires
-    the 'write' scope: a dump is a full copy of the data. Formats:
+    the 'write' or 'data' scope: a dump is a full copy of the data. Formats:
     custom (compressed, pg_restore-ready) or plain (SQL text)."""
-    _require_write()
+    _require_data_write()
     if database not in PG_DATABASES:
         raise ValueError(
             f"database {database!r} not allowlisted; choose from {PG_DATABASES}"
@@ -1153,8 +1167,8 @@ async def fs_write(root: str, subpath: str, content: str) -> dict:
     """Create or overwrite a UTF-8 text file inside a writable root
     (projects, bible-website, bible-data, stage, bible-app-api), making
     parent directories as needed. Max 1 MB. Secret-shaped paths are
-    denied by the same rule as reads. Requires the 'write' scope."""
-    _require_write()
+    denied by the same rule as reads. Requires the 'write' or 'data' scope."""
+    _require_data_write()
     safe_path(root, subpath, roots=WRITE_ROOTS)
     data = content.encode("utf-8")
     if len(data) > MAX_WRITE_BYTES:
@@ -1175,8 +1189,8 @@ async def fs_edit(root: str, subpath: str, old: str, new: str) -> dict:
     """Replace the single occurrence of `old` with `new` in a text file
     inside a writable root. Refuses when `old` occurs zero times or more
     than once, so an edit can never land ambiguously. Requires the
-    'write' scope."""
-    _require_write()
+    'write' or 'data' scope."""
+    _require_data_write()
     safe_path(root, subpath, roots=WRITE_ROOTS)
     if not old:
         raise ValueError("old must be non-empty")
@@ -1784,7 +1798,7 @@ def inbox_read(message_id: str) -> dict:
 
 @mcp.tool(annotations=WR)
 def inbox_ack(message_id: str, state: str) -> dict:
-    _require_write()
+    _require_data_write()
     if state not in ACK_STATES:
         raise ValueError(f"state must be one of {list(ACK_STATES)}")
     _load_message(message_id)
@@ -2082,8 +2096,8 @@ def inbox_send(type: str, slug: str, body: str, task: str = "none") -> dict:
     the UTC time with microsecond precision. Publication is atomic
     and append-only: an existing message is never overwritten.
     Fails closed if the outbox is not writable. Requires the
-    'write' scope."""
-    _require_write()
+    'write' or 'data' scope."""
+    _require_data_write()
     if type not in MESSAGE_TYPES:
         raise ValueError(
             f"type must be one of {list(MESSAGE_TYPES)}, got {type!r}")

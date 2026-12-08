@@ -99,10 +99,20 @@ def set_pending(req_id, status, grant=None):
         # access tokens, and every refresh rotation carry exactly
         # this tier - a limited connection stays limited.
         parts = (rec.get("scope") or "read").split()
-        if grant == "full" and "write" not in parts:
-            parts.append("write")
-        elif grant == "read" and "write" in parts:
-            parts.remove("write")
+        if grant == "full":
+            if "data" in parts:
+                parts.remove("data")
+            if "write" not in parts:
+                parts.append("write")
+        elif grant == "data":
+            if "write" in parts:
+                parts.remove("write")
+            if "data" not in parts:
+                parts.append("data")
+        elif grant == "read":
+            for extra in ("write", "data"):
+                if extra in parts:
+                    parts.remove(extra)
         rec["scope"] = " ".join(parts)
     rec["status"] = status
     PENDING.write_text(json.dumps(data, indent=2))
@@ -111,8 +121,8 @@ def set_pending(req_id, status, grant=None):
 
 
 def grant(token_id, scope):
-    if scope not in ("read", "write"):
-        print("scope must be read or write")
+    if scope not in ("read", "write", "data"):
+        print("scope must be read, write or data")
         return
     data = load()
     hit = False
@@ -191,8 +201,8 @@ if __name__ == "__main__":
         list_pending()
     elif args[0] == "approve":
         level = args[2] if len(args) > 2 else "full"
-        if level not in ("full", "read"):
-            print("approve level must be 'full' or 'read'")
+        if level not in ("full", "data", "read"):
+            print("approve level must be 'full', 'data' or 'read'")
             sys.exit(2)
         set_pending(args[1], "approved", grant=level)
     elif args[0] == "deny":

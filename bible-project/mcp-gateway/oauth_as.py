@@ -38,7 +38,7 @@ ORIGIN = os.environ.get(
     "MCPGW_PUBLIC_ORIGIN", "https://lampy.taila7a335.ts.net"
 ).rstrip("/")
 RESOURCE = ORIGIN + "/mcp"
-SCOPES = ["read", "write", "offline_access"]
+SCOPES = ["read", "write", "data", "offline_access"]
 LOCK = threading.Lock()
 REQ_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
