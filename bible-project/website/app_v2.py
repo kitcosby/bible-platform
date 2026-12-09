@@ -2546,14 +2546,14 @@ def _api_verse_nt(n, c, v, vrow, with_variants=True):
                     for w in rows]
             else:
                 rows = b.execute(
-                    'SELECT position, surface, lemma, morph '
+                    'SELECT position, surface, lemma_source, morph '
                     'FROM gnts_words WHERE gnt_verse_id=%s '
                     'ORDER BY position', (vr['gnt_verse_id'],)).fetchall()
                 greek_words_variants[key] = [
                     {'pos': w['position'], 'greek': w['surface'],
                      'translit': None, 'strongs': None,
-                     'morph': w['morph'], 'lemma': w['lemma'],
-                     'gloss': lemma_gloss.get(w['lemma'], ''),
+                     'morph': w['morph'], 'lemma': w['lemma_source'],
+                     'gloss': lemma_gloss.get(w['lemma_source'], ''),
                      'kjv': ' '.join(tal.get(w['position'], [])) or None,
                      'ylt': ' '.join(tyl.get(w['position'], [])) or None,
                      'ylt_computed': True}
