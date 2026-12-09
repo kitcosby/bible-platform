@@ -2221,6 +2221,42 @@ def _greek_lemma_gloss():
     return _GREEK_LEMMA_GLOSS
 
 
+_GNTS_BRIDGE_GLOSS = None
+
+
+def _gnts_bridge_gloss():
+    """lemma_source -> gloss via the gnts_lemma_strongs bridge
+    (build_gnts_strongs_bridge.py, CR-009): lemma -> Strong's ->
+    most frequent LXX gloss for that Strong's (the gloss_of pattern
+    of build_gntb_bridge.py). Disputed and unassigned lemmas are
+    absent from the map, so their gloss stays ''. Degrades to {}
+    if the bridge table is missing."""
+    global _GNTS_BRIDGE_GLOSS
+    if _GNTS_BRIDGE_GLOSS is not None:
+        return _GNTS_BRIDGE_GLOSS
+    b = bible()
+    try:
+        gloss_of = {}
+        for r in b.execute(
+                'SELECT strongs, gloss, COUNT(*) AS n FROM lxx_words '
+                'WHERE strongs IS NOT NULL AND gloss IS NOT NULL '
+                'AND gloss <> %s GROUP BY strongs, gloss', ('',)):
+            if r['strongs'] not in gloss_of or \
+                    r['n'] > gloss_of[r['strongs']][0]:
+                gloss_of[r['strongs']] = (r['n'], r['gloss'])
+        out = {}
+        for r in b.execute(
+                'SELECT lemma, strongs FROM gnts_lemma_strongs '
+                'WHERE strongs IS NOT NULL'):
+            g = gloss_of.get(r['strongs'])
+            if g:
+                out[r['lemma']] = g[1]
+        _GNTS_BRIDGE_GLOSS = out
+    except Exception:
+        _GNTS_BRIDGE_GLOSS = {}
+    return _GNTS_BRIDGE_GLOSS
+
+
 _GREEK_LEX = None
 
 
@@ -2553,7 +2589,9 @@ def _api_verse_nt(n, c, v, vrow, with_variants=True):
                     {'pos': w['position'], 'greek': w['surface'],
                      'translit': None, 'strongs': None,
                      'morph': w['morph'], 'lemma': w['lemma_source'],
-                     'gloss': lemma_gloss.get(w['lemma_source'], ''),
+                     'gloss': _gnts_bridge_gloss().get(
+                         w['lemma_source'],
+                         lemma_gloss.get(w['lemma_source'], '')),
                      'kjv': ' '.join(tal.get(w['position'], [])) or None,
                      'ylt': ' '.join(tyl.get(w['position'], [])) or None,
                      'ylt_computed': True}
