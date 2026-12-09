@@ -288,8 +288,10 @@ mcp = FastMCP(
 # in the MCP initialize handshake (the SDK otherwise reports its own
 # package version there). v2.0.0 (2026-12-08): the full admin tool
 # set (31 tools) plus approval-time privilege tiers (full / data /
-# read) and the configurable public origin.
-GATEWAY_VERSION = "2.0.0"
+# read) and the configurable public origin. v2.1.0 (2026-12-09):
+# James mail tools (34 tools) - mail_list / mail_get / mail_send,
+# each caller fenced to its own mailbox by server-side identity.
+GATEWAY_VERSION = "2.1.0"
 mcp._mcp_server.version = GATEWAY_VERSION
 
 RO = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
@@ -2285,6 +2287,282 @@ def _dir_check(path):
 
 
 
+
+
+# ---------------------------------------------------------------- mail
+# James mail tools (2026-12-09; Kit-approved tailnet channel build).
+# The caller can only ever reach its OWN mailbox: the identity is
+# resolved server-side from the authenticated token, never from a tool
+# argument - the tools take no mailbox parameter at all. OAuth access
+# tokens minted by oauth_as carry their client_id; the client record's
+# "mail_identity" field names that client's mailbox. Admin-minted
+# bearer tokens resolve through the admin-managed map in
+# secrets/mail_identities.json (token id -> mailbox local part).
+# kit@ and claude@ are hard-refused below regardless of any mapping:
+# Kit's mailbox is his alone, and Muse's lane reaches its mailbox by
+# other means. Passwords are read from secrets/mail_passwords.json at
+# call time; they are never logged, returned, or placed in an error.
+MAIL_DOMAIN = "lampy.taila7a335.ts.net"
+MAIL_PASSWORDS_FILE = SECRETS / "mail_passwords.json"
+MAIL_IDENTITIES_FILE = SECRETS / "mail_identities.json"
+OAUTH_CLIENTS_FILE = SECRETS / "oauth_clients.json"
+MAIL_ACCOUNTS = ("kit", "Muse", "gpt", "gwen", "gemini", "grok")
+MAIL_FORBIDDEN_IDENTITIES = ("kit", "Muse")
+MAIL_IMAP_HOST = MAIL_DOMAIN
+MAIL_IMAP_PORT = 1993
+MAIL_SMTP_HOST = MAIL_DOMAIN
+MAIL_SMTP_PORT = 2587
+MAIL_BODY_CAP = 32 * 1024
+MAIL_FOLDER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$")
+MAIL_UID_RE = re.compile(r"^\d{1,12}$")
+
+
+def _mail_passwords():
+    """Mailbox passwords keyed by local part, read fresh at call time.
+    Non-account keys in the file (keystore, timestamps) are excluded."""
+    try:
+        data = json.loads(MAIL_PASSWORDS_FILE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items()
+            if k in MAIL_ACCOUNTS and isinstance(v, str) and v}
+
+
+def _mail_identity_map():
+    try:
+        data = json.loads(MAIL_IDENTITIES_FILE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _oauth_client_record(client_id):
+    try:
+        data = json.loads(OAUTH_CLIENTS_FILE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    clients = data.get("clients", data) if isinstance(data, dict) else {}
+    rec = clients.get(client_id) if isinstance(clients, dict) else None
+    return rec if isinstance(rec, dict) else {}
+
+
+def _mail_identity():
+    """Resolve the caller's mailbox identity from the in-flight token.
+    Fail closed at every step; raises ValueError with a precise reason.
+    Returns the mailbox local part (e.g. "gpt")."""
+    token_id = _current_token_id()
+    if not token_id:
+        raise ValueError("mail tools require an authenticated caller")
+    identity = None
+    token_rec = next(
+        (t for t in load_tokens() if t.get("id") == token_id), None)
+    client_id = (token_rec or {}).get("client_id")
+    if client_id:
+        identity = _oauth_client_record(client_id).get("mail_identity")
+    if identity is None:
+        identity = _mail_identity_map().get(token_id)
+    if identity is None:
+        raise ValueError(
+            "no mail identity is configured for this caller; "
+            "mail tools are refused")
+    identity = str(identity).strip().lower()
+    if identity in MAIL_FORBIDDEN_IDENTITIES:
+        raise ValueError(
+            f"mailbox {identity}@{MAIL_DOMAIN} is not reachable "
+            "through the gateway")
+    if identity not in _mail_passwords():
+        raise ValueError(
+            f"mail identity {identity!r} has no mailbox on this server")
+    return identity
+
+
+def _mail_connect_imap(identity):
+    import imaplib
+    import ssl
+    ctx = ssl.create_default_context()
+    conn = imaplib.IMAP4_SSL(
+        MAIL_IMAP_HOST, MAIL_IMAP_PORT, ssl_context=ctx, timeout=30)
+    try:
+        conn.login(f"{identity}@{MAIL_DOMAIN}",
+                   _mail_passwords()[identity])
+    except Exception:  # noqa: BLE001 - never surface the credential path
+        try:
+            conn.logout()
+        except Exception:  # noqa: BLE001
+            pass
+        raise ValueError(
+            f"mail login failed for {identity}@{MAIL_DOMAIN}")
+    return conn
+
+
+def _mail_check_folder(folder):
+    if not MAIL_FOLDER_RE.match(folder or ""):
+        raise ValueError(f"invalid folder name {folder!r}")
+    return folder
+
+
+def _mail_header(msg, name):
+    return str(msg.get(name, "")).replace("\r", " ").replace(
+        "\n", " ").strip()
+
+
+@mcp.tool(annotations=RO)
+def mail_list(limit: int = 20, folder: str = "INBOX") -> dict:
+    """List messages in YOUR OWN James mailbox (the mailbox bound to
+    your gateway identity - there is no way to name another mailbox).
+    Newest first: uid, from, subject, date, and whether each message
+    has been seen. limit defaults to 20 and is capped at 50."""
+    identity = _mail_identity()
+    folder = _mail_check_folder(folder)
+    limit = max(1, min(int(limit or 20), 50))
+    import email as _email
+    conn = _mail_connect_imap(identity)
+    try:
+        typ, _ = conn.select(folder, readonly=True)
+        if typ != "OK":
+            raise ValueError(f"folder {folder!r} is not available")
+        typ, data = conn.uid("SEARCH", None, "ALL")
+        uids = data[0].split() if typ == "OK" and data and data[0] else []
+        total = len(uids)
+        messages = []
+        for uid in uids[-limit:][::-1]:
+            typ, fetched = conn.uid(
+                "FETCH", uid,
+                "(FLAGS BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
+            raw, flags = b"", ""
+            if typ == "OK":
+                for part in fetched or []:
+                    if isinstance(part, tuple):
+                        flags = part[0].decode("utf-8", "replace")
+                        raw = part[1] or b""
+            msg = _email.message_from_bytes(raw)
+            messages.append({
+                "uid": uid.decode(),
+                "from": _mail_header(msg, "From"),
+                "subject": _mail_header(msg, "Subject"),
+                "date": _mail_header(msg, "Date"),
+                "seen": "\\Seen" in flags,
+            })
+    finally:
+        try:
+            conn.logout()
+        except Exception:  # noqa: BLE001
+            pass
+    audit({"kind": "tool", "tool": "mail_list", "mailbox": identity,
+           "folder": folder, "returned": len(messages), "total": total})
+    return {"mailbox": f"{identity}@{MAIL_DOMAIN}", "folder": folder,
+            "total": total, "messages": messages}
+
+
+@mcp.tool(annotations=RO)
+def mail_get(uid: str, folder: str = "INBOX") -> dict:
+    """Read one message from YOUR OWN James mailbox by the uid that
+    mail_list returned: full headers plus the text body (capped at
+    32 KB; "truncated" says when the cap cut the body). Reading does
+    not mark the message seen."""
+    identity = _mail_identity()
+    folder = _mail_check_folder(folder)
+    if not MAIL_UID_RE.match(str(uid or "")):
+        raise ValueError("uid must be the numeric uid from mail_list")
+    import email as _email
+    from email import policy
+    conn = _mail_connect_imap(identity)
+    try:
+        typ, _ = conn.select(folder, readonly=True)
+        if typ != "OK":
+            raise ValueError(f"folder {folder!r} is not available")
+        typ, fetched = conn.uid("FETCH", str(uid), "(FLAGS BODY.PEEK[])")
+        raw, flags = b"", ""
+        if typ == "OK":
+            for part in fetched or []:
+                if isinstance(part, tuple):
+                    flags = part[0].decode("utf-8", "replace")
+                    raw = part[1] or b""
+        if not raw:
+            raise ValueError(f"no message with uid {uid} in {folder}")
+    finally:
+        try:
+            conn.logout()
+        except Exception:  # noqa: BLE001
+            pass
+    msg = _email.message_from_bytes(raw, policy=policy.default)
+    body = ""
+    if msg.is_multipart():
+        part = msg.get_body(preferencelist=("plain", "html"))
+        if part is not None:
+            body = part.get_content()
+    else:
+        try:
+            body = msg.get_content()
+        except Exception:  # noqa: BLE001 - unusual content type
+            payload = msg.get_payload(decode=True) or b""
+            body = payload.decode("utf-8", "replace")
+    if not isinstance(body, str):
+        body = str(body)
+    truncated = len(body) > MAIL_BODY_CAP
+    if truncated:
+        body = body[:MAIL_BODY_CAP] + "\n[body truncated at 32 KB]"
+    audit({"kind": "tool", "tool": "mail_get", "mailbox": identity,
+           "folder": folder, "uid": str(uid), "truncated": truncated})
+    return {
+        "mailbox": f"{identity}@{MAIL_DOMAIN}", "folder": folder,
+        "uid": str(uid), "from": _mail_header(msg, "From"),
+        "to": _mail_header(msg, "To"),
+        "subject": _mail_header(msg, "Subject"),
+        "date": _mail_header(msg, "Date"),
+        "seen": "\\Seen" in flags,
+        "body": body, "truncated": truncated,
+    }
+
+
+@mcp.tool(annotations=WR)
+def mail_send(to: str, subject: str, body: str) -> dict:
+    """Send mail AS your own James mailbox identity through the
+    authenticated submission port. Recipients must be inside
+    lampy.taila7a335.ts.net (the server is tailnet-only); a bare local
+    part (e.g. "kit") is accepted, and several recipients may be
+    comma-separated. External addresses are refused."""
+    _require_data_write()
+    identity = _mail_identity()
+    recipients = []
+    for chunk in re.split(r"[,;]", to or ""):
+        addr = chunk.strip()
+        if not addr:
+            continue
+        if "@" not in addr:
+            addr = f"{addr}@{MAIL_DOMAIN}"
+        local, _, domain = addr.rpartition("@")
+        if not local or domain.lower() != MAIL_DOMAIN:
+            raise ValueError(
+                f"recipient {addr!r} refused: mail_send delivers only "
+                f"within {MAIL_DOMAIN}")
+        recipients.append(f"{local}@{MAIL_DOMAIN}")
+    if not recipients:
+        raise ValueError("at least one recipient is required")
+    import smtplib
+    import ssl
+    from email.message import EmailMessage
+    msg = EmailMessage()
+    msg["From"] = f"{identity}@{MAIL_DOMAIN}"
+    msg["To"] = ", ".join(recipients)
+    msg["Subject"] = subject
+    msg.set_content(body)
+    ctx = ssl.create_default_context()
+    try:
+        with smtplib.SMTP(MAIL_SMTP_HOST, MAIL_SMTP_PORT,
+                          timeout=30) as smtp:
+            smtp.starttls(context=ctx)
+            smtp.login(f"{identity}@{MAIL_DOMAIN}",
+                       _mail_passwords()[identity])
+            smtp.send_message(msg)
+    except Exception as e:  # noqa: BLE001 - sanitized, carries no secret
+        raise ValueError(f"mail send failed: {str(e)[:200]}")
+    audit({"kind": "tool", "tool": "mail_send", "mailbox": identity,
+           "to": recipients, "result": "sent"})
+    return {"sent": True, "from": f"{identity}@{MAIL_DOMAIN}",
+            "to": recipients, "subject": subject}
 
 
 def main():
