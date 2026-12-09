@@ -1397,6 +1397,7 @@ def _ack_state(message_id):
         return _ack_state_at(afd,message_id)
     except FileNotFoundError: return None,None,None
     except OSError as e: return None,None,f"unparseable ack: {e.strerror or e}"
+    except ValueError as e: return None,None,f"ack unavailable: {e}"
     finally:
         for fd in (afd,ifd,qfd):
             if fd is not None: os.close(fd)
@@ -1855,9 +1856,12 @@ def inbox_read(message_id: str) -> dict:
     (written-not-received / read / acted). Unknown or invalid ids are
     refused with a precise error - never a directory dump."""
     msg = _load_message(message_id)
-    state, _, _ = _ack_state(message_id)
+    state, _, problem = _ack_state(message_id)
     audit({"kind": "tool", "tool": "inbox_read", "id": message_id})
-    return {**msg, "ack_state": state or "written-not-received"}
+    result = {**msg, "ack_state": state or "written-not-received"}
+    if problem is not None:
+        result["ack_problem"] = problem
+    return result
 
 @mcp.tool(annotations=WR)
 def inbox_ack(message_id: str, state: str) -> dict:
@@ -1921,6 +1925,12 @@ def inbox_ack(message_id: str, state: str) -> dict:
                 existing, hdr = header['state'], header
         except FileNotFoundError:
             pass
+        except (UnicodeDecodeError, ValueError):
+            # A malformed existing ack (non-UTF8 bytes, unparseable
+            # header, over the read cap) is treated as no valid existing
+            # ack: fall through and write the new ack (QA-0011).
+            # Mirrors _ack_state_at's handling.
+            pass
         if existing is not None and ACK_RANK[existing] >= ACK_RANK[state]:
             audit({"kind":"tool","tool":"inbox_ack","id":message_id,
                    "state":existing,"updated":False})
@@ -1932,6 +1942,7 @@ def inbox_ack(message_id: str, state: str) -> dict:
                  f"agent: {agent}\n\nAcknowledged via the Lampy plugin inbox_ack tool.\n")
         tmp_name=f".{message_id}.ack.{os.getpid()}.{time.time_ns()}.tmp"
         tmp_fd=None
+        durability_note=None
         try:
             tmp_fd=os.open(tmp_name, os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,
                            0o600, dir_fd=dfd)
@@ -1939,7 +1950,13 @@ def inbox_ack(message_id: str, state: str) -> dict:
                 tmp_fd=None; f.write(content); f.flush(); os.fsync(f.fileno())
             os.replace(tmp_name, f"{message_id}.ack.md", src_dir_fd=dfd,
                       dst_dir_fd=dfd)
-            os.fsync(dfd)
+            try:
+                os.fsync(dfd)
+            except OSError:
+                # os.replace has already published the ack; a directory
+                # fsync failure after publish is a durability caveat,
+                # not a failed ack (QA-0011). Report success, note it.
+                durability_note="directory fsync failed after publish"
         except OSError as e:
             raise ValueError(f"cannot write ack for {message_id}: {e.strerror or e}")
         finally:
@@ -1948,8 +1965,11 @@ def inbox_ack(message_id: str, state: str) -> dict:
             except FileNotFoundError: pass
         audit({"kind":"tool","tool":"inbox_ack","id":message_id,
                "state":state,"updated":True})
-        return {"id":message_id,"state":state,"created":created,
+        result={"id":message_id,"state":state,"created":created,
                 "agent":agent,"updated":True}
+        if durability_note is not None:
+            result["durability"]=durability_note
+        return result
     finally:
         os.close(lock_fd)
         os.close(dfd)
