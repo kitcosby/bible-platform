@@ -115,7 +115,11 @@ each promoted from the LXX tables by `promote_tier1_book.py`
 with `lxx_crosswalk` links (relation `lxx_only`, basis
 `tier1-promotion-2026-12-06`) and the no-new-FK-violations gate held at the
 176,042 pre-existing baseline. English-rendering ingest and word alignment
-for books 67–71 are later per-book steps, not yet done. Full record:
+proceed as later per-book steps: book 67 (Tobit BA) was completed
+2026-12-09 (TIER1-ENGLISH-67 — 6,899 `kjv_words` rows from the CrossWire
+KJVA module, English rendering on 240/248 grid verses = 96.7742%, and
+2,742 `lxx_alignment` gloss-bridge rows, 49.8274% of book 67's Greek
+words aligned); the same step remains owed for books 68–71. Full record:
 `NOTATION_LEDGER.md` §15.
 
 **Kethiv/Qere coverage (2026-10-15, KQ-NO-WORD-91).** `word_variants` in

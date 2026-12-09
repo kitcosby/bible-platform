@@ -27,6 +27,11 @@ morphology data):
   numbering, kept as a foreign key into the dictionary forms.
 - King James Version (KJV) — English rendering corpus (`kjv_words`,
   `kjv_renderings`).
+- CrossWire SWORD KJVA module (KJV 1769 with Apocrypha, KJV2003
+  Project, module v3.1, 2023) — English rendering source for the
+  Tier 1 Apocrypha books (`ingest_tier1_english.py`); base text public
+  domain, module under CrossWire's general public license. Staged at
+  `sources/kjva/` with provenance README.
 - Young, Robert. *Young's Literal Translation* (YLT) — the literal English
   rendering the computed-YLT work is measured against.
 - Brenton, Lancelot C. L. *The Septuagint with Apocrypha* (1844) — English

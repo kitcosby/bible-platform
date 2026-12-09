@@ -541,6 +541,31 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   PostgreSQL ship; committed locally only, GitHub push held for the Sunday
   weekly push.
 
+## 2026-12-09 — TIER1-ENGLISH-67: Tobit (BA) English rendering + word alignment
+
+- First of the owed per-book rendering/alignment steps for books 67–71.
+  Source: CrossWire SWORD KJVA module v3.1 (KJV 1769 with Apocrypha;
+  public-domain text, CrossWire general public license), staged at
+  `sources/kjva/` and cited in `WORKS_CITED.md`. The KJVA Apocrypha has
+  no Strong's keying, so all ingested `kjv_words.strongs` are NULL.
+- KJV Tobit versification diverges from the BA grid in chs. 5, 6, 7, 10;
+  hand-adjudicated remap `tier1_remap_tobit_ba.tsv` (U-9 pattern):
+  240 KJV verses assigned to exactly one grid verse each, 8 grid verses
+  documented GAP (5:23, 6:6, 6:19, 7:8, 7:9, 10:8, 10:13, 10:14).
+- `ingest_tier1_english.py` (slice-tested, full trial on a copy, then
+  live; backup `bible_v2.db.bak-tier1-english67-pre`): +6,899
+  `kjv_words` rows for book 67 and a new `lxx_alignment` table
+  (modelled on `gnt_alignment`) with 2,742 gloss-bridge rows
+  (`method='gloss-bridge'`, COMPUTED best-effort, not a source
+  alignment).
+- Coverage (re-measured on the live DB): English rendering 240/248
+  grid verses = 96.7742%; Greek words with ≥1 aligned KJV token
+  2,742/5,503 = 49.8274%.
+- Verified: `books`/`verses`/other-book `kjv_words` EXCEPT-identical
+  to the backup; full `foreign_key_check` 176,042 → 176,042 (no new);
+  `quick_check` ok. Remaining: same step for books 68–71. Local DB
+  only — no PostgreSQL ship, no GitHub push.
+
 ## 2026-12-08 — TIER1-SIRACH-71: Sirach promoted as book 71 (grid layer)
 
 - Sirach promoted to book 71 in `bible_v2.db` via `promote_tier1_book.py`
