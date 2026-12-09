@@ -1332,7 +1332,10 @@ def _parse_header(text):
         if ":" not in line:
             raise ValueError(f"header line {i + 1} is not 'key: value'")
         key, _, value = line.partition(":")
-        header[key.strip()] = value.strip()
+        key = key.strip()
+        if key in header:
+            raise ValueError(f"duplicate header field: {key}")
+        header[key] = value.strip()
     raise ValueError("no blank line separating header from body")
 
 
@@ -2142,6 +2145,10 @@ def _parse_message_bytes(data, stem):
     for key in ("id", "from", "to", "type", "task", "created"):
         if key not in header:
             return None, f"missing header field: {key}"
+    if not header["from"].strip():
+        return None, "empty header field: from"
+    if not header["to"].strip():
+        return None, "empty header field: to"
     if header["id"] != stem:
         return None, "header id does not match filename"
     if header["type"] != stem.split("-")[1]:
