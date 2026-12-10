@@ -2230,7 +2230,15 @@ def _gnts_bridge_gloss():
     most frequent LXX gloss for that Strong's (the gloss_of pattern
     of build_gntb_bridge.py). Disputed and unassigned lemmas are
     absent from the map, so their gloss stays ''. Degrades to {}
-    if the bridge table is missing."""
+    if the bridge table is missing.
+
+    Pass 5 (CR-009, 2026-12-09): when a lemma's Strong's has no
+    LXX gloss at all, the Dodson fallback table
+    (strongs_gloss_fallback, build_strongs_gloss_fallback.py;
+    Dodson Greek-English Lexicon, public domain) supplies the
+    gloss -- gloss_brief when non-empty, else gloss_long. The
+    LXX gloss always wins where it exists. A missing fallback
+    table degrades to the pre-pass-5 behaviour."""
     global _GNTS_BRIDGE_GLOSS
     if _GNTS_BRIDGE_GLOSS is not None:
         return _GNTS_BRIDGE_GLOSS
@@ -2244,13 +2252,32 @@ def _gnts_bridge_gloss():
             if r['strongs'] not in gloss_of or \
                     r['n'] > gloss_of[r['strongs']][0]:
                 gloss_of[r['strongs']] = (r['n'], r['gloss'])
+        bridge_rows = b.execute(
+            'SELECT lemma, strongs FROM gnts_lemma_strongs '
+            'WHERE strongs IS NOT NULL').fetchall()
         out = {}
-        for r in b.execute(
-                'SELECT lemma, strongs FROM gnts_lemma_strongs '
-                'WHERE strongs IS NOT NULL'):
+        for r in bridge_rows:
             g = gloss_of.get(r['strongs'])
             if g:
                 out[r['lemma']] = g[1]
+        try:
+            fallback_of = {}
+            for r in b.execute(
+                    'SELECT strongs, gloss_brief, gloss_long '
+                    'FROM strongs_gloss_fallback'):
+                fb = r['gloss_brief'] or r['gloss_long']
+                if fb:
+                    fallback_of[r['strongs']] = fb
+            for r in bridge_rows:
+                if r['lemma'] not in out:
+                    fb = fallback_of.get(r['strongs'])
+                    if fb:
+                        out[r['lemma']] = fb
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
         _GNTS_BRIDGE_GLOSS = out
     except Exception:
         _GNTS_BRIDGE_GLOSS = {}

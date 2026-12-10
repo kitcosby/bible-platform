@@ -35,3 +35,11 @@ morphology data):
   (Robinson–Pierpont tradition), the NT Greek basis.
 - SBL Greek New Testament (SBLGNT) and the Byzantine textform — NT variant
   witnesses carried in the corpus.
+- Dodson, John Jeffrey. *A Greek-English Lexicon of the New Testament*
+  (compiled from Abbott-Smith 1922, Berry 1897, Souter 1917, and Strong
+  1890) -- brief and longer English glosses keyed by Strong's number
+  (`strongs_gloss_fallback` table, CR-009 pass 5: consulted only when a
+  Strong's number carries no LXX gloss). Public domain (dedication,
+  2010); machine-readable edition: biblicalhumanities/
+  Dodson-Greek-Lexicon (`dodson.csv`, CC0 1.0), conversion by Ulrik
+  Sandborg-Petersen.
