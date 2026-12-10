@@ -86,6 +86,53 @@ pass-3 pre-state for pass 4, 5,002 rows), and only then
 applies the pass-4 deltas. Newly adjudicated rows record
 votes_d as the article-free split-D winner's vote count.
 
+Pass 6 (Route E -- lexicon headword matching; Kit approved
+2026-12-10): after pass 5 the only unassigned lemmas left are
+the 444 in the pass-4 review set (614 tokens) -- mostly
+Semitic proper names and rare words no corpus route reaches.
+Route E assigns a Strong's from two published lexica by
+HEADWORD, not by corpus co-occurrence:
+
+  E_T  TBESG (STEP Bible / Tyndale House, CC BY 4.0): the
+       set of eStrong base numbers whose Unicode Greek
+       headword matches the lemma.
+  E_D  Dodson Greek-English Lexicon (public domain / CC0):
+       the set of Strong's numbers whose headword (Beta
+       Code in the CSV, converted to Unicode mechanically)
+       matches the lemma.
+
+Matching is EXACT after normalization only (no fuzzy or
+edit-distance matching): strip accents/breathings (NFD,
+drop combining marks), case-fold, unify final sigma
+(ς -> σ). Both lexicon files are SHA-256 verified against
+the pass-5 sourcing pass's checksums before use.
+
+Assignment rules, in order (ONLY over the 444 pass-4
+review lemmas; every previously assigned row is untouched):
+  1. E_T and E_D both present and agree on a single
+     Strong's -> assign it.
+  2. Exactly one of E_T / E_D present, with a single
+     Strong's -> assign from that lexicon.
+  3. Either lexicon gives MULTIPLE Strong's (homographs):
+     if the lemma's below-bar article-free Route D winner
+     is among the candidates, assign the D winner; else
+     the lemma stays in review with the candidate set
+     recorded.
+  4. E_T and E_D disagree (both single, different): if
+     the below-bar Route D winner matches one of them,
+     assign that one (D as tiebreak); else the lemma
+     stays in review with both candidates recorded.
+  5. Neither lexicon lists the headword -> stays in
+     review.
+New rows: route = 'E', status = 'route_e', with the B/C/D
+vote projections carried from the pass-4 review row. Run
+with --pass6: the mode first verifies the DB's existing
+table equals the recomputed pass-4 end state exactly
+(GATE A: 5,017 rows), and only then applies the pass-6
+INSERTs. Any new assignment displays a gloss immediately
+where its Strong's has LXX gloss text or a Dodson fallback
+row (pass 5).
+
 One data rule (pass 1): lxx_words contains rows whose strongs is
 '' (41,925 rows). An empty string is not a Strong's number, so a
 Route C vote won by '' counts as NO assignment at table-write time
@@ -823,7 +870,354 @@ def main_pass3(db_path, review_path):
     return 0
 
 
+# Pass-4 table state -- the GATE A pre-state for --pass6.
+EXPECTED_V4 = {'rows': 5017, 'both_agree': 2974, 'route_b': 1470,
+               'route_c': 355, 'adjudicated_d': 71, 'route_d': 147,
+               'disputed': 0}
+
+# Lexicon files for Route E (pass 6), SHA-256 as recorded by
+# the 2026-12-09 sourcing pass (lexicon-gap/SHA256SUMS.txt).
+TBESG_SHA256 = ('734a5b64a1152f67604bf09d32f15c0ba537151961752fcf'
+                '168087b41b4d93ea')
+DODSON_SHA256 = ('46951bf82c40ed35caa8557db190a828b744e305e9619'
+                 'd9451ea5690a90d7101')
+DEFAULT_TBESG = os.path.expanduser(
+    '~/workspace/plat-verify/lexicon-gap/tbesg/TBESG.txt')
+DEFAULT_DODSON = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), 'dodson.csv')
+
+
+def _sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def norm_headword(s):
+    """Route E normalization: strip accents/breathings,
+    case-fold, unify final sigma. Exact matching only."""
+    return strip_acc(s).replace('ς', 'σ').strip()
+
+
+_BETA = {'a': 'α', 'b': 'β', 'g': 'γ', 'd': 'δ', 'e': 'ε',
+         'z': 'ζ', 'h': 'η', 'q': 'θ', 'i': 'ι', 'k': 'κ',
+         'l': 'λ', 'm': 'μ', 'n': 'ν', 'c': 'ξ', 'o': 'ο',
+         'p': 'π', 'r': 'ρ', 't': 'τ', 'u': 'υ', 'f': 'φ',
+         'x': 'χ', 'y': 'ψ', 'w': 'ω'}
+_BETA_DIACR = set('()/\\=+|_')
+
+
+def beta_to_unicode(word):
+    """Mechanical Beta Code -> Unicode conversion (TLG
+    conventions): '*' capitalizes the next letter; diacritic
+    characters are carried through the parse and dropped
+    (normalization strips them anyway); 's' is a final sigma
+    at word end, medial sigma elsewhere; s1 = medial sigma,
+    s2/s3 = final sigma."""
+    letters = []  # (greek_char_or_'s'-placeholder, capital?)
+    cap = False
+    i = 0
+    while i < len(word):
+        ch = word[i]
+        if ch == '*':
+            cap = True
+            i += 1
+            continue
+        if ch in _BETA_DIACR:
+            i += 1
+            continue
+        if ch == 's':
+            if i + 1 < len(word) and word[i + 1] in '123':
+                kind = word[i + 1]
+                letters.append(('ς' if kind in '23' else 'σ', cap))
+                cap = False
+                i += 2
+                continue
+            letters.append(('s', cap))
+            cap = False
+            i += 1
+            continue
+        low = ch.lower()
+        if low in _BETA:
+            letters.append((_BETA[low], cap))
+            cap = False
+            i += 1
+            continue
+        letters.append((ch, cap))
+        cap = False
+        i += 1
+    out = []
+    for j, (c, cp) in enumerate(letters):
+        if c == 's':
+            c = 'ς' if j == len(letters) - 1 else 'σ'
+        if cp:
+            c = c.upper()
+        out.append(c)
+    return ''.join(out)
+
+
+def load_tbesg(path):
+    """TBESG -> {normalized headword: set of G-numbers}.
+    Data rows: tab-separated, eStrong (plain G<digits>) in
+    column 0, Unicode Greek headword(s) in column 3
+    (comma-separated variant forms are all indexed)."""
+    got = _sha256_file(path)
+    if got != TBESG_SHA256:
+        raise ValueError(f'TBESG checksum mismatch: {got}')
+    m = defaultdict(set)
+    n = 0
+    with open(path, encoding='utf-8-sig') as f:
+        for line in f:
+            if not line.startswith('G'):
+                continue
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) < 8 or not VALID_STRONGS.match(parts[0]):
+                continue
+            n += 1
+            g = 'G' + str(int(parts[0][1:]))
+            for form in parts[3].split(','):
+                key = norm_headword(form)
+                if key:
+                    m[key].add(g)
+    return m, n
+
+
+def load_dodson_headwords(path):
+    """Dodson CSV -> {normalized headword: set of G-numbers}.
+    Tab-separated with a header row; column 0 is the plain
+    Strong's number (zero-padded), column 2 the headword in
+    Beta Code (comma-separated variant forms are all
+    indexed after conversion)."""
+    got = _sha256_file(path)
+    if got != DODSON_SHA256:
+        raise ValueError(f'Dodson checksum mismatch: {got}')
+    m = defaultdict(set)
+    n = 0
+    with open(path, encoding='utf-8') as f:
+        for row in csv.reader(f, delimiter='\t'):
+            if len(row) < 3 or not row[0].isdigit():
+                continue
+            n += 1
+            g = 'G' + str(int(row[0]))
+            for form in row[2].split(','):
+                form = form.strip()
+                if not form:
+                    continue
+                key = norm_headword(beta_to_unicode(form))
+                if key:
+                    m[key].add(g)
+    return m, n
+
+
+def v4_state(fetch, rows_v3=None, review_v3=None):
+    """The pass-4 end state, recomputed from source: pass-3
+    rows with the pass-4 deltas folded in, plus the pass-4
+    review list. Returns (rows_v4, review4, stats4)."""
+    if rows_v3 is None or review_v3 is None:
+        rows_v3, review_v3, _s3 = v3_state(fetch)
+    updates4, inserts4, review4, stats4 = compute_pass4(
+        fetch, rows_v3, review_v3)
+    by_lemma = {r[0]: r for r in rows_v3}
+    for r in updates4:
+        by_lemma[r[0]] = r
+    for r in inserts4:
+        by_lemma[r[0]] = r
+    rows_v4 = [by_lemma[lem] for lem in sorted(by_lemma)]
+    return rows_v4, review4, stats4
+
+
+def compute_pass6(fetch, rows_v4, review4, e_t, e_d):
+    """Pass-6 Route E adjudication over the pass-4 review
+    set only (all unassigned; the disputed class is empty).
+
+    e_t / e_d: normalized-headword -> set-of-Strong's maps
+    from TBESG / Dodson. Returns (inserts, review6, stats):
+    inserts are full 7-column table rows (route 'E',
+    status 'route_e'); review6 keeps the 9-column review
+    shape with Route E blocking reasons; stats carries the
+    per-rule counts, the assignment detail, the unresolved
+    lists, and the v5 token coverage."""
+    _counts, win_b, win_c, lemma_tokens, _all, s2corp = \
+        _routes_bc(fetch)
+    win_d4, _tot4 = _route_d_noarticle(fetch, s2corp)
+
+    inserts, review6 = [], []
+    assignments = []
+    unresolved = {'homograph': [], 'disagree': [], 'neither': []}
+    rule_counts = Counter()
+    for (lem, _status4, _sb4, _sc4, _sd4, vb, vc, vd,
+         _note4) in review4:
+        d = win_d4.get(lem)
+        dw = d[0] if d else None
+        key = norm_headword(lem)
+        et = e_t.get(key, set())
+        ed = e_d.get(key, set())
+        cand = et | ed
+        got = None
+        rule = None
+        src = ''
+        if et and ed and et == ed and len(et) == 1:
+            got, rule, src = next(iter(et)), 1, 'TBESG+Dodson'
+        elif bool(et) != bool(ed) and len(cand) == 1:
+            got, rule = next(iter(cand)), 2
+            src = 'TBESG' if et else 'Dodson'
+        elif et and ed and len(et) == 1 and len(ed) == 1:
+            # Both single, different (rule 1 already failed):
+            # rule 4 -- D as tiebreak.
+            if dw and dw in cand:
+                got, rule, src = dw, 4, 'D-tiebreak'
+        elif cand:
+            # Rule 3: some lexicon gives multiple Strong's.
+            if len(cand) > 1 and dw and dw in cand:
+                got, rule, src = dw, 3, 'D-among-homographs'
+        if got is not None:
+            if not VALID_STRONGS.match(got):
+                raise ValueError(
+                    f'route_e produced invalid Strong\'s {got!r} '
+                    f'for {lem}')
+            inserts.append((lem, got, 'E', 'route_e', vb, vc, vd))
+            assignments.append((lem, got, rule, src))
+            rule_counts[rule] += 1
+            continue
+        # Stays in review; record the Route E blocking reason.
+        c = win_c.get(lem)
+        note = ''
+        if c is not None and c[0] == '':
+            note = "route_c majority strongs is '' (not a Strong's)"
+        if not et and not ed:
+            why = (f"route_e: neither TBESG nor Dodson lists "
+                   f"headword '{key}'")
+            unresolved['neither'].append(lem)
+        elif et and ed and len(et) == 1 and len(ed) == 1:
+            why = (f'route_e: TBESG {next(iter(et))} vs Dodson '
+                   f'{next(iter(ed))} disagree; route_d winner '
+                   f'{dw if dw else "none"} matches neither')
+            unresolved['disagree'].append(
+                (lem, next(iter(et)), next(iter(ed)), dw))
+        else:
+            why = (f'route_e: headword maps to multiple '
+                   f"Strong's {sorted(cand)} (TBESG "
+                   f'{sorted(et)}, Dodson {sorted(ed)}); '
+                   f'route_d winner {dw if dw else "none"} not '
+                   f'among them')
+            unresolved['homograph'].append(
+                (lem, sorted(cand), sorted(et), sorted(ed), dw))
+        note = (note + '; ' if note else '') + why
+        b = win_b.get(lem)
+        sb = b[0] if b else ''
+        sc = c[0] if c else ''
+        review6.append((lem, 'unassigned', sb, sc,
+                        dw if dw else '', vb, vc, vd, note))
+
+    assigned5 = {r[0] for r in rows_v4 if r[1] is not None}
+    assigned5 |= {r[0] for r in inserts}
+    stats = {
+        'assignments': assignments,
+        'rule_counts': dict(rule_counts),
+        'unresolved': unresolved,
+        'review_rows': len(review6),
+        'token_coverage_v5': sum(lemma_tokens[l]
+                                 for l in assigned5),
+        'assigned_lemmas': len(assigned5),
+    }
+    return inserts, review6, stats
+
+
+# Pass-4 review-set size -- part of the GATE A pre-state.
+EXPECTED_V4_REVIEW = 444
+
+
+def main_pass6(db_path, review_path, tbesg_path, dodson_path):
+    e_t, n_t = load_tbesg(tbesg_path)
+    e_d, n_d = load_dodson_headwords(dodson_path)
+    print(f'lexica loaded: TBESG {n_t} rows / {len(e_t)} '
+          f'normalized headwords; Dodson {n_d} rows / '
+          f'{len(e_d)} normalized headwords (checksums OK)')
+    db = sqlite3.connect(db_path)
+    fetch = lambda sql: db.execute(sql).fetchall()
+    existing = [tuple(r) for r in fetch(
+        'SELECT lemma, strongs, route, status, votes_b, votes_c, '
+        'votes_d FROM gnts_lemma_strongs ORDER BY lemma')]
+    counts, d_counts, rows_v2, review_v2 = compute_bridge_v2(fetch)
+    ok = all(counts[k] == v for k, v in EXPECTED.items())
+    ok_d = all(d_counts[k] == v for k, v in EXPECTED_D.items())
+    print('pass-1 gate:', 'OK' if ok else 'MISMATCH')
+    print('route D gate:', 'OK' if ok_d else 'MISMATCH')
+    rows_v3, review_v3, _stats3 = v3_state(fetch, rows_v2,
+                                           review_v2)
+    rows_v4, review4, _stats4 = v4_state(fetch, rows_v3, review_v3)
+    same = sorted(rows_v4) == sorted(existing)
+    by_status = Counter(r[3] for r in existing)
+    pre = {'rows': len(existing)}
+    pre.update({s: by_status.get(s, 0) for s in
+                ('both_agree', 'route_b', 'route_c', 'adjudicated_d',
+                 'route_d', 'disputed')})
+    print('GATE A pre-state counts:', pre)
+    print('GATE A expected:        ', EXPECTED_V4)
+    print('GATE A rows == computed v4:', same)
+    print(f'GATE A review rows == {EXPECTED_V4_REVIEW}:',
+          len(review4) == EXPECTED_V4_REVIEW)
+    if not (ok and ok_d and same and pre == EXPECTED_V4
+            and len(review4) == EXPECTED_V4_REVIEW):
+        print('GATE A FAILED -- nothing written')
+        return 1
+    inserts, review6, stats = compute_pass6(fetch, rows_v4,
+                                            review4, e_t, e_d)
+    print('GATE B pass-6 outcomes (Route E):')
+    for rule in (1, 2, 3, 4):
+        print(f"  rule {rule}: {stats['rule_counts'].get(rule, 0)}")
+    print(f"  total gained (route_e): {len(inserts)}")
+    for lem, st, rule, src in stats['assignments']:
+        print(f'    {lem} -> {st} (rule {rule}, {src})')
+    un = stats['unresolved']
+    print(f"  still in review: {stats['review_rows']} "
+          f"(neither lexicon {len(un['neither'])}, homograph "
+          f"unresolved {len(un['homograph'])}, disagreement "
+          f"unresolved {len(un['disagree'])})")
+    cur = db.cursor()
+    cur.executemany(
+        'INSERT INTO gnts_lemma_strongs VALUES (?,?,?,?,?,?,?)',
+        inserts)
+    db.commit()
+    print(f'deltas applied: {len(inserts)} inserts, 0 updates')
+    with open(review_path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(['lemma', 'status', 'strongs_b', 'strongs_c',
+                    'strongs_d', 'votes_b', 'votes_c', 'votes_d',
+                    'note'])
+        w.writerows(sorted(review6))
+    post = Counter()
+    for status, n in fetch('SELECT status, count(*) FROM '
+                           'gnts_lemma_strongs GROUP BY status'):
+        post[status] = n
+    print('table-level counts (post):')
+    for s in ('both_agree', 'route_b', 'route_c', 'adjudicated_d',
+              'route_d', 'route_e', 'disputed'):
+        print(f'  {s}: {post.get(s, 0)}')
+    print(f"  rows total: {sum(post.values())}")
+    print(f"  token coverage v5: {stats['token_coverage_v5']} "
+          f"/ {counts['tokens_total']}")
+    print(f"  review rows (still unassigned): {len(review6)}")
+    print(f'review CSV: {review_path}')
+    return 0
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == '--pass6':
+        db_path = sys.argv[2] if len(sys.argv) > 2 else 'bible_v2.db'
+        review_path = (sys.argv[3] if len(sys.argv) > 3 else
+                       os.path.join(
+                           os.path.dirname(os.path.abspath(db_path)),
+                           'gnts_strongs_review.csv'))
+        tbesg_path = (sys.argv[4] if len(sys.argv) > 4 else
+                      DEFAULT_TBESG)
+        dodson_path = (sys.argv[5] if len(sys.argv) > 5 else
+                       DEFAULT_DODSON)
+        return main_pass6(db_path, review_path, tbesg_path,
+                          dodson_path)
     if len(sys.argv) > 1 and sys.argv[1] == '--pass4':
         db_path = sys.argv[2] if len(sys.argv) > 2 else 'bible_v2.db'
         review_path = (sys.argv[3] if len(sys.argv) > 3 else
