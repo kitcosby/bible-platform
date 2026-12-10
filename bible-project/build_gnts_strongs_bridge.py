@@ -67,6 +67,25 @@ the pass-3 deltas (UPDATEs for resolved disputed rows, INSERTs
 for new route_d rows). Newly adjudicated rows record votes_d as
 the split-D winner's vote count.
 
+Pass 4 (exclude the article; Kit approved 2026-12-09): Route
+D vote counting now drops every vote for G3588 (the article)
+-- standalone G3588 tags AND the G3588 component of split
+joint tags (pass-3 splitting stays in force for all other
+components). Vote shares and totals are computed over the
+remaining (non-article) votes. Pass 3 left 8 disputed lemmas
+unresolved precisely because the article accumulated as many
+split votes as the content word it was bound to (exact ties,
+won by first-encountered G3588; for hieros the article won
+outright 148-147). Adjudication re-runs ONLY over the pass-3
+review set (467 lemmas: 8 disputed + 459 unassigned) under
+the standing rules with the article-free split-D votes;
+pass-1/2/3 assignments are never revisited. Run with
+--pass4: the mode first verifies the DB's existing table
+equals the recomputed pass-3 end state exactly (GATE A: the
+pass-3 pre-state for pass 4, 5,002 rows), and only then
+applies the pass-4 deltas. Newly adjudicated rows record
+votes_d as the article-free split-D winner's vote count.
+
 One data rule (pass 1): lxx_words contains rows whose strongs is
 '' (41,925 rows). An empty string is not a Strong's number, so a
 Route C vote won by '' counts as NO assignment at table-write time
@@ -506,6 +525,234 @@ EXPECTED_V2 = {'rows': 4995, 'both_agree': 2974, 'route_b': 1470,
                'route_c': 355, 'adjudicated_d': 62, 'route_d': 125,
                'disputed': 9}
 
+ARTICLE = 'G3588'
+
+
+def _route_d_noarticle(fetch, s2corp):
+    """Route D with joint-tag splitting (pass 3) AND article
+    exclusion (pass 4): each aligned KJV word whose strongs
+    passes the G% filter casts one vote for EACH comma-
+    separated component of its tag, EXCEPT G3588 (the
+    article), whose votes are dropped entirely. Totals count
+    only the remaining (non-article) component votes.
+    Returns (win_d, d_totals)."""
+    align = defaultdict(list)
+    for cvid, kpos, gpos in fetch(
+            'SELECT corpus_verse_id, kjv_pos, gnts_position '
+            'FROM gnts_alignment '
+            'ORDER BY corpus_verse_id, gnts_position, kjv_pos'):
+        align[(cvid, gpos)].append(kpos)
+    kjv = {}
+    for vid, kpos, st in fetch(
+            'SELECT verse_id, kjv_pos, strongs FROM kjv_words '
+            "WHERE strongs LIKE 'G%'"):
+        kjv[(vid, kpos)] = st
+    per_lemma = defaultdict(Counter)
+    for gvid, pos, lem in fetch(
+            'SELECT gnt_verse_id, position, lemma_source '
+            'FROM gnts_words ORDER BY gnt_verse_id, position'):
+        if not lem:
+            continue
+        cvid = s2corp.get(gvid)
+        if cvid is None:
+            continue
+        for kpos in align.get((cvid, pos), ()):
+            st = kjv.get((cvid, kpos))
+            if st:
+                for comp in st.split(','):
+                    if comp != ARTICLE:
+                        per_lemma[lem][comp] += 1
+    win_d = {l: cnt.most_common(1)[0] for l, cnt in per_lemma.items()
+             if cnt}
+    d_totals = {l: sum(cnt.values()) for l, cnt in per_lemma.items()}
+    return win_d, d_totals
+
+
+def v3_state(fetch, rows_v2=None, review_v2=None):
+    """The pass-3 end state, recomputed from source: pass-2
+    rows with the pass-3 deltas folded in, plus the pass-3
+    review list. Returns (rows_v3, review3, stats3)."""
+    if rows_v2 is None or review_v2 is None:
+        _counts, _dc, rows_v2, review_v2 = compute_bridge_v2(fetch)
+    updates3, inserts3, review3, stats3 = compute_pass3(
+        fetch, rows_v2, review_v2)
+    by_lemma = {r[0]: r for r in rows_v2}
+    for r in updates3:
+        by_lemma[r[0]] = r
+    for r in inserts3:
+        by_lemma[r[0]] = r
+    rows_v3 = [by_lemma[lem] for lem in sorted(by_lemma)]
+    return rows_v3, review3, stats3
+
+
+def compute_pass4(fetch, rows_v3, review_v3):
+    """Pass-4 adjudication over the pass-3 review set only,
+    with article-free split-D votes. Returns (updates, inserts,
+    review4, stats) in the same shapes as compute_pass3."""
+    _counts, win_b, win_c, lemma_tokens, _all, s2corp = \
+        _routes_bc(fetch)
+    win_d4, d_totals4 = _route_d_noarticle(fetch, s2corp)
+    by_lemma3 = {r[0]: r for r in rows_v3}
+
+    updates, inserts, review4 = [], [], []
+    resolved, gained = [], []
+    for (lem, status3, sb3, sc3, _sd3, _vb3, _vc3, _vd3,
+         _note3) in review_v3:
+        d = win_d4.get(lem)        # (strongs, winner votes) / None
+        dv = d[1] if d else 0
+        total4 = d_totals4.get(lem, 0)
+        if status3 == 'disputed':
+            sb, sc = win_b[lem][0], win_c[lem][0]
+            if (sb, sc) != (sb3, sc3):
+                raise ValueError(
+                    f'pre-state mismatch for disputed {lem}: '
+                    f'recomputed B/C {(sb, sc)} != review {(sb3, sc3)}')
+            _l, _st, _rt, _s, vb, vc, _vd = by_lemma3[lem]
+            if d and (d[0] == sb or d[0] == sc):
+                updates.append((lem, d[0], 'B+C+D', 'adjudicated_d',
+                                vb, vc, dv))
+                resolved.append((lem, d[0], dv))
+            else:
+                if d:
+                    note = (f'route_d (no-article) winner {d[0]} '
+                            f'equals neither route_b ({sb}) nor '
+                            f'route_c ({sc}) pick')
+                else:
+                    note = 'no route_d (no-article) assignment'
+                review4.append((lem, 'disputed', sb, sc,
+                                d[0] if d else '', vb, vc, dv, note))
+            continue
+        # Unassigned in v3 (no table row). Same ''-rule vote
+        # projection as passes 2/3 for the review/row columns.
+        b = win_b.get(lem)
+        c = win_c.get(lem)
+        sb = b[0] if b else ''
+        sc = c[0] if c else ''
+        vb = b[1] if (b and b[0] != '') else 0
+        vc = c[1] if (c and c[0] != '') else 0
+        note = ''
+        if c is not None and c[0] == '':
+            note = "route_c majority strongs is '' (not a Strong's)"
+        if d:
+            share = d[1] / total4 if total4 else 0.0
+            if not VALID_STRONGS.match(d[0]):
+                why = (f"route_d (no-article) winner {d[0]!r} is "
+                       f"not a single Strong's")
+            elif total4 < 3:
+                why = (f'route_d (no-article) total votes '
+                       f'{total4} < 3')
+            elif share < 0.60:
+                why = (f'route_d (no-article) winner share '
+                       f'{share:.0%} < 60% ({d[1]}/{total4})')
+            else:
+                why = None
+            if why is None:
+                inserts.append((lem, d[0], 'D', 'route_d',
+                                vb, vc, dv))
+                gained.append((lem, d[0], dv, total4))
+                continue
+            note = (note + '; ' if note else '') + why
+        else:
+            note = (note + '; ' if note else '') + \
+                'no route_d (no-article) assignment'
+        review4.append((lem, 'unassigned', sb, sc,
+                        d[0] if d else '', vb, vc, dv, note))
+
+    assigned4 = {r[0] for r in rows_v3 if r[1] is not None}
+    assigned4 |= {r[0] for r in updates}
+    assigned4 |= {r[0] for r in inserts}
+    stats = {
+        'resolved': resolved, 'gained': gained,
+        'review_rows': len(review4),
+        'token_coverage_v4': sum(lemma_tokens[l]
+                                 for l in assigned4),
+        'assigned_lemmas': len(assigned4),
+    }
+    return updates, inserts, review4, stats
+
+
+# Pass-3 table state -- the GATE A pre-state for --pass4.
+EXPECTED_V3 = {'rows': 5002, 'both_agree': 2974, 'route_b': 1470,
+               'route_c': 355, 'adjudicated_d': 63, 'route_d': 132,
+               'disputed': 8}
+EXPECTED_V3_DISPUTED = ['βασίλειον', 'γάζα', 'δῶμα', 'κόμη',
+                        'μηρός', 'νῶτος', 'πλατύς', 'ἱερός']
+
+
+def main_pass4(db_path, review_path):
+    db = sqlite3.connect(db_path)
+    fetch = lambda sql: db.execute(sql).fetchall()
+    existing = [tuple(r) for r in fetch(
+        'SELECT lemma, strongs, route, status, votes_b, votes_c, '
+        'votes_d FROM gnts_lemma_strongs ORDER BY lemma')]
+    counts, d_counts, rows_v2, review_v2 = compute_bridge_v2(fetch)
+    ok = all(counts[k] == v for k, v in EXPECTED.items())
+    ok_d = all(d_counts[k] == v for k, v in EXPECTED_D.items())
+    print('pass-1 gate:', 'OK' if ok else 'MISMATCH')
+    print('route D gate:', 'OK' if ok_d else 'MISMATCH')
+    rows_v3, review3, _stats3 = v3_state(fetch, rows_v2, review_v2)
+    same = sorted(rows_v3) == sorted(existing)
+    by_status = Counter(r[3] for r in existing)
+    pre = {'rows': len(existing)}
+    pre.update({s: by_status.get(s, 0) for s in
+                ('both_agree', 'route_b', 'route_c', 'adjudicated_d',
+                 'route_d', 'disputed')})
+    disputed_now = sorted(r[0] for r in existing
+                          if r[3] == 'disputed')
+    print('GATE A pre-state counts:', pre)
+    print('GATE A expected:        ', EXPECTED_V3)
+    print('GATE A rows == computed v3:', same)
+    print('GATE A disputed set == named 8:',
+          disputed_now == sorted(EXPECTED_V3_DISPUTED))
+    if not (ok and ok_d and same and pre == EXPECTED_V3
+            and disputed_now == sorted(EXPECTED_V3_DISPUTED)):
+        print('GATE A FAILED -- nothing written')
+        return 1
+    updates, inserts, review4, stats = compute_pass4(fetch, rows_v3,
+                                                     review3)
+    print('GATE B pass-4 outcomes:')
+    print(f"  disputed resolved (adjudicated_d): {len(updates)}")
+    for lem, st, dv in stats['resolved']:
+        print(f'    {lem} -> {st} (no-article D winner votes {dv})')
+    print(f"  unassigned gained (route_d): {len(inserts)}")
+    for lem, st, dv, tot in stats['gained']:
+        print(f'    {lem} -> {st} ({dv}/{tot} no-article D votes)')
+    cur = db.cursor()
+    n_upd = 0
+    for lem, st, route, status, vb, vc, vd in updates:
+        cur.execute(
+            'UPDATE gnts_lemma_strongs SET strongs=?, route=?, '
+            'status=?, votes_d=? WHERE lemma=? AND status=?',
+            (st, route, status, vd, lem, 'disputed'))
+        n_upd += cur.rowcount
+    cur.executemany(
+        'INSERT INTO gnts_lemma_strongs VALUES (?,?,?,?,?,?,?)',
+        inserts)
+    db.commit()
+    print(f'deltas applied: {n_upd} updates, {len(inserts)} inserts')
+    assert n_upd == len(updates)
+    with open(review_path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(['lemma', 'status', 'strongs_b', 'strongs_c',
+                    'strongs_d', 'votes_b', 'votes_c', 'votes_d',
+                    'note'])
+        w.writerows(sorted(review4))
+    post = Counter()
+    for status, n in fetch('SELECT status, count(*) FROM '
+                           'gnts_lemma_strongs GROUP BY status'):
+        post[status] = n
+    print('table-level counts (post):')
+    for s in ('both_agree', 'route_b', 'route_c', 'adjudicated_d',
+              'route_d', 'disputed'):
+        print(f'  {s}: {post.get(s, 0)}')
+    print(f"  rows total: {sum(post.values())}")
+    print(f"  token coverage v4: {stats['token_coverage_v4']} "
+          f"/ {counts['tokens_total']}")
+    print(f"  review rows (still disputed + unassigned): "
+          f"{len(review4)}")
+    print(f'review CSV: {review_path}')
+    return 0
+
 
 def main_pass3(db_path, review_path):
     db = sqlite3.connect(db_path)
@@ -577,6 +824,13 @@ def main_pass3(db_path, review_path):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == '--pass4':
+        db_path = sys.argv[2] if len(sys.argv) > 2 else 'bible_v2.db'
+        review_path = (sys.argv[3] if len(sys.argv) > 3 else
+                       os.path.join(
+                           os.path.dirname(os.path.abspath(db_path)),
+                           'gnts_strongs_review.csv'))
+        return main_pass4(db_path, review_path)
     if len(sys.argv) > 1 and sys.argv[1] == '--pass3':
         db_path = sys.argv[2] if len(sys.argv) > 2 else 'bible_v2.db'
         review_path = (sys.argv[3] if len(sys.argv) > 3 else
