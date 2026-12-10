@@ -2238,7 +2238,18 @@ def _gnts_bridge_gloss():
     Dodson Greek-English Lexicon, public domain) supplies the
     gloss -- gloss_brief when non-empty, else gloss_long. The
     LXX gloss always wins where it exists. A missing fallback
-    table degrades to the pre-pass-5 behaviour."""
+    table degrades to the pre-pass-5 behaviour.
+
+    Pass 6 phase 2 (CR-009, 2026-12-10): for proper-name
+    lemmas, the name's literal meaning is appended in
+    parentheses after the gloss -- 'Dorcas (a gazelle)' --
+    from the strongs_name_meaning table
+    (build_strongs_name_meaning.py; meanings stated in so
+    many words by the TBESG Meaning field, STEP Bible /
+    Tyndale House, CC BY 4.0, or by Dodson). Only names
+    whose lexicon entry states a meaning carry one; a
+    missing meaning table degrades to the pass-5
+    behaviour."""
     global _GNTS_BRIDGE_GLOSS
     if _GNTS_BRIDGE_GLOSS is not None:
         return _GNTS_BRIDGE_GLOSS
@@ -2273,6 +2284,24 @@ def _gnts_bridge_gloss():
                     fb = fallback_of.get(r['strongs'])
                     if fb:
                         out[r['lemma']] = fb
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            meaning_of = {}
+            for r in b.execute(
+                    'SELECT strongs, meaning '
+                    'FROM strongs_name_meaning'):
+                if r['meaning']:
+                    meaning_of[r['strongs']] = r['meaning']
+            for r in bridge_rows:
+                if r['lemma'] in out:
+                    mn = meaning_of.get(r['strongs'])
+                    if mn:
+                        out[r['lemma']] = out[r['lemma']] + \
+                            ' (' + mn + ')'
         except Exception:
             try:
                 b.rollback()
