@@ -43,3 +43,12 @@ morphology data):
   2010); machine-readable edition: biblicalhumanities/
   Dodson-Greek-Lexicon (`dodson.csv`, CC0 1.0), conversion by Ulrik
   Sandborg-Petersen.
+- STEP Bible (Tyndale House, Cambridge). *TBESG - Translators Brief
+  lexicon of Extended Strongs for Greek* (STEPBible.org; the brief
+  lexicon is based on Abbott-Smith's definitions, edited to conform
+  with the extended Strongs) -- Unicode Greek headwords and name
+  meanings keyed by Strong's number (CR-009 pass 6: Route E headword
+  matching for the lemma -> Strong's bridge, and the literal name
+  meanings in the `strongs_name_meaning` table). CC BY 4.0; used
+  locally under the licence's attribution terms and not redistributed
+  with this repository, per the source's request.
