@@ -119,8 +119,13 @@ proceed as later per-book steps: book 67 (Tobit BA) was completed
 2026-12-09 (TIER1-ENGLISH-67 — 6,899 `kjv_words` rows from the CrossWire
 KJVA module, English rendering on 240/248 grid verses = 96.7742%, and
 2,742 `lxx_alignment` gloss-bridge rows, 49.8274% of book 67's Greek
-words aligned); the same step remains owed for books 68–71. Full record:
-`NOTATION_LEDGER.md` §15.
+words aligned), and book 68 (Tobit, Sinaiticus recension) on 2026-12-10
+(TIER1-ENGLISH-68 — 6,394 `kjv_words` rows, English rendering on
+220/232 grid verses = 94.8276%, and 2,606 `lxx_alignment` gloss-bridge
+rows, 36.0293% of book 68's 7,233 Greek words aligned — lower than
+book 67, as expected: the KJV Tobit follows the BA/Vulgate recension
+family, not Sinaiticus); the same step remains owed for books 69–71.
+Full record: `NOTATION_LEDGER.md` §15.
 
 **Kethiv/Qere coverage (2026-10-15, KQ-NO-WORD-91).** `word_variants` in
 `bible_v2.db` now holds 529,769 rows: 528,565 spelling variants (unchanged)

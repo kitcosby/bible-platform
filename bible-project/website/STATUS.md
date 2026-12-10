@@ -591,3 +591,42 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   likewise still owed for books 67–70. Next in the settled order:
   Baruch (72). Local DB only — no PostgreSQL ship, no GitHub push
   (separate Kit-gated steps).
+
+## 2026-12-10 — TIER1-ENGLISH-68: Tobit (Sinaiticus) English rendering + word alignment
+
+- Second of the owed per-book rendering/alignment steps for books
+  67–71. Source: CrossWire SWORD KJVA module v3.1 (KJV 1769 with
+  Apocrypha; public-domain text), staged at `sources/kjva/`. The KJVA
+  Apocrypha has no Strong's keying, so all 6,394 ingested
+  `kjv_words.strongs` are NULL (verified 0 non-NULL).
+- The Sinaiticus recension is a genuinely shorter, reworded edition, so
+  the hand-adjudicated remap `tier1_remap_tobit_s.tsv` (U-9 pattern,
+  every grid verse read against the Greek gloss sequence) diverges from
+  the BA remap well beyond versification: 220 KJV verses assigned to
+  exactly one grid verse each, 12 grid verses documented GAP (4:7, 5:9,
+  6:6, 6:19, 7:8, 7:9, 10:8, 10:13, 10:14, 13:1, 13:7, 13:12), 24 KJV
+  verses unassigned/folded (incl. the 4:7–4:18 almsgiving expansion
+  absent in S), one transposed pair (11:18/11:19).
+- `ingest_tier1_english.py` (slice test `--limit 20` and full trial on
+  copies with numbers identical to the live run; double-ingest and
+  unaccounted-verse refusals both verified firing, exit 1; backup
+  `bible_v2.db.bak-tier1-english68-pre` md5-identical to the pre-state,
+  `1b92b595d4c911af6c32c9a4d1b86148`): +6,394 `kjv_words` rows for
+  book 68 and +2,606 `lxx_alignment` rows, all
+  `method='gloss-bridge'` (COMPUTED best-effort, not a source
+  alignment).
+- Measured coverage: English rendering 220/232 grid verses = 94.8276%;
+  Greek words aligned 2,606/7,233 = 36.0293% — lower than book 67's
+  49.8274%, as expected: the KJV Tobit follows the BA/Vulgate recension
+  family, not Sinaiticus. Disclosed: three short verses with English
+  (5:23, 10:3, 14:1) have zero gloss-bridge alignments. Spot-check
+  Tob 1:1–2 shows correct pairs (βίβλος→book, σπέρματος→seed,
+  φυλῆς→tribe, βασιλέως→king) with minor gloss-bridge noise.
+- Verified by independent read-back: `books`/`verses`/other-book
+  `kjv_words` EXCEPT-identical to the backup both ways (0 diffs);
+  `words`/`lxx_words`/`lxx_crosswalk`/`ylt_renderings` counts
+  unchanged; full `foreign_key_check` 176,042 → 176,042 (no new);
+  `quick_check` ok; the verses with no English are exactly the 12
+  documented GAPs. Remaining: same step for books 69 (Judith),
+  70 (Wisdom), 71 (Sirach). Local DB only — no PostgreSQL ship;
+  committed locally only, GitHub push held for the Sunday weekly push.
