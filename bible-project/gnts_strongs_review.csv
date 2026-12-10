@@ -1,476 +1,468 @@
 lemma,status,strongs_b,strongs_c,strongs_d,votes_b,votes_c,votes_d,note
-Αἰνέας,unassigned,,,G132,0,0,1,route_d total votes 1 < 3
-Βαραχίας,unassigned,,,G914,0,0,2,route_d total votes 2 < 3
-Βαριησοῦς,unassigned,,,,0,0,0,no route_d assignment
-Βαριωνᾶ,unassigned,,,,0,0,0,no route_d assignment
-Βαρσαββᾶς,unassigned,,,,0,0,0,no route_d assignment
-Βελιάρ,unassigned,,,,0,0,0,no route_d assignment
-Βεροιαῖος,unassigned,,,G961,0,0,2,route_d total votes 2 < 3
-Βηθεσδά,unassigned,,,G964,0,0,1,route_d total votes 1 < 3
-Βηθσαϊδάν,unassigned,,,,0,0,0,no route_d assignment
-Βοανηργές,unassigned,,,,0,0,0,no route_d assignment
-Βόες,unassigned,,,,0,0,0,no route_d assignment
-Βόος,unassigned,,,"G3588,G1003",0,0,4,"route_d winner 'G3588,G1003' is not a single Strong's"
-Γαββαθα,unassigned,,,G1042,0,0,1,route_d total votes 1 < 3
-Γαδαρηνός,unassigned,,,,0,0,0,no route_d assignment
-Γαλάτης,unassigned,,,G1052,0,0,1,route_d total votes 1 < 3
-Γαλατία,unassigned,,,"G3588,G1053",0,0,4,"route_d winner 'G3588,G1053' is not a single Strong's"
-Γεθσημανί,unassigned,,,,0,0,0,no route_d assignment
-Γερασηνός,unassigned,,,,0,0,0,no route_d assignment
-Γολγοθᾶ,unassigned,,,G1115,0,0,2,route_d total votes 2 < 3
-Δαλμανουθά,unassigned,,,G1148,0,0,2,route_d total votes 2 < 3
-Δαλματία,unassigned,,,G1149,0,0,1,route_d total votes 1 < 3
-Δορκάς,unassigned,,,G1393,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 2 < 3
-Εὐνίκη,unassigned,,,,0,0,0,no route_d assignment
-Θευδᾶς,unassigned,,,G2333,0,0,1,route_d total votes 1 < 3
-Θεόφιλος,unassigned,,,G2321,0,0,2,route_d total votes 2 < 3
-Καναναῖος,unassigned,,,,0,0,0,no route_d assignment
-Κανδάκη,unassigned,,,G2582,0,0,2,route_d total votes 2 < 3
-Καφαρναούμ,unassigned,,,,0,0,0,no route_d assignment
-Καϊνάμ,unassigned,,,,0,0,0,no route_d assignment
-Καῦδα,unassigned,,,,0,0,0,no route_d assignment
-Κολοσσαί,unassigned,,,,0,0,0,no route_d assignment
-Κορβᾶν,unassigned,,,G2878,0,0,1,route_d total votes 1 < 3
-Κυρήνιος,unassigned,,,G2958,0,0,1,route_d total votes 1 < 3
-Λασαία,unassigned,,,G2996,0,0,1,route_d total votes 1 < 3
-Μάλχος,unassigned,,,G3124,0,0,1,route_d total votes 1 < 3
-Μαγαδάν,unassigned,,,,0,0,0,no route_d assignment
-Μαδιάμ,unassigned,,,G3099,0,0,2,route_d total votes 2 < 3
-Μαθθάτ,unassigned,,,,0,0,0,no route_d assignment
-Μαθθίας,unassigned,,,,0,0,0,no route_d assignment
-Μαθθαῖος,unassigned,,,,0,0,0,no route_d assignment
-Μελίτη,unassigned,,,G3194,0,0,1,route_d total votes 1 < 3
-Μεννά,unassigned,,,,0,0,0,no route_d assignment
-Μιτυλήνη,unassigned,,,G3412,0,0,1,route_d total votes 1 < 3
-Νέα,unassigned,,,,0,0,0,no route_d assignment
-Νίγερ,unassigned,,,G3526,0,0,1,route_d total votes 1 < 3
-Ναΐν,unassigned,,,G3484,0,0,1,route_d total votes 1 < 3
-Ναζαρά,unassigned,,,,0,0,0,no route_d assignment
-Ναζαρέθ,unassigned,,,,0,0,0,no route_d assignment
-Ναζαρέτ,unassigned,,,,0,0,0,no route_d assignment
-Ναθάμ,unassigned,,,,0,0,0,no route_d assignment
-Ναιμάν,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-Νικόπολις,unassigned,,,G3533,0,0,1,route_d total votes 1 < 3
-Νύμφα,unassigned,,,G3564,0,0,1,route_d total votes 1 < 3
-Πάταρα,unassigned,,,G3959,0,0,1,route_d total votes 1 < 3
-Πατροβᾶς,unassigned,,,G3969,0,0,1,route_d total votes 1 < 3
-Ποτίολοι,unassigned,,,G4223,0,0,1,route_d total votes 1 < 3
-Σάπφιρα,unassigned,,,,0,0,0,no route_d assignment
-Σαλείμ,unassigned,,,G4530,0,0,2,route_d total votes 2 < 3
-Σαλμώνη,unassigned,,,G4534,0,0,1,route_d total votes 1 < 3
-Σαμαρίτης,unassigned,,,"G3588,G4541",0,0,2,"route_d winner 'G3588,G4541' is not a single Strong's"
-Σαμαρῖτις,unassigned,,,G4542,0,0,2,route_d total votes 2 < 3
-Σαμοθρᾴκη,unassigned,,,G4543,0,0,1,route_d total votes 1 < 3
-Σεκοῦνδος,unassigned,,,G4580,0,0,1,route_d total votes 1 < 3
-Σεμεΐν,unassigned,,,,0,0,0,no route_d assignment
-Σερούχ,unassigned,,,,0,0,0,no route_d assignment
-Στοϊκός,unassigned,,,,0,0,0,no route_d assignment
-Συροφοινίκισσα,unassigned,,,,0,0,0,no route_d assignment
-Συχέμ,unassigned,,,G4966,0,0,1,route_d total votes 2 < 3
-Τίτιος,unassigned,,,,0,0,0,no route_d assignment
-Ταβέρνη,unassigned,,,G4999,0,0,1,route_d total votes 1 < 3
-Ταβιθά,unassigned,,,G5000,0,0,2,route_d total votes 2 < 3
-Τύραννος,unassigned,,,G5181,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-Φίλητος,unassigned,,,G5372,0,0,1,route_d total votes 1 < 3
-Φιλιππήσιος,unassigned,,,G5374,0,0,1,route_d total votes 1 < 3
-Φλέγων,unassigned,,,G5393,0,0,1,route_d total votes 1 < 3
-Φορτουνᾶτος,unassigned,,,,0,0,0,no route_d assignment
-Φύγελος,unassigned,,,,0,0,0,no route_d assignment
-Χίος,unassigned,,,G5508,0,0,1,route_d total votes 1 < 3
-Χαρράν,unassigned,,,G5488,0,0,2,route_d total votes 2 < 3
-Χεροῦβ,unassigned,,,G5502,0,0,2,route_d total votes 2 < 3
-Χοραζίν,unassigned,,,G5523,0,0,1,route_d total votes 1 < 3
-αἰτίωμα,unassigned,,,,0,0,0,no route_d assignment
-αὐχέω,unassigned,,,,0,0,0,no route_d assignment
-βάτραχος,unassigned,,,G944,0,0,1,route_d total votes 1 < 3
-βασίλειον,disputed,G934,G933,"G3588,G934",1,23,2,route_d names a third value
-βατταλογέω,unassigned,,,,0,0,0,no route_d assignment
-βελόνη,unassigned,,,,0,0,0,no route_d assignment
-βιβλαρίδιον,unassigned,,,"G3588,G974",0,0,6,"route_d winner 'G3588,G974' is not a single Strong's"
-γάζα,disputed,G1047,G1048,"G3588,G1047",1,28,1,route_d names a third value
-γένημα,unassigned,,,"G3588,G1081",0,0,7,"route_d winner 'G3588,G1081' is not a single Strong's"
-γαμίζω,unassigned,,,,0,0,0,no route_d assignment
-γαμίσκω,unassigned,,,,0,0,0,no route_d assignment
-γογγυστής,unassigned,,,G1113,0,0,1,route_d total votes 1 < 3
-γυμνιτεύω,unassigned,,,,0,0,0,no route_d assignment
-δέος,unassigned,,,G2124,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-δίλογος,unassigned,,,G1351,0,0,1,route_d total votes 1 < 3
-δαιμονιώδης,unassigned,,,G1141,0,0,1,route_d total votes 1 < 3
-δανιστής,unassigned,,,,0,0,0,no route_d assignment
-δεκαοκτώ,unassigned,,,,0,0,0,no route_d assignment
-διακαθαίρω,unassigned,,,,0,0,0,no route_d assignment
-διαπαρατριβή,unassigned,,,,0,0,0,no route_d assignment
-διαπραγματεύομαι,unassigned,,,,0,0,0,no route_d assignment
-διαταράσσω,unassigned,,,,0,0,0,no route_d assignment
-διαυγής,unassigned,,,,0,0,0,no route_d assignment
-διαχλευάζω,unassigned,,,,0,0,0,no route_d assignment
-διενθυμέομαι,unassigned,,,,0,0,0,no route_d assignment
-διερμηνευτής,unassigned,,,G1328,0,0,1,route_d total votes 1 < 3
-διοπετής,unassigned,,,"G3588,G1356",0,0,7,"route_d winner 'G3588,G1356' is not a single Strong's"
-διπλόω,unassigned,,,G1363,0,0,1,route_d total votes 1 < 3
-δισμυριάς,unassigned,,,,0,0,0,no route_d assignment
-δισχίλιοι,unassigned,,,G1367,0,0,2,route_d total votes 2 < 3
-διόρθωμα,unassigned,,,,0,0,0,no route_d assignment
-δυσεντέριον,unassigned,,,,0,0,0,no route_d assignment
-δυσφημέω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-δύσις,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-δῶμα,disputed,G1430,G1390,"G3588,G1430",5,58,14,route_d names a third value
-εφφαθα,unassigned,,,G2188,0,0,1,route_d total votes 1 < 3
-εἰδέα,unassigned,,,,0,0,0,no route_d assignment
-εἰδωλολατρία,unassigned,,,,0,0,0,no route_d assignment
-εἰρηνοποιός,unassigned,,,G1518,0,0,2,route_d total votes 2 < 3
-εὐπάρεδρον,unassigned,,,,0,0,0,no route_d assignment
-εὐπορέομαι,unassigned,,,,0,0,0,no route_d assignment
-εὐρακύλων,unassigned,,,,0,0,0,no route_d assignment
-εὐτραπελία,unassigned,,,G2160,0,0,1,route_d total votes 1 < 3
-εὐφημία,unassigned,,,G2162,0,0,2,route_d total votes 2 < 3
-εὔσπλαγχνος,unassigned,,,G2155,0,0,2,route_d total votes 2 < 3
-εὖγε,unassigned,,,G2095,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-ζηλεύω,unassigned,,,,0,0,0,no route_d assignment
-θά,unassigned,,,,0,0,0,no route_d assignment
-θειώδης,unassigned,,,G2306,0,0,1,route_d total votes 1 < 3
-θορυβάζω,unassigned,,,,0,0,0,no route_d assignment
-κέρμα,unassigned,,,,0,0,0,no route_d assignment
-καθώσπερ,unassigned,,,,0,0,0,no route_d assignment
-κακοπαθία,unassigned,,,,0,0,0,no route_d assignment
-κατάθεμα,unassigned,,,,0,0,0,no route_d assignment
-κατάλαλος,unassigned,,,G2637,0,0,1,route_d total votes 1 < 3
-κατάρτισις,unassigned,,,G2676,0,0,1,route_d total votes 1 < 3
-κατήγωρ,unassigned,,,,0,0,0,no route_d assignment
-κατήφεια,unassigned,,,G2726,0,0,1,route_d total votes 1 < 3
-καταβαρύνομαι,unassigned,,,G916,0,0,1,route_d total votes 1 < 3
-καταθεματίζω,unassigned,,,,0,0,0,no route_d assignment
-κατατομή,unassigned,,,"G3588,G2699",0,0,3,"route_d winner 'G3588,G2699' is not a single Strong's"
-κατιόομαι,unassigned,,,G2728,0,0,2,route_d total votes 2 < 3
-κατοικίζω,unassigned,,,G2730,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-κατωτέρω,unassigned,,,G2736,0,0,1,route_d total votes 1 < 3
-καυστηριάζω,unassigned,,,,0,0,0,no route_d assignment
-κεφαλιόω,unassigned,,,,0,0,0,no route_d assignment
-κημόω,unassigned,,,,0,0,0,no route_d assignment
-κλινάριον,unassigned,,,,0,0,0,no route_d assignment
-κολωνία,unassigned,,,G2862,0,0,2,route_d total votes 2 < 3
-κορβανᾶς,unassigned,,,"G3588,G2878",0,0,2,"route_d winner 'G3588,G2878' is not a single Strong's"
-κουμ,unassigned,,,,0,0,0,no route_d assignment
-κράβαττος,unassigned,,,,0,0,0,no route_d assignment
-κρυφαῖος,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-κυκλεύω,unassigned,,,G2944,0,0,2,route_d total votes 2 < 3
-κυλισμός,unassigned,,,,0,0,0,no route_d assignment
-κωμόπολις,unassigned,,,G2969,0,0,1,route_d total votes 1 < 3
-κόμη,disputed,G2864,G2968,"G3588,G2864",1,97,1,route_d names a third value
-κόπριον,unassigned,,,G2874,0,0,1,route_d total votes 1 < 3
-λακτίζω,unassigned,,,G2979,0,0,2,route_d total votes 2 < 3
-λεγιών,unassigned,,,,0,0,0,no route_d assignment
-λεμά,unassigned,,,,0,0,0,no route_d assignment
-λογεία,unassigned,,,,0,0,0,no route_d assignment
-λόγιος,unassigned,,,G3052,0,0,2,route_d total votes 2 < 3
-λῆμψις,unassigned,,,G3028,0,0,1,route_d total votes 1 < 3
-μήτιγε,unassigned,,,,0,0,0,no route_d assignment
-μίγμα,unassigned,,,G3395,0,0,2,route_d total votes 2 < 3
-μαράνα,unassigned,,,,0,0,0,no route_d assignment
-μασάομαι,unassigned,,,G3145,0,0,2,route_d total votes 2 < 3
-ματαιολογία,unassigned,,,G3150,0,0,2,route_d total votes 2 < 3
-μεμβράνα,unassigned,,,"G3588,G3200",0,0,2,"route_d winner 'G3588,G3200' is not a single Strong's"
-μεμψίμοιρος,unassigned,,,G3202,0,0,1,route_d total votes 1 < 3
-μενοῦν,unassigned,,,,0,0,0,no route_d assignment
-μετάλημψις,unassigned,,,,0,0,0,no route_d assignment
-μετατρέπω,unassigned,,,,0,0,0,no route_d assignment
-μετρίως,unassigned,,,G3357,0,0,2,route_c majority strongs is '' (not a Strong's); route_d total votes 2 < 3
-μηρός,disputed,G3382,G3313,"G3588,G3382",1,138,1,route_d names a third value
-μητρολῴας,unassigned,,,,0,0,0,no route_d assignment
-μισθαποδοσία,unassigned,,,"G3588,G3405",0,0,5,"route_d winner 'G3588,G3405' is not a single Strong's"
-μνηστεύομαι,unassigned,,,G3423,0,0,2,route_c majority strongs is '' (not a Strong's); route_d total votes 2 < 3
-μοιχεία,unassigned,,,G3430,0,0,1,route_d total votes 1 < 3
-μομφή,unassigned,,,G3437,0,0,2,route_d total votes 2 < 3
-μυέομαι,unassigned,,,G2532,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-μυκάομαι,unassigned,,,G3455,0,0,1,route_d total votes 1 < 3
-μυλικός,unassigned,,,,0,0,0,no route_d assignment
-μύλινος,unassigned,,,,0,0,0,no route_d assignment
-νιπτήρ,unassigned,,,"G3588,G3537",0,0,2,"route_d winner 'G3588,G3537' is not a single Strong's"
-νοσσός,unassigned,,,,0,0,0,no route_d assignment
-νῶτος,disputed,G3577,G3558,"G3588,G3577",1,93,1,route_d names a third value
-οἰκετεία,unassigned,,,,0,0,0,no route_d assignment
-οἰκοδόμος,unassigned,,,G3618,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-οἰκουργός,unassigned,,,,0,0,0,no route_d assignment
-πανοικεί,unassigned,,,,0,0,0,no route_d assignment
-πανταχῇ,unassigned,,,G3837,0,0,2,route_d total votes 2 < 3
-παραβολεύομαι,unassigned,,,,0,0,0,no route_d assignment
-παρακαθέζομαι,unassigned,,,,0,0,0,no route_d assignment
-παρατήρησις,unassigned,,,G3907,0,0,1,route_d total votes 1 < 3
-παραφρονία,unassigned,,,G3913,0,0,2,route_d total votes 2 < 3
-παρεδρεύω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-παροψίς,unassigned,,,"G3588,G3953",0,0,4,"route_d winner 'G3588,G3953' is not a single Strong's"
-πατρολῴας,unassigned,,,,0,0,0,no route_d assignment
-πειθός,unassigned,,,G3981,0,0,1,route_d total votes 1 < 3
-περαιτέρω,unassigned,,,,0,0,0,no route_d assignment
-περιάπτω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-περιρήγνυμι,unassigned,,,,0,0,0,no route_d assignment
-περιτρέχω,unassigned,,,,0,0,0,no route_d assignment
-περπερεύομαι,unassigned,,,G4068,0,0,2,route_d total votes 2 < 3
-πιθανολογία,unassigned,,,G4086,0,0,2,route_d total votes 2 < 3
-πλήκτης,unassigned,,,G4131,0,0,2,route_d total votes 2 < 3
-πλατύς,disputed,G4113,G4116,"G3588,G4113",3,62,6,route_d names a third value
-πορρώτερον,unassigned,,,,0,0,0,no route_d assignment
-πραϋπαθία,unassigned,,,,0,0,0,no route_d assignment
-προαιρέομαι,unassigned,,,,0,0,0,no route_d assignment
-προβλέπομαι,unassigned,,,G4265,0,0,2,route_d total votes 2 < 3
-προκαλέομαι,unassigned,,,G4292,0,0,1,route_d total votes 1 < 3
-προσαίτης,unassigned,,,,0,0,0,no route_d assignment
-προσεργάζομαι,unassigned,,,,0,0,0,no route_d assignment
-προσκλίνομαι,unassigned,,,,0,0,0,no route_d assignment
-προσκοπή,unassigned,,,G4349,0,0,1,route_d total votes 1 < 3
-προσρήγνυμι,unassigned,,,,0,0,0,no route_d assignment
-προσωπολήμπτης,unassigned,,,,0,0,0,no route_d assignment
-προσωπολημπτέω,unassigned,,,,0,0,0,no route_d assignment
-προσωπολημψία,unassigned,,,,0,0,0,no route_d assignment
-πρόσκλισις,unassigned,,,G4346,0,0,1,route_d total votes 1 < 3
-πρόσλημψις,unassigned,,,,0,0,0,no route_d assignment
-πτηνόν,unassigned,,,,0,0,0,no route_d assignment
-πτύσμα,unassigned,,,"G3588,G4427",0,0,2,"route_d winner 'G3588,G4427' is not a single Strong's"
-πύθων,unassigned,,,,0,0,0,no route_d assignment
-σάπφιρος,unassigned,,,,0,0,0,no route_d assignment
-σάρδιον,unassigned,,,G4556,0,0,1,route_d total votes 1 < 3
-σαβαχθάνι,unassigned,,,G4518,0,0,2,route_d total votes 2 < 3
-σαρδόνυξ,unassigned,,,G4557,0,0,1,route_d total votes 1 < 3
-σημειόομαι,unassigned,,,G4593,0,0,1,route_d total votes 1 < 3
-σθενόω,unassigned,,,,0,0,0,no route_d assignment
-σικάριος,unassigned,,,"G3588,G4607",0,0,3,"route_d winner 'G3588,G4607' is not a single Strong's"
-σιρικός,unassigned,,,,0,0,0,no route_d assignment
-σιτίον,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-σιτομέτριον,unassigned,,,"G3588,G4620",0,0,3,"route_d winner 'G3588,G4620' is not a single Strong's"
-σκέπασμα,unassigned,,,G4629,0,0,1,route_d total votes 1 < 3
-σμαράγδινος,unassigned,,,,0,0,0,no route_d assignment
-σορός,unassigned,,,"G3588,G4673",0,0,2,"route_c majority strongs is '' (not a Strong's); route_d winner 'G3588,G4673' is not a single Strong's"
-σπεκουλάτωρ,unassigned,,,,0,0,0,no route_d assignment
-στασιαστής,unassigned,,,,0,0,0,no route_d assignment
-στηριγμός,unassigned,,,G4740,0,0,2,route_d total votes 2 < 3
-στιβάς,unassigned,,,,0,0,0,no route_d assignment
-στυγητός,unassigned,,,G4767,0,0,1,route_d total votes 1 < 3
-στόμαχος,unassigned,,,"G3588,G4751",0,0,1,"route_d winner 'G3588,G4751' is not a single Strong's"
-συγγενίς,unassigned,,,,0,0,0,no route_d assignment
-συκομορέα,unassigned,,,,0,0,0,no route_d assignment
-συμμαθητής,unassigned,,,"G3588,G4827",0,0,3,"route_d winner 'G3588,G4827' is not a single Strong's"
-συμμερίζομαι,unassigned,,,G4829,0,0,2,route_d total votes 2 < 3
-συμμορφίζομαι,unassigned,,,,0,0,0,no route_d assignment
-συμπίπτω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-συναλλάσσω,unassigned,,,,0,0,0,no route_d assignment
-συνεπιτίθεμαι,unassigned,,,,0,0,0,no route_d assignment
-συνιστάνω,unassigned,,,,0,0,0,no route_d assignment
-συσπαράσσω,unassigned,,,G4952,0,0,1,route_d total votes 1 < 3
-σφυδρόν,unassigned,,,,0,0,0,no route_d assignment
-σχολάζω,unassigned,,,G4980,0,0,1,route_d total votes 1 < 3
-σύγχυσις,unassigned,,,G4799,0,0,2,route_d total votes 2 < 3
-σύζυγος,unassigned,,,,0,0,0,no route_d assignment
-σύμφορον,unassigned,,,,0,0,0,no route_d assignment
-σύνοιδα,unassigned,,,G4894,0,0,2,route_d total votes 2 < 3
-τήκομαι,unassigned,,,G5080,0,0,2,route_d total votes 2 < 3
-ταπεινόφρων,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-τεκνογονέω,unassigned,,,G5041,0,0,2,route_d total votes 2 < 3
-τεκνογονία,unassigned,,,"G3588,G5042",0,0,1,"route_d winner 'G3588,G5042' is not a single Strong's"
-τελώνιον,unassigned,,,"G3588,G5058",0,0,12,"route_d winner 'G3588,G5058' is not a single Strong's"
-τεσσεράκοντα,unassigned,,,,0,0,0,no route_d assignment
-τεσσερακονταετής,unassigned,,,,0,0,0,no route_d assignment
-τετραάρχης,unassigned,,,,0,0,0,no route_d assignment
-τετρααρχέω,unassigned,,,,0,0,0,no route_d assignment
-τετραπλοῦς,unassigned,,,G5073,0,0,1,route_d total votes 1 < 3
-τολμητής,unassigned,,,G5113,0,0,1,route_d total votes 1 < 3
-τρίτον,unassigned,,,G5154,0,0,2,route_d total votes 2 < 3
-τρίχινος,unassigned,,,G5155,0,0,2,route_d total votes 2 < 3
-τραπεζίτης,unassigned,,,"G3588,G5133",0,0,3,"route_d winner 'G3588,G5133' is not a single Strong's"
-τρισχίλιοι,unassigned,,,G5153,0,0,2,route_d total votes 2 < 3
-τρύπημα,unassigned,,,G5169,0,0,2,route_d total votes 2 < 3
-τρῆμα,unassigned,,,,0,0,0,no route_d assignment
-τυπικῶς,unassigned,,,,0,0,0,no route_d assignment
-φάρμακον,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-φαιλόνης,unassigned,,,,0,0,0,no route_d assignment
-φαντάζομαι,unassigned,,,G5324,0,0,2,route_c majority strongs is '' (not a Strong's); route_d total votes 2 < 3
-φιλόστοργος,unassigned,,,G5387,0,0,2,route_c majority strongs is '' (not a Strong's); route_d total votes 2 < 3
-φρεναπάτης,unassigned,,,G5423,0,0,1,route_d total votes 1 < 3
-φρεναπατάω,unassigned,,,G5422,0,0,2,route_d total votes 2 < 3
-φυσίωσις,unassigned,,,G5450,0,0,1,route_d total votes 1 < 3
-χαλκηδών,unassigned,,,G5472,0,0,2,route_d total votes 2 < 3
-χορός,unassigned,,,G5525,0,0,1,route_d total votes 1 < 3
-χρή,unassigned,,,G5534,0,0,1,route_d total votes 1 < 3
-χρήσιμον,unassigned,,,G5539,0,0,1,route_d total votes 1 < 3
-χρεοφειλέτης,unassigned,,,,0,0,0,no route_d assignment
-χρηματισμός,unassigned,,,"G3588,G5538",0,0,4,"route_d winner 'G3588,G5538' is not a single Strong's"
-χρυσόλιθος,unassigned,,,G5555,0,0,1,route_d total votes 1 < 3
-χρυσόπρασος,unassigned,,,G5556,0,0,2,route_d total votes 2 < 3
-χῶρος,unassigned,,,G5566,0,0,2,route_d total votes 2 < 3
-ψευδαπόστολος,unassigned,,,G5570,0,0,2,route_d total votes 2 < 3
-ψευδοδιδάσκαλος,unassigned,,,G5572,0,0,2,route_d total votes 2 < 3
-ψευδολόγος,unassigned,,,G5573,0,0,2,route_d total votes 2 < 3
-ψιθυριστής,unassigned,,,G5588,0,0,1,route_d total votes 1 < 3
-ἀγαθοποιΐα,unassigned,,,G16,0,0,2,route_d total votes 2 < 3
-ἀγαθουργέω,unassigned,,,,0,0,0,no route_d assignment
-ἀγανάκτησις,unassigned,,,G24,0,0,1,route_d total votes 1 < 3
-ἀγγέλλω,unassigned,,,,0,0,0,no route_d assignment
-ἀγενεαλόγητος,unassigned,,,G35,0,0,2,route_d total votes 2 < 3
-ἀδηλότης,unassigned,,,G83,0,0,1,route_d total votes 1 < 3
-ἀθροίζω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-ἀλλαχοῦ,unassigned,,,,0,0,0,no route_d assignment
-ἀλληγορέω,unassigned,,,G238,0,0,2,route_d total votes 2 < 3
-ἀλλοτριεπίσκοπος,unassigned,,,,0,0,0,no route_d assignment
-ἀμήτωρ,unassigned,,,G282,0,0,2,route_d total votes 2 < 3
-ἀμετακίνητος,unassigned,,,G277,0,0,1,route_d total votes 1 < 3
-ἀμφιάζω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-ἀνάγαιον,unassigned,,,,0,0,0,no route_d assignment
-ἀνάλημψις,unassigned,,,,0,0,0,no route_d assignment
-ἀνάλυσις,unassigned,,,G359,0,0,1,route_d total votes 1 < 3
-ἀνάχυσις,unassigned,,,G401,0,0,1,route_d total votes 1 < 3
-ἀνέλεος,unassigned,,,,0,0,0,no route_d assignment
-ἀνήμερος,unassigned,,,G434,0,0,1,route_d total votes 1 < 3
-ἀναβάλλομαι,unassigned,,,,0,0,0,no route_d assignment
-ἀναπηδάω,unassigned,,,G450,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-ἀναψύχω,unassigned,,,G404,0,0,2,route_d total votes 2 < 3
-ἀνδραποδιστής,unassigned,,,G405,0,0,2,route_d total votes 2 < 3
-ἀνεξίκακος,unassigned,,,G420,0,0,1,route_d total votes 1 < 3
-ἀνεξεραύνητος,unassigned,,,,0,0,0,no route_d assignment
-ἀνεπίλημπτος,unassigned,,,,0,0,0,no route_d assignment
-ἀντίλημψις,unassigned,,,G484,0,0,1,route_d total votes 1 < 3
-ἀντικαλέω,unassigned,,,G479,0,0,2,route_d total votes 2 < 3
-ἀντιλοιδορέω,unassigned,,,G486,0,0,2,route_d total votes 2 < 3
-ἀντιπέρα,unassigned,,,,0,0,0,no route_d assignment
-ἀνώτερον,unassigned,,,G511,0,0,1,route_d total votes 1 < 3
-ἀπάτωρ,unassigned,,,G540,0,0,2,route_d total votes 2 < 3
-ἀπαρτισμός,unassigned,,,G535,0,0,2,route_d total votes 2 < 3
-ἀπερισπάστως,unassigned,,,G563,0,0,2,route_c majority strongs is '' (not a Strong's); route_d total votes 2 < 3
-ἀπορίπτω,unassigned,,,,0,0,0,no route_d assignment
-ἀποσκίασμα,unassigned,,,G644,0,0,1,route_d total votes 1 < 3
-ἀπροσωπολήμπτως,unassigned,,,,0,0,0,no route_d assignment
-ἀπόχρησις,unassigned,,,"G3588,G671",0,0,3,"route_d winner 'G3588,G671' is not a single Strong's"
-ἀρτέμων,unassigned,,,,0,0,0,no route_d assignment
-ἀσώτως,unassigned,,,G811,0,0,2,route_c majority strongs is '' (not a Strong's); route_d total votes 2 < 3
-ἀφθορία,unassigned,,,,0,0,0,no route_d assignment
-ἀφυστερέω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-ἁγνότης,unassigned,,,G54,0,0,1,route_d total votes 1 < 3
-ἄγγος,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-ἄμωμον,unassigned,,,,0,0,0,no route_d assignment
-ἄντικρυς,unassigned,,,G481,0,0,2,route_d total votes 2 < 3
-ἄραφος,unassigned,,,,0,0,0,no route_d assignment
-ἄσβεστος,unassigned,,,"G3588,G762",0,0,5,"route_d winner 'G3588,G762' is not a single Strong's"
-ἄσπονδος,unassigned,,,G786,0,0,1,route_d total votes 1 < 3
-ἄτομος,unassigned,,,G823,0,0,2,route_d total votes 2 < 3
-ἄψινθος,unassigned,,,"G1519,G894",0,0,1,"route_d winner 'G1519,G894' is not a single Strong's"
-ἅλα,unassigned,,,G217,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-Ἀδμίν,unassigned,,,,0,0,0,no route_d assignment
-Ἀδρίας,unassigned,,,"G3588,G99",0,0,1,"route_d winner 'G3588,G99' is not a single Strong's"
-Ἀμπλιᾶτος,unassigned,,,,0,0,0,no route_d assignment
-Ἀντιοχεύς,unassigned,,,G491,0,0,2,route_d total votes 2 < 3
-Ἀντιπατρίς,unassigned,,,"G3588,G494",0,0,1,"route_d winner 'G3588,G494' is not a single Strong's"
-Ἀντιπᾶς,unassigned,,,G493,0,0,1,route_d total votes 1 < 3
-Ἀπολλύων,unassigned,,,,0,0,0,no route_d assignment
-Ἀρνί,unassigned,,,,0,0,0,no route_d assignment
-Ἀσάφ,unassigned,,,G760,0,0,2,route_c majority strongs is '' (not a Strong's); route_d total votes 2 < 3
-Ἀσιάρχης,unassigned,,,"G3588,G775",0,0,5,"route_d winner 'G3588,G775' is not a single Strong's"
-Ἀσύγκριτος,unassigned,,,G799,0,0,1,route_d total votes 1 < 3
-Ἀττάλεια,unassigned,,,G825,0,0,1,route_d total votes 1 < 3
-Ἀχίμ,unassigned,,,G885,0,0,2,route_d total votes 2 < 3
-Ἀχαϊκός,unassigned,,,G883,0,0,1,route_d total votes 1 < 3
-Ἁκελδαμάχ,unassigned,,,,0,0,0,no route_d assignment
-Ἁρμαγεδών,unassigned,,,,0,0,0,no route_d assignment
-Ἄλφα,unassigned,,,,0,0,0,no route_d assignment
-Ἄψινθος,unassigned,,,G894,0,0,1,route_d total votes 1 < 3
-Ἆσσος,unassigned,,,"G3588,G789",0,0,2,"route_d winner 'G3588,G789' is not a single Strong's"
-ἐάνπερ,unassigned,,,"G1437,G4007",0,0,2,"route_c majority strongs is '' (not a Strong's); route_d winner 'G1437,G4007' is not a single Strong's"
-ἐγκακέω,unassigned,,,,0,0,0,no route_d assignment
-ἐγκαυχάομαι,unassigned,,,G2744,0,0,1,route_d total votes 1 < 3
-ἐγκοπή,unassigned,,,,0,0,0,no route_d assignment
-ἐγχρίω,unassigned,,,G1472,0,0,1,route_d total votes 1 < 3
-ἐθελοθρησκία,unassigned,,,,0,0,0,no route_d assignment
-ἐκζήτησις,unassigned,,,,0,0,0,no route_d assignment
-ἐκθαυμάζω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-ἐκπερισσῶς,unassigned,,,,0,0,0,no route_d assignment
-ἐκπηδάω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-ἐκπτύω,unassigned,,,G1609,0,0,1,route_d total votes 1 < 3
-ἐκχωρέω,unassigned,,,G1633,0,0,2,route_d total votes 2 < 3
-ἐλεγμός,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-ἐμπίμπρημι,unassigned,,,G1714,0,0,2,route_d total votes 2 < 3
-ἐμπαιγμονή,unassigned,,,,0,0,0,no route_d assignment
-ἐνέος,unassigned,,,G1769,0,0,1,route_d total votes 1 < 3
-ἐνδώμησις,unassigned,,,,0,0,0,no route_d assignment
-ἐνενήκοντα,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-ἐνορκίζω,unassigned,,,,0,0,0,no route_d assignment
-ἐντυπόω,unassigned,,,G1795,0,0,1,route_d total votes 1 < 3
-ἐξέραμα,unassigned,,,G1829,0,0,1,route_d total votes 1 < 3
-ἐξεραυνάω,unassigned,,,,0,0,0,no route_d assignment
-ἐξουδενέω,unassigned,,,,0,0,0,no route_d assignment
-ἐξοχή,unassigned,,,G1851,0,0,1,route_d total votes 1 < 3
-ἐπάναγκες,unassigned,,,G1876,0,0,1,route_d total votes 1 < 3
-ἐπάρατος,unassigned,,,,0,0,0,no route_d assignment
-ἐπίστασις,unassigned,,,,0,0,0,no route_d assignment
-ἐπαρχεία,unassigned,,,,0,0,0,no route_d assignment
-ἐπεισέρχομαι,unassigned,,,,0,0,0,no route_d assignment
-ἐπεκτείνομαι,unassigned,,,G1901,0,0,2,route_d total votes 2 < 3
-ἐπιδιατάσσομαι,unassigned,,,G1928,0,0,2,route_d total votes 2 < 3
-ἐπικέλλω,unassigned,,,,0,0,0,no route_d assignment
-ἐπιλείχω,unassigned,,,,0,0,0,no route_d assignment
-ἐπιπλήσσω,unassigned,,,G1969,0,0,1,route_d total votes 1 < 3
-ἐπιπόθησις,unassigned,,,"G3588,G1972",0,0,2,"route_d winner 'G3588,G1972' is not a single Strong's"
-ἐπιπόθητος,unassigned,,,G1973,0,0,2,route_d total votes 2 < 3
-ἐπιράπτω,unassigned,,,,0,0,0,no route_d assignment
-ἐπιρίπτω,unassigned,,,,0,0,0,no route_d assignment
-ἐπισκευάζομαι,unassigned,,,,0,0,0,no route_d assignment
-ἐπισπείρω,unassigned,,,,0,0,0,no route_d assignment
-ἐραυνάω,unassigned,,,,0,0,0,no route_d assignment
-ἑλκόομαι,unassigned,,,,0,0,0,no route_d assignment
-ἔγκλημα,unassigned,,,"G3588,G1462",0,0,5,"route_d winner 'G3588,G1462' is not a single Strong's"
-ἔθος,disputed,G1485,G2239,"G3588,G1485",10,7,15,route_d names a third value
-ἔκθετος,unassigned,,,,0,0,0,no route_d assignment
-ἔννυχα,unassigned,,,,0,0,0,no route_d assignment
-Ἐλαμίτης,unassigned,,,G1639,0,0,1,route_d total votes 1 < 3
-Ἐλιακίμ,unassigned,,,G1662,0,0,2,route_d total votes 2 < 3
-Ἐλισαῖος,unassigned,,,,0,0,0,no route_d assignment
-Ἐλμαδάμ,unassigned,,,,0,0,0,no route_d assignment
-Ἐμμαοῦς,unassigned,,,G1695,0,0,1,route_d total votes 1 < 3
-Ἑμμώρ,unassigned,,,G1697,0,0,1,route_c majority strongs is '' (not a Strong's); route_d total votes 1 < 3
-Ἑρμογένης,unassigned,,,G2061,0,0,1,route_d total votes 1 < 3
-Ἑρμᾶς,unassigned,,,,0,0,0,no route_d assignment
-Ἑρμῆς,unassigned,,,G2060,0,0,1,route_d total votes 1 < 3
-ἥσσων,unassigned,,,,0,0,0,no route_d assignment
-Ἡρῳδίων,unassigned,,,,0,0,0,no route_d assignment
-ἱερόθυτος,unassigned,,,,0,0,0,no route_d assignment
-ἱερός,disputed,G2411,G2413,"G3588,G2411",48,76,146,route_d names a third value
-ἱνατί,unassigned,,,,0,0,0,no route_d assignment
-ἱππικόν,unassigned,,,"G3588,G2461",0,0,3,"route_d winner 'G3588,G2461' is not a single Strong's"
-Ἰάρετ,unassigned,,,,0,0,0,no route_d assignment
-Ἰάϊρος,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-Ἰανναί,unassigned,,,,0,0,0,no route_d assignment
-Ἰουλία,unassigned,,,G2456,0,0,1,route_d total votes 1 < 3
-Ἰουνία,unassigned,,,G2458,0,0,1,route_d total votes 1 < 3
-Ἰσκαριώθ,unassigned,,,,0,0,0,no route_d assignment
-Ἰσσαχάρ,unassigned,,,G2466,0,0,1,route_d total votes 1 < 3
-Ἰταλικός,unassigned,,,G2483,0,0,2,route_d total votes 2 < 3
-Ἰωανάν,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-Ἰωβήδ,unassigned,,,,0,0,0,no route_d assignment
-Ἰωβήλ,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-Ἰωδά,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d assignment
-Ἰωνάμ,unassigned,,,,0,0,0,no route_d assignment
-Ἰωρίμ,unassigned,,,,0,0,0,no route_d assignment
-Ἰωσήχ,unassigned,,,,0,0,0,no route_d assignment
-Ἰωσῆς,unassigned,,,,0,0,0,no route_d assignment
-Ἱεράπολις,unassigned,,,G2404,0,0,1,route_d total votes 1 < 3
-ὀλιγοπιστία,unassigned,,,,0,0,0,no route_d assignment
-ὀλιγόψυχος,unassigned,,,G3642,0,0,2,route_d total votes 2 < 3
-ὀλοθρευτής,unassigned,,,"G3588,G3644",0,0,2,"route_d winner 'G3588,G3644' is not a single Strong's"
-ὀφθαλμοδουλία,unassigned,,,,0,0,0,no route_d assignment
-ὁλοτελής,unassigned,,,G3651,0,0,1,route_d total votes 1 < 3
-ὁμίχλη,unassigned,,,,0,0,0,no route_d assignment
-ὁμείρομαι,unassigned,,,,0,0,0,no route_d assignment
-ὁμοιάζω,unassigned,,,G3662,0,0,1,route_d total votes 1 < 3
-ὁπλίζομαι,unassigned,,,G3695,0,0,1,route_d total votes 1 < 3
-ὄσφρησις,unassigned,,,"G3588,G3750",0,0,2,"route_d winner 'G3588,G3750' is not a single Strong's"
-ὑπέχω,unassigned,,,G5254,0,0,1,route_d total votes 1 < 3
-ὑπερεκπερισσοῦ,unassigned,,,,0,0,0,no route_d assignment
-ὑπερεκχύννομαι,unassigned,,,,0,0,0,no route_d assignment
-ὑπερεντυγχάνω,unassigned,,,G5241,0,0,2,route_d total votes 2 < 3
-ὑπερλίαν,unassigned,,,,0,0,0,no route_d assignment
-ὑπόλειμμα,unassigned,,,"G3588,G2640",0,0,2,"route_c majority strongs is '' (not a Strong's); route_d winner 'G3588,G2640' is not a single Strong's"
-ὠτάριον,unassigned,,,,0,0,0,no route_d assignment
-ῥακά,unassigned,,,G4469,0,0,1,route_d total votes 1 < 3
-ῥιπίζομαι,unassigned,,,G4494,0,0,1,route_d total votes 1 < 3
-ῥυπαρεύω,unassigned,,,,0,0,0,no route_d assignment
-ῥᾳδιουργία,unassigned,,,G4468,0,0,1,route_d total votes 1 < 3
-Ῥήγιον,unassigned,,,G4484,0,0,1,route_d total votes 1 < 3
-Ῥαχάβ,unassigned,,,"G3588,G4477",0,0,1,"route_d winner 'G3588,G4477' is not a single Strong's"
-Ῥωμαϊστί,unassigned,,,G4515,0,0,1,route_d total votes 1 < 3
-Ῥόδη,unassigned,,,G4498,0,0,1,route_d total votes 1 < 3
+Αἰνέας,unassigned,,,G132,0,0,1,route_d (split) total votes 1 < 3
+Βαραχίας,unassigned,,,G914,0,0,2,route_d (split) total votes 2 < 3
+Βαριησοῦς,unassigned,,,,0,0,0,no route_d (split) assignment
+Βαριωνᾶ,unassigned,,,,0,0,0,no route_d (split) assignment
+Βαρσαββᾶς,unassigned,,,,0,0,0,no route_d (split) assignment
+Βελιάρ,unassigned,,,,0,0,0,no route_d (split) assignment
+Βεροιαῖος,unassigned,,,G961,0,0,2,route_d (split) total votes 2 < 3
+Βηθεσδά,unassigned,,,G964,0,0,1,route_d (split) total votes 1 < 3
+Βηθσαϊδάν,unassigned,,,,0,0,0,no route_d (split) assignment
+Βοανηργές,unassigned,,,,0,0,0,no route_d (split) assignment
+Βόες,unassigned,,,,0,0,0,no route_d (split) assignment
+Βόος,unassigned,,,G3588,0,0,4,route_d (split) winner share 50% < 60% (4/8)
+Γαββαθα,unassigned,,,G1042,0,0,1,route_d (split) total votes 1 < 3
+Γαδαρηνός,unassigned,,,,0,0,0,no route_d (split) assignment
+Γαλάτης,unassigned,,,G1052,0,0,1,route_d (split) total votes 1 < 3
+Γεθσημανί,unassigned,,,,0,0,0,no route_d (split) assignment
+Γερασηνός,unassigned,,,,0,0,0,no route_d (split) assignment
+Γολγοθᾶ,unassigned,,,G1115,0,0,2,route_d (split) total votes 2 < 3
+Δαλμανουθά,unassigned,,,G1148,0,0,2,route_d (split) total votes 2 < 3
+Δαλματία,unassigned,,,G1149,0,0,1,route_d (split) total votes 1 < 3
+Εὐνίκη,unassigned,,,,0,0,0,no route_d (split) assignment
+Θευδᾶς,unassigned,,,G2333,0,0,1,route_d (split) total votes 1 < 3
+Θεόφιλος,unassigned,,,G2321,0,0,2,route_d (split) total votes 2 < 3
+Καναναῖος,unassigned,,,,0,0,0,no route_d (split) assignment
+Κανδάκη,unassigned,,,G2582,0,0,2,route_d (split) total votes 2 < 3
+Καφαρναούμ,unassigned,,,,0,0,0,no route_d (split) assignment
+Καϊνάμ,unassigned,,,,0,0,0,no route_d (split) assignment
+Καῦδα,unassigned,,,,0,0,0,no route_d (split) assignment
+Κολοσσαί,unassigned,,,,0,0,0,no route_d (split) assignment
+Κορβᾶν,unassigned,,,G2878,0,0,1,route_d (split) total votes 1 < 3
+Κυρήνιος,unassigned,,,G2958,0,0,1,route_d (split) total votes 1 < 3
+Λασαία,unassigned,,,G2996,0,0,1,route_d (split) total votes 1 < 3
+Μάλχος,unassigned,,,G3124,0,0,1,route_d (split) total votes 1 < 3
+Μαγαδάν,unassigned,,,,0,0,0,no route_d (split) assignment
+Μαδιάμ,unassigned,,,G3099,0,0,2,route_d (split) total votes 2 < 3
+Μαθθάτ,unassigned,,,,0,0,0,no route_d (split) assignment
+Μαθθίας,unassigned,,,,0,0,0,no route_d (split) assignment
+Μαθθαῖος,unassigned,,,,0,0,0,no route_d (split) assignment
+Μελίτη,unassigned,,,G3194,0,0,1,route_d (split) total votes 1 < 3
+Μεννά,unassigned,,,,0,0,0,no route_d (split) assignment
+Μιτυλήνη,unassigned,,,G3412,0,0,1,route_d (split) total votes 1 < 3
+Νέα,unassigned,,,,0,0,0,no route_d (split) assignment
+Νίγερ,unassigned,,,G3526,0,0,1,route_d (split) total votes 1 < 3
+Ναΐν,unassigned,,,G3484,0,0,1,route_d (split) total votes 1 < 3
+Ναζαρά,unassigned,,,,0,0,0,no route_d (split) assignment
+Ναζαρέθ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ναζαρέτ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ναθάμ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ναιμάν,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+Νικόπολις,unassigned,,,G3533,0,0,1,route_d (split) total votes 1 < 3
+Νύμφα,unassigned,,,G3564,0,0,1,route_d (split) total votes 1 < 3
+Πάταρα,unassigned,,,G3959,0,0,1,route_d (split) total votes 1 < 3
+Πατροβᾶς,unassigned,,,G3969,0,0,1,route_d (split) total votes 1 < 3
+Ποτίολοι,unassigned,,,G4223,0,0,1,route_d (split) total votes 1 < 3
+Σάπφιρα,unassigned,,,,0,0,0,no route_d (split) assignment
+Σαλείμ,unassigned,,,G4530,0,0,2,route_d (split) total votes 2 < 3
+Σαλμώνη,unassigned,,,G4534,0,0,1,route_d (split) total votes 1 < 3
+Σαμαρίτης,unassigned,,,G3588,0,0,2,route_d (split) winner share 50% < 60% (2/4)
+Σαμαρῖτις,unassigned,,,G4542,0,0,2,route_d (split) total votes 2 < 3
+Σαμοθρᾴκη,unassigned,,,G4543,0,0,1,route_d (split) total votes 1 < 3
+Σεκοῦνδος,unassigned,,,G4580,0,0,1,route_d (split) total votes 1 < 3
+Σεμεΐν,unassigned,,,,0,0,0,no route_d (split) assignment
+Σερούχ,unassigned,,,,0,0,0,no route_d (split) assignment
+Στοϊκός,unassigned,,,,0,0,0,no route_d (split) assignment
+Συροφοινίκισσα,unassigned,,,,0,0,0,no route_d (split) assignment
+Τίτιος,unassigned,,,,0,0,0,no route_d (split) assignment
+Ταβέρνη,unassigned,,,G4999,0,0,1,route_d (split) total votes 1 < 3
+Ταβιθά,unassigned,,,G5000,0,0,2,route_d (split) total votes 2 < 3
+Τύραννος,unassigned,,,G5181,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+Φίλητος,unassigned,,,G5372,0,0,1,route_d (split) total votes 1 < 3
+Φιλιππήσιος,unassigned,,,G5374,0,0,1,route_d (split) total votes 1 < 3
+Φλέγων,unassigned,,,G5393,0,0,1,route_d (split) total votes 1 < 3
+Φορτουνᾶτος,unassigned,,,,0,0,0,no route_d (split) assignment
+Φύγελος,unassigned,,,,0,0,0,no route_d (split) assignment
+Χίος,unassigned,,,G5508,0,0,1,route_d (split) total votes 1 < 3
+Χαρράν,unassigned,,,G5488,0,0,2,route_d (split) total votes 2 < 3
+Χεροῦβ,unassigned,,,G5502,0,0,2,route_d (split) total votes 2 < 3
+Χοραζίν,unassigned,,,G5523,0,0,1,route_d (split) total votes 1 < 3
+αἰτίωμα,unassigned,,,,0,0,0,no route_d (split) assignment
+αὐχέω,unassigned,,,,0,0,0,no route_d (split) assignment
+βάτραχος,unassigned,,,G944,0,0,1,route_d (split) total votes 1 < 3
+βασίλειον,disputed,G934,G933,G3588,1,23,2,route_d (split) winner G3588 equals neither route_b (G934) nor route_c (G933) pick
+βατταλογέω,unassigned,,,,0,0,0,no route_d (split) assignment
+βελόνη,unassigned,,,,0,0,0,no route_d (split) assignment
+γάζα,disputed,G1047,G1048,G3588,1,28,1,route_d (split) winner G3588 equals neither route_b (G1047) nor route_c (G1048) pick
+γένημα,unassigned,,,G3588,0,0,7,route_d (split) winner share 50% < 60% (7/14)
+γαμίζω,unassigned,,,,0,0,0,no route_d (split) assignment
+γαμίσκω,unassigned,,,,0,0,0,no route_d (split) assignment
+γογγυστής,unassigned,,,G1113,0,0,1,route_d (split) total votes 1 < 3
+γυμνιτεύω,unassigned,,,,0,0,0,no route_d (split) assignment
+δέος,unassigned,,,G2124,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+δίλογος,unassigned,,,G1351,0,0,1,route_d (split) total votes 1 < 3
+δαιμονιώδης,unassigned,,,G1141,0,0,1,route_d (split) total votes 1 < 3
+δανιστής,unassigned,,,,0,0,0,no route_d (split) assignment
+δεκαοκτώ,unassigned,,,,0,0,0,no route_d (split) assignment
+διακαθαίρω,unassigned,,,,0,0,0,no route_d (split) assignment
+διαπαρατριβή,unassigned,,,,0,0,0,no route_d (split) assignment
+διαπραγματεύομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+διαταράσσω,unassigned,,,,0,0,0,no route_d (split) assignment
+διαυγής,unassigned,,,,0,0,0,no route_d (split) assignment
+διαχλευάζω,unassigned,,,,0,0,0,no route_d (split) assignment
+διενθυμέομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+διερμηνευτής,unassigned,,,G1328,0,0,1,route_d (split) total votes 1 < 3
+διοπετής,unassigned,,,G3588,0,0,7,route_d (split) winner share 50% < 60% (7/14)
+διπλόω,unassigned,,,G1363,0,0,1,route_d (split) total votes 1 < 3
+δισμυριάς,unassigned,,,,0,0,0,no route_d (split) assignment
+δισχίλιοι,unassigned,,,G1367,0,0,2,route_d (split) total votes 2 < 3
+διόρθωμα,unassigned,,,,0,0,0,no route_d (split) assignment
+δυσεντέριον,unassigned,,,,0,0,0,no route_d (split) assignment
+δυσφημέω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+δύσις,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+δῶμα,disputed,G1430,G1390,G3588,5,58,14,route_d (split) winner G3588 equals neither route_b (G1430) nor route_c (G1390) pick
+εφφαθα,unassigned,,,G2188,0,0,1,route_d (split) total votes 1 < 3
+εἰδέα,unassigned,,,,0,0,0,no route_d (split) assignment
+εἰδωλολατρία,unassigned,,,,0,0,0,no route_d (split) assignment
+εἰρηνοποιός,unassigned,,,G1518,0,0,2,route_d (split) total votes 2 < 3
+εὐπάρεδρον,unassigned,,,,0,0,0,no route_d (split) assignment
+εὐπορέομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+εὐρακύλων,unassigned,,,,0,0,0,no route_d (split) assignment
+εὐτραπελία,unassigned,,,G2160,0,0,1,route_d (split) total votes 1 < 3
+εὐφημία,unassigned,,,G2162,0,0,2,route_d (split) total votes 2 < 3
+εὔσπλαγχνος,unassigned,,,G2155,0,0,2,route_d (split) total votes 2 < 3
+εὖγε,unassigned,,,G2095,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+ζηλεύω,unassigned,,,,0,0,0,no route_d (split) assignment
+θά,unassigned,,,,0,0,0,no route_d (split) assignment
+θειώδης,unassigned,,,G2306,0,0,1,route_d (split) total votes 1 < 3
+θορυβάζω,unassigned,,,,0,0,0,no route_d (split) assignment
+κέρμα,unassigned,,,,0,0,0,no route_d (split) assignment
+καθώσπερ,unassigned,,,,0,0,0,no route_d (split) assignment
+κακοπαθία,unassigned,,,,0,0,0,no route_d (split) assignment
+κατάθεμα,unassigned,,,,0,0,0,no route_d (split) assignment
+κατάλαλος,unassigned,,,G2637,0,0,1,route_d (split) total votes 1 < 3
+κατάρτισις,unassigned,,,G2676,0,0,1,route_d (split) total votes 1 < 3
+κατήγωρ,unassigned,,,,0,0,0,no route_d (split) assignment
+κατήφεια,unassigned,,,G2726,0,0,1,route_d (split) total votes 1 < 3
+καταβαρύνομαι,unassigned,,,G916,0,0,1,route_d (split) total votes 1 < 3
+καταθεματίζω,unassigned,,,,0,0,0,no route_d (split) assignment
+κατατομή,unassigned,,,G3588,0,0,3,route_d (split) winner share 50% < 60% (3/6)
+κατιόομαι,unassigned,,,G2728,0,0,2,route_d (split) total votes 2 < 3
+κατοικίζω,unassigned,,,G2730,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+κατωτέρω,unassigned,,,G2736,0,0,1,route_d (split) total votes 1 < 3
+καυστηριάζω,unassigned,,,,0,0,0,no route_d (split) assignment
+κεφαλιόω,unassigned,,,,0,0,0,no route_d (split) assignment
+κημόω,unassigned,,,,0,0,0,no route_d (split) assignment
+κλινάριον,unassigned,,,,0,0,0,no route_d (split) assignment
+κολωνία,unassigned,,,G2862,0,0,2,route_d (split) total votes 2 < 3
+κορβανᾶς,unassigned,,,G3588,0,0,2,route_d (split) winner share 50% < 60% (2/4)
+κουμ,unassigned,,,,0,0,0,no route_d (split) assignment
+κράβαττος,unassigned,,,,0,0,0,no route_d (split) assignment
+κρυφαῖος,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+κυκλεύω,unassigned,,,G2944,0,0,2,route_d (split) total votes 2 < 3
+κυλισμός,unassigned,,,,0,0,0,no route_d (split) assignment
+κωμόπολις,unassigned,,,G2969,0,0,1,route_d (split) total votes 1 < 3
+κόμη,disputed,G2864,G2968,G3588,1,97,1,route_d (split) winner G3588 equals neither route_b (G2864) nor route_c (G2968) pick
+κόπριον,unassigned,,,G2874,0,0,1,route_d (split) total votes 1 < 3
+λακτίζω,unassigned,,,G2979,0,0,2,route_d (split) total votes 2 < 3
+λεγιών,unassigned,,,,0,0,0,no route_d (split) assignment
+λεμά,unassigned,,,,0,0,0,no route_d (split) assignment
+λογεία,unassigned,,,,0,0,0,no route_d (split) assignment
+λόγιος,unassigned,,,G3052,0,0,2,route_d (split) total votes 2 < 3
+λῆμψις,unassigned,,,G3028,0,0,1,route_d (split) total votes 1 < 3
+μήτιγε,unassigned,,,,0,0,0,no route_d (split) assignment
+μίγμα,unassigned,,,G3395,0,0,2,route_d (split) total votes 2 < 3
+μαράνα,unassigned,,,,0,0,0,no route_d (split) assignment
+μασάομαι,unassigned,,,G3145,0,0,2,route_d (split) total votes 2 < 3
+ματαιολογία,unassigned,,,G3150,0,0,2,route_d (split) total votes 2 < 3
+μεμβράνα,unassigned,,,G3588,0,0,2,route_d (split) winner share 50% < 60% (2/4)
+μεμψίμοιρος,unassigned,,,G3202,0,0,1,route_d (split) total votes 1 < 3
+μενοῦν,unassigned,,,,0,0,0,no route_d (split) assignment
+μετάλημψις,unassigned,,,,0,0,0,no route_d (split) assignment
+μετατρέπω,unassigned,,,,0,0,0,no route_d (split) assignment
+μετρίως,unassigned,,,G3357,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 2 < 3
+μηρός,disputed,G3382,G3313,G3588,1,138,1,route_d (split) winner G3588 equals neither route_b (G3382) nor route_c (G3313) pick
+μητρολῴας,unassigned,,,,0,0,0,no route_d (split) assignment
+μνηστεύομαι,unassigned,,,G3423,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 2 < 3
+μοιχεία,unassigned,,,G3430,0,0,1,route_d (split) total votes 1 < 3
+μομφή,unassigned,,,G3437,0,0,2,route_d (split) total votes 2 < 3
+μυέομαι,unassigned,,,G2532,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+μυκάομαι,unassigned,,,G3455,0,0,1,route_d (split) total votes 1 < 3
+μυλικός,unassigned,,,,0,0,0,no route_d (split) assignment
+μύλινος,unassigned,,,,0,0,0,no route_d (split) assignment
+νιπτήρ,unassigned,,,G3588,0,0,2,route_d (split) winner share 50% < 60% (2/4)
+νοσσός,unassigned,,,,0,0,0,no route_d (split) assignment
+νῶτος,disputed,G3577,G3558,G3588,1,93,1,route_d (split) winner G3588 equals neither route_b (G3577) nor route_c (G3558) pick
+οἰκετεία,unassigned,,,,0,0,0,no route_d (split) assignment
+οἰκοδόμος,unassigned,,,G3618,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+οἰκουργός,unassigned,,,,0,0,0,no route_d (split) assignment
+πανοικεί,unassigned,,,,0,0,0,no route_d (split) assignment
+πανταχῇ,unassigned,,,G3837,0,0,2,route_d (split) total votes 2 < 3
+παραβολεύομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+παρακαθέζομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+παρατήρησις,unassigned,,,G3907,0,0,1,route_d (split) total votes 1 < 3
+παραφρονία,unassigned,,,G3913,0,0,2,route_d (split) total votes 2 < 3
+παρεδρεύω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+παροψίς,unassigned,,,G3588,0,0,4,route_d (split) winner share 50% < 60% (4/8)
+πατρολῴας,unassigned,,,,0,0,0,no route_d (split) assignment
+πειθός,unassigned,,,G3981,0,0,1,route_d (split) total votes 1 < 3
+περαιτέρω,unassigned,,,,0,0,0,no route_d (split) assignment
+περιάπτω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+περιρήγνυμι,unassigned,,,,0,0,0,no route_d (split) assignment
+περιτρέχω,unassigned,,,,0,0,0,no route_d (split) assignment
+περπερεύομαι,unassigned,,,G4068,0,0,2,route_d (split) total votes 2 < 3
+πιθανολογία,unassigned,,,G4086,0,0,2,route_d (split) total votes 2 < 3
+πλήκτης,unassigned,,,G4131,0,0,2,route_d (split) total votes 2 < 3
+πλατύς,disputed,G4113,G4116,G3588,3,62,6,route_d (split) winner G3588 equals neither route_b (G4113) nor route_c (G4116) pick
+πορρώτερον,unassigned,,,,0,0,0,no route_d (split) assignment
+πραϋπαθία,unassigned,,,,0,0,0,no route_d (split) assignment
+προαιρέομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+προβλέπομαι,unassigned,,,G4265,0,0,2,route_d (split) total votes 2 < 3
+προκαλέομαι,unassigned,,,G4292,0,0,1,route_d (split) total votes 1 < 3
+προσαίτης,unassigned,,,,0,0,0,no route_d (split) assignment
+προσεργάζομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+προσκλίνομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+προσκοπή,unassigned,,,G4349,0,0,1,route_d (split) total votes 1 < 3
+προσρήγνυμι,unassigned,,,,0,0,0,no route_d (split) assignment
+προσωπολήμπτης,unassigned,,,,0,0,0,no route_d (split) assignment
+προσωπολημπτέω,unassigned,,,,0,0,0,no route_d (split) assignment
+προσωπολημψία,unassigned,,,,0,0,0,no route_d (split) assignment
+πρόσκλισις,unassigned,,,G4346,0,0,1,route_d (split) total votes 1 < 3
+πρόσλημψις,unassigned,,,,0,0,0,no route_d (split) assignment
+πτηνόν,unassigned,,,,0,0,0,no route_d (split) assignment
+πτύσμα,unassigned,,,G3588,0,0,2,route_d (split) winner share 50% < 60% (2/4)
+πύθων,unassigned,,,,0,0,0,no route_d (split) assignment
+σάπφιρος,unassigned,,,,0,0,0,no route_d (split) assignment
+σάρδιον,unassigned,,,G4556,0,0,1,route_d (split) total votes 1 < 3
+σαβαχθάνι,unassigned,,,G4518,0,0,2,route_d (split) total votes 2 < 3
+σαρδόνυξ,unassigned,,,G4557,0,0,1,route_d (split) total votes 1 < 3
+σημειόομαι,unassigned,,,G4593,0,0,1,route_d (split) total votes 1 < 3
+σθενόω,unassigned,,,,0,0,0,no route_d (split) assignment
+σικάριος,unassigned,,,G3588,0,0,3,route_d (split) winner share 50% < 60% (3/6)
+σιρικός,unassigned,,,,0,0,0,no route_d (split) assignment
+σιτίον,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+σιτομέτριον,unassigned,,,G3588,0,0,3,route_d (split) winner share 50% < 60% (3/6)
+σκέπασμα,unassigned,,,G4629,0,0,1,route_d (split) total votes 1 < 3
+σμαράγδινος,unassigned,,,,0,0,0,no route_d (split) assignment
+σορός,unassigned,,,G3588,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) winner share 50% < 60% (2/4)
+σπεκουλάτωρ,unassigned,,,,0,0,0,no route_d (split) assignment
+στασιαστής,unassigned,,,,0,0,0,no route_d (split) assignment
+στηριγμός,unassigned,,,G4740,0,0,2,route_d (split) total votes 2 < 3
+στιβάς,unassigned,,,,0,0,0,no route_d (split) assignment
+στυγητός,unassigned,,,G4767,0,0,1,route_d (split) total votes 1 < 3
+στόμαχος,unassigned,,,G3588,0,0,1,route_d (split) total votes 2 < 3
+συγγενίς,unassigned,,,,0,0,0,no route_d (split) assignment
+συκομορέα,unassigned,,,,0,0,0,no route_d (split) assignment
+συμμαθητής,unassigned,,,G3588,0,0,3,route_d (split) winner share 50% < 60% (3/6)
+συμμερίζομαι,unassigned,,,G4829,0,0,2,route_d (split) total votes 2 < 3
+συμμορφίζομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+συμπίπτω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+συναλλάσσω,unassigned,,,,0,0,0,no route_d (split) assignment
+συνεπιτίθεμαι,unassigned,,,,0,0,0,no route_d (split) assignment
+συνιστάνω,unassigned,,,,0,0,0,no route_d (split) assignment
+συσπαράσσω,unassigned,,,G4952,0,0,1,route_d (split) total votes 1 < 3
+σφυδρόν,unassigned,,,,0,0,0,no route_d (split) assignment
+σχολάζω,unassigned,,,G4980,0,0,1,route_d (split) total votes 1 < 3
+σύγχυσις,unassigned,,,G4799,0,0,2,route_d (split) total votes 2 < 3
+σύζυγος,unassigned,,,,0,0,0,no route_d (split) assignment
+σύμφορον,unassigned,,,,0,0,0,no route_d (split) assignment
+σύνοιδα,unassigned,,,G4894,0,0,2,route_d (split) total votes 2 < 3
+τήκομαι,unassigned,,,G5080,0,0,2,route_d (split) total votes 2 < 3
+ταπεινόφρων,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+τεκνογονέω,unassigned,,,G5041,0,0,2,route_d (split) total votes 2 < 3
+τεκνογονία,unassigned,,,G3588,0,0,1,route_d (split) total votes 2 < 3
+τελώνιον,unassigned,,,G3588,0,0,12,route_d (split) winner share 50% < 60% (12/24)
+τεσσεράκοντα,unassigned,,,,0,0,0,no route_d (split) assignment
+τεσσερακονταετής,unassigned,,,,0,0,0,no route_d (split) assignment
+τετραάρχης,unassigned,,,,0,0,0,no route_d (split) assignment
+τετρααρχέω,unassigned,,,,0,0,0,no route_d (split) assignment
+τετραπλοῦς,unassigned,,,G5073,0,0,1,route_d (split) total votes 1 < 3
+τολμητής,unassigned,,,G5113,0,0,1,route_d (split) total votes 1 < 3
+τρίτον,unassigned,,,G5154,0,0,2,route_d (split) total votes 2 < 3
+τρίχινος,unassigned,,,G5155,0,0,2,route_d (split) total votes 2 < 3
+τραπεζίτης,unassigned,,,G3588,0,0,3,route_d (split) winner share 50% < 60% (3/6)
+τρισχίλιοι,unassigned,,,G5153,0,0,2,route_d (split) total votes 2 < 3
+τρύπημα,unassigned,,,G5169,0,0,2,route_d (split) total votes 2 < 3
+τρῆμα,unassigned,,,,0,0,0,no route_d (split) assignment
+τυπικῶς,unassigned,,,,0,0,0,no route_d (split) assignment
+φάρμακον,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+φαιλόνης,unassigned,,,,0,0,0,no route_d (split) assignment
+φαντάζομαι,unassigned,,,G5324,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 2 < 3
+φιλόστοργος,unassigned,,,G5387,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 2 < 3
+φρεναπάτης,unassigned,,,G5423,0,0,1,route_d (split) total votes 1 < 3
+φρεναπατάω,unassigned,,,G5422,0,0,2,route_d (split) total votes 2 < 3
+φυσίωσις,unassigned,,,G5450,0,0,1,route_d (split) total votes 1 < 3
+χαλκηδών,unassigned,,,G5472,0,0,2,route_d (split) total votes 2 < 3
+χορός,unassigned,,,G5525,0,0,1,route_d (split) total votes 1 < 3
+χρή,unassigned,,,G5534,0,0,1,route_d (split) total votes 1 < 3
+χρήσιμον,unassigned,,,G5539,0,0,1,route_d (split) total votes 1 < 3
+χρεοφειλέτης,unassigned,,,,0,0,0,no route_d (split) assignment
+χρηματισμός,unassigned,,,G3588,0,0,4,route_d (split) winner share 50% < 60% (4/8)
+χρυσόλιθος,unassigned,,,G5555,0,0,1,route_d (split) total votes 1 < 3
+χρυσόπρασος,unassigned,,,G5556,0,0,2,route_d (split) total votes 2 < 3
+χῶρος,unassigned,,,G5566,0,0,2,route_d (split) total votes 2 < 3
+ψευδαπόστολος,unassigned,,,G5570,0,0,2,route_d (split) total votes 2 < 3
+ψευδοδιδάσκαλος,unassigned,,,G5572,0,0,2,route_d (split) total votes 2 < 3
+ψευδολόγος,unassigned,,,G5573,0,0,2,route_d (split) total votes 2 < 3
+ψιθυριστής,unassigned,,,G5588,0,0,1,route_d (split) total votes 1 < 3
+ἀγαθοποιΐα,unassigned,,,G16,0,0,2,route_d (split) total votes 2 < 3
+ἀγαθουργέω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀγανάκτησις,unassigned,,,G24,0,0,1,route_d (split) total votes 1 < 3
+ἀγγέλλω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀγενεαλόγητος,unassigned,,,G35,0,0,2,route_d (split) total votes 2 < 3
+ἀδηλότης,unassigned,,,G83,0,0,1,route_d (split) total votes 1 < 3
+ἀθροίζω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+ἀλλαχοῦ,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀλληγορέω,unassigned,,,G238,0,0,2,route_d (split) total votes 2 < 3
+ἀλλοτριεπίσκοπος,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀμήτωρ,unassigned,,,G282,0,0,2,route_d (split) total votes 2 < 3
+ἀμετακίνητος,unassigned,,,G277,0,0,1,route_d (split) total votes 1 < 3
+ἀμφιάζω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+ἀνάγαιον,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀνάλημψις,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀνάλυσις,unassigned,,,G359,0,0,1,route_d (split) total votes 1 < 3
+ἀνάχυσις,unassigned,,,G401,0,0,1,route_d (split) total votes 1 < 3
+ἀνέλεος,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀνήμερος,unassigned,,,G434,0,0,1,route_d (split) total votes 1 < 3
+ἀναβάλλομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀναπηδάω,unassigned,,,G450,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+ἀναψύχω,unassigned,,,G404,0,0,2,route_d (split) total votes 2 < 3
+ἀνδραποδιστής,unassigned,,,G405,0,0,2,route_d (split) total votes 2 < 3
+ἀνεξίκακος,unassigned,,,G420,0,0,1,route_d (split) total votes 1 < 3
+ἀνεξεραύνητος,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀνεπίλημπτος,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀντίλημψις,unassigned,,,G484,0,0,1,route_d (split) total votes 1 < 3
+ἀντικαλέω,unassigned,,,G479,0,0,2,route_d (split) total votes 2 < 3
+ἀντιλοιδορέω,unassigned,,,G486,0,0,2,route_d (split) total votes 2 < 3
+ἀντιπέρα,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀνώτερον,unassigned,,,G511,0,0,1,route_d (split) total votes 1 < 3
+ἀπάτωρ,unassigned,,,G540,0,0,2,route_d (split) total votes 2 < 3
+ἀπαρτισμός,unassigned,,,G535,0,0,2,route_d (split) total votes 2 < 3
+ἀπερισπάστως,unassigned,,,G563,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 2 < 3
+ἀπορίπτω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀποσκίασμα,unassigned,,,G644,0,0,1,route_d (split) total votes 1 < 3
+ἀπροσωπολήμπτως,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀπόχρησις,unassigned,,,G3588,0,0,3,route_d (split) winner share 50% < 60% (3/6)
+ἀρτέμων,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀσώτως,unassigned,,,G811,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 2 < 3
+ἀφθορία,unassigned,,,,0,0,0,no route_d (split) assignment
+ἀφυστερέω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+ἁγνότης,unassigned,,,G54,0,0,1,route_d (split) total votes 1 < 3
+ἄγγος,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+ἄμωμον,unassigned,,,,0,0,0,no route_d (split) assignment
+ἄντικρυς,unassigned,,,G481,0,0,2,route_d (split) total votes 2 < 3
+ἄραφος,unassigned,,,,0,0,0,no route_d (split) assignment
+ἄσπονδος,unassigned,,,G786,0,0,1,route_d (split) total votes 1 < 3
+ἄτομος,unassigned,,,G823,0,0,2,route_d (split) total votes 2 < 3
+ἄψινθος,unassigned,,,G1519,0,0,1,route_d (split) total votes 2 < 3
+ἅλα,unassigned,,,G217,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+Ἀδμίν,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἀδρίας,unassigned,,,G3588,0,0,1,route_d (split) total votes 2 < 3
+Ἀμπλιᾶτος,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἀντιοχεύς,unassigned,,,G491,0,0,2,route_d (split) total votes 2 < 3
+Ἀντιπατρίς,unassigned,,,G3588,0,0,1,route_d (split) total votes 2 < 3
+Ἀντιπᾶς,unassigned,,,G493,0,0,1,route_d (split) total votes 1 < 3
+Ἀπολλύων,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἀρνί,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἀσάφ,unassigned,,,G760,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 2 < 3
+Ἀσιάρχης,unassigned,,,G3588,0,0,5,route_d (split) winner share 50% < 60% (5/10)
+Ἀσύγκριτος,unassigned,,,G799,0,0,1,route_d (split) total votes 1 < 3
+Ἀττάλεια,unassigned,,,G825,0,0,1,route_d (split) total votes 1 < 3
+Ἀχίμ,unassigned,,,G885,0,0,2,route_d (split) total votes 2 < 3
+Ἀχαϊκός,unassigned,,,G883,0,0,1,route_d (split) total votes 1 < 3
+Ἁκελδαμάχ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἁρμαγεδών,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἄλφα,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἄψινθος,unassigned,,,G894,0,0,1,route_d (split) total votes 1 < 3
+Ἆσσος,unassigned,,,G3588,0,0,2,route_d (split) winner share 50% < 60% (2/4)
+ἐάνπερ,unassigned,,,G1437,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) winner share 50% < 60% (2/4)
+ἐγκακέω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐγκαυχάομαι,unassigned,,,G2744,0,0,1,route_d (split) total votes 1 < 3
+ἐγκοπή,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐγχρίω,unassigned,,,G1472,0,0,1,route_d (split) total votes 1 < 3
+ἐθελοθρησκία,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐκζήτησις,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐκθαυμάζω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+ἐκπερισσῶς,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐκπηδάω,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+ἐκπτύω,unassigned,,,G1609,0,0,1,route_d (split) total votes 1 < 3
+ἐκχωρέω,unassigned,,,G1633,0,0,2,route_d (split) total votes 2 < 3
+ἐλεγμός,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+ἐμπίμπρημι,unassigned,,,G1714,0,0,2,route_d (split) total votes 2 < 3
+ἐμπαιγμονή,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐνέος,unassigned,,,G1769,0,0,1,route_d (split) total votes 1 < 3
+ἐνδώμησις,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐνενήκοντα,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+ἐνορκίζω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐντυπόω,unassigned,,,G1795,0,0,1,route_d (split) total votes 1 < 3
+ἐξέραμα,unassigned,,,G1829,0,0,1,route_d (split) total votes 1 < 3
+ἐξεραυνάω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐξουδενέω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐξοχή,unassigned,,,G1851,0,0,1,route_d (split) total votes 1 < 3
+ἐπάναγκες,unassigned,,,G1876,0,0,1,route_d (split) total votes 1 < 3
+ἐπάρατος,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπίστασις,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπαρχεία,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπεισέρχομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπεκτείνομαι,unassigned,,,G1901,0,0,2,route_d (split) total votes 2 < 3
+ἐπιδιατάσσομαι,unassigned,,,G1928,0,0,2,route_d (split) total votes 2 < 3
+ἐπικέλλω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπιλείχω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπιπλήσσω,unassigned,,,G1969,0,0,1,route_d (split) total votes 1 < 3
+ἐπιπόθητος,unassigned,,,G1973,0,0,2,route_d (split) total votes 2 < 3
+ἐπιράπτω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπιρίπτω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπισκευάζομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐπισπείρω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἐραυνάω,unassigned,,,,0,0,0,no route_d (split) assignment
+ἑλκόομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+ἔγκλημα,unassigned,,,G3588,0,0,5,route_d (split) winner share 50% < 60% (5/10)
+ἔκθετος,unassigned,,,,0,0,0,no route_d (split) assignment
+ἔννυχα,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἐλαμίτης,unassigned,,,G1639,0,0,1,route_d (split) total votes 1 < 3
+Ἐλιακίμ,unassigned,,,G1662,0,0,2,route_d (split) total votes 2 < 3
+Ἐλισαῖος,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἐλμαδάμ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἐμμαοῦς,unassigned,,,G1695,0,0,1,route_d (split) total votes 1 < 3
+Ἑμμώρ,unassigned,,,G1697,0,0,1,route_c majority strongs is '' (not a Strong's); route_d (split) total votes 1 < 3
+Ἑρμογένης,unassigned,,,G2061,0,0,1,route_d (split) total votes 1 < 3
+Ἑρμᾶς,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἑρμῆς,unassigned,,,G2060,0,0,1,route_d (split) total votes 1 < 3
+ἥσσων,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἡρῳδίων,unassigned,,,,0,0,0,no route_d (split) assignment
+ἱερόθυτος,unassigned,,,,0,0,0,no route_d (split) assignment
+ἱερός,disputed,G2411,G2413,G3588,48,76,148,route_d (split) winner G3588 equals neither route_b (G2411) nor route_c (G2413) pick
+ἱνατί,unassigned,,,,0,0,0,no route_d (split) assignment
+ἱππικόν,unassigned,,,G3588,0,0,3,route_d (split) winner share 50% < 60% (3/6)
+Ἰάρετ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἰάϊρος,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+Ἰανναί,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἰουλία,unassigned,,,G2456,0,0,1,route_d (split) total votes 1 < 3
+Ἰουνία,unassigned,,,G2458,0,0,1,route_d (split) total votes 1 < 3
+Ἰσκαριώθ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἰσσαχάρ,unassigned,,,G2466,0,0,1,route_d (split) total votes 1 < 3
+Ἰταλικός,unassigned,,,G2483,0,0,2,route_d (split) total votes 2 < 3
+Ἰωανάν,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+Ἰωβήδ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἰωβήλ,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+Ἰωδά,unassigned,,,,0,0,0,route_c majority strongs is '' (not a Strong's); no route_d (split) assignment
+Ἰωνάμ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἰωρίμ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἰωσήχ,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἰωσῆς,unassigned,,,,0,0,0,no route_d (split) assignment
+Ἱεράπολις,unassigned,,,G2404,0,0,1,route_d (split) total votes 1 < 3
+ὀλιγοπιστία,unassigned,,,,0,0,0,no route_d (split) assignment
+ὀλιγόψυχος,unassigned,,,G3642,0,0,2,route_d (split) total votes 2 < 3
+ὀλοθρευτής,unassigned,,,G3588,0,0,2,route_d (split) winner share 50% < 60% (2/4)
+ὀφθαλμοδουλία,unassigned,,,,0,0,0,no route_d (split) assignment
+ὁλοτελής,unassigned,,,G3651,0,0,1,route_d (split) total votes 1 < 3
+ὁμίχλη,unassigned,,,,0,0,0,no route_d (split) assignment
+ὁμείρομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+ὁμοιάζω,unassigned,,,G3662,0,0,1,route_d (split) total votes 1 < 3
+ὁπλίζομαι,unassigned,,,G3695,0,0,1,route_d (split) total votes 1 < 3
+ὄσφρησις,unassigned,,,G3588,0,0,2,route_d (split) winner share 50% < 60% (2/4)
+ὑπέχω,unassigned,,,G5254,0,0,1,route_d (split) total votes 1 < 3
+ὑπερεκπερισσοῦ,unassigned,,,,0,0,0,no route_d (split) assignment
+ὑπερεκχύννομαι,unassigned,,,,0,0,0,no route_d (split) assignment
+ὑπερεντυγχάνω,unassigned,,,G5241,0,0,2,route_d (split) total votes 2 < 3
+ὑπερλίαν,unassigned,,,,0,0,0,no route_d (split) assignment
+ὑπόλειμμα,unassigned,,,G3588,0,0,2,route_c majority strongs is '' (not a Strong's); route_d (split) winner share 50% < 60% (2/4)
+ὠτάριον,unassigned,,,,0,0,0,no route_d (split) assignment
+ῥακά,unassigned,,,G4469,0,0,1,route_d (split) total votes 1 < 3
+ῥιπίζομαι,unassigned,,,G4494,0,0,1,route_d (split) total votes 1 < 3
+ῥυπαρεύω,unassigned,,,,0,0,0,no route_d (split) assignment
+ῥᾳδιουργία,unassigned,,,G4468,0,0,1,route_d (split) total votes 1 < 3
+Ῥήγιον,unassigned,,,G4484,0,0,1,route_d (split) total votes 1 < 3
+Ῥαχάβ,unassigned,,,G3588,0,0,1,route_d (split) total votes 2 < 3
+Ῥωμαϊστί,unassigned,,,G4515,0,0,1,route_d (split) total votes 1 < 3
+Ῥόδη,unassigned,,,G4498,0,0,1,route_d (split) total votes 1 < 3
