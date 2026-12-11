@@ -630,3 +630,42 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   documented GAPs. Remaining: same step for books 69 (Judith),
   70 (Wisdom), 71 (Sirach). Local DB only — no PostgreSQL ship;
   committed locally only, GitHub push held for the Sunday weekly push.
+
+## 2026-12-11 — TIER1-ENGLISH-69: Judith English rendering + word alignment
+
+- Third of the owed per-book rendering/alignment steps for books
+  67–71. Source: CrossWire SWORD KJVA module v3.1 (KJV 1769 with
+  Apocrypha; public-domain text), staged at `sources/kjva/`. The KJVA
+  Apocrypha has no Strong's keying, so all 11,062 ingested
+  `kjv_words.strongs` are NULL (verified 0 non-NULL).
+- Versification is near-identity: the hand-adjudicated remap
+  `tier1_remap_judith.tsv` (U-9 pattern, every grid verse read against
+  the Greek gloss sequence) assigns all 339 KJV verses to exactly one
+  grid verse each, with a single documented GAP (16:8). The only
+  divergence is the hymn boundary: LXX 15:14 = KJV 16:1, LXX 16:1–16:6
+  = KJV 16:2–16:7, and KJV 16:8 spans LXX 16:7–16:8 (assigned to 16:7,
+  primary content start; 16:8 is the GAP); 16:9–16:25 identity again.
+- `ingest_tier1_english.py` (slice test `--limit 20` and full trial on
+  copies with numbers identical to the live run; double-ingest and
+  unaccounted-verse refusals both verified firing, exit 1; backup
+  `bible_v2.db.bak-tier1-english69-pre` md5-identical to the pre-state,
+  `9a3ed5b9313c0d64497138fc6b2fd1c8`): +11,062 `kjv_words` rows for
+  book 69 and +5,197 `lxx_alignment` rows, all
+  `method='gloss-bridge'` (COMPUTED best-effort, not a source
+  alignment).
+- Measured coverage: English rendering 339/340 grid verses = 99.7059%;
+  Greek words aligned 5,197/9,174 = 56.6492% — the highest of the
+  three books done so far (67: 49.8274%; 68: 36.0293%), as expected:
+  the KJV Judith translates the same LXX text family as the grid.
+  Spot-check Jdt 1:1–2 shows correct pairs (ἔτος→year,
+  δωδέκατος→twelfth, πόλις→city, ὕψος→height, τεῖχος→wall,
+  ἑβδομήκοντα→seventy, πλάτος→breadth) with minor gloss-bridge noise
+  (prepositions ἐπί→"in", ἐκ→"of").
+- Verified by independent read-back: `books`/`verses`/other-book
+  `kjv_words` EXCEPT-identical to the backup both ways (0 diffs);
+  `words`/`lxx_words`/`lxx_crosswalk`/`ylt_renderings` counts
+  unchanged; full `foreign_key_check` 176,042 → 176,042 (no new);
+  `quick_check` ok; the only verse with no English is exactly the
+  documented GAP (16:8), and no verse with English has zero
+  alignments. Remaining: same step for books 70 (Wisdom) and
+  71 (Sirach). Local DB only — no PostgreSQL ship, no GitHub push.

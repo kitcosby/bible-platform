@@ -124,8 +124,13 @@ words aligned), and book 68 (Tobit, Sinaiticus recension) on 2026-12-10
 220/232 grid verses = 94.8276%, and 2,606 `lxx_alignment` gloss-bridge
 rows, 36.0293% of book 68's 7,233 Greek words aligned — lower than
 book 67, as expected: the KJV Tobit follows the BA/Vulgate recension
-family, not Sinaiticus); the same step remains owed for books 69–71.
-Full record: `NOTATION_LEDGER.md` §15.
+family, not Sinaiticus), and book 69 (Judith) on 2026-12-11
+(TIER1-ENGLISH-69 — 11,062 `kjv_words` rows, English rendering on
+339/340 grid verses = 99.7059% — the single GAP is 16:8, folded into
+KJV 16:8 at the 15:14/16:1 hymn boundary — and 5,197 `lxx_alignment`
+gloss-bridge rows, 56.6492% of book 69's 9,174 Greek words aligned,
+the highest of the three books so far); the same step remains owed
+for books 70–71. Full record: `NOTATION_LEDGER.md` §15.
 
 **Kethiv/Qere coverage (2026-10-15, KQ-NO-WORD-91).** `word_variants` in
 `bible_v2.db` now holds 529,769 rows: 528,565 spelling variants (unchanged)
