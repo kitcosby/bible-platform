@@ -2249,7 +2249,18 @@ def _gnts_bridge_gloss():
     Tyndale House, CC BY 4.0, or by Dodson). Only names
     whose lexicon entry states a meaning carry one; a
     missing meaning table degrades to the pass-5
-    behaviour."""
+    behaviour.
+
+    Pass 7 (CR-009, 2026-12-11): when a lemma's Strong's
+    has no LXX gloss and no Dodson fallback entry either,
+    the TBESG fallback table (strongs_gloss_fallback_tbesg,
+    build_strongs_gloss_fallback_tbesg.py; the TBESG brief
+    gloss, STEP Bible / Tyndale House, CC BY 4.0, with
+    Kit-approved typo corrections recorded in that table)
+    supplies the gloss. This tier exists for the TBESG
+    extended Strong's numbers (> G5624) and the few classic
+    numbers no other house source glosses. A missing TBESG
+    table degrades to the pass-6 behaviour."""
     global _GNTS_BRIDGE_GLOSS
     if _GNTS_BRIDGE_GLOSS is not None:
         return _GNTS_BRIDGE_GLOSS
@@ -2284,6 +2295,23 @@ def _gnts_bridge_gloss():
                     fb = fallback_of.get(r['strongs'])
                     if fb:
                         out[r['lemma']] = fb
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            tbesg_of = {}
+            for r in b.execute(
+                    'SELECT strongs, gloss '
+                    'FROM strongs_gloss_fallback_tbesg'):
+                if r['gloss']:
+                    tbesg_of[r['strongs']] = r['gloss']
+            for r in bridge_rows:
+                if r['lemma'] not in out:
+                    tg = tbesg_of.get(r['strongs'])
+                    if tg:
+                        out[r['lemma']] = tg
         except Exception:
             try:
                 b.rollback()
