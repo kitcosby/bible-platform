@@ -128,9 +128,15 @@ family, not Sinaiticus), and book 69 (Judith) on 2026-12-11
 (TIER1-ENGLISH-69 — 11,062 `kjv_words` rows, English rendering on
 339/340 grid verses = 99.7059% — the single GAP is 16:8, folded into
 KJV 16:8 at the 15:14/16:1 hymn boundary — and 5,197 `lxx_alignment`
-gloss-bridge rows, 56.6492% of book 69's 9,174 Greek words aligned,
-the highest of the three books so far); the same step remains owed
-for books 70–71. Full record: `NOTATION_LEDGER.md` §15.
+gloss-bridge rows, 56.6492% of book 69's 9,174 Greek words aligned),
+and book 70 (Wisdom of Solomon) on 2026-12-12
+(TIER1-ENGLISH-70 — 10,586 `kjv_words` rows, English rendering on
+435/435 grid verses = 100.0000% — there are no GAP verses; the only
+divergence is ch. 17, where the KJV splits grid 17:9 into two verses —
+and 3,981 `lxx_alignment` gloss-bridge rows, 57.3383% of book 70's
+6,943 Greek words aligned, the highest of the four books so far);
+the same step remains owed for book 71 (Sirach) only. Full record:
+`NOTATION_LEDGER.md` §15.
 
 **Kethiv/Qere coverage (2026-10-15, KQ-NO-WORD-91).** `word_variants` in
 `bible_v2.db` now holds 529,769 rows: 528,565 spelling variants (unchanged)
