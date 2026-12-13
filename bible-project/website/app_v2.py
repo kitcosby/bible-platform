@@ -2277,7 +2277,23 @@ def _gnts_bridge_gloss():
     Talitha cumi, Maranatha, Corban) display as a phrase
     unit, translation followed by the original in
     parentheses. A missing table degrades to the pass-8
-    behaviour in both steps."""
+    behaviour in both steps.
+
+    Pass 11 (CR-009, 2026-12-13): one further ruled
+    step runs after the phrase step. A lemma listed in
+    gnts_lemma_gloss_ruling
+    (build_gnts_strongs_ruling_correction.py) displays
+    Kit's ruled gloss INSTEAD of the machinery gloss --
+    built for the koprion correction: koprion's
+    pass-10 assignment to G8071 (korion, 'coriander')
+    was a false friend, and Kit ruled the rendering
+    'shit' (the number is now G2874, kopria, whose
+    TBESG/Abbott-Smith entry carries koprion as the
+    neuter dung word, Luk.13:8). The step is
+    lemma-keyed, so the machinery gloss of the shared
+    number is untouched -- kopria still displays
+    'dung hill'. A missing ruling table degrades to
+    the pass-10 behaviour."""
     global _GNTS_BRIDGE_GLOSS
     if _GNTS_BRIDGE_GLOSS is not None:
         return _GNTS_BRIDGE_GLOSS
@@ -2380,6 +2396,22 @@ def _gnts_bridge_gloss():
                 pd = phrase_of.get(r['lemma'])
                 if pd:
                     out[r['lemma']] = pd
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            ruling_of = {}
+            for r in b.execute(
+                    'SELECT lemma, gloss '
+                    'FROM gnts_lemma_gloss_ruling'):
+                if r['gloss']:
+                    ruling_of[r['lemma']] = r['gloss']
+            for r in bridge_rows:
+                rg = ruling_of.get(r['lemma'])
+                if rg:
+                    out[r['lemma']] = rg
         except Exception:
             try:
                 b.rollback()
