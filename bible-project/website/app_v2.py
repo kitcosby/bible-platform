@@ -2260,7 +2260,24 @@ def _gnts_bridge_gloss():
     supplies the gloss. This tier exists for the TBESG
     extended Strong's numbers (> G5624) and the few classic
     numbers no other house source glosses. A missing TBESG
-    table degrades to the pass-6 behaviour."""
+    table degrades to the pass-6 behaviour.
+    Pass 9 (CR-009, 2026-12-13): two ruled display steps
+    run last. (a) The dual step: a lemma whose Strong's
+    carries a row in strongs_gloss_dual
+    (build_gnts_strongs_ruling_phrase.py) displays the
+    stored sense pair joined with ' - ' INSTEAD of the
+    machinery gloss -- built for the epistasis homograph
+    (G1999 'a gathering, concourse, tumult' - G20447
+    'superintendence, attention'); any future homograph
+    reuses it by adding a row. (b) The phrase step: a
+    lemma listed in gnts_phrase_display displays the
+    ruled phrase string INSTEAD of its per-lemma gloss
+    -- Kit's interjection display ruling (2026-12-13):
+    the spoken-cry phrases (the cry from the cross,
+    Talitha cumi, Maranatha, Corban) display as a phrase
+    unit, translation followed by the original in
+    parentheses. A missing table degrades to the pass-8
+    behaviour in both steps."""
     global _GNTS_BRIDGE_GLOSS
     if _GNTS_BRIDGE_GLOSS is not None:
         return _GNTS_BRIDGE_GLOSS
@@ -2330,6 +2347,39 @@ def _gnts_bridge_gloss():
                     if mn:
                         out[r['lemma']] = out[r['lemma']] + \
                             ' (' + mn + ')'
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            dual_of = {}
+            for r in b.execute(
+                    'SELECT strongs, gloss_primary, '
+                    'gloss_secondary FROM strongs_gloss_dual'):
+                if r['gloss_primary'] and r['gloss_secondary']:
+                    dual_of[r['strongs']] = (r['gloss_primary'],
+                                              r['gloss_secondary'])
+            for r in bridge_rows:
+                d = dual_of.get(r['strongs'])
+                if d:
+                    out[r['lemma']] = d[0] + ' - ' + d[1]
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            phrase_of = {}
+            for r in b.execute(
+                    'SELECT lemma, display '
+                    'FROM gnts_phrase_display'):
+                if r['display']:
+                    phrase_of[r['lemma']] = r['display']
+            for r in bridge_rows:
+                pd = phrase_of.get(r['lemma'])
+                if pd:
+                    out[r['lemma']] = pd
         except Exception:
             try:
                 b.rollback()
