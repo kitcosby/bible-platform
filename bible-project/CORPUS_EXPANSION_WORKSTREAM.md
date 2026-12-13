@@ -45,8 +45,20 @@ book. Status 2026-12-06: **Tobit (BA) = book 67 and Tobit (Sinaiticus)
 books 68, verses 31,791, original grid intact, FK baseline unchanged at
 176,042, backup `bible_v2.db.bak-tier1-tobit-pre`). The FK gate is
 "no new violations" against that measured baseline (all pre-existing
-violations are `kjv_words.strongs`). Next: Judith (69), then the rest of
-the settled order; rendering ingest per book follows the grid layer.
+violations are `kjv_words.strongs`).
+
+Status update 2026-12-08 (verified from the live `bible_v2.db` this run):
+Judith = book 69, Wisdom of Solomon = book 70, and Sirach = book 71 are
+also LIVE at the grid layer. Corpus now **71 books / 33,968 verses**
+(counts read directly from the live DB this run; the ledger's Sirach
+record puts FK violations still at 176,042, no new — a fresh full
+`foreign_key_check` count was attempted this run but did not finish
+within 120 s, so that figure rests on the ledger record, not a new
+count). Full per-book records are in
+`NOTATION_LEDGER.md` §15 and `website/STATUS.md` (2026-12-07 Wisdom,
+2026-12-08 Sirach). Next in the settled order: Baruch (72), then the
+rest of Tier 1; rendering ingest and word alignment per book follow
+the grid layer and are still owed for books 67–71.
 
 ## Tier 1 — union of traditions (66 → 88)
 
@@ -102,7 +114,9 @@ files are raw scan OCR awaiting cleanup before ingestion. Record:
 now has a provenance-recorded PD text in hand or a verified LXX source.
 Excluded set: Meqabyan I–III only. This round's merge ceiling: **97
 books**. Remaining work is ingestion: Tier 1 grid promotions continue
-(Judith next), then per-book rendering/alignment, then the English-text
+(Baruch = book 72 next, as of the 2026-12-08 status update above —
+Judith, Wisdom, and Sirach promotions are done), then per-book
+rendering/alignment, then the English-text
 books (Tiers 2–4 + 4 Ezra) on the same grid pattern.
 
 ## Exclusion rule (Kit, 2026-12-06)

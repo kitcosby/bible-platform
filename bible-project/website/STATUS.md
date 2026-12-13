@@ -708,3 +708,63 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   `quick_check` ok; no verse lacks English (no GAPs). Remaining: same
   step for book 71 (Sirach) only. Local DB only — no PostgreSQL ship,
   no GitHub push.
+
+## 2026-12-13 — TIER1-ENGLISH-71: Sirach English rendering + word alignment
+
+- Fifth and last of the owed per-book rendering/alignment steps for
+  books 67–71. Source: CrossWire SWORD KJVA module v3.1 (KJV 1769
+  with Apocrypha; public-domain text), staged at `sources/kjva/`; the
+  Sirach abbreviation `Sir` was confirmed from the decoded module's
+  own book sequence. The KJVA Apocrypha has no Strong's keying, so
+  all 27,470 ingested `kjv_words.strongs` are NULL (verified 0
+  non-NULL).
+- Versification is the most divergent of the five books: the
+  hand-adjudicated remap `tier1_remap_sirach.tsv` (U-9 pattern;
+  per-chapter counts compared, a computational gloss-overlap
+  comparison over all 1,402 grid verses, every divergent chapter
+  read in full against the Greek gloss sequence) assigns 1,352 KJV
+  verses to exactly one grid verse each and marks 50 grid verses
+  GAP. The grid follows Rahlfs LXX numbering, which skips the
+  Vulgate-only verse numbers, so 40 numbered KJV verses are
+  unassigned (the Vulgate additions, incl. 1:5, 1:7, 1:21,
+  26:19–27, and the 22:9–10 children passage). The 50 GAPs are the
+  36 Prologue verses (the KJVA module carries the Prologue as a
+  single unnumbered preface block, unassignable in the remap) plus
+  14 verses folded into neighbouring KJV verses (29:18; 33:17,
+  33:33; 35:12, 35:18, 35:20, 35:21, 35:23; 36:17, 36:27; 41:20,
+  41:23, 41:25; 44:23). Structural divergences beyond the additions:
+  grid 5:15 split into KJV 5:15 + 6:1 (6:1 unassigned/folded);
+  KJV 22:7 = grid 22:9, KJV 22:8 = grid 22:10; grid 29:16 split into
+  KJV 29:16 + 29:17 (29:17 unassigned/folded); ch. 33 offset by one
+  from 33:18; ch. 35 re-versified throughout; grid 36:1 split into
+  KJV 36:1 + 36:2 (36:2 unassigned/folded) with grid 36:2–36:15 =
+  KJV 36:3–36:16; the ch. 41 shamefaced list re-versified from
+  v. 18; KJV 44:22 spans grid 44:22–44:23.
+- `ingest_tier1_english.py` (slice test `--limit 20`: 348 words /
+  150 alignment rows, rolled back; full trial on a copy with numbers
+  identical to the live run; double-ingest refusal verified on an
+  applied copy, exit 1, and unaccounted-verse refusal verified with
+  a truncated remap, 1,302 grid verses unaccounted, exit 1; backup
+  `bible_v2.db.bak-tier1-english71-pre` md5-identical to the
+  pre-state, `e0464ecb2ea2410b082ba08a59640281`): +27,470
+  `kjv_words` rows for book 71 and +10,420 `lxx_alignment` rows, all
+  `method='gloss-bridge'` (COMPUTED best-effort, not a source
+  alignment).
+- Measured coverage: English rendering 1,352/1,402 grid verses =
+  96.4337%; Greek words aligned 10,420/18,658 = 55.8474% — between
+  Judith's 56.6492% and Tobit BA's 49.8274%, as expected: the KJV
+  Sirach translates the same LXX text family as the grid. No verse
+  with English has zero alignments. Spot-check Sir 1:1–2 shows
+  correct pairs (πᾶσα→All, σοφία→wisdom, κύριος→Lord, ἄμμος→sand,
+  θάλασσα→sea, ὑετός→rain) with minor gloss-bridge noise
+  (αἰών→"of" in 1:2).
+- Verified by independent read-back: `books`/`verses`/other-book
+  `kjv_words` and other-book `lxx_alignment` EXCEPT-identical to
+  the backup both ways (0 diffs); `words`/`lxx_words`/
+  `lxx_crosswalk`/`ylt_renderings` counts unchanged; total
+  `kjv_words` 825,833 → 853,303 and total `lxx_alignment` 14,526 →
+  24,946, exactly the book-71 additions; full `foreign_key_check`
+  176,042 → 176,042 (no new); `quick_check` ok; the verses with no
+  English are exactly the 50 documented GAPs. The Tier 1 per-book
+  steps for books 67–71 are now complete. Local DB only — no
+  PostgreSQL ship, no GitHub push.

@@ -134,8 +134,15 @@ and book 70 (Wisdom of Solomon) on 2026-12-12
 435/435 grid verses = 100.0000% — there are no GAP verses; the only
 divergence is ch. 17, where the KJV splits grid 17:9 into two verses —
 and 3,981 `lxx_alignment` gloss-bridge rows, 57.3383% of book 70's
-6,943 Greek words aligned, the highest of the four books so far);
-the same step remains owed for book 71 (Sirach) only. Full record:
+6,943 Greek words aligned), and book 71 (Sirach) on 2026-12-13
+(TIER1-ENGLISH-71 — 27,470 `kjv_words` rows, English rendering on
+1,352/1,402 grid verses = 96.4337% — the 50 GAP verses are the 36
+Prologue verses (the KJVA module carries the Prologue as a single
+unnumbered preface block) plus 14 verses folded into neighbouring
+KJV verses in chs. 29, 33, 35, 36, 41, 44 — and 10,420
+`lxx_alignment` gloss-bridge rows, 55.8474% of book 71's 18,658
+Greek words aligned). The Tier 1 per-book English-rendering and
+word-alignment steps for books 67–71 are now complete. Full record:
 `NOTATION_LEDGER.md` §15.
 
 **Kethiv/Qere coverage (2026-10-15, KQ-NO-WORD-91).** `word_variants` in
