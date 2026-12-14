@@ -76,6 +76,27 @@ ingest and word alignment are the per-book steps now owed, for book
 72. Next in the settled order: Epistle of Jeremiah (73), then the
 rest of Tier 1.
 
+Status update 2026-12-14 (Meqabyan — verified from the live
+`bible_v2.db` this run): **Meqabyan I = book 93, Meqabyan II =
+book 94, Meqabyan III = book 95 are LIVE at the grid layer** (762 /
+433 / 209 verses; 36 / 21 / 10 chapters), promoted on Kit's
+admission ruling of 2026-12-14, which lifted the 2026-12-06
+exclusion (see the Tier 3 and Exclusion sections below, updated the
+same day). The grid was built from the Beta maṣāḥǝft TEI files in
+`sources/meqabyan/tei/` — the first non-LXX grid source; there are
+no `lxx_crosswalk` rows for these books. Corpus now **75 books /
+35,513 verses** (counts read directly from the live DB this run;
+FK violations independently re-counted at 176,042, no new — full
+`foreign_key_check`, all violations in `kjv_words`; pre-existing
+grid rows byte-unchanged; pre-apply backup
+`bible_v2.db.bak-tier3-meqabyan-pre`). English-rendering ingest and
+word alignment for books 93–95 are the per-book steps now owed,
+with no public-domain English text in hand (an open question —
+see ledger §15). **The excluded set is now empty and the merge
+ceiling is back to exactly 100.** Tier 3's remaining books are
+Enoch (91) and Jubilees (92); Tier 1's settled order is unchanged
+(Epistle of Jeremiah = book 73 next).
+
 ## Tier 1 — union of traditions (66 → 88)
 
 Source text verified present in `lxx_books`/`lxx_verses` on 2026-12-04
@@ -113,6 +134,12 @@ Enoch (Charles 1917) and Jubilees (Charles 1902/1917): PD texts in hand
 at `sources/enoch/`, `sources/jubilees/`. Meqabyan I–III: **excluded
 set** — no PD English exists (first modern-language translations are
 2000s, all in copyright). Record: `acquisition/tier3-ethiopic.md`.
+**Update 2026-12-14:** the exclusion was lifted by Kit's admission
+ruling of 2026-12-14 — the Ge'ez text itself (Beta maṣāḥǝft TEI,
+CC BY-SA 4.0, admitted as the project's one licensed source, PR
+#64) is in hand, and Meqabyan I–III are promoted at the grid layer
+as books 93–95 (see the 2026-12-14 status update above and ledger
+§15). No English text has been ingested; that step remains open.
 
 ## Tier 4 — early-church books (95 → 100) — ACQUISITION SETTLED 2026-12-06
 
@@ -129,7 +156,9 @@ files are raw scan OCR awaiting cleanup before ingestion. Record:
 **Acquisition phase complete (2026-12-06).** Every non-excluded book
 now has a provenance-recorded PD text in hand or a verified LXX source.
 Excluded set: Meqabyan I–III only. This round's merge ceiling: **97
-books**. Remaining work is ingestion: Tier 1 grid promotions continue
+books**. (Superseded 2026-12-14: the excluded set is empty and the
+ceiling is back to 100 — see the 2026-12-14 status update at the top
+of this file.) Remaining work is ingestion: Tier 1 grid promotions continue
 (Epistle of Jeremiah = book 73 next, as of the 2026-12-14 status
 update above — promotions through Baruch (72) are done), then per-book
 rendering/alignment, then the English-text
@@ -148,6 +177,13 @@ text exists — the books were first translated into a modern language in
 the 2000s and every English edition is in copyright (Selassie 2008;
 Curtin 2018/2023; Lumpkin 2026). Held by name per Kit's rule; entries
 move off this list only with a provenance-recorded PD text in hand.
+**Update 2026-12-14:** all three entries moved off the list on Kit's
+admission ruling of 2026-12-14 — the provenance-recorded text in hand
+is the Ge'ez original (Beta maṣāḥǝft TEI, CC BY-SA 4.0, admitted as a
+licensed source by Kit's licensing ruling, PR #64), and the books are
+promoted at the grid layer as books 93–95. **The excluded set is now
+EMPTY and this round's ceiling is back to exactly 100 books.** (The
+paragraph below is retained as the 2026-12-06 record.)
 **This round's ceiling is therefore 97 books** (100 − 3 excluded);
 Tier 3 otherwise settled: Enoch (Charles 1917) and Jubilees (Charles
 1902/1917) texts are in hand at `sources/enoch/` and
