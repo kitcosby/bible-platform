@@ -151,3 +151,15 @@ Tier 3 otherwise settled: Enoch (Charles 1917) and Jubilees (Charles
 
 BibleApp QA end condition 2 (CEG cleanup, battery) is a separate
 downstream hold and is unaffected by this workstream.
+
+**Licensing update (2026-12-14, Kit's ruling).** The Ge'ez text of
+Meqabyan I–III is available from Beta maṣāḥǝft (Universität Hamburg)
+as TEI editions of the EOTC printed text, licensed CC BY-SA 4.0.
+Kit has admitted Beta maṣāḥǝft as the project's one licensed
+(non-public-domain) source and directed that the project's license
+documentation record it (bible-project/LICENSE, "Third-party
+material"; WORKS_CITED.md). A coverage study measuring how much of
+Meqabyan's vocabulary is attested elsewhere in the Ethiopian canon
+versus unique to these books was commissioned the same day; corpus
+admission of Meqabyan itself remains a separate decision, pending
+that study.
