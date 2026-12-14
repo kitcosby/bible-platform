@@ -3,7 +3,7 @@
 The authorities this project cites: the corpus source texts and lexica the
 database is built from, and the academic references designated for the
 lexicon and grammar work. Data sources are public-domain per the project
-rule (see README.md: "Public-domain sources only. No NIV, no HALOT.").
+rule (see README.md: "Public-domain sources only. No NIV, no HALOT."). One licensed exception: the Beta maṣāḥǝft Ge'ez texts (CC BY-SA 4.0), admitted by Kit's ruling of 2026-12-14; see LICENSE, "Third-party material."
 
 ## Grammar references — academic resources
 
@@ -57,3 +57,4 @@ morphology data):
   meanings in the `strongs_name_meaning` table). CC BY 4.0; used
   locally under the licence's attribution terms and not redistributed
   with this repository, per the source's request.
+- Beta maṣāḥǝft: Manuscripts of Ethiopia and Eritrea (Universität Hamburg) — Ge'ez text of Meqabyan I–III (EOTC printed text), TEI editions, CC BY-SA 4.0. The project's one licensed (non-public-domain) source, admitted by Kit's ruling of 2026-12-14; the corpus-expansion exclusion of Meqabyan I–III (2026-12-06) stood on no public-domain text being in hand.
