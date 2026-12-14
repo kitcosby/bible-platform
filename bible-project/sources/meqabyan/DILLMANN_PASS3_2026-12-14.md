@@ -1,0 +1,2790 @@
+# Dillmann pass 3 — orthographic folding (2026-12-14)
+
+Third pass over the Meqabyan bucket-C residue, run on Lampy. The canon
+comparison corpus and the DillmannData TEI of Dillmann's *Lexicon Linguae
+Aethiopicae* (1865) are the same references as passes 1–2, rebuilt on Lampy
+from the Beta maṣāḥǝft clones (validation numbers in the Method section).
+Classification only: no glosses were entered into any database and no
+corpus files were changed.
+
+Passes 1–2 preserved every orthographic distinction. This pass asks the
+weaker question: if the Ge'ez homophone fidel series are folded together,
+does the residue form become attested — in the canon, or in Dillmann?
+Folded attestation is **weaker evidence** than the exact attestation of
+passes 1–2 and is kept strictly separate in the accounting below.
+
+## Tripwire check — DEVIATION, disclosed
+
+The pre-registered tripwire expected **ሙፃዕ** (10 tokens) to come out
+**fold-dillmann**, matching Dillmann's headword ሙፃእ (n 6881). **It did not.**
+Measured class: **fold-canon**, matching ሙፃእ, ambiguity 1. Investigation
+before any numbers were stood on:
+
+- The folding machinery is correct: fold(ሙፃዕ) = fold(ሙፃእ) = ሙጻእ, and ሙፃእ
+  is the *only* reference form, in either corpus, that folds to that string.
+- The tripwire's premise — that ሙፃእ is attested only in Dillmann — is
+  falsified by measurement: ሙፃእ occurs **once in the canon corpus**, in
+  Judith (LIT1701Judith.xml), in running verse text (ወአልቦሙ፡ ሙፃእ፡ እምነ፡
+  ማዕከሎሙ, Judith ch. 2 in the edition's numbering) — not in a note or
+  apparatus. Judith is one of the study's 47 OT corpus files.
+- Pass 3's class definitions give canon precedence (fold-dillmann is
+  defined as *not* fold-canon), so a form attested in both is fold-canon.
+  ሙፃእ is indeed also Dillmann headword n 6881; that attestation is recorded
+  in the JSON (`also_matches`) so it is not hidden by the precedence rule.
+
+So the tripwire form is attested exactly where the tripwire said the word
+lives (ሙፃእ, n 6881) — and additionally in the canon, which the precedence
+rule credits first. The deviation is in the tripwire's premise, not in the
+extraction or the folding; the classification follows the rules as
+specified. All other pass-3 numbers are unaffected by this question.
+
+## Headline result
+
+Of the 2,611 forms / 2,900 tokens pass 2 left, folding attests a further
+**334 forms / 401 tokens**: 284 forms fold-canon, 50 forms fold-dillmann.
+The **new residue is 2,277 forms / 2,499 tokens — 11.21% of all 22,294
+Ge'ez tokens** in the three books (bucket C as a whole was 15.82%; the
+pass-2 residue was 13.01%).
+
+## Full accounting stack (bucket C, all passes)
+
+| Stage | Forms | Tokens |
+|---|---|---|
+| Bucket C (unique under coverage-study rules) | 3,091 | 3,527 |
+| Pass 1 — exact headword | 46 | 80 |
+| Pass 1 — lemma (affix-strip to headword) | 38 | 47 |
+| Pass 2 — body-exact | 201 | 282 |
+| Pass 2 — body-stem | 195 | 218 |
+| Pass 3 — FOLD-canon *(folded)* | 284 | 337 |
+| Pass 3 — FOLD-dillmann *(folded)* | 50 | 64 |
+| **Attested total (all passes)** | **814** | **1,028** |
+| **Final residue (no attestation found, exact or folded)** | **2,277** | **2,499** |
+
+Attested tokens are 1,028 of 3,527 bucket-C tokens (29.15%). The final
+residue is 70.85% of bucket-C tokens and 11.21% of all Ge'ez tokens in
+Meqabyan I–III.
+
+Per-book final-residue tokens (of that book's bucket-C tokens):
+
+| Book | Bucket-C tokens | Final-residue tokens |
+|---|---|---|
+| 1 Meqabyan | 1,959 | 1,419 |
+| 2 Meqabyan | 1,005 | 683 |
+| 3 Meqabyan | 563 | 397 |
+
+## The folding rule (exactly as applied)
+
+Every character of the following homophone fidel families — **all seven
+orders of each family** — is mapped onto the corresponding order of the
+first-named family:
+
+- ሀ-series ← {ሀ, ሐ, ኀ}
+- አ-series ← {አ, ዐ}
+- ሰ-series ← {ሰ, ሠ}
+- ጸ-series ← {ጸ, ፀ}
+
+All other characters are unchanged. The identical folding was applied to
+(a) the residue forms, (b) the canon corpus's distinct forms, (c) Dillmann
+headwords, (d) Dillmann entry-body whole tokens. A residue form is
+**fold-canon** if its folded string equals the folded string of at least
+one canon form; else **fold-dillmann** if its folded string equals the
+folded string of at least one Dillmann headword or body token; else it
+stays in the residue. Matching is on whole folded forms only.
+
+**Ambiguity.** Folding can make several different real words collide. For
+every folded match the JSON records how many *distinct unfolded*
+reference forms match, and lists up to 3. A match against several
+different words is ambiguous attestation — flagged, never silently
+counted as clean:
+
+| Class | 1 match (unambiguous) | 2 matches | 3 matches | ≥4 |
+|---|---|---|---|---|
+| fold-canon (forms) | 265 | 17 | 2 | 0 |
+| fold-canon (tokens) | 314 | 18 | 5 | 0 |
+| fold-dillmann (forms) | 50 | 0 | 0 | 0 |
+| fold-dillmann (tokens) | 64 | 0 | 0 | 0 |
+
+In total 315 of 334 folded-matched forms (378 of 401 tokens) are
+unambiguous; 19 forms (23 tokens), all fold-canon, are ambiguous.
+
+## Method (exactly as applied)
+
+1. **Reference sets rebuilt on Lampy.** The coverage study's canon form
+   set was not persisted, so it was rebuilt from the Works clone under the
+   study's own corpus definition (the 82 transcribed canon works: 47 OT,
+   27 NT, 8 fragment/excerpt records), with the study's extraction (TEI
+   `<body>` only, `<note>`/`<rdg>` skipped) and tokenization (split on
+   whitespace, Ethiopic punctuation ፡ ። ፣ ፤ ፥ ፦ ፧ ፨ and Latin punctuation;
+   a token is Ge'ez if it contains a character in U+1200–U+137F).
+   Rebuilt: 518,791 tokens / 83,990 distinct forms, against the study's
+   published 522,906 / 83,991 — a shortfall of 4,115 tokens and exactly 1
+   distinct form, in a near-duplicate chunk not identifiable from the
+   study's deliverables. Cross-check: the rebuilt corpus attests **every**
+   one of the 6,185 Meqabyan forms the study classified A or B (exact or
+   stem, in either direction) — 0 failures — so the shortfall attests no
+   Meqabyan form the rebuilt set misses. Under folding, the 1-form
+   difference could affect at most residue forms folding to that single
+   unknown form.
+2. **Dillmann indices rebuilt** by the pass-1/pass-2 rules: 13,731 entries;
+   headwords = the entry's `<form>` Ge'ez string (12,790 distinct), plus
+   the two entries that print a second variant spelling in the form
+   element (ሴኖዶስ, n 2844; ትስባኤ, n 2721) — 12,792 reference strings
+   against pass 1's published 12,791 distinct headwords (Δ1, not
+   resolvable from the pass-1 deliverables; no pass-1 or pass-2 match
+   involves any of these strings). Body tokens = whole tokens of the
+   entry text with `<note>` subtrees excluded, tokenized as in pass 2:
+   **64,149 distinct — exactly pass 2's published index size**, and all
+   three pass-2 spot checks (አብሔር in ድንዙዝ n 8069; ኢይትዌለጥ in ተወለጠ
+   n 6452; ትወርዱ in ወረደ n 6556) reproduce, as does ሙፃዕ's absence from
+   the unfolded index.
+3. **Classification** per the folding rule above, canon before Dillmann,
+   ambiguity counted in distinct unfolded reference forms.
+4. Passes 1–2 classes are untouched; this pass reclassifies only pass 2's
+   2,611 *none* forms.
+
+## Limitations
+
+- Folded attestation is weaker than exact attestation: it says the form
+  differs from an attested word only in homophone-series letters. That is
+  the normal condition of Ge'ez scribal transmission, but it is not
+  identity — and where folding collides several real words (19 forms),
+  the match does not by itself say *which* word the Meqabyan form is.
+- A folded Dillmann match is attestation, not a gloss assignment (the
+  same limitation as pass 2): the containing entry is recorded so gloss
+  work can start there.
+- The rebuilt canon set is 1 distinct form short of the study's
+  (see Method 1); the folded canon map could in principle miss a match
+  against that one form. No other difference is possible: every other
+  study-attested relationship was re-verified.
+- The residue remains an **upper bound** on words attested nowhere: the
+  affix rules of the earlier passes are still light (verb person
+  prefixes and stem patterns are untouched), and folding was applied
+  only to whole forms, not in combination with affix-stripping.
+
+## Matched forms (334)
+
+Sorted by token count (descending), then alphabetically. Matches list up
+to 3 distinct unfolded reference forms; the ambiguity count in the JSON
+is the full count. Full detail in `dillmann_pass3_2026-12-14.json`.
+
+- ሙፃዕ — 10 (1M:6, 2M:4) [fold-canon] — ሙፃእ (canon)
+- ሔር — 6 (1M:2, 2M:3, 3M:1) [fold-canon] — ኄር (canon)
+- ወስስዕት — 6 (1M:3, 2M:3) [fold-dillmann] — ወሥሥዕት [body in መርዘም (n 2335); ምርዐት (n 1235); ሥሥዕት (n 1742)]
+- ይስባሕ — 4 (2M:1, 3M:3) [fold-dillmann] — ይሥባሕ [body in ሠብሐ (n 1839)]
+- ፀባዒት — 4 (1M:2, 3M:2) [fold-canon] — ጸባኢት (canon); ጸባዒት (canon); ፀባኢት (canon) — **AMBIGUOUS: 3 distinct reference forms fold to the same string**
+- ተሐየይክዎሙ — 3 [fold-canon] — ተሀየይክዎሙ (canon)
+- እምንዕሶሙ — 3 (1M:2, 3M:1) [fold-canon] — እምንእሶሙ (canon)
+- ካልዓን — 3 [fold-canon] — ካልኣን (canon)
+- ወሥርቅ — 3 [fold-canon] — ወስርቅ (canon)
+- ዘኢይጠፍዕ — 3 (1M:2, 2M:1) [fold-canon] — ዘኢይጠፍእ (canon)
+- ይገብዑ — 3 (1M:1, 2M:2) [fold-canon] — ይገብኡ (canon)
+- ለእለቶሙ — 2 [fold-canon] — ለዕለቶሙ (canon)
+- ላህይት — 2 [fold-dillmann] — ላሕይት [body in ላሕይ (n 212); ድሉል (n 7795)]
+- ሐለዮ — 2 [fold-dillmann] — ኀለዮ [headword, n 13044; body in ኀለየ (n 4422); ኀለዮ (n 13044)]
+- ሥውር — 2 (1M:1, 3M:1) [fold-dillmann] — ስውር [body in ስዉር (n 2938)]
+- ረአይታዊ — 2 [fold-dillmann] — ረዐይታዊ [headword, n 2325; body in ረዐይታዊ (n 2325)]
+- ስቡሐኒሆሙ — 2 [fold-canon] — ሥቡሐኒሆሙ (canon)
+- ታወፅዕ — 2 [fold-canon] — ታወፅእ (canon)
+- ትነሥሑ — 2 [fold-canon] — ትነስሑ (canon)
+- ንዑሳነ — 2 [fold-canon] — ንኡሳነ (canon)
+- አርሞንዔም — 2 (1M:1, 3M:1) [fold-canon] — አርሞንኤም (canon)
+- አስተጋብዑ — 2 [fold-canon] — አስተጋብኡ (canon)
+- አውፃዕካሆሙ — 2 [fold-canon] — አውጻእካሆሙ (canon)
+- አዕላፋት — 2 [fold-canon] — አእላፋት (canon)
+- አግብዖ — 2 (1M:1, 3M:1) [fold-canon] — አግብኦ (canon)
+- እምንዕሱ — 2 [fold-canon] — እምንእሱ (canon)
+- ወለነዋህ — 2 [fold-canon] — ወለነዋኅ (canon)
+- ወሐይደ — 2 (1M:1, 2M:1) [fold-canon] — ወሀይደ (canon); ወኀይደ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ወተሠርግዎ — 2 (1M:1, 2M:1) [fold-dillmann] — ወተሰርግዎ [body in ጥምዐት (n 8804)]
+- ወአፅንዓ — 2 [fold-canon] — ወአጽንዓ (canon)
+- ወኢይምህሩ — 2 [fold-canon] — ወኢይምሕሩ (canon)
+- ወካእበ — 2 (1M:1, 2M:1) [fold-canon] — ወካዕበ (canon)
+- ወይገብዑ — 2 (1M:1, 2M:1) [fold-canon] — ወይገብኡ (canon)
+- ወፀጕረ — 2 [fold-canon] — ወጸጕረ (canon)
+- ውፁዓነ — 2 (1M:1, 3M:1) [fold-dillmann] — ውፁኣነ [body in አውሰበ (n 6571); ውፁእ (n 6873)]
+- ዘይትኄረሙ — 2 [fold-canon] — ዘይትሔረሙ (canon)
+- ያጠፍዖሙ — 2 (1M:1, 2M:1) [fold-canon] — ያጠፍኦሙ (canon)
+- ይምህሮሙ — 2 [fold-canon] — ይምሕሮሙ (canon)
+- ይምላዕ — 2 (1M:1, 3M:1) [fold-canon] — ይምላእ (canon)
+- ይትሔየዮሙ — 2 [fold-canon] — ይትሄየዮሙ (canon)
+- ይጠፍዑ — 2 [fold-canon] — ይጠፍኡ (canon)
+- ሄራን — 1 [fold-canon] — ኄራን (canon)
+- ህልያን — 1 [fold-canon] — ሕልያን (canon)
+- ህቡረ — 1 [fold-canon] — ሕቡረ (canon); ኅቡረ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ለሀወት — 1 [fold-canon] — ለሐወት (canon)
+- ለሐሣር — 1 [fold-canon] — ለኀሣር (canon); ለኀሳር (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ለሐይድ — 1 [fold-canon] — ለሀይድ (canon)
+- ለርሁባን — 1 [fold-canon] — ለርኁባን (canon)
+- ለአጥፍዖ — 1 [fold-canon] — ለአጥፍኦ (canon)
+- ለዘአሕሰመ — 1 [fold-canon] — ለዘአሕሠመ (canon)
+- ለጽሙዓን — 1 [fold-canon] — ለጽሙኣን (canon)
+- ላዕካኒሁ — 1 [fold-canon] — ላእካኒሁ (canon)
+- ሐልቃ — 1 [fold-canon] — ኀልቃ (canon)
+- ሐራሰ — 1 [fold-dillmann] — ኀራሠ [body in ኀራስ (n 4499)]
+- ሐዋኪ — 1 [fold-dillmann] — ሀዋኪ [headword, n 68; body in ሀዋኪ (n 68); ነገሥጋሥ (n 8349)]
+- ሐዋክያን — 1 [fold-dillmann] — ሀዋክያን [body in ሀዋኪ (n 68)]
+- ሐፀራ — 1 [fold-dillmann] — ሐጸራ [body in ሐጸረ (n 986)]
+- ሐፍስ — 1 [fold-dillmann] — ሐፍሥ [headword, n 1034; body in ሐፍሥ (n 1034)]
+- ሕየንተ — 1 [fold-canon] — ህየንተ (canon)
+- መሀርኮሙ — 1 [fold-canon] — መሐርኮሙ (canon)
+- መላዒ — 1 [fold-dillmann] — መላኢ [headword, n 1094; body in መላኢ (n 1094)]
+- መልእልተ — 1 [fold-canon] — መልዕልተ (canon)
+- መንጦላእተ — 1 [fold-canon] — መንጦላዕተ (canon)
+- መዊዓ — 1 [fold-canon] — መዊኣ (canon)
+- ሙባዓ — 1 [fold-canon] — ሙባኣ (canon)
+- ሙዓት — 1 [fold-dillmann] — ሙኣት [body in ምዉእ (n 1484)]
+- ማሕደሮሙ — 1 [fold-canon] — ማኅደሮሙ (canon)
+- ማኅተቶሙ — 1 [fold-canon] — ማሕተቶሙ (canon)
+- ማኅየዊት — 1 [fold-dillmann] — ማሕየዊት [body in ሞት (n 1475)]
+- ማዕምራን — 1 [fold-canon] — ማእምራን (canon)
+- ማዕኮት — 1 [fold-dillmann] — ማእኮት [body in ማእኰት (n 5801)]
+- ማዕኰት — 1 [fold-dillmann] — ማእኰት [headword, n 5801; body in ማእኰት (n 5801)]
+- ምሤተ — 1 [fold-canon] — ምሴተ (canon)
+- ምስሐል — 1 [fold-canon] — ምሥሀል (canon)
+- ምኅርካ — 1 [fold-canon] — ምህርካ (canon)
+- ምክሆሙ — 1 [fold-canon] — ምክሖሙ (canon)
+- ምዕመኑ — 1 [fold-canon] — ምእመኑ (canon)
+- ሞቅህዎ — 1 [fold-canon] — ሞቅሕዎ (canon)
+- ሞዕዎ — 1 [fold-canon] — ሞእዎ (canon)
+- ሠተይነ — 1 [fold-canon] — ሰተይነ (canon)
+- ሣሕወ — 1 [fold-canon] — ሳሕወ (canon)
+- ረሥዕዎ — 1 [fold-canon] — ረስዕዎ (canon)
+- ረሲእ — 1 [fold-canon] — ረሲዕ (canon)
+- ረዓይ — 1 [fold-dillmann] — ረኣይ [body in ረኣዪ (n 2247)]
+- ራዕዮሙ — 1 [fold-canon] — ራእዮሙ (canon)
+- ርስአታ — 1 [fold-dillmann] — ርሥአታ [body in ወድአ (n 6764)]
+- ርትእት — 1 [fold-canon] — ርትዕት (canon)
+- ሰንብዑ — 1 [fold-canon] — ሰንብኡ (canon)
+- ሰጠጣ — 1 [fold-canon] — ሠጠጣ (canon)
+- ሱርርት — 1 [fold-canon] — ሡርርት (canon)
+- ስቃየ — 1 [fold-canon] — ሥቃየ (canon)
+- ስዕለቶሙ — 1 [fold-canon] — ስእለቶሙ (canon)
+- ቀሠፎሙ — 1 [fold-canon] — ቀሰፎሙ (canon)
+- ቀናዒ — 1 [fold-canon] — ቀናኢ (canon)
+- ቅብዖ — 1 [fold-canon] — ቅብኦ (canon)
+- ቈፅለ — 1 [fold-canon] — ቈጽለ (canon)
+- በሀበ — 1 [fold-canon] — በኀበ (canon)
+- በህብል — 1 [fold-canon] — በሕብል (canon)
+- በሣሕል — 1 [fold-canon] — በሣህል (canon)
+- በርዕየተ — 1 [fold-canon] — በርእየተ (canon)
+- በእንቲዓሁ — 1 [fold-canon] — በእንቲኣሁ (canon)
+- በየውሐተ — 1 [fold-canon] — በየውሀተ (canon)
+- በፅልዕ — 1 [fold-canon] — በጽልእ (canon)
+- በፅንዓ — 1 [fold-canon] — በጽንዓ (canon)
+- ተሐየዩ — 1 [fold-canon] — ተሀየዩ (canon)
+- ተሐየይኩኪ — 1 [fold-canon] — ተሀየይኩኪ (canon)
+- ተመውዑ — 1 [fold-canon] — ተመውኡ (canon)
+- ተሠወሩ — 1 [fold-canon] — ተሰወሩ (canon)
+- ተቃንዖ — 1 [fold-canon] — ተቃንኦ (canon)
+- ታውጽኦ — 1 [fold-canon] — ታውፅኦ (canon)
+- ትሠርፅ — 1 [fold-canon] — ትሠርጽ (canon)
+- ትባዑ — 1 [fold-canon] — ትባኡ (canon)
+- ትትነሣዕ — 1 [fold-canon] — ትትነሣእ (canon)
+- ትኅርምት — 1 [fold-dillmann] — ትሕርምት [headword, n 629; body in ሕርመት (n 626); ሕርቱም (n 656); ትሕርምት (n 629)]
+- ትክላዕ — 1 [fold-canon] — ትክላእ (canon)
+- ትጉሕ — 1 [fold-dillmann] — ትጉህ [headword, n 4384; body in ምንዙኅ (n 1397); ትጉህ (n 4384)]
+- ትፀንዕ — 1 [fold-canon] — ትጸንዕ (canon)
+- ትፃዕ — 1 [fold-canon] — ትጻእ (canon); ትፃእ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ኀሩ — 1 [fold-canon] — ሀሩ (canon)
+- ኅስት — 1 [fold-dillmann] — ሕስት [headword, n 6465; body in ሕስት (n 6465); ምስለ (n 1270); በቍዔት (n 3974)]
+- ኅቡዕ — 1 [fold-canon] — ኅቡእ (canon)
+- ነቅሐ — 1 [fold-canon] — ነቅሀ (canon)
+- ነቅሑ — 1 [fold-canon] — ነቅሁ (canon)
+- ነዳዕተ — 1 [fold-canon] — ነዳእተ (canon)
+- ነፋፂተ — 1 [fold-canon] — ነፋጺተ (canon)
+- ነፍሣቲሆሙ — 1 [fold-canon] — ነፍሳቲሆሙ (canon)
+- ንዕሳ — 1 [fold-canon] — ንእሳ (canon)
+- ንዕሶሙ — 1 [fold-canon] — ንእሶሙ (canon)
+- አህመሞሙ — 1 [fold-canon] — አሕመሞሙ (canon)
+- አህባለ — 1 [fold-canon] — አሕባለ (canon); አኅባለ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- አህባል — 1 [fold-canon] — አሕባል (canon); አኅባል (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- አላውያን — 1 [fold-canon] — ዐላውያን (canon)
+- አልኅምተ — 1 [fold-canon] — አልህምተ (canon); አልሕምተ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- አልፀቀት — 1 [fold-canon] — አልጸቀት (canon)
+- አራዝ — 1 [fold-canon] — ዐራዝ (canon)
+- አሰሐተ — 1 [fold-dillmann] — አሠኀተ [headword, n 1857; body in አሠኀተ (n 1857)]
+- አሰቦሙ — 1 [fold-canon] — ዐሰቦሙ (canon)
+- አስበ — 1 [fold-canon] — ዐስበ (canon)
+- አስተጠአመ — 1 [fold-dillmann] — አስተጠዐመ [headword, n 9006; body in አስተጠዐመ (n 9006)]
+- አቍፅል — 1 [fold-canon] — አቍጽል (canon)
+- አበውዕ — 1 [fold-canon] — አበውእ (canon)
+- አቢዮሙ — 1 [fold-canon] — ዐቢዮሙ (canon)
+- አንተሒ — 1 [fold-canon] — አንተሂ (canon)
+- አዕላፈ — 1 [fold-canon] — አእላፈ (canon)
+- አዕፃደተ — 1 [fold-canon] — አዕጻደተ (canon)
+- አይህ — 1 [fold-canon] — አይኅ (canon)
+- አጋዕዝቲሆሙ — 1 [fold-canon] — አጋእዝቲሆሙ (canon)
+- አግብዖሙ — 1 [fold-canon] — አግብኦሙ (canon)
+- አግኀሦሙ — 1 [fold-dillmann] — አግሐሦሙ [body in አግሐሠ (n 8286)]
+- አጥብኡ — 1 [fold-canon] — አጥብዑ (canon)
+- አጥፍዕ — 1 [fold-canon] — አጥፍእ (canon)
+- አፅንዑ — 1 [fold-canon] — አጽንዑ (canon)
+- አፍህርቲሃ — 1 [fold-dillmann] — አፍኅርቲሃ [body in ሐገፋ (n 979); አፍርኅት (n 9907)]
+- ኡረተ — 1 [fold-canon] — ዑረተ (canon)
+- ኢታበውዕ — 1 [fold-canon] — ኢታበውእ (canon)
+- ኢታጥፍዑ — 1 [fold-canon] — ኢታጥፍኡ (canon)
+- ኢትባዕ — 1 [fold-canon] — ኢትባእ (canon)
+- ኢትትመክሁ — 1 [fold-canon] — ኢትትመክሑ (canon)
+- ኢአቀቡ — 1 [fold-canon] — ኢዐቀቡ (canon)
+- ኢያጠፍዖሙ — 1 [fold-canon] — ኢያጠፍኦሙ (canon)
+- ኢይሕፅፅ — 1 [fold-dillmann] — ኢይሕጽጽ [body in ሐጸጸ (n 997)]
+- ኢይመልዕ — 1 [fold-canon] — ኢይመልእ (canon)
+- ኢይበቍአከ — 1 [fold-dillmann] — ኢይበቍዐከ [body in ተፈወሰ (n 10051)]
+- ኢይትመክሁ — 1 [fold-canon] — ኢይትመክሑ (canon)
+- ኢይከልዕ — 1 [fold-canon] — ኢይከልእ (canon)
+- ኢገብዑ — 1 [fold-dillmann] — ኢገብኡ [body in ድኅሪተ (n 8014)]
+- እሊዓየ — 1 [fold-canon] — እሊኣየ (canon)
+- እሑብ — 1 [fold-canon] — እሁብ (canon)
+- እማእዘንት — 1 [fold-canon] — እማዕዘንት (canon)
+- እምንዕሳ — 1 [fold-canon] — እምንእሳ (canon)
+- እምንዕስከ — 1 [fold-canon] — እምንእስከ (canon)
+- እቤራተ — 1 [fold-canon] — ዕቤራተ (canon)
+- ከሃድያን — 1 [fold-canon] — ከሓድያን (canon)
+- ከልዕ — 1 [fold-canon] — ከልእ (canon)
+- ካልዓኒሆሙ — 1 [fold-dillmann] — ካልኣኒሆሙ [body in መስሕት (n 2500)]
+- ካልዓኒክሙ — 1 [fold-canon] — ካልኣኒክሙ (canon)
+- ክሣደክሙ — 1 [fold-canon] — ክሳደክሙ (canon)
+- ወሀለይከ — 1 [fold-canon] — ወሐለይከ (canon)
+- ወሀበይት — 1 [fold-canon] — ወሐበይት (canon)
+- ወሀኮ — 1 [fold-canon] — ወሐኮ (canon)
+- ወለዕብን — 1 [fold-canon] — ወለእብን (canon)
+- ወለዘርዖሙ — 1 [fold-canon] — ወለዘርኦሙ (canon)
+- ወሐፀባ — 1 [fold-dillmann] — ወኀፀባ [body in አጥመቀ (n 8794)]
+- ወሔራን — 1 [fold-canon] — ወኄራን (canon)
+- ወሔኖክ — 1 [fold-canon] — ወሄኖክ (canon)
+- ወሕፀፀ — 1 [fold-canon] — ወሕጸጸ (canon); ወኅፀፀ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ወመሠ — 1 [fold-canon] — ወመሰ (canon)
+- ወመሣውረ — 1 [fold-dillmann] — ወመሳውረ [body in መስቄ (n 2675)]
+- ወመስተሣሕል — 1 [fold-canon] — ወመስተሣህል (canon)
+- ወመንሡተ — 1 [fold-canon] — ወመንሱተ (canon)
+- ወማሕቶተ — 1 [fold-canon] — ወማኅቶተ (canon)
+- ወማሕደሮ — 1 [fold-canon] — ወማኅደሮ (canon)
+- ወማኅረክዎሙ — 1 [fold-canon] — ወማህረክዎሙ (canon)
+- ወምህረት — 1 [fold-canon] — ወምሕረት (canon)
+- ወምሉዓን — 1 [fold-canon] — ወምሉኣን (canon)
+- ወምስትሥራየ — 1 [fold-dillmann] — ወምስትስራየ [body in ምስትስራይ (n 2613); ምስኣል (n 2864)]
+- ወሞፃሕተ — 1 [fold-canon] — ወሞጻሕተ (canon)
+- ወረሥዑ — 1 [fold-canon] — ወረስዑ (canon)
+- ወረሲአ — 1 [fold-canon] — ወረሲዐ (canon)
+- ወስዕኖሙ — 1 [fold-canon] — ወስእኖሙ (canon)
+- ወሶአ — 1 [fold-canon] — ወሦዐ (canon)
+- ወቀምሖሙኒ — 1 [fold-canon] — ወቀምኆሙኒ (canon)
+- ወቅናዕ — 1 [fold-canon] — ወቅናእ (canon)
+- ወበሣድስት — 1 [fold-canon] — ወበሳድስት (canon)
+- ወበዊዖሙ — 1 [fold-canon] — ወበዊኦሙ (canon)
+- ወበዕብን — 1 [fold-canon] — ወበእብን (canon)
+- ወበፃማሂ — 1 [fold-canon] — ወበጻማሂ (canon)
+- ወበፅሑ — 1 [fold-canon] — ወበጽሑ (canon)
+- ወተአገሉ — 1 [fold-canon] — ወተዐገሉ (canon)
+- ወተጸርዓ — 1 [fold-canon] — ወተፀርዓ (canon)
+- ወተጼወዉ — 1 [fold-canon] — ወተፄወዉ (canon)
+- ወተጼወዋ — 1 [fold-canon] — ወተፄወዋ (canon)
+- ወተፀመሞ — 1 [fold-canon] — ወተጸመሞ (canon)
+- ወታወፅዕ — 1 [fold-canon] — ወታወጽእ (canon); ወታወፅእ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ወትትሜካህ — 1 [fold-canon] — ወትትሜካሕ (canon)
+- ወትትፌሥሁ — 1 [fold-canon] — ወትትፌሥሑ (canon)
+- ወትዕዛዝየ — 1 [fold-canon] — ወትእዛዝየ (canon)
+- ወአሥተፌሥሆሙ — 1 [fold-canon] — ወአስተፌሥሖሙ (canon); ወአስተፌስሖሙ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ወአስተሥሪ — 1 [fold-canon] — ወአስተስሪ (canon)
+- ወአበቅ — 1 [fold-dillmann] — ወዐበቅ [body in ዐበቅ (n 7156)]
+- ወአበውዕ — 1 [fold-canon] — ወአበውእ (canon)
+- ወአውአልዎሙ — 1 [fold-canon] — ወአውዐልዎሙ (canon)
+- ወአውይው — 1 [fold-dillmann] — ወዐውይው [body in ዐውየወ (n 7246)]
+- ወአዕላፈ — 1 [fold-canon] — ወአእላፈ (canon)
+- ወአዕማት — 1 [fold-dillmann] — ወአእማት [body in አመት (n 5460); ጸጋ (n 9592)]
+- ወአዕትቱ — 1 [fold-canon] — ወአእትቱ (canon)
+- ወአግባዕከ — 1 [fold-canon] — ወአግባእከ (canon)
+- ወአግብዕዎ — 1 [fold-canon] — ወአግብእዎ (canon)
+- ወአጥፋዕኩ — 1 [fold-canon] — ወአጥፋእኩ (canon)
+- ወአጥፍዑ — 1 [fold-canon] — ወአጥፍኡ (canon)
+- ወኢትሥርቅ — 1 [fold-canon] — ወኢትስርቅ (canon)
+- ወኢትርሥኡ — 1 [fold-canon] — ወኢትርስዑ (canon)
+- ወኢትርሥዖ — 1 [fold-canon] — ወኢትርስዖ (canon)
+- ወኢያኅሥሙ — 1 [fold-canon] — ወኢያሕስሙ (canon)
+- ወኢያጥፍዑ — 1 [fold-canon] — ወኢያጥፍኡ (canon)
+- ወኣማፅያን — 1 [fold-canon] — ወዓማፅያን (canon)
+- ወእበውዕ — 1 [fold-canon] — ወእበውእ (canon)
+- ወወርህ — 1 [fold-canon] — ወወርኅ (canon)
+- ወዓማጽያን — 1 [fold-canon] — ወዓማፅያን (canon)
+- ወዕልፍ — 1 [fold-canon] — ወእልፍ (canon)
+- ወዕሤቶሙ — 1 [fold-canon] — ወዕሴቶሙ (canon)
+- ወዕዝኑሂ — 1 [fold-canon] — ወእዝኑሂ (canon)
+- ወዝሁር — 1 [fold-canon] — ወዝኁር (canon)
+- ወየሐይዱ — 1 [fold-canon] — ወየሀይዱ (canon)
+- ወየሐይጱ — 1 [fold-canon] — ወየሀይጱ (canon)
+- ወያገብዕ — 1 [fold-canon] — ወያገብእ (canon)
+- ወይሬዕይዎ — 1 [fold-canon] — ወይሬእይዎ (canon)
+- ወይትቃፀቡ — 1 [fold-canon] — ወይትቃጸቡ (canon)
+- ወይትነሣዕ — 1 [fold-canon] — ወይትነሣእ (canon)
+- ወይትፋፀይ — 1 [fold-canon] — ወይትፋጸይ (canon)
+- ወይትፌሥሁ — 1 [fold-canon] — ወይትፌሥሑ (canon)
+- ወይፀንዑ — 1 [fold-canon] — ወይጸንዑ (canon)
+- ወገብዓ — 1 [fold-canon] — ወገብኣ (canon)
+- ወገአሩ — 1 [fold-canon] — ወገዐሩ (canon)
+- ወጽልሁት — 1 [fold-canon] — ወጽልሑት (canon)
+- ወጽግመ — 1 [fold-dillmann] — ወፅግመ [body in ይምን (n 7750); ድኅረ (n 8013); ፅግም (n 9773)]
+- ወፀብሐ — 1 [fold-canon] — ወጸብሐ (canon)
+- ወፀግቡ — 1 [fold-canon] — ወጸግቡ (canon)
+- ወፅዑ — 1 [fold-canon] — ወጽኡ (canon); ወፅኡ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ወፅዓ — 1 [fold-canon] — ወፅኣ (canon)
+- ውጉዐ — 1 [fold-canon] — ውጉአ (canon)
+- ዕልፈ — 1 [fold-canon] — እልፈ (canon)
+- ዕሙነ — 1 [fold-canon] — እሙነ (canon)
+- ዕሥረተ — 1 [fold-canon] — እስረተ (canon)
+- ዕሥርተ — 1 [fold-canon] — እስርተ (canon)
+- ዕክለ — 1 [fold-canon] — እክለ (canon)
+- ዕክል — 1 [fold-canon] — እክል (canon)
+- ዕክልኒ — 1 [fold-canon] — እክልኒ (canon)
+- ዕገብር — 1 [fold-canon] — እገብር (canon)
+- ዕጐሊሁ — 1 [fold-canon] — እጐሊሁ (canon)
+- ዘሀለዩ — 1 [fold-canon] — ዘሐለዩ (canon)
+- ዘሞዖ — 1 [fold-dillmann] — ዘሞኦ [body in አብረቀ (n 3885); አጥናን (n 8949)]
+- ዘትሜሕሮሙ — 1 [fold-canon] — ዘትሜህሮሙ (canon)
+- ዘአስተጋብዑ — 1 [fold-canon] — ዘአስተጋብኡ (canon)
+- ዘአውፃዕከ — 1 [fold-canon] — ዘአውፃእከ (canon)
+- ዘአውፃዕኩክሙ — 1 [fold-canon] — ዘአውጻእኩክሙ (canon); ዘአውፃእኩክሙ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ዘያንፀበርቅ — 1 [fold-canon] — ዘያንጸበርቅ (canon)
+- ዘይምህሮ — 1 [fold-canon] — ዘይምሕሮ (canon)
+- ዘይትኀባዕ — 1 [fold-canon] — ዘይትኀባእ (canon)
+- ዘይዔብስ — 1 [fold-canon] — ዘይኤብስ (canon)
+- ዘይጌሥፆ — 1 [fold-dillmann] — ዘይጌሥጾ [body in ተኀጥአ (n 4691)]
+- ዘይጐሥእ — 1 [fold-canon] — ዘይጐሥዕ (canon)
+- የአርፍ — 1 [fold-canon] — የዐርፍ (canon)
+- የአብዮሙ — 1 [fold-canon] — የዐብዮሙ (canon)
+- የዋሕ — 1 [fold-canon] — የዋህ (canon)
+- ያምጽዕዎ — 1 [fold-canon] — ያምጽእዎ (canon); ያምፅዕዎ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ያስተፈሥሆሙ — 1 [fold-dillmann] — ያስተፈሥሖሙ [body in አስተፍሥሐ (n 9876)]
+- ያብዕ — 1 [fold-canon] — ያብእ (canon)
+- ያውፅዑ — 1 [fold-canon] — ያውፅኡ (canon)
+- ያጥፍዖሙ — 1 [fold-canon] — ያጥፍኦሙ (canon)
+- ይሄይስ — 1 [fold-canon] — ይኄይስ (canon)
+- ይሑዳ — 1 [fold-canon] — ይሁዳ (canon)
+- ይምህኮሙ — 1 [fold-canon] — ይምሕኮሙ (canon)
+- ይምሐርዎሙ — 1 [fold-canon] — ይምሀርዎሙ (canon)
+- ይሠቀይ — 1 [fold-dillmann] — ይሰቀይ [body in እንበለ (n 5735)]
+- ይሣረር — 1 [fold-dillmann] — ይሳረር [body in ተሣረረ (n 1759)]
+- ይረስእዎ — 1 [fold-canon] — ይረስዕዎ (canon)
+- ይረድዕዎሙ — 1 [fold-canon] — ይረድእዎሙ (canon)
+- ይሰይሞ — 1 [fold-canon] — ይሠይሞ (canon)
+- ይስህብዋ — 1 [fold-canon] — ይስሕብዋ (canon)
+- ይትሔየይ — 1 [fold-canon] — ይትኄየይ (canon)
+- ይትመላህ — 1 [fold-canon] — ይትመላሕ (canon); ይትመላኅ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ይትዋቀሱ — 1 [fold-canon] — ይትዋቀሡ (canon)
+- ይትገሃሡ — 1 [fold-canon] — ይትገኃሡ (canon)
+- ይትጋብዑ — 1 [fold-canon] — ይትጋብኡ (canon)
+- ይትፌሥሁ — 1 [fold-canon] — ይትፌሥሑ (canon)
+- ይንሥዕዎ — 1 [fold-canon] — ይንሥእዎ (canon)
+- ይኤምፁ — 1 [fold-canon] — ይዔምፁ (canon)
+- ይኤርዩ — 1 [fold-dillmann] — ይዔርዩ [body in ዐረየ (n 7029)]
+- ይድኀጽ — 1 [fold-dillmann] — ይድኀፅ [body in ድኅፀ (n 8038)]
+- ይጠፍዕ — 1 [fold-canon] — ይጠፍእ (canon)
+- ይጸልዖ — 1 [fold-canon] — ይጸልኦ (canon); ይፀልኦ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ይጸአቁ — 1 [fold-dillmann] — ይጸዐቁ [body in ተጻዐቀ (n 9500)]
+- ይፀልዑ — 1 [fold-canon] — ይጸልኡ (canon)
+- ይፀብዖሙ — 1 [fold-canon] — ይፀብኦሙ (canon)
+- ይፃዑ — 1 [fold-canon] — ይፃኡ (canon)
+- ይፄውዕዎ — 1 [fold-canon] — ይጼውዕዎ (canon)
+- ይፅባዕ — 1 [fold-canon] — ይጽባእ (canon)
+- ይፅብዕዎሙ — 1 [fold-canon] — ይጽብእዎሙ (canon); ይጽብዕዎሙ (canon); ይፅብእዎሙ (canon) — **AMBIGUOUS: 3 distinct reference forms fold to the same string**
+- ድንፅዋነ — 1 [fold-dillmann] — ድንጽዋነ [body in ድንጽው (n 8094)]
+- ገራኀተ — 1 [fold-canon] — ገራሀተ (canon)
+- ጊዜሑ — 1 [fold-canon] — ጊዜሁ (canon)
+- ጹገ — 1 [fold-canon] — ፁገ (canon)
+- ጺዕ — 1 [fold-dillmann] — ጺእ [headword, n 9545; body in ጺእ (n 9545)]
+- ጽርፈተ — 1 [fold-canon] — ፅርፈተ (canon)
+- ፀቢዖቶ — 1 [fold-canon] — ጸቢኦቶ (canon)
+- ፀባብ — 1 [fold-canon] — ጸባብ (canon)
+- ፀንዓ — 1 [fold-canon] — ጸንዓ (canon)
+- ፀውዕዎ — 1 [fold-canon] — ጸውእዎ (canon); ጸውዕዎ (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ፀደይ — 1 [fold-canon] — ጸደይ (canon)
+- ፃሕለ — 1 [fold-dillmann] — ጻሕለ [body in ሠዐለ (n 1928); ዘፋኒ (n 7735); ጻሕል (n 9185)]
+- ፅንዕ — 1 [fold-canon] — ጽንዕ (canon)
+- ፆላዕት — 1 [fold-canon] — ጾላእት (canon); ጾላዕት (canon) — **AMBIGUOUS: 2 distinct reference forms fold to the same string**
+- ፋህሉ — 1 [fold-dillmann] — ፋሕሉ [body in ፈሐል (n 9861)]
+
+## FINAL RESIDUE — complete list (2277 forms, 2499 tokens)
+
+Sorted by token count (descending), then alphabetically. Counts are total
+occurrences across the three books, with the per-book split (1M/2M/3M)
+where a form occurs in more than one book. These forms are attested
+nowhere in the transcribed canon and nowhere in Dillmann — exactly or
+under homophone folding. This is the list the project now works through
+word by word.
+
+- አሥመርዎ — 8 (1M:6, 2M:2)
+- ኢዓቀቡ — 6
+- ወበሊዓ — 5 (1M:3, 2M:2)
+- ወየዓወይዉ — 5 (1M:2, 2M:3)
+- ዎሙ — 5 (1M:2, 2M:2, 3M:1)
+- መዓጥኒሆሙ — 4
+- ርኩሰት — 4 (1M:3, 2M:1)
+- ተሐየዮሙ — 4 (1M:2, 2M:2)
+- ኊልቍ — 4 (1M:2, 3M:2)
+- እግዚአብ — 4 (1M:1, 2M:2, 3M:1)
+- ኵነኒ — 4
+- ወብትከ — 4 (1M:1, 2M:3)
+- ወኢዓቀቡ — 4 (1M:2, 3M:2)
+- ወዓሠርዎሙ — 4
+- ዘኢይሠምሮ — 4 (1M:2, 2M:2)
+- ያመነድብዎሙ — 4
+- መብክዩስ — 3
+- ረዓይታዊ — 3
+- ርትዓ — 3
+- ቍፅል — 3
+- ቢተ — 3
+- ትትሜካህ — 3 (1M:2, 3M:1)
+- ንሰቲት — 3
+- አበዊሃ — 3
+- አከብሮ — 3 (1M:2, 3M:1)
+- ኢይት — 3 (1M:2, 3M:1)
+- ኢይትዓደዉ — 3 (1M:1, 2M:2)
+- ክውሎ — 3 (1M:1, 2M:2)
+- ወሲላ — 3
+- ወበሥርዓቱ — 3 (1M:2, 2M:1)
+- ወበአምሳሌሁ — 3 (1M:1, 2M:1, 3M:1)
+- ወአለሰ — 3 (1M:2, 3M:1)
+- ዓሰበ — 3
+- ዓፂወ — 3 (1M:1, 2M:2)
+- ዘይሠዓኖ — 3 (1M:1, 2M:2)
+- ዘፈጠርክሙ — 3 (1M:1, 2M:2)
+- የኃሥራ — 3
+- የዓወይዉ — 3 (1M:1, 2M:2)
+- መዓዛተ — 2
+- ሙፆዕ — 2 (2M:1, 3M:1)
+- ምልዓ — 2 (1M:1, 2M:1)
+- ሠርዓ — 2 (1M:1, 2M:1)
+- ሠናያንእለ — 2
+- ሠወሮሙ — 2 (2M:1, 3M:1)
+- ሢመ — 2 (1M:1, 2M:1)
+- ሰሞሙ — 2
+- ሰብኮ — 2
+- ስዕንከ — 2
+- ቍጸሊሁ — 2 (1M:1, 2M:1)
+- በሊዓ — 2 (1M:1, 2M:1)
+- በሐይድ — 2 (2M:1, 3M:1)
+- በአርዓያሁ — 2 (1M:1, 2M:1)
+- በዓቶሙ — 2
+- ተሐከዩ — 2 (1M:1, 2M:1)
+- ተማልዑነ — 2
+- ተሰደድኩ — 2
+- ተኃልፉ — 2 (1M:1, 2M:1)
+- ተኃድር — 2
+- ተዓሠዩ — 2
+- ተዓበይከ — 2
+- ተዓነዩ — 2
+- ተዓደወ — 2 (1M:1, 2M:1)
+- ታሕቲተ — 2
+- ትወልዶሙ — 2
+- ትዕቀቢ — 2
+- ትዕድዉ — 2 (1M:1, 3M:1)
+- ኅምዛ — 2
+- ኅቡዕኒ — 2
+- ኊልቆቶሙ — 2
+- አሊ — 2 (1M:1, 3M:1)
+- አመሥጥ — 2
+- አምልኮተ — 2 (2M:1, 3M:1)
+- አምዕዖቶ — 2
+- አሰይፍቲሆሙ — 2 (1M:1, 2M:1)
+- አስሐትካ — 2
+- አብዛኅኮ — 2
+- አክበርክዎሙ — 2
+- አወርሶሙ — 2 (1M:1, 3M:1)
+- አዓቅብ — 2 (1M:1, 2M:1)
+- አድኃኖሙ — 2 (1M:1, 2M:1)
+- አጋንንቲከ — 2
+- አግኅሦሙ — 2
+- ኢተወከሉ — 2
+- ኢተዓደዉ — 2
+- ኢትፈርሆ — 2 (1M:1, 3M:1)
+- ኢንትነሣእ — 2
+- ኢያሤንዩ — 2
+- ኢያከብሩኒ — 2
+- እምንዑሶሙ — 2
+- ኦሙ — 2
+- ኦሰብእ — 2 (2M:1, 3M:1)
+- ኬሉ — 2
+- ክውሉ — 2
+- ወመርደክዮስኒ — 2
+- ወመቃብዮስ — 2
+- ወሰተይ — 2
+- ወበበፍሬሁ — 2 (1M:1, 2M:1)
+- ወቦእምኒሆሙ — 2
+- ወተሐከዩ — 2
+- ወተኃፍረ — 2
+- ወአልሐቆሙ — 2
+- ወአጋንንቲሁ — 2 (1M:1, 2M:1)
+- ወኢሐርከ — 2
+- ወኢተዓደወ — 2 (1M:1, 2M:1)
+- ወኢተዓደዉ — 2 (2M:1, 3M:1)
+- ወኢንሠውዕ — 2 (1M:1, 2M:1)
+- ወኢፈርሆ — 2
+- ወእሠሃል — 2
+- ወከተለ — 2
+- ወዓሠነየ — 2
+- ወየኀዝኑ — 2 (1M:1, 3M:1)
+- ወያመልኮሙ — 2 (1M:1, 2M:1)
+- ወያወርደከ — 2
+- ወያጌብርዎሙ — 2 (1M:1, 2M:1)
+- ወይትመሐፀኖሙ — 2 (1M:1, 2M:1)
+- ወይኅርር — 2
+- ወደንግፅ — 2
+- ወጊሠመ — 2
+- ወፀንዓ — 2 (1M:1, 2M:1)
+- ወፂና — 2
+- ወፅዓት — 2
+- ወፈንቶስ — 2
+- ወፈድፋድሰ — 2
+- ዓሠረ — 2
+- ዓሠኒ — 2 (1M:1, 2M:1)
+- ዓርዘ — 2 (1M:1, 2M:1)
+- ዓቢዮሙ — 2
+- ዘአሠርቅ — 2 (1M:1, 2M:1)
+- ዘኢይትኋለቍ — 2
+- ዘኵሎይመልክ — 2
+- ዘይበቍዖሙ — 2 (1M:1, 2M:1)
+- ዘይትዓደው — 2 (2M:1, 3M:1)
+- ዘይግዕዞ — 2
+- ዘፈጠርዎ — 2
+- ዚአብሔር — 2 (1M:1, 2M:1)
+- ዝኪ — 2 (1M:1, 2M:1)
+- የሃቦ — 2
+- የዓብዱ — 2
+- ያለብሱ — 2 (1M:1, 2M:1)
+- ያስተዓብዶሙ — 2
+- ያኃልቆሙ — 2 (1M:1, 2M:1)
+- ያኃሥር — 2
+- ያድኅንዎሙ — 2 (1M:1, 2M:1)
+- ያጌብሮሙ — 2
+- ይሥዕሮ — 2
+- ይሰፍሑ — 2
+- ይትለዓክ — 2
+- ይትሔየዩ — 2
+- ይትኄረም — 2
+- ይትፈተኑ — 2
+- ይኳንንዎሙ — 2
+- ይወድይዋ — 2
+- ይዜምው — 2
+- ይግብሩ — 2
+- ገሃነመ — 2
+- ገብዓ — 2 (2M:1, 3M:1)
+- ጠዋያን — 2
+- ጥዑማት — 2 (1M:1, 3M:1)
+- ፈጣሪክሙ — 2 (1M:1, 2M:1)
+- 1ለካልኡ — 1
+- 1ላዕለ — 1
+- 1እምውስቲቶን — 1
+- 4ዓመተ — 1
+- ሀለዉክሙ — 1
+- ሀለውውክሙ — 1
+- ሀሎጣዕመ — 1
+- ሂጵተ — 1
+- ሃለሌ — 1
+- ሃይትዌዳዕ — 1
+- ህሩ — 1
+- ህቡኒ — 1
+- ህየንቲሁ — 1
+- ህየንት — 1
+- ለ3አኃው — 1
+- ለ5አኃው — 1
+- ለለጸብሐት — 1
+- ለሌ — 1
+- ለሌሎሙ — 1
+- ለመቅሠ — 1
+- ለማሕቶተ — 1
+- ለምባርየ — 1
+- ለረአታይ — 1
+- ለረአይታዊ — 1
+- ለረዓይታዊ — 1
+- ለርአሰሙ — 1
+- ለርእሰሙ — 1
+- ለሳሶል — 1
+- ለቈፅል — 1
+- ለቍራረ — 1
+- ለባሕተቱ — 1
+- ለብስት — 1
+- ለታህታይ — 1
+- ለታልየ — 1
+- ለኄራንሂ — 1
+- ለነገሦት — 1
+- ለአልክምዎሙ — 1
+- ለአማላክት — 1
+- ለአማልክቲሁ5ቤተ — 1
+- ለአቢራት — 1
+- ለአከይ — 1
+- ለኢአሜን — 1
+- ለኢየሩሳልውም — 1
+- ለኣጢአቱ — 1
+- ለእርቃነ — 1
+- ለእኪይ — 1
+- ለእግ — 1
+- ለእግዚአብ — 1
+- ለእግዝኢአብሔር — 1
+- ለከይሱ — 1
+- ለኵ — 1
+- ለውለደ — 1
+- ለውዘ — 1
+- ለዓቅብት — 1
+- ለዓጣሌ — 1
+- ለዕሃያላን — 1
+- ለዕጉሣን — 1
+- ለዕጐለ — 1
+- ለዘአፅንዓከ — 1
+- ለዘአፍቀርክዎ — 1
+- ለዘኢተጋነየ — 1
+- ለዘኢየዓቀቡ — 1
+- ለዘኢይበቍዓከ — 1
+- ለዘኢገብር — 1
+- ለዘዓቀቦሙ — 1
+- ለዘዘራዕከ — 1
+- ለዘያስተጋብዑ — 1
+- ለዘያጸድቆሙ — 1
+- ለዘይኳንነከ — 1
+- ለዘይዴይኑ — 1
+- ለዘይፈቅር — 1
+- ለዛቲቃል — 1
+- ለዞይቲሐት — 1
+- ለይረሰየኒ — 1
+- ለገረግ — 1
+- ለፍልፎ — 1
+- ሉሙ — 1
+- ሉብኦ — 1
+- ሊለ — 1
+- ላህያተ — 1
+- ላህይክሙ — 1
+- ላሌሆሙ — 1
+- ላቱ — 1
+- ላዕለመንግሥት — 1
+- ሌሁ — 1
+- ሌዋውያኒሆሙ — 1
+- ልሁኵት — 1
+- ልሁያተ — 1
+- ልብኩ — 1
+- ልቦሙበእክል — 1
+- ልኖሙ — 1
+- ሐመልሚላተ — 1
+- ሐመይዎሙ — 1
+- ሐመደወ — 1
+- ሐማደ — 1
+- ሐተትዎሙ — 1
+- ሐዐ — 1
+- ሐፀን — 1
+- ሒር — 1
+- ሕጻውንተ — 1
+- መሀርክዎሙ — 1
+- መሐርክዎሙ — 1
+- መሐዘኒሆሙ — 1
+- መመሐዛኒሃ — 1
+- መምላክያነ — 1
+- መምዕለይ — 1
+- መሥዋተ — 1
+- መራራን — 1
+- መራናታ — 1
+- መርስቱ — 1
+- መርዒቱ — 1
+- መሳኬ — 1
+- መስተዓግሠ — 1
+- መስተዓግሣነ — 1
+- መስፍርት — 1
+- መቃስመ — 1
+- መቃቢሰ — 1
+- መቃብሰ — 1
+- መቃብዮስ — 1
+- መቃጽሐ — 1
+- መቢይ — 1
+- መተሕተ — 1
+- መትሕተምዕማቀ — 1
+- መነብርት — 1
+- መናፍስቲከ — 1
+- መንብረ — 1
+- መንትዕተ — 1
+- መንደፈ — 1
+- መንግሥቱከመ — 1
+- መካቢስ — 1
+- መኰራኵር — 1
+- መዋዕሌክሙ — 1
+- መዋጽሕቲሆሙ — 1
+- መደንግጾ — 1
+- መድኃኒቱ — 1
+- መገበክሙ — 1
+- መጸብሐን — 1
+- መጽሑፍ — 1
+- መፃ — 1
+- መፍሕተ — 1
+- ሙታንሂ — 1
+- ሙኮኑ — 1
+- ሙጸሮሙ — 1
+- ማሕተወ — 1
+- ማርያኒሆሙ — 1
+- ማኀደረክሙ — 1
+- ማኀድር — 1
+- ማኅደሮሙበብርሃን — 1
+- ማዕሊተ — 1
+- ማዕደተ — 1
+- ሜዶና — 1
+- ምሉሐን — 1
+- ምልዓተ — 1
+- ምሬተ — 1
+- ምሬት — 1
+- ምርኣተ — 1
+- ምርዓተ — 1
+- ምሮትከ — 1
+- ምሰአል — 1
+- ምስሐለ — 1
+- ምስሕ — 1
+- ምስኢሆሙ — 1
+- ምኩናኑ — 1
+- ምዉታነእስመ — 1
+- ምውቀ — 1
+- ምዎሙ — 1
+- ምዕዎሙ — 1
+- ምይእዜ — 1
+- ምድሌሁ — 1
+- ምግባ — 1
+- ምግባሪኪ — 1
+- ምግባሮሙአላ — 1
+- ምግባሮን — 1
+- ሞትክሙሰ — 1
+- ሞዓ — 1
+- ሞዓባውያን — 1
+- ሞፃሕትየ — 1
+- ሠመርክዎ — 1
+- ሠርጕሰ — 1
+- ሠናይትሰ — 1
+- ሠናይእለ — 1
+- ሠዓርክዎ — 1
+- ሠገላቲሆሙ — 1
+- ሣቀይዎሙ — 1
+- ሥራናይ — 1
+- ሥርናይሰ — 1
+- ሥጋነሰ — 1
+- ሥጥጣ — 1
+- ረሥዓተ — 1
+- ረሰይኪ — 1
+- ረስየ — 1
+- ረስዮክመ — 1
+- ረውየት — 1
+- ሪሆሙ — 1
+- ራሕፀክሙ — 1
+- ራውያን — 1
+- ሬያተ — 1
+- ርሰይክዎሙ — 1
+- ርሱሐተ — 1
+- ርስሑ — 1
+- ርስአን — 1
+- ርስዓታ — 1
+- ርትዓተ — 1
+- ርእሱወበይእቲ — 1
+- ርኵሳት — 1
+- ርጁር — 1
+- ርጥብት — 1
+- ሮምሰ — 1
+- ሮድክዋ — 1
+- ሰልቦቱ — 1
+- ሰሕተተ — 1
+- ሰማዕካ — 1
+- ሰማይላዕለ — 1
+- ሰቁኢለ — 1
+- ሰበዎተ — 1
+- ሰብሰብ — 1
+- ሰነን — 1
+- ሰንዳሊ — 1
+- ሰዱዳነ — 1
+- ሰጊዶ — 1
+- ሰግዱ — 1
+- ሰፊደ — 1
+- ሲሰይክዎሙ — 1
+- ሲሰዮሙ — 1
+- ሳህዮሙ — 1
+- ስሕተቱ — 1
+- ስስዕታ — 1
+- ስተናቢሮ — 1
+- ስእንከ — 1
+- ስዕዎ — 1
+- ስዮሙ — 1
+- ስጋድያነ — 1
+- ሶቤሂ — 1
+- ቀሩብ — 1
+- ቀርኔዎን — 1
+- ቀብከ — 1
+- ቀነዮሙ — 1
+- ቀድከ — 1
+- ቂቅሐ — 1
+- ቂዕከ — 1
+- ቃሊ — 1
+- ቃያል — 1
+- ቅኀዓታት — 1
+- ቅዶመ — 1
+- ቅጽሮሙ — 1
+- ቅፍርናሆሙ — 1
+- ቆጵሮሰ — 1
+- ቈላአ — 1
+- ቍላፋን — 1
+- ቍልዒየ — 1
+- ቍፅለ — 1
+- በ1ገጽ — 1
+- በህይብ — 1
+- በለይስ — 1
+- በሐሚተ — 1
+- በሐኪትከ — 1
+- በመርገው — 1
+- በመሰጴጦምያ — 1
+- በማሕቶተ — 1
+- በማዕይተ — 1
+- በም — 1
+- በምግባሮሙእስመ — 1
+- በሥረተ — 1
+- በሥርቅ — 1
+- በረዓይ — 1
+- በራዕዮሙ — 1
+- በርቀ — 1
+- በርኩ — 1
+- በርክሙ — 1
+- በቅንዓተብእሲት — 1
+- በቍላ — 1
+- በቍምቍኒ — 1
+- በበሊዓ — 1
+- በበአቶሙ — 1
+- በበእገዋሊሁ — 1
+- በበዲር — 1
+- በተኪንዎ — 1
+- በተዓድዎ — 1
+- በታሐቱ — 1
+- በታባዕት — 1
+- በትምይንተሰ — 1
+- በትእዛኡ — 1
+- በትዕ — 1
+- በንዕሶን — 1
+- በአሊወ — 1
+- በአምሳሌተ — 1
+- በአዕዖዳተ — 1
+- በአድክሞ — 1
+- በኢያምሮ — 1
+- በእሰት — 1
+- በእከየምግባሮሙ — 1
+- በእያእምሮ — 1
+- በከቱ — 1
+- በከቲለ — 1
+- በካልከ — 1
+- በካይያነ — 1
+- በክድሜክሙ — 1
+- በኮረብ — 1
+- በኵሉን — 1
+- በወርክ — 1
+- በውሁዳን — 1
+- በውቲትኪ — 1
+- በዕበደሙ — 1
+- በዕከተ — 1
+- በዘሀሎክሙ — 1
+- በዘመሐርክሙ — 1
+- በዘሰምዓ — 1
+- በዘቀትሎሙ — 1
+- በዘታረብሁ — 1
+- በዘትጌሥፅ — 1
+- በዘኢተሐዘብከ — 1
+- በዘያጠፍዖሙ — 1
+- በዘይትአኰቱ — 1
+- በዘይትዓሠዩ — 1
+- በዘይኴንኖሙ — 1
+- በደወ — 1
+- በዲብነ — 1
+- በድኃሪ — 1
+- በጎድ — 1
+- በጥብጣቢ — 1
+- በፀዓትከ — 1
+- በፆሕብ — 1
+- በፈካደ — 1
+- በፈዓ — 1
+- ቢሦሙ — 1
+- ቢትክሙ — 1
+- ባላት — 1
+- ባላዕሌየ — 1
+- ባላዕነ — 1
+- ባሕሩሰ — 1
+- ባቁዕ — 1
+- ባዕተ — 1
+- ብልዓ — 1
+- ብርሰን — 1
+- ብሮሙ — 1
+- ብቋዕኩ — 1
+- ብበከ — 1
+- ብነውስተ — 1
+- ብእሲተእ — 1
+- ብእደ — 1
+- ብኩ — 1
+- ብዓ — 1
+- ብዕለክሙ — 1
+- ብዕራዮ — 1
+- ተሀከይከ — 1
+- ተላቢ — 1
+- ተሐወሩ — 1
+- ተሐየይክዋ — 1
+- ተሐይጠት — 1
+- ተሕክዮ — 1
+- ተመኀደቡ — 1
+- ተመውዓ — 1
+- ተመይጦታ — 1
+- ተማሰሎ — 1
+- ተማእከኒ — 1
+- ተማዕኩ — 1
+- ተሠውዑ — 1
+- ተረሰዮ — 1
+- ተራከብዎ — 1
+- ተሰመዩ — 1
+- ተሰበሩ — 1
+- ተሰነኣዉ — 1
+- ተሰደድከ — 1
+- ተቃውም — 1
+- ተበዓዱ — 1
+- ተበዓድኪ — 1
+- ተባኢሶ — 1
+- ተብለነ — 1
+- ተኃድጉ — 1
+- ተኃጉሉ — 1
+- ተኃጕሎቶሙ — 1
+- ተኃፍር — 1
+- ተነጽሕ — 1
+- ተአምርታተ — 1
+- ተአዘዞ — 1
+- ተወከሎ — 1
+- ተዓለ — 1
+- ተዓምነ — 1
+- ተዓሥራ — 1
+- ተዓርርኑ — 1
+- ተዓወርክዎ — 1
+- ተዓውር — 1
+- ተዓውርከ — 1
+- ተዓውርኮ — 1
+- ተዓየርኮሙ — 1
+- ተዓይልሂ — 1
+- ተዓደዉእምትእዛዙ — 1
+- ተዓደዊ — 1
+- ተዓደዋ — 1
+- ተዓገሡኒ — 1
+- ተዓገሡኬ — 1
+- ተዘከርዎሙ — 1
+- ተደሊዎሙ — 1
+- ተጸወዋ — 1
+- ተጼውዑኒ — 1
+- ተፀልም — 1
+- ተፈሥሖ — 1
+- ታልዕል — 1
+- ታመልኮሙ — 1
+- ታመስል — 1
+- ታመክንዩ — 1
+- ታመጽኦሙ — 1
+- ታሰተዓብይኑ — 1
+- ታስተአምኖሙ — 1
+- ታነሥአከ — 1
+- ታነውህ — 1
+- ታክብር — 1
+- ታወርደ — 1
+- ታወጽኦ — 1
+- ታወፅኦ — 1
+- ታዕካዘበሰማይ — 1
+- ታድኅኑ — 1
+- ታድክም — 1
+- ታገብዓ — 1
+- ታግርር — 1
+- ትሔስዎ — 1
+- ትመሐሮ — 1
+- ትምይንቱ — 1
+- ትሠውእ — 1
+- ትሣቀዩ — 1
+- ትሤኒዩኃሪት — 1
+- ትረሰዮ — 1
+- ትሬኢዮሙ — 1
+- ትርዕድ — 1
+- ትሰማዕ — 1
+- ትሰብሕ — 1
+- ትሰት — 1
+- ትስሕበከ — 1
+- ትቀሥሮ — 1
+- ትቅል — 1
+- ትቅሥፍ — 1
+- ትቅርፆሙ — 1
+- ትበውሐ — 1
+- ትብጻሕክሙ — 1
+- ትብጽሐከ — 1
+- ትተልወከ — 1
+- ትትሊዓሉ — 1
+- ትትልዎሙ — 1
+- ትትሐረስ — 1
+- ትትመዓዖሙ — 1
+- ትትማልዖ — 1
+- ትትሜክሂ — 1
+- ትትርዓዮሙ — 1
+- ትትቀትል — 1
+- ትትነሣ — 1
+- ትትነሥኡ — 1
+- ትትነሥእ — 1
+- ትትነብር — 1
+- ትትኩነን — 1
+- ትትኳነኑ — 1
+- ትትኳነን — 1
+- ትትወደስ — 1
+- ትትዒበይ — 1
+- ትትዒየሮ — 1
+- ትትዓሠሪ — 1
+- ትትዓሠይ — 1
+- ትትዓበይ — 1
+- ትትዓየርዎ — 1
+- ትትጋነይ — 1
+- ትትፌጻሕ — 1
+- ትነቅሐ — 1
+- ትነበብ — 1
+- ትኔስሕ — 1
+- ትኖሙ — 1
+- ትኢዝዙኒ — 1
+- ትእም — 1
+- ትእኅዝ — 1
+- ትኩሳን — 1
+- ትክሀድ — 1
+- ትክሃል — 1
+- ትኰንንሕዝበ — 1
+- ትዌውዕ — 1
+- ትው — 1
+- ትውህቡ — 1
+- ትውርዱ — 1
+- ትውኅዘ — 1
+- ትዒምፆ — 1
+- ትዕይርቱ — 1
+- ትዘግቡ — 1
+- ትዝከር — 1
+- ትዝግብ — 1
+- ትግብር — 1
+- ትግብዑ — 1
+- ትፀውጎ — 1
+- ትፈ — 1
+- ትፈነዉ — 1
+- ትፈድዮሙ — 1
+- ቶሳሕካሁ — 1
+- ኀሡረ — 1
+- ኀበብ — 1
+- ኂራን — 1
+- ኃላፊተ — 1
+- ኃላፍያን — 1
+- ኃልቅ — 1
+- ኃሠሡ — 1
+- ኃሠሩ — 1
+- ኃሠራ — 1
+- ኃሡማነ — 1
+- ኃረጎሙ — 1
+- ኃብዑ — 1
+- ኃው — 1
+- ኃይሎሂ — 1
+- ኃዲገክሙ — 1
+- ኃጐል — 1
+- ኃጕለ — 1
+- ኃጣእክዎ — 1
+- ኃጥኦ — 1
+- ኅቡዐኒ — 1
+- ኅጠቱ — 1
+- ኊልቈሙ — 1
+- ነራስ — 1
+- ነርፍስየ — 1
+- ነከር — 1
+- ነክሙ — 1
+- ነዋኀተወይበስል — 1
+- ነድስ — 1
+- ነድስክሙ — 1
+- ነገሡ — 1
+- ነፍሰቶሙ — 1
+- ነፍዳት — 1
+- ኑዕ — 1
+- ኑፃዕ — 1
+- ናቡከደነ — 1
+- ናውዕያ — 1
+- ናዝዞ — 1
+- ንርብሐ — 1
+- ንስአለከ — 1
+- ንብረ — 1
+- ንእኅዘክሙ — 1
+- ንክሙ — 1
+- ንወርሳ — 1
+- ንውሩ — 1
+- ንዕበዮሙነ — 1
+- ንዮሙ — 1
+- ንጉፋነ — 1
+- ንጸርፎሙ — 1
+- ንጽኡ — 1
+- አሀብክዎ — 1
+- አለውከ — 1
+- አሊለክሙ — 1
+- አሌለለ — 1
+- አሌሳ — 1
+- አልብክንፈርሃ — 1
+- አሐሥም — 1
+- አሐሰዩ — 1
+- አሐዜ — 1
+- አሐፅፅ — 1
+- አሕመ — 1
+- አሕፀዕኩ — 1
+- አመንደብዎሙ — 1
+- አሚናቱ — 1
+- አማላክት — 1
+- አማሰንኮ — 1
+- አማኅፀኖሙ — 1
+- አሜኔሴር — 1
+- አምላኩእመሬት — 1
+- አምብዓ — 1
+- አምተ — 1
+- አምኮቶ — 1
+- አምዑዕክኒ — 1
+- አምዓዓኒ — 1
+- አምዓዕክዎ — 1
+- አምዕዑ — 1
+- አምዕዖሙ — 1
+- አምዕዖተ — 1
+- አምፅዓኒ — 1
+- አሠምርዎ — 1
+- አሥጠሞ — 1
+- አረሲስ — 1
+- አረባማያን — 1
+- አረትዕ — 1
+- አርኃቃሁ — 1
+- አርወያ — 1
+- አርጤክሰስ — 1
+- አሰሐትዎ — 1
+- አሰሐትያ — 1
+- አሰበእምሶርያ — 1
+- አስሐተኮሙ — 1
+- አስሐትከ — 1
+- አስሐትኮሙ — 1
+- አስሕት — 1
+- አስተሐወዙ — 1
+- አስተምህርኩ — 1
+- አስተምሕርኩ — 1
+- አስተሥርየ — 1
+- አስተርአይናከ — 1
+- አስተርአይዎሙ — 1
+- አስተጋባዕኪዮሙ — 1
+- አስተጋባዕይነ — 1
+- አስተጋባዖኪ — 1
+- አስተጋብዖት — 1
+- አስተፍሥሁኒ — 1
+- አስካሊሃ — 1
+- አስይፍ — 1
+- አቀትል — 1
+- አቃቤሁ — 1
+- አቅድሜከ — 1
+- አባሳሆሙ — 1
+- አቤሐሰ — 1
+- አብለክሙ — 1
+- አብሎቶሙ — 1
+- አብሕ — 1
+- አብክቋላቲሁ — 1
+- አብጽሕዎሙ — 1
+- አትክልተ — 1
+- አኀለቆሙ — 1
+- አኀበ — 1
+- አኀዜ — 1
+- አኀደጋሁ — 1
+- አኃሥር — 1
+- አኃዝኩ — 1
+- አኃዝክዋ — 1
+- አኃዝክዎን — 1
+- አኃዝያነ — 1
+- አኅለፎ — 1
+- አኅደሮ — 1
+- አነጻሁ — 1
+- አንሥኦቶሙ — 1
+- አንበርክ — 1
+- አንትኪ — 1
+- አንግሦተ — 1
+- አንጺሮ — 1
+- አአብድ — 1
+- አኢያስተአዝብ — 1
+- አእ — 1
+- አእመርከሰ — 1
+- አእምርኩ — 1
+- አእምኔከ — 1
+- አእግዚአብሔር — 1
+- አከዮሙ — 1
+- አከዮን — 1
+- አኬሜሌክ — 1
+- አክራንድስ — 1
+- አኳንነኪ — 1
+- አወርድሂ — 1
+- አወሴክ — 1
+- አውርሰከ — 1
+- አውበንቃወ — 1
+- አውዓይከነ — 1
+- አውዓይካሁ — 1
+- አውዓዮን — 1
+- አውየውክሙ — 1
+- አውድቀኒ — 1
+- አውፆዕካሁ — 1
+- አዓሥዮሙ — 1
+- አዓብዮ — 1
+- አዓትት — 1
+- አዕለውኮ — 1
+- አዕሚረክሙ — 1
+- አዕበይክዎሙ — 1
+- አዕበድክዎሙ — 1
+- አዕብዮቶሙ — 1
+- አዕዕምተ — 1
+- አዕዕምቲሆሙ — 1
+- አዕይን — 1
+- አዘዙሙ — 1
+- አዝኖሙኀበ — 1
+- አደይን — 1
+- አድኀኑ — 1
+- አድኀኖቶሙ — 1
+- አድኃንክዎ — 1
+- አድኃንዎሙ — 1
+- አድከምኩ — 1
+- አድዋሌሆሙ — 1
+- አድዋሌክሙ — 1
+- አገብሩ — 1
+- አጋንንቲሁ — 1
+- አግበር — 1
+- አግዘፍከ — 1
+- አግድፍ — 1
+- አጠበቦሙ — 1
+- አጥረዋይ — 1
+- አጥፋዕክዋ — 1
+- አጥፍዕክሙ — 1
+- አፈክሮ — 1
+- አፍርሁክሙ — 1
+- አፍርህዎሙ — 1
+- ኡሀለዉ — 1
+- ኢሀሉ — 1
+- ኢለምኒ — 1
+- ኢለነፍስ — 1
+- ኢሐውሩ — 1
+- ኢሐፀ — 1
+- ኢሖረት — 1
+- ኢሠረፀ — 1
+- ኢረሥዓ — 1
+- ኢረሰየ — 1
+- ኢረስየ — 1
+- ኢበላህኮ — 1
+- ኢበልያ — 1
+- ኢበመትሕተ — 1
+- ኢተሐየዮሙ — 1
+- ኢተምዕዓ — 1
+- ኢተኀፈርነ — 1
+- ኢተከሉ — 1
+- ኢተወክፍዎሙ — 1
+- ኢተዓደወ — 1
+- ኢተዓደውከ — 1
+- ኢተዓደውዎ — 1
+- ኢተገሥከ — 1
+- ኢታምጽኦ — 1
+- ኢትለፈውዋ — 1
+- ኢትምህርከ — 1
+- ኢትስግድኑ — 1
+- ኢትበቍል — 1
+- ኢትቤቀልኪ — 1
+- ኢትትመካሁ — 1
+- ኢትትኃፈር — 1
+- ኢትትዓደዉ — 1
+- ኢትኄየሎሙ — 1
+- ኢትኄየዮ — 1
+- ኢትከብር — 1
+- ኢትዌለጥ — 1
+- ኢትዜከር — 1
+- ኢትይነሥኡ — 1
+- ኢትጋደልከ — 1
+- ኢትፈሥሑ — 1
+- ኢትፈክድ — 1
+- ኢትፈዲ — 1
+- ኢኃደጉ — 1
+- ኢነምር — 1
+- ኢነቅዓ — 1
+- ኢነአምሮሙ — 1
+- ኢንሠውዕ — 1
+- ኢንስግድ — 1
+- ኢንትማላዕ — 1
+- ኢንትነሣእእሙታን — 1
+- ኢንፈድየኩ — 1
+- ኢአሚኖትከ — 1
+- ኢአምንዎ — 1
+- ኢአቀብኪ — 1
+- ኢእዝዙ — 1
+- ኢወረዶ — 1
+- ኢወርድ — 1
+- ኢውእቱ — 1
+- ኢዓ — 1
+- ኢዓቀብክሙ — 1
+- ኢዓቀብክን — 1
+- ኢዓአቀብኪ — 1
+- ኢየሐልዉ — 1
+- ኢየሐወሩ — 1
+- ኢየኃሥሩ — 1
+- ኢየኃዝነኒ — 1
+- ኢየኃድጉ — 1
+- ኢየኃፍሮ — 1
+- ኢየአምሩክሙ — 1
+- ኢየአምርሩ — 1
+- ኢየከብሩኒ — 1
+- ኢየዓቀቡ — 1
+- ኢየዓቀብኩሙ — 1
+- ኢየዓቀብክን — 1
+- ኢየዓቅቡ — 1
+- ኢየዓቡ — 1
+- ኢየዓቢ — 1
+- ኢየዓብዩኒ — 1
+- ኢያለብውኮ — 1
+- ኢያልበስከ — 1
+- ኢያመልክዎ — 1
+- ኢያማስና — 1
+- ኢያሠንየ — 1
+- ኢያስ — 1
+- ኢያስተባልሀክሙ — 1
+- ኢያስተፂንሶሙ — 1
+- ኢያስትቱ — 1
+- ኢያበድር — 1
+- ኢያብቍሉ — 1
+- ኢያቦክ — 1
+- ኢያነድዩ — 1
+- ኢያነጹ — 1
+- ኢያእመርካ — 1
+- ኢያውዒክሙ — 1
+- ኢያዕርፉ — 1
+- ኢያጠብዑ — 1
+- ኢያጥፍዖሙ — 1
+- ኢያፈቅረከ — 1
+- ኢያፈጥን — 1
+- ኢያፍአምከ — 1
+- ኢይመስሉ — 1
+- ኢይምህሩኒ — 1
+- ኢይሠዓር — 1
+- ኢይሠጠሙ — 1
+- ኢይሠጠውክሙ — 1
+- ኢይረግም — 1
+- ኢይርግም — 1
+- ኢይሰዱ — 1
+- ኢይሴስይዋ — 1
+- ኢይስሐብክሙ — 1
+- ኢይበቍልኑ — 1
+- ኢይበቍዓነ — 1
+- ኢይበቍዓከ — 1
+- ኢይበቍዓክሙ — 1
+- ኢይብልዕ — 1
+- ኢይተሔየዮሙ — 1
+- ኢይትሔየዩ — 1
+- ኢይትመዕ — 1
+- ኢይትርፍ — 1
+- ኢይትቤከሉ — 1
+- ኢይትኃሥሥ — 1
+- ኢይትኋለቍ — 1
+- ኢይትዌለጡ — 1
+- ኢይትዓቀፍ — 1
+- ኢይትዓደወ — 1
+- ኢይኃልፉ — 1
+- ኢይነደዩ — 1
+- ኢይክልዖሙ — 1
+- ኢይክኃሉ — 1
+- ኢይወርዱ — 1
+- ኢይወፍዕ — 1
+- ኢይደልዖሙ — 1
+- ኢይድኃኑ — 1
+- ኢይፄነሰ — 1
+- ኢገብርከ — 1
+- ኢጸባሕክሙ — 1
+- ኢጾምከ — 1
+- ኤሎፍላውያነ — 1
+- ኤሎፍላውያን — 1
+- እለብስ — 1
+- እለይገብሩ — 1
+- እሌለኪ — 1
+- እመትሕት — 1
+- እመትክል — 1
+- እመንተከ — 1
+- እመንፈሰ — 1
+- እሙንት — 1
+- እም2ዘመደ — 1
+- እም4ነፋሳት — 1
+- እም4ነፍሳት — 1
+- እምሄጳተ — 1
+- እምሰሲትከ — 1
+- እምሰቲሆሙ — 1
+- እምሰከቦሙ — 1
+- እምሰኪን — 1
+- እምስቡሐኒሃ — 1
+- እምታዕሉ — 1
+- እምትእ — 1
+- እምኀሰየከ — 1
+- እምኀበብ — 1
+- እምነደይ — 1
+- እምንዳቤክሙ — 1
+- እምአዕኪዮ — 1
+- እምአይንቲነ — 1
+- እምአግዕዎ — 1
+- እምካልዓኒከ — 1
+- እምኬሎሙ — 1
+- እምውታምወትቀውም — 1
+- እምዕዓተኒ — 1
+- እምዕዕዎ — 1
+- እምዕዖቶ — 1
+- እምዘመድክሙ — 1
+- እምዘርኦም — 1
+- እምዘሰምዓ — 1
+- እምዘአፉከ — 1
+- እምዘይትፌነዉ — 1
+- እምደብረሲና — 1
+- እምግብፃውያን — 1
+- እምጠዕመ — 1
+- እሞቅስሞ — 1
+- እሠሩ — 1
+- እሥጠሞሙ — 1
+- እራሱ — 1
+- እሬስይክሙ — 1
+- እሰማዓ — 1
+- እሰምዓከ — 1
+- እሰብእ — 1
+- እሰኩ — 1
+- እሲዝዝ — 1
+- እስሐትካ — 1
+- እስሰኮ — 1
+- እበዊሆሙ — 1
+- እብአከ — 1
+- እትሄየየኪ — 1
+- እትመሐፀኖ — 1
+- እትመከነይ — 1
+- እትመዓዖሙ — 1
+- እትማልዖሙ — 1
+- እትቃረኖሙ — 1
+- እትዒየረከ — 1
+- እትዓደዋ — 1
+- እኀጕልከ — 1
+- እኅዙ — 1
+- እንሳስሁ — 1
+- እንስሰ — 1
+- እንስሳተ — 1
+- እንትእዛዘ — 1
+- እንትጎ — 1
+- እንአ — 1
+- እንዘብከ — 1
+- እንፈስክምዎ — 1
+- እኢዝዝ — 1
+- እእሚሮሙ — 1
+- እከልዕ — 1
+- እኩዮሙ — 1
+- እኬ — 1
+- እክዮሙ — 1
+- እኰንክሙ — 1
+- እኵያተ — 1
+- እውስቴቶሙ — 1
+- እዓቀብዎ — 1
+- እያምጻእክምዎ — 1
+- እያጥፍዕ — 1
+- እይዎሙ — 1
+- እይፀንዑ — 1
+- እደዊሁን — 1
+- እግ — 1
+- እግዚአብሔርር — 1
+- እግዚዚአብሔር — 1
+- እጓክለ — 1
+- እጠበቦሙ — 1
+- እፈድየኪ — 1
+- እፍዚአብሔር — 1
+- ኦሁ — 1
+- ኦምእዴየ — 1
+- ኦነገሥት — 1
+- ኦአይሁዳዊ — 1
+- ኦዓብዳን — 1
+- ኦዕውረ — 1
+- ከለዳውያንሰ — 1
+- ከመታፍቅሮ — 1
+- ከሙነ — 1
+- ከምቶ — 1
+- ከርሥክሙ — 1
+- ከርን — 1
+- ከዕወተ — 1
+- ኩነነ — 1
+- ኪዲኖ — 1
+- ካህናቲሆሙ — 1
+- ካሉ — 1
+- ካል — 1
+- ካልዓመ — 1
+- ካልየ — 1
+- ክሉ — 1
+- ክሠት — 1
+- ክሣይ — 1
+- ክሣፍ — 1
+- ክኔ — 1
+- ክክሙ — 1
+- ክዎ — 1
+- ኰነንክዎሙ — 1
+- ኰንኖተነ — 1
+- ኵሉሙ — 1
+- ኵነነ — 1
+- ኵነኒሁ — 1
+- ኵይንዊሆሙ — 1
+- ወ2በአምሳለ — 1
+- ወ2ዓመታት — 1
+- ወሀያድያነ — 1
+- ወለሊሆኒ — 1
+- ወለሐርገፃትኒ — 1
+- ወለመኰንንት — 1
+- ወለምለመክሙ — 1
+- ወለራጽዮን — 1
+- ወለሰ — 1
+- ወለስሕተት — 1
+- ወለቀየንኒ — 1
+- ወለቅብዓ — 1
+- ወለቈርነነዓት — 1
+- ወለብሔሞትኒ — 1
+- ወለብአሰ — 1
+- ወለታሕይ — 1
+- ወለአርጤማዲስ — 1
+- ወለአበሪ — 1
+- ወለአበዊነሰ — 1
+- ወለአባሕኵ — 1
+- ወለአናብርትኒ — 1
+- ወለአክይስትኒ — 1
+- ወለአድምሰ — 1
+- ወለእሙንቱሰ — 1
+- ወለእኀስሳ — 1
+- ወለእንጐታትኒ — 1
+- ወለእኩያንሰ — 1
+- ወለውለደ — 1
+- ወለውክሙ — 1
+- ወለዓሣትኒ — 1
+- ወለዓከ — 1
+- ወለዓዕዋፍ — 1
+- ወለዕፃዳቲሆሙ — 1
+- ወለዘተመይጠ — 1
+- ወለዘአክ — 1
+- ወለዘአክበረኒ — 1
+- ወለዘአዕበየኒ — 1
+- ወለዘኢትበልዕ — 1
+- ወለዘውሰ — 1
+- ወለዘያጸድቁ — 1
+- ወለዘጾላዕኩ — 1
+- ወለድኮ — 1
+- ወለገብርያነ — 1
+- ወለገነውተ — 1
+- ወለግልፍዋተ — 1
+- ወለጐጻጕጽ — 1
+- ወለጸላእቶሙሰ — 1
+- ወሉተሰ — 1
+- ወሊቱኒ — 1
+- ወላህያን — 1
+- ወላሕያን — 1
+- ወላደየት — 1
+- ወሌሊትሰ — 1
+- ወሌዋውያኒሆሙ — 1
+- ወልቦሙሰ — 1
+- ወሐልደዋ — 1
+- ወሐሰትያ — 1
+- ወሐቅየስነን — 1
+- ወሕመሚ — 1
+- ወሖፃዳት — 1
+- ወመልዓሌ — 1
+- ወመሥ — 1
+- ወመርሐክሙ — 1
+- ወመርቂ — 1
+- ወመርዒቶ — 1
+- ወመርደክዮስሃ — 1
+- ወመሰንቅ — 1
+- ወመስተሥሕል — 1
+- ወመኅጐሊ — 1
+- ወመካንት — 1
+- ወመኰንንሂ — 1
+- ወመዊዓ — 1
+- ወመዋድደ — 1
+- ወመድኃኒሆሙ — 1
+- ወመጢዉ — 1
+- ወመጥዓውያን — 1
+- ወመጽአተ — 1
+- ወመፀዉ — 1
+- ወመፋልሐተ — 1
+- ወሚሎናት — 1
+- ወማኀርክዎሙ — 1
+- ወማኅረፀ — 1
+- ወማክርቲሁ — 1
+- ወማዕደተ — 1
+- ወምሒክ — 1
+- ወምቅውሞሙኒ — 1
+- ወምናሴሰ — 1
+- ወምዕላይ — 1
+- ወምጠዓውያን — 1
+- ወሞዓባውያን — 1
+- ወሠርዓ — 1
+- ወሠነዩ — 1
+- ወሢሠዮሙ — 1
+- ወሣዕሣዕ — 1
+- ወሥሙራነ — 1
+- ወሥርክ — 1
+- ወሥርያይኒ — 1
+- ወሥጋነሰ — 1
+- ወሦዓ — 1
+- ወረርሁ — 1
+- ወረሰይኪ — 1
+- ወረስይዋ — 1
+- ወረብቦ — 1
+- ወረአዮሙ — 1
+- ወረውዎሙ — 1
+- ወረዶ — 1
+- ወረገምኮ — 1
+- ወራትዓ — 1
+- ወራዊት — 1
+- ወርሥዕናሆም — 1
+- ወርኀበ — 1
+- ወርዙታ — 1
+- ወሰታይያን — 1
+- ወሰእንከ — 1
+- ወሰእኖሙ — 1
+- ወሰዕንከ — 1
+- ወሰደድ — 1
+- ወሰዱቃዊ — 1
+- ወሲራያት — 1
+- ወሲሰይኩክሙ — 1
+- ወሲሰዮሙ — 1
+- ወሲውሲግያ — 1
+- ወሳምራውያንሰ — 1
+- ወስአንብዓ — 1
+- ወቀደሕያነ — 1
+- ወቃየንስ — 1
+- ወቈፅልዕ — 1
+- ወቍሱላን — 1
+- ወቍንቍኒ — 1
+- ወበ1ቃል — 1
+- ወበሐም — 1
+- ወበሐትል — 1
+- ወበመልአኩ — 1
+- ወበመሢጠ — 1
+- ወበመራዕይከ — 1
+- ወበመቅሠፍቱ — 1
+- ወበመዛግብቲከ — 1
+- ወበምህርካ — 1
+- ወበምንዳቤያት — 1
+- ወበርበሮሙሰ — 1
+- ወበርዓድ — 1
+- ወበሰማይሰ — 1
+- ወበስቲ — 1
+- ወበቀሲጠ — 1
+- ወበበምርዉ — 1
+- ወበበሲሲቱ — 1
+- ወበበቍፅሉ — 1
+- ወበበተስናነ — 1
+- ወበበአድዋሌሆሙ — 1
+- ወበተሠርግዎ — 1
+- ወበተዓደዎ — 1
+- ወበትምክህቱ — 1
+- ወበትምይንተ — 1
+- ወበትዕግልይ — 1
+- ወበኂሩቶሙ — 1
+- ወበንብረቶሙ — 1
+- ወበንፍሐተ — 1
+- ወበአማሌቅ — 1
+- ወበአምዕዖ — 1
+- ወበአሰበ — 1
+- ወበአስሕቶቱ — 1
+- ወበአውግሪሆሙ — 1
+- ወበአይቲ — 1
+- ወበአድባሪሆሙ — 1
+- ወበእተዝኪ — 1
+- ወበኵነኔኑ — 1
+- ወበውኅዳተ — 1
+- ወበዓምፆ — 1
+- ወበዓቂበ — 1
+- ወበዓታት — 1
+- ወበዕቅፍት — 1
+- ወበዕበዶሙ — 1
+- ወበዕትወት — 1
+- ወበዘሰምዑ — 1
+- ወበዘትሜህር — 1
+- ወበዘኢይበቍዕ — 1
+- ወበዝናመ — 1
+- ወበደብረሲና — 1
+- ወበጉዕትያ — 1
+- ወበግዝፈት — 1
+- ወበጥብያት — 1
+- ወበፀዓቶሙ — 1
+- ወበፍትሑ — 1
+- ወቢሶሳት — 1
+- ወቢተተ — 1
+- ወባዕደንሂ — 1
+- ወብርህተ — 1
+- ወብነከመ — 1
+- ወብካሉ — 1
+- ወቦሱ — 1
+- ወቦዓ — 1
+- ወቦዓተ — 1
+- ወተሐቀፎሙ — 1
+- ወተሐየይኪ — 1
+- ወተሐየይኪዮ — 1
+- ወተሕየየ — 1
+- ወተመሰሎ — 1
+- ወተመይጥ — 1
+- ወተማላዕካሁ — 1
+- ወተማልዕዎሙ — 1
+- ወተሠወሩ — 1
+- ወተሠውዕ — 1
+- ወተረሥዮ — 1
+- ወተረስዮ — 1
+- ወተሰናነ — 1
+- ወተሰካተየ — 1
+- ወተቈጥዓ — 1
+- ወተበሊዖ — 1
+- ወተኃልቁ — 1
+- ወተኃድግ — 1
+- ወተአድዎ — 1
+- ወተአጐለ — 1
+- ወተዐፀረ — 1
+- ወተዓበይክሙ — 1
+- ወተዓነዩ — 1
+- ወተዓነይ — 1
+- ወተዓወርዎ — 1
+- ወተዓጋልያነ — 1
+- ወተዓጥን — 1
+- ወተዕልፈተ — 1
+- ወተግኀሠ — 1
+- ወተጓህላውያን — 1
+- ወተፈየትኮ — 1
+- ወተፌሲ — 1
+- ወቲስሐ — 1
+- ወታሕዩ — 1
+- ወታት — 1
+- ወታኅሥር — 1
+- ወታነውኅ — 1
+- ወታከብር — 1
+- ወታገብዓከ — 1
+- ወታገዝፈ — 1
+- ወታገዝፍ — 1
+- ወታፂኑ — 1
+- ወትምሐል — 1
+- ወትሠልጥ — 1
+- ወትሠክሩ — 1
+- ወትረስዮ — 1
+- ወትርዓይ — 1
+- ወትስህብ — 1
+- ወትስሐት — 1
+- ወትትማላዕ — 1
+- ወትትኳነኑ — 1
+- ወትትኳነን — 1
+- ወትትወሀቦሙ — 1
+- ወትትዓሠዩ — 1
+- ወትትገብራ — 1
+- ወትትጌሣሕ — 1
+- ወትንስት — 1
+- ወትኢቃወም — 1
+- ወትኬልሎ — 1
+- ወትገምፁ — 1
+- ወትገብአ — 1
+- ወትጢይቆ — 1
+- ወትጸርፉ — 1
+- ወኀርመተ — 1
+- ወኂራን — 1
+- ወኅሡማን — 1
+- ወኅብለ — 1
+- ወኅዲ — 1
+- ወኆፃደተ — 1
+- ወኊልቍ — 1
+- ወነሳሕክሙ — 1
+- ወነግሂ — 1
+- ወነጸፈተ — 1
+- ወነፋስኒነበረት — 1
+- ወናጠፍዓ — 1
+- ወናጠፍዕ — 1
+- ወንልዕክ — 1
+- ወንሰምዓ — 1
+- ወንሰተይ — 1
+- ወንወሰደክሙ — 1
+- ወንዒዎሙኒ — 1
+- ወአህደር — 1
+- ወአልሐቁክሙ — 1
+- ወአልኀቅዎሙ — 1
+- ወአልዓለት — 1
+- ወአልዓልከ — 1
+- ወአመተርኅዉ — 1
+- ወአማሌቃውያነ — 1
+- ወአምለኪባዕዳነ — 1
+- ወአሥረፅካ — 1
+- ወአርማሂሆሙ — 1
+- ወአርእይየ — 1
+- ወአርኩሱ — 1
+- ወአስመረሰ — 1
+- ወአስተርአይዎ — 1
+- ወአስተጋባዕከ — 1
+- ወአስተጥዕም — 1
+- ወአቀርበክሙ — 1
+- ወአቀድሞሙ — 1
+- ወአበይዎሙ — 1
+- ወአቤልሰ — 1
+- ወአብጽንቲሆሙ — 1
+- ወአትናውያን — 1
+- ወአትኩን — 1
+- ወአትክልተ — 1
+- ወአትክልቲሆሙ — 1
+- ወአኃጕል — 1
+- ወአነውኅ — 1
+- ወአነደ — 1
+- ወአነግሦሙ — 1
+- ወአነፂ — 1
+- ወአናብርተ — 1
+- ወአንበሰ — 1
+- ወአንብሮሙ — 1
+- ወአንኃት — 1
+- ወአንገሥ — 1
+- ወአንገሦሙ — 1
+- ወአንፅዓ — 1
+- ወአአመ — 1
+- ወአእንተ — 1
+- ወአእዩየ — 1
+- ወአከብሮሙ — 1
+- ወአክኮኪ — 1
+- ወአክይያ — 1
+- ወአወዓይከነ — 1
+- ወአዋልዲኦሙ — 1
+- ወአውረሰክሙ — 1
+- ወአውርሶሙ — 1
+- ወአውከዮ — 1
+- ወአውዒ — 1
+- ወአውየው — 1
+- ወአውፅዓክሙ — 1
+- ወአዓርግ — 1
+- ወአዕበየት — 1
+- ወአዘዞሙኢ — 1
+- ወአያውኅድ — 1
+- ወአይትረከብ — 1
+- ወአድኀንዎሙ — 1
+- ወአድኂን — 1
+- ወአድኃንክዎሙ — 1
+- ወአድኅነኪ — 1
+- ወአገብርዎሙ — 1
+- ወአጌያተ — 1
+- ወአግበር — 1
+- ወአግበርዎሙ — 1
+- ወአግኅሦሙ — 1
+- ወአጠሊ — 1
+- ወአጠዊ — 1
+- ወአጥፍዓ — 1
+- ወአጽድቅ — 1
+- ወአፈልስክሙ — 1
+- ወአፈዮ — 1
+- ወአፍላጢስ — 1
+- ወአፍርህዎ — 1
+- ወኢለሥጋ — 1
+- ወኢለንስሐ — 1
+- ወኢለከፉ — 1
+- ወኢመነንከ — 1
+- ወኢሙፃዕ — 1
+- ወኢምልሕ — 1
+- ወኢምዕዎሙ — 1
+- ወኢረስዩኒ — 1
+- ወኢረስይዎ — 1
+- ወኢረገምኮ — 1
+- ወኢሰብሖ — 1
+- ወኢቀብኪ — 1
+- ወኢቀፈተ — 1
+- ወኢበልዑሰ — 1
+- ወኢበመልዕልተ — 1
+- ወኢበሰላም — 1
+- ወኢበዓረፍት — 1
+- ወኢተሰምዑ — 1
+- ወኢተሰጥሙ — 1
+- ወኢተቀብዓት — 1
+- ወኢተወከፈ — 1
+- ወኢተዓበየ — 1
+- ወኢተዓደውክሙ — 1
+- ወኢተዓገሡ — 1
+- ወኢተዓገሥኪ — 1
+- ወኢተዘከርከ — 1
+- ወኢታምል — 1
+- ወኢታንጥዩ — 1
+- ወኢታወርዱኒ — 1
+- ወኢታዕበዩ — 1
+- ወኢታዘከርክዎ — 1
+- ወኢታጸምዑ — 1
+- ወኢትሔሱ — 1
+- ወኢትሠውዑኑ — 1
+- ወኢትርሣ — 1
+- ወኢትትሐሰብኪ — 1
+- ወኢትትሐይ — 1
+- ወኢትትገኃሡ — 1
+- ወኢትንሥእዋ — 1
+- ወኢትእዘዝዎ — 1
+- ወኢትወከሉ — 1
+- ወኢትዓደወ — 1
+- ወኢኀይል — 1
+- ወኢኃደጎ — 1
+- ወኢነሰምዕ — 1
+- ወኢነግሩ — 1
+- ወኢናከብሮሙ — 1
+- ወኢአለ — 1
+- ወኢአልባሆሙ — 1
+- ወኢአምሥጦ — 1
+- ወኢአፅምቲሆሙ — 1
+- ወኢእሊአሁ — 1
+- ወኢክህሎሙ — 1
+- ወኢወውዎሙ — 1
+- ወኢዓቀብኪ — 1
+- ወኢዓአቀቡ — 1
+- ወኢየሐስሙ — 1
+- ወኢየሐይወ — 1
+- ወኢየኀደጎሙ — 1
+- ወኢየኃድጎሙ — 1
+- ወኢየኃፍሩ — 1
+- ወኢየዓምጽዎሙ — 1
+- ወኢየዓርዝዋ — 1
+- ወኢየዓርፉ — 1
+- ወኢያሐዩ — 1
+- ወኢያሕፀፀ — 1
+- ወኢያመልኩ — 1
+- ወኢያምዕዕዎ — 1
+- ወኢያሠነይከ — 1
+- ወኢያሠነይኪ — 1
+- ወኢያርኃቆሙ — 1
+- ወኢያስተተ — 1
+- ወኢያስተፌሥሐ — 1
+- ወኢያስቲፂንሶሙ — 1
+- ወኢያስትት — 1
+- ወኢያስትኡ — 1
+- ወኢያብዕል — 1
+- ወኢያኀጥዖሙ — 1
+- ወኢያኅዘነ — 1
+- ወኢያኅጐለ — 1
+- ወኢያነግፍዎሙ — 1
+- ወኢያአመርከ — 1
+- ወኢያእመርኮ — 1
+- ወኢያከብሩ — 1
+- ወኢያውኅድ — 1
+- ወኢያደነግፅዎሙ — 1
+- ወኢያድሕንዎሙ — 1
+- ወኢያገብርዎሙ — 1
+- ወኢያገብዕ — 1
+- ወኢያግብ — 1
+- ወኢያግዕሩ — 1
+- ወኢያጥፍዓ — 1
+- ወኢያጸምዕ — 1
+- ወኢያጸግቡ — 1
+- ወኢያፈቅርክሙ — 1
+- ወኢያፍርህዎሙ — 1
+- ወኢይሂድዎሙ — 1
+- ወኢይሌሊ — 1
+- ወኢይማህርኩ — 1
+- ወኢይምህሮን — 1
+- ወኢይምሑ — 1
+- ወኢይምሕኩክሙ — 1
+- ወኢይሠሃል — 1
+- ወኢይሠሃሎን — 1
+- ወኢይሬስዮ — 1
+- ወኢይቀትል — 1
+- ወኢይቅሥፍክሙ — 1
+- ወኢይተክል — 1
+- ወኢይትሔየይ — 1
+- ወኢይትሔየይክሙ — 1
+- ወኢይትሔየዮሙ — 1
+- ወኢይትበቀልኪ — 1
+- ወኢይትኃባዕ — 1
+- ወኢይትኋለቍ — 1
+- ወኢይትዓተቱ — 1
+- ወኢይትዓደዉ — 1
+- ወኢይኪን — 1
+- ወኢይገምፁ — 1
+- ወኢይገፍዖ — 1
+- ወኢይፄነሱ — 1
+- ወኢይፍልጦ — 1
+- ወኢደናግለ — 1
+- ወኢገርሆሙ — 1
+- ወኢጸለይከ — 1
+- ወኢፈቅደ — 1
+- ወኤምሕርከ — 1
+- ወኤዊዎን — 1
+- ወእመላክትየ — 1
+- ወእመዚ — 1
+- ወእሙቱሰ — 1
+- ወእሙንቱይንግሩ — 1
+- ወእማህረከ — 1
+- ወእማኅርክ — 1
+- ወእማእዚ — 1
+- ወእምተወክሎ — 1
+- ወእምታሰሕት — 1
+- ወእምአመሰ — 1
+- ወእምአምልኮትየ — 1
+- ወእምአይቲ — 1
+- ወእምዕበዮሙ — 1
+- ወእምድሬሁሰ — 1
+- ወእምግባር — 1
+- ወእምጥፍዓ — 1
+- ወእሣሐል — 1
+- ወእሰማዕ — 1
+- ወእሰምዓከ — 1
+- ወእትመየጠክሙ — 1
+- ወእትቤከለኪ — 1
+- ወእትትገኃሥ — 1
+- ወእቶስሕ — 1
+- ወእንተኒኢተስሕት — 1
+- ወእንታክትኒ — 1
+- ወእክዩም — 1
+- ወእዕለተ — 1
+- ወእፄውዉ — 1
+- ወኦሙ — 1
+- ወከዓዉ — 1
+- ወኪልቅያ — 1
+- ወኪሩበ — 1
+- ወካህናቲሆሙ — 1
+- ወክ — 1
+- ወክሎሙ — 1
+- ወክብሪት — 1
+- ወክውሉ — 1
+- ወኵነኒየ — 1
+- ወኵነኔለእመ — 1
+- ወኵነኔንሁ — 1
+- ወኵኔኒ — 1
+- ወኵዓትዋ — 1
+- ወወሀአ — 1
+- ወወራውረ — 1
+- ወወቃስያን — 1
+- ወወዶዮ — 1
+- ወወጻይዎሙ — 1
+- ወዊኖ — 1
+- ወውሰት — 1
+- ወውአተ — 1
+- ወውእቶሙሰ — 1
+- ወውዋዒሆሙ — 1
+- ወዓምፆ — 1
+- ወዓሠረከ — 1
+- ወዓሣዕነ — 1
+- ወዓረዝኩክሙ — 1
+- ወዓርኅቅ — 1
+- ወዓሳፍ — 1
+- ወዓቀበክሙ — 1
+- ወዓቀቦሙ — 1
+- ወዓቅምዎሙ — 1
+- ወዓበዩ — 1
+- ወዓነሂ — 1
+- ወዓአርገዎሙ — 1
+- ወዓደወ — 1
+- ወዓፀዊ — 1
+- ወዕበይሰ — 1
+- ወዕጠ — 1
+- ወዕፀብጦሙ — 1
+- ወዕፂያተ — 1
+- ወዕፄይያተ — 1
+- ወዘለምዑ — 1
+- ወዘሲበት — 1
+- ወዘበበአግዋሊሁ — 1
+- ወዘበዕልዕ — 1
+- ወዘበፀደይ — 1
+- ወዘትሔሰዎ — 1
+- ወዘአረር — 1
+- ወዘኢያጸግበክሙ — 1
+- ወዘኢይረብሐብክሙ — 1
+- ወዘኢይሰግድ — 1
+- ወዘኢይትቤቀሎ — 1
+- ወዘዘቅተ — 1
+- ወዘያብዕል — 1
+- ወዘይኄይል — 1
+- ወዘፈቃድ — 1
+- ወዘፈኖሙ — 1
+- ወዝልጉሳነ — 1
+- ወየሃውት — 1
+- ወየሐሰብ — 1
+- ወየሐነቆ — 1
+- ወየሐንፃ — 1
+- ወየሐዑ — 1
+- ወየሐደሱ — 1
+- ወየሐድሱ — 1
+- ወየመጽአ — 1
+- ወየበዝኅ — 1
+- ወየዋሃ — 1
+- ወየዐርጋ — 1
+- ወየዓሥር — 1
+- ወየዓሥዮሙ — 1
+- ወየዓክሉ — 1
+- ወያለብሶሙ — 1
+- ወያሐትተከ — 1
+- ወያመነድብዎሙ — 1
+- ወያማኅፅንዎሙ — 1
+- ወያሠርፅ — 1
+- ወያረሥዑከ — 1
+- ወያረኩሱ — 1
+- ወያሰቅቅዉ — 1
+- ወያስተሐቆሩ — 1
+- ወያስተርአዮሙ — 1
+- ወያስተጥዕሙ — 1
+- ወያስተፌሥሐ — 1
+- ወያበልዕ — 1
+- ወያቲክዘኒ — 1
+- ወያነግፍዎሙ — 1
+- ወያነግፎ — 1
+- ወያወፅ — 1
+- ወያገብርዎሙ — 1
+- ወያጊብሩ — 1
+- ወያጌብሮሙ — 1
+- ወያግዕር — 1
+- ወያጠፍዕዎሙ — 1
+- ወያጸግቦሙ — 1
+- ወያፈክሮሙ — 1
+- ወይሁድ — 1
+- ወይሆቦሙ — 1
+- ወይሔምይዎሙ — 1
+- ወይመርህዎ — 1
+- ወይመስለኪ — 1
+- ወይሰተዩ — 1
+- ወይሰእሎሙ — 1
+- ወይሰክዮሙ — 1
+- ወይብልዖሙ — 1
+- ወይተመየጡ — 1
+- ወይተነሣእ — 1
+- ወይቴፈሥሑ — 1
+- ወይትለዓክዎ — 1
+- ወይትሊዓሉ — 1
+- ወይትሊዓል — 1
+- ወይትሐሰበከ — 1
+- ወይትረ — 1
+- ወይትቀሥፋ — 1
+- ወይትቤቀለከ — 1
+- ወይትቤቀላ — 1
+- ወይትኄይስ — 1
+- ወይትነሥኦ — 1
+- ወይትናኣገሮሙ — 1
+- ወይትአመኖሙ — 1
+- ወይትክዙ — 1
+- ወይትኰከኑ — 1
+- ወይትኳነኑ — 1
+- ወይትዌ — 1
+- ወይትዓገሡ — 1
+- ወይትገሃሡ — 1
+- ወይኅሡ — 1
+- ወይኋልቆሙ — 1
+- ወይናዝዙ — 1
+- ወይናዝዝዎሙ — 1
+- ወይኖም — 1
+- ወይከም — 1
+- ወይከውሙ — 1
+- ወይከውኑ1መንፈስ — 1
+- ወይከውንክሙ — 1
+- ወይክዕው — 1
+- ወይኰልርዕ — 1
+- ወይወሀብ — 1
+- ወይወድየከ — 1
+- ወይውሰደ — 1
+- ወይዒምፁ — 1
+- ወይዓሥዮሙ — 1
+- ወይዝርውዎ — 1
+- ወይደመም — 1
+- ወይጠብኡ — 1
+- ወይጠብዑ — 1
+- ወይጤየሩ — 1
+- ወይጸልል — 1
+- ወይጸርፍ — 1
+- ወይጸይዎሙ — 1
+- ወይፀውርዎሙውስተ — 1
+- ወይፈርን — 1
+- ወይፈቅሮሙ — 1
+- ወይፈክሮሙ — 1
+- ወይፈድፍዱ — 1
+- ወደሚኒ — 1
+- ወደምሮ — 1
+- ወደባትራተ — 1
+- ወደኅፅ — 1
+- ወደደቂቀ — 1
+- ወደጎነሂ — 1
+- ወዱግና — 1
+- ወዲማሶ — 1
+- ወዲያብሎስሂ — 1
+- ወድምመ — 1
+- ወድሰ — 1
+- ወገሃነውተ — 1
+- ወገሠጹ — 1
+- ወገሠፁ — 1
+- ወገረምዎሙ — 1
+- ወገዓረተ — 1
+- ወገፍታዒ — 1
+- ወግዩረ — 1
+- ወጐየዩ — 1
+- ወጐጻጕጻን — 1
+- ወጠልማ — 1
+- ወጠዖተ — 1
+- ወጣዖቶን — 1
+- ወጰርቱስ — 1
+- ወጸለዮ — 1
+- ወጸሐፍቲሆሙ — 1
+- ወጸወውኩ — 1
+- ወጺሩጻይዳንሰ — 1
+- ወጻላእቶሙ — 1
+- ወጻመ — 1
+- ወጽልሑታ — 1
+- ወጽልሕዋነ — 1
+- ወጽባዕ — 1
+- ወጽንንዐ — 1
+- ወጽጋባተ — 1
+- ወጽጡህ — 1
+- ወጾራኅክሙ — 1
+- ወጾርሑ — 1
+- ወፀሐይሰ — 1
+- ወፀቃውዓ — 1
+- ወፀውነ — 1
+- ወፀዓቱ — 1
+- ወፄወውሙ — 1
+- ወፅወውዎሙ — 1
+- ወፈታሑ — 1
+- ወፊንቶስ — 1
+- ወፋሕለ — 1
+- ወፍ — 1
+- ወፍሡሐን — 1
+- ወፍሮሙ — 1
+- ዊሆሙ — 1
+- ዊት — 1
+- ዊትኒ — 1
+- ዊክሙ — 1
+- ዋዕተ — 1
+- ዌከፍ — 1
+- ውልድክሙ — 1
+- ውመንግሥተ — 1
+- ውርሑቃነ — 1
+- ውርዙታ — 1
+- ውኅጠቶሙ — 1
+- ውንሚጡ — 1
+- ውአሰሰለ — 1
+- ውአንተኒ — 1
+- ውኢያብደርከ — 1
+- ውእመሂ — 1
+- ውእስቱ — 1
+- ውእቲኪ — 1
+- ውኵሎሙ — 1
+- ውያን — 1
+- ውዮዲትሃ — 1
+- ውገፍትዖን — 1
+- ውጌርጌሴዎን — 1
+- ዓመዳ — 1
+- ዓመዶ — 1
+- ዓመፅኩኩ — 1
+- ዓሠር — 1
+- ዓሠርክሙ — 1
+- ዓሠርዎሙ — 1
+- ዓሠሮሙ — 1
+- ዓሠነይከ — 1
+- ዓሠነይኩ — 1
+- ዓሠንዩ — 1
+- ዓሰቦ — 1
+- ዓሰቦሙ — 1
+- ዓቀመ — 1
+- ዓቍረ — 1
+- ዓበዩ — 1
+- ዓበይክሙ — 1
+- ዓባኡ — 1
+- ዓብቍሎ — 1
+- ዓውደሙ — 1
+- ዓውጹ — 1
+- ዓዓርግ — 1
+- ዓይኖ — 1
+- ዓድግ — 1
+- ዓፀርዎ — 1
+- ዔሦሙ — 1
+- ዔበይ — 1
+- ዔገሎ — 1
+- ዕልዉ — 1
+- ዕሩቀኒሆሙ — 1
+- ዕቅቡ — 1
+- ዕቢራተ — 1
+- ዕት — 1
+- ዕዕዎ — 1
+- ዕዮተ — 1
+- ዕጐለተ — 1
+- ዕጣኖሙ — 1
+- ዖሙ — 1
+- ዖማክሙ — 1
+- ዖድዎ — 1
+- ዘመሐርዋ — 1
+- ዘመርውል — 1
+- ዘመንገነ — 1
+- ዘማህርኩ — 1
+- ዘሞዓ — 1
+- ዘሠምረት — 1
+- ዘሢመ — 1
+- ዘረዓይ — 1
+- ዘራዕኮ — 1
+- ዘሰርያ — 1
+- ዘሰትየተ — 1
+- ዘሰፅዓ — 1
+- ዘሴሰየክሙ — 1
+- ዘቀትልከነ — 1
+- ዘቀዳሚኑ — 1
+- ዘበሰ — 1
+- ዘበአምሳ — 1
+- ዘበጥዎሙ — 1
+- ዘብሃን — 1
+- ዘተመነዩ — 1
+- ዘተምሕሩ — 1
+- ዘተነፍሐት — 1
+- ዘተከልካ — 1
+- ዘተካየድኪ — 1
+- ዘተዓየሩ — 1
+- ዘተዓደወት — 1
+- ዘተዓደዎ — 1
+- ዘተዓጸዎ — 1
+- ዘታመከኒ — 1
+- ዘታመክንዩ — 1
+- ዘታስት — 1
+- ዘትዓዕዋቀ — 1
+- ዘችንገለ — 1
+- ዘኂረውክሙ — 1
+- ዘኃረዩ — 1
+- ዘነሣአካሁ — 1
+- ዘነከዮሙ — 1
+- ዘንሜህረከ — 1
+- ዘንተኬ — 1
+- ዘንችበለ — 1
+- ዘአሁብ — 1
+- ዘአለሐቶሙ — 1
+- ዘአመኅፀንዎሙ — 1
+- ዘአማኅፀኖሙ — 1
+- ዘአምላ — 1
+- ዘአምዓዕኩ — 1
+- ዘአሥቀይ — 1
+- ዘአስሐትከ — 1
+- ዘአስተጋባዕከ — 1
+- ዘአኅጣዕክዎሙ — 1
+- ዘአንፀርከ — 1
+- ዘአውጽ — 1
+- ዘአዘዝክሙ — 1
+- ዘአዘዝክሙኒ — 1
+- ዘአድኀንዎ — 1
+- ዘአድኃ — 1
+- ዘአድኃነክሙ — 1
+- ዘአድኃኖሙ — 1
+- ዘአገብርዎሙ — 1
+- ዘአግዘፍከ — 1
+- ዘኢመሠጠ — 1
+- ዘኢሰማዕኪ — 1
+- ዘኢተአምኖ — 1
+- ዘኢተዓደዉ — 1
+- ዘኢትሐለየ — 1
+- ዘኢትቤቀለከ — 1
+- ዘኢትዓደዉ — 1
+- ዘኢትጽሕፈ — 1
+- ዘኢትፈጥሩ — 1
+- ዘኢከረዩ — 1
+- ዘኢውኅጠቶ — 1
+- ዘኢየዓርብ — 1
+- ዘኢያሠነይክሙ — 1
+- ዘኢያርህብ — 1
+- ዘኢይሠውእ — 1
+- ዘኢይትረክብ — 1
+- ዘኢይትበከል — 1
+- ዘኢይትቤከል — 1
+- ዘኢይእኅዘኪ — 1
+- ዘኢይዝዝ — 1
+- ዘኢገብርክሙ — 1
+- ዘእምተረፍኩ — 1
+- ዘእሴሲ — 1
+- ዘእቅሥፍ — 1
+- ዘእንቢሌየ — 1
+- ዘእኳንን — 1
+- ዘእኳንንኵሎ — 1
+- ዘእፈዱ — 1
+- ዘከትልከነ — 1
+- ዘክሉይመልክ — 1
+- ዘክሎ — 1
+- ዘወሀበክ — 1
+- ዘውኀጥዎ — 1
+- ዘውኅጦሙ — 1
+- ዘዓሠርቅ — 1
+- ዘዓሠነየ — 1
+- ዘዓቀብክዎሙ — 1
+- ዘዓቀቦ — 1
+- ዘዚአሀ — 1
+- ዘዚእክሙ — 1
+- ዘየሐንቆ — 1
+- ዘየዓክብ — 1
+- ዘያሊቡ — 1
+- ዘያሠቅያ — 1
+- ዘያስተርአ — 1
+- ዘያንጸባርቁ — 1
+- ዘያከብረከ — 1
+- ዘያከብሮሙ — 1
+- ዘያዐርሁ — 1
+- ዘያፈክሮ — 1
+- ዘይምህኮሙ — 1
+- ዘይሠርሩ — 1
+- ዘይሤወረከ — 1
+- ዘይሥዕረከ — 1
+- ዘይሥዕሮ — 1
+- ዘይሰይመከ — 1
+- ዘይበልዓ — 1
+- ዘይበቍዓክሙ — 1
+- ዘይትመ — 1
+- ዘይትሜክሁ — 1
+- ዘይትረዓይ — 1
+- ዘይትቤቀሎን — 1
+- ዘይትአመና — 1
+- ዘይትፈከድ — 1
+- ዘይኂይለ — 1
+- ዘይከልዓኒ — 1
+- ዘይወቅሶሙ — 1
+- ዘይዞንም — 1
+- ዘይገ — 1
+- ዘይገብሩን — 1
+- ዘይገፍዖሙ — 1
+- ዘይጻረራ — 1
+- ዘይጼጉ — 1
+- ዘደኀሪ — 1
+- ዘፈቅሮ — 1
+- ዘፈኖሙ — 1
+- ዘፈጠሩክሙ — 1
+- ዘፈጠርክምዎሙ — 1
+- ዘፍቀድከ — 1
+- ዚአየውእቱ — 1
+- ዚእግዚአብ — 1
+- ዛዙ — 1
+- ዝሙንቱ — 1
+- ዝብ — 1
+- ዝኢይነውም — 1
+- ዝይትቃወም — 1
+- የሃቦሙ — 1
+- የሐንቅ — 1
+- የብአክዩ — 1
+- የኃልፉ — 1
+- የኃሥረከ — 1
+- የኃዝነኒ — 1
+- የኃድገከ — 1
+- የኃፍሩ — 1
+- የዓምፁ — 1
+- የዓሥዮሙ — 1
+- የዓርሩ — 1
+- የዓርርኑ — 1
+- የዓቅዑ — 1
+- የዓብዮሙ — 1
+- የዓክቡ — 1
+- የዓወይው — 1
+- የዓጥቁ — 1
+- የዓፅርዋ — 1
+- ያለብሶሙ — 1
+- ያለብዎ — 1
+- ያመጽ — 1
+- ያመጽአ — 1
+- ያምዕዕዎሙ — 1
+- ያምጽእዎም — 1
+- ያምጽኦሙ — 1
+- ያርብህኒህየ — 1
+- ያሰጥሙክሙ — 1
+- ያስተኃፍረከ — 1
+- ያስተዋድድ — 1
+- ያስተዓብድዎ — 1
+- ያቀብዖሙ — 1
+- ያበቍ — 1
+- ያተ — 1
+- ያተርፉ — 1
+- ያተጋብዑ — 1
+- ያቲሕቶሙ — 1
+- ያኅልቆሙ — 1
+- ያነሥ — 1
+- ያነሥአከ — 1
+- ያነቅሖሙ — 1
+- ያነውኀ — 1
+- ያነግሦሙ — 1
+- ያወርድክሙ — 1
+- ያወጽኦን — 1
+- ያውሥኡክሙ — 1
+- ያውርድዎሙ — 1
+- ያውርዶሙ — 1
+- ያውያን — 1
+- ያዓብያ — 1
+- ያዓድዎሙ — 1
+- ያዓፅዎን — 1
+- ያዕክዩ — 1
+- ያገኤብር — 1
+- ያገዝፍ — 1
+- ያጕይየ — 1
+- ያጠብዎን — 1
+- ያጸንሑከ — 1
+- ያፈ — 1
+- ያፈቅርዎሙ — 1
+- ያፈክሮሙ — 1
+- ይሁቡሙ — 1
+- ይሃረኒ — 1
+- ይህክዋ — 1
+- ይለትይ — 1
+- ይሔሰዉ — 1
+- ይመስልክሙ — 1
+- ይመከንዩ — 1
+- ይሜጥዎሙ — 1
+- ይሞቅሶሙ — 1
+- ይሠርክ — 1
+- ይሣለቅዎሙ — 1
+- ይሣቀይዎሙ — 1
+- ይሥዑ — 1
+- ይሥዕነከሁ — 1
+- ይረ — 1
+- ይረእይዎሙ — 1
+- ይሩፁምስሌሃ — 1
+- ይራእዩ — 1
+- ይርኁቁ — 1
+- ይሰምይዎሙ — 1
+- ይሰቅልዎሙ — 1
+- ይሰትርዎሙ — 1
+- ይሰይሞሙ — 1
+- ይሰድዱ — 1
+- ይሲስይዎ — 1
+- ይሳለቅዎን — 1
+- ይስሐቱ — 1
+- ይስብሕ — 1
+- ይስተጋብኡ — 1
+- ይስትይዋ — 1
+- ይስዕሮ — 1
+- ይቀበልዎሙ — 1
+- ይበቍልኬ — 1
+- ይበክያ — 1
+- ይባልህዎሙ — 1
+- ይባቡ — 1
+- ይተመሐፀኖሙ — 1
+- ይቲሐታ — 1
+- ይቲሐት — 1
+- ይትሃከሎሙ — 1
+- ይትለዓኩ — 1
+- ይትሊዓል — 1
+- ይትመሐፀኖሙ — 1
+- ይትመዓዓኒ — 1
+- ይትመይጥ — 1
+- ይትማዕለይዎ — 1
+- ይትማዕአይዎ — 1
+- ይትሜጠዉክሙኒ — 1
+- ይትረእዩ — 1
+- ይትቃረኑክሙ — 1
+- ይትበቀለከ — 1
+- ይትባላዕ — 1
+- ይትቤቀሎን — 1
+- ይትኃለቁ — 1
+- ይትኃሠሣ — 1
+- ይትንሥኡ — 1
+- ይትአመንዎሙ — 1
+- ይትአኃዝ — 1
+- ይትኤዘዝዎሙ — 1
+- ይትከሉ — 1
+- ይትኳነን — 1
+- ይትኴነኖ — 1
+- ይትወቀሱ — 1
+- ይትዋቅስ — 1
+- ይትዓረክዎሙ — 1
+- ይትዓተት — 1
+- ይትዓደዋ — 1
+- ይትዓደው — 1
+- ይትዓፅዋ — 1
+- ይትዔዘዙክሙ — 1
+- ይትዔየሩ — 1
+- ይትገኣሡ — 1
+- ይትፈሥሑበመንግሥቱ — 1
+- ይትፈጽሑ — 1
+- ይትፌሥሐ — 1
+- ይኀድግዎሙ — 1
+- ይነቁዕ — 1
+- ይነደድ — 1
+- ይነጽሮሙ — 1
+- ይናዝዝዎሙ — 1
+- ይእምኑ — 1
+- ይከ — 1
+- ይኳንነከ — 1
+- ይዌህክዎሙ — 1
+- ይውክልቶ — 1
+- ይዓድዉ — 1
+- ይዕሢከ — 1
+- ይዕሥሩኒ — 1
+- ይዕቀቦ — 1
+- ይዕቅቡ — 1
+- ይዝቲ — 1
+- ይየውሆሙ — 1
+- ይድኃኑ — 1
+- ይድኃን — 1
+- ይገብረ — 1
+- ይግበረ — 1
+- ይጠሐሉ — 1
+- ይጣዕጣዕ — 1
+- ይጸብዑከ — 1
+- ይጼልለክሙ — 1
+- ይጼልልዎሙ — 1
+- ይጾልዑኒ — 1
+- ይፃረሩኪ — 1
+- ይፄወውዎሙ — 1
+- ይፈ — 1
+- ይፈርሁክሙ — 1
+- ይፈድዮሙ — 1
+- ይፈጥርክሙ — 1
+- ይፈጽምዎሙ — 1
+- ዮምበዕክሙ — 1
+- ዮፍታሔ — 1
+- ደሕፅ — 1
+- ደብተብራ — 1
+- ደኅፅ — 1
+- ደንፃውያነ — 1
+- ዱኒ — 1
+- ዲቤሆሙእንዘ — 1
+- ዳዊይ — 1
+- ዳይን — 1
+- ድሞፀ — 1
+- ድዮሙ — 1
+- ድፈቂቀ — 1
+- ገሃሡ — 1
+- ገልቡ — 1
+- ገልዓድኒ — 1
+- ገራዊሆሙ — 1
+- ገብረእኩየ — 1
+- ገብሩእኪት — 1
+- ገብዓት — 1
+- ገነታቲሁ — 1
+- ገደገደ — 1
+- ገዱሰ — 1
+- ጊላቡሂ — 1
+- ጊሚ — 1
+- ጊጋዮሙ — 1
+- ጋኒነ — 1
+- ጌሠማ — 1
+- ጌዴዎንሰ — 1
+- ግሥት — 1
+- ግባሮሙ — 1
+- ግብሩን — 1
+- ጕንዳ — 1
+- ጠሮ — 1
+- ጠሮሙ — 1
+- ጠሰይክዎሙበመዓትየ — 1
+- ጠዋዕያን — 1
+- ጠይቀክሙ — 1
+- ጣዕማ — 1
+- ጣዖታቲሆሙ — 1
+- ጣዖቶም — 1
+- ጥልምያኮስ — 1
+- ጥረታተ — 1
+- ጥሪተክሙ — 1
+- ጥቆማ — 1
+- ጥብጣቢ — 1
+- ጥፍዓቶሙ — 1
+- ጥፍዕክሙ — 1
+- ጸዋጋነ — 1
+- ጹሙኦ — 1
+- ጺርጻይዳን — 1
+- ጻሕራተ — 1
+- ጻዕሙ — 1
+- ጽሉት — 1
+- ጽላዒሁ — 1
+- ጽላዕከኒ — 1
+- ጽልት — 1
+- ጽድክ — 1
+- ፀላዕያአ — 1
+- ፀሮሙሰብላንዮስ — 1
+- ፀባዖተ — 1
+- ፀብዓ — 1
+- ፀወኖ — 1
+- ፀዋጋውብ — 1
+- ፀውኖ — 1
+- ፂዋኒ — 1
+- ፃዖተ — 1
+- ፅንሰተ — 1
+- ፈቅደ — 1
+- ፈታዕብዩ — 1
+- ፈኃርኩኪ — 1
+- ፈካደ — 1
+- ፈየአምሩ — 1
+- ፈደዮን — 1
+- ፈጠረክሙ — 1
+- ፈጠሪከ — 1
+- ፈጢሮ — 1
+- ፈጣሪሀ — 1
+- ፈጣራ — 1
+- ፈጥን — 1
+- ፋደ — 1
+- ፌሥሑ — 1
+- ፍሞቱ — 1
+- ፍራ — 1
+- ፍቃደ — 1
+- ፍቅሮሙ — 1
+- ፍቶሙ — 1
+- ፍኖ — 1
+- ፍዳሰ — 1
+- ግ — 1
