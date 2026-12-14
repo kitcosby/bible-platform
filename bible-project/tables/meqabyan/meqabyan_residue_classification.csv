@@ -1,0 +1,3093 @@
+form,token_count,final_disposition,evidence
+መቃቢስ,11,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match መቃቢስ (entry n 10281)
+አብሔር,11,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ድንዙዝ (Dillmann n 8069) [direction exact, token አብሔር]"
+ጺሩጻይዳን,11,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ጺሩጻይዳን (entry n 11248)
+ሙፃዕ,10,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሙፃእ
+አሥመርዎ,8,RESIDUE,
+እግዚ,8,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ድንዙዝ (Dillmann n 8069) [direction exact, token እግዚ]"
+ሔር,6,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኄር
+ኢዓቀቡ,6,SEG-EXACT,pass 4: segmentation ኢ+ዓቀቡ -> stem ዓቀቡ (canon/Dillmann-attested)
+ኢይትዌለጥ,6,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተወለጠ (Dillmann n 6452) [direction exact, token ኢይትዌለጥ]"
+ወስስዕት,6,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወሥሥዕት in መርዘም (Dillmann n 2335); ምርዐት (Dillmann n 1235); ሥሥዕት (Dillmann n 1742)
+ዘኢይሠምር,6,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ነቀወ (Dillmann n 4885) [direction form-reduced, reduced form ኢይሠምር]"
+ባቍዕ,5,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ባቍዕ (entry n 3970)
+ተከልከ,5,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ተከል (entry n 12858)
+ትወርዱ,5,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ወረደ (Dillmann n 6556) [direction exact, token ትወርዱ]"
+ወበሊዓ,5,RESIDUE,
+ወየዓወይዉ,5,RESIDUE,
+ዎሙ,5,ARTIFACT-SPLIT,"split-suffix sweep 2026-12-14: split-word tail: -ዎሙ suffix standing alone; rejoined readings e.g. አገብርዎሙ (1M 28:26), ያከብርዎሙ (1M 28:50), ወአቀምዎሙ (2M 6:10)"
+መዓጥኒሆሙ,4,RESIDUE,
+ርኩሰት,4,RESIDUE,
+ተሐየዮሙ,4,RESIDUE,
+ታዕካ,4,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ታዕካ (entry n 7217)
+ኃያላነ,4,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ወባት (Dillmann n 12631) [direction exact, token ኃያላነ]"
+ኊልቍ,4,RESIDUE,
+አስሐትክዎሙ,4,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ማእኰት (Dillmann n 5801) [direction exact, token አስሐትክዎሙ]"
+እግዚአብ,4,RESIDUE,
+ኵነኒ,4,RESIDUE,
+ወበግዝፈተ,4,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ግዝፈት (Dillmann n 8627) [direction form-reduced, reduced form በግዝፈተ]"
+ወብትከ,4,RESIDUE,
+ወኢዓቀቡ,4,SEG-EXACT,pass 4: segmentation ወ+ኢ+ዓቀቡ -> stem ዓቀቡ (canon/Dillmann-attested)
+ወዓሠርዎሙ,4,RESIDUE,
+ዘኢይሠምሮ,4,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ይሠምሮ -> stem ይሠምሮ (canon/Dillmann-attested)
+ያመነድብዎሙ,4,SEG-EXACT,pass 4: segmentation ያመነድብ+ዎሙ -> stem ያመነድብ (canon/Dillmann-attested)
+ይስባሕ,4,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ይሥባሕ in ሠብሐ (Dillmann n 1839)
+ደፈኖሙ,4,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ማዕበል (Dillmann n 7146) [direction exact, token ደፈኖሙ]"
+ፀባዒት,4,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጸባኢት; ጸባዒት; ፀባኢት
+ለመቃቢስ,3,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match መቃቢስ (entry n 10281)
+ለእግዚ,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ድንዙዝ (Dillmann n 8069) [direction form-reduced, reduced form እግዚ]"
+መብክዩስ,3,RESIDUE,
+ረዓይታዊ,3,RESIDUE,
+ርትዓ,3,RESIDUE,
+ሰብልያኖስ,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሰባልዮስ (Dillmann n 10412) [direction exact, token ሰብልያኖስ]"
+ቍፅል,3,RESIDUE,
+ቢተ,3,RESIDUE,
+ብሩሃት,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ብሩህ (Dillmann n 3863); ሠምዕ (Dillmann n 1738) [direction exact, token ብሩሃት]"
+ተሐየይክዎሙ,3,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ተሀየይክዎሙ
+ትትሜካህ,3,RESIDUE,
+ንሰቲት,3,RESIDUE,
+አመገበከ,3,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match አመገበ (entry n 1599)
+አበዊሃ,3,RESIDUE,
+አከብሮ,3,RESIDUE,
+ኢይት,3,SEG-EXACT,pass 4: segmentation ኢ+ይት -> stem ይት (canon/Dillmann-attested)
+ኢይትዓደዉ,3,SEG-EXACT,pass 4: segmentation ኢ+ይትዓደዉ -> stem ይትዓደዉ (canon/Dillmann-attested)
+ኤሎፍሊ,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አሎፍሊ (Dillmann n 5425) [direction exact, token ኤሎፍሊ]"
+እመንበርየ,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተንሥአ (Dillmann n 4805) [direction form-reduced, reduced form እመንበር]"
+እመይጦሙ,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሜጠ (Dillmann n 1574) [direction exact, token እመይጦሙ]"
+እምንዕሶሙ,3,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እምንእሶሙ
+እምውታን,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሕይወት (Dillmann n 944) [direction exact, token እምውታን]"
+እፈድዮሙ,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ካዕበት (Dillmann n 6313); ተፈድየ (Dillmann n 10073); ፈደየ (Dillmann n 10071) [direction exact, token እፈድዮሙ]"
+ካልዓን,3,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ካልኣን
+ክሣውዲሆሙ,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ኀመየ (Dillmann n 4468) [direction exact, token ክሣውዲሆሙ]"
+ክውሎ,3,RESIDUE,
+ወሥርቅ,3,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወስርቅ
+ወሲላ,3,RESIDUE,
+ወበሥርዓቱ,3,SEG-EXACT,pass 4: segmentation ወ+በ+ሥርዓቱ -> stem ሥርዓቱ (canon/Dillmann-attested)
+ወበአምሳሌሁ,3,SEG-EXACT,pass 4: segmentation ወ+በ+አ+ምሳሌሁ -> stem ምሳሌሁ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአለሰ,3,RESIDUE,
+ዓሰበ,3,RESIDUE,
+ዓፂወ,3,RESIDUE,
+ዘኢይጠፍዕ,3,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘኢይጠፍእ
+ዘይሠዓኖ,3,RESIDUE,
+ዘፈጠርክሙ,3,RESIDUE,
+የኃሥራ,3,RESIDUE,
+የዓወይዉ,3,RESIDUE,
+ይበቍልኑ,3,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ገውዝ (Dillmann n 8551) [direction exact, token ይበቍልኑ]"
+ይገብዑ,3,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይገብኡ
+ለእለቶሙ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ለዕለቶሙ
+ላህይት,2,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ላሕይት in ላሕይ (Dillmann n 212); ድሉል (Dillmann n 7795)
+ልሕኵቱ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ልሕኵት (Dillmann n 199) [direction exact, token ልሕኵቱ]"
+ሐለዮ,2,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ኀለዮ in 
+ሐራውያን,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሐራውያ (Dillmann n 659) [direction exact, token ሐራውያን]"
+ሕሊናተ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መጣኒ (Dillmann n 1638); ሐታቲ (Dillmann n 793) [direction exact, token ሕሊናተ]"
+ሕንደኬ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ህንድ (Dillmann n 10175) [direction exact, token ሕንደኬ]"
+መላኬ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መልኪ (Dillmann n 10240); መላኪ (Dillmann n 1103); ፍዕግ (Dillmann n 10061) [direction exact, token መላኬ]"
+መምዕላይ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዐላዊ (Dillmann n 6929); መምዕሊ (Dillmann n 6936) [direction exact, token መምዕላይ]"
+መቃብያን,2,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match መቃብያን (entry n 10282)
+መዓዛተ,2,RESIDUE,
+ሙፆዕ,2,RESIDUE,
+ምልዓ,2,RESIDUE,
+ሠርዓ,2,RESIDUE,
+ሠናያንእለ,2,RESIDUE,
+ሠወሮሙ,2,RESIDUE,
+ሢመ,2,RESIDUE,
+ሥውር,2,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ስውር in ስዉር (Dillmann n 2938)
+ረአይታዊ,2,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ረዐይታዊ in 
+ርኵሰት,2,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ርኵሰት (entry n 2260)
+ርጥበት,2,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ርጥበት (entry n 2409)
+ሰሞሙ,2,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ሰሞ+ሙ -> stem ሰሞ
+ሰብላንዮስ,2,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ሰብላንዮስ (entry n 11551)
+ሰብኮ,2,RESIDUE,
+ሰን,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መቅለድ (Dillmann n 3230); ዝቅ (Dillmann n 7575); መቅድ (Dillmann n 12038) [direction exact, token ሰን]"
+ስቡሐኒሆሙ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሥቡሐኒሆሙ
+ስዕንከ,2,RESIDUE,
+ቀጠንት,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ልብስ (Dillmann n 283); ገለፈ (Dillmann n 8270); አናሚ (Dillmann n 5715) [direction exact, token ቀጠንት]"
+ቍጸሊሁ,2,RESIDUE,
+በሊዓ,2,RESIDUE,
+በሐይድ,2,SEG-FOLD,pass 4: segmentation በ+ሐይድ -> stem ሐይድ (canon/Dillmann-attested)
+በሐፈ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሀፍ (Dillmann n 140) [direction form-reduced, reduced form ሐፈ]"
+በአርዓያሁ,2,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS12927ArayaK (ʾArʿāyā Krǝstos)
+በዓት,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አስተሓያጺ (Dillmann n 13136) [direction exact, token በዓት]"
+በዓቶሙ,2,RESIDUE,
+በዘርዓ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሊቅ (Dillmann n 159) [direction form-reduced, reduced form ዘርዓ]"
+ተሐከዩ,2,RESIDUE,
+ተማልዑነ,2,RESIDUE,
+ተሰደድኩ,2,RESIDUE,
+ተተክለ,2,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ተተክለ (entry n 4331)
+ተኃልፉ,2,RESIDUE,
+ተኃድር,2,RESIDUE,
+ተዓሠዩ,2,RESIDUE,
+ተዓበይከ,2,RESIDUE,
+ተዓነዩ,2,NAME-PROBABLE,"pass 6: name hunt — {""cue"": ""list"", ""refs"": [""2 Meqabyan 1:2""]}; {""cue"": ""place"", ""refs"": [""2 Meqabyan 10:5""]}"
+ተዓደወ,2,RESIDUE,
+ታሕቲተ,2,RESIDUE,
+ታወፅዕ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ታወፅእ
+ትበጽሖሙ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዕልወት (Dillmann n 6928) [direction exact, token ትበጽሖሙ]"
+ትትፈጋዕ,2,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ተፈግዐ (Dillmann n 10089); ተደለወ (Dillmann n 7806) [direction body-reduced]
+ትነሥሑ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ትነስሑ
+ትወልዶሙ,2,SEG-EXACT,pass 4: segmentation ት+ወልዶሙ -> stem ወልዶሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ትውክልቶ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ትውክልት (Dillmann n 6678) [direction exact, token ትውክልቶ]"
+ትዕቀቢ,2,SEG-EXACT,pass 4: segmentation ት+ዕቀቢ -> stem ዕቀቢ (canon/Dillmann-attested) [weak person-prefix strip]
+ትዕቢቱ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መንጸፍ (Dillmann n 5300) [direction exact, token ትዕቢቱ]"
+ትዕድዉ,2,SEG-EXACT,pass 4: segmentation ት+ዕድዉ -> stem ዕድዉ (canon/Dillmann-attested) [weak person-prefix strip]
+ኅምዛ,2,RESIDUE,
+ኅቡዕኒ,2,RESIDUE,
+ኊልቆቶሙ,2,RESIDUE,
+ንዑሳነ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ንኡሳነ
+ኖኃ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ኖኀ (Dillmann n 5074); ዐጽቅ (Dillmann n 7387) [direction exact, token ኖኃ]"
+አሊ,2,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS13860HawituA (Ḥawitu ʾAli); Beta masaheft authority persons PRS7079Mikael (Mikāʾel ʿĀli)
+አልህምቲሆሙ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መከነ (Dillmann n 1452) [direction exact, token አልህምቲሆሙ]"
+አመሥጥ,2,RESIDUE,
+አማሌቃውያን,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዐማሌቃዊ (Dillmann n 11025) [direction exact, token አማሌቃውያን]"
+አምልኮተ,2,SEG-EXACT,pass 4: segmentation አ+ምልኮተ -> stem ምልኮተ (canon/Dillmann-attested) [weak person-prefix strip]
+አምዕዖቶ,2,RESIDUE,
+አርሞንዔም,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አርሞንኤም
+አሰይፍቲሆሙ,2,RESIDUE,
+አስሐትካ,2,RESIDUE,
+አስተጋብዑ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አስተጋብኡ
+አብዛኅኮ,2,RESIDUE,
+አክበርክዎሙ,2,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አክበር+ዎሙ+ክ -> stem አክበር
+አወርሶሙ,2,SEG-EXACT,pass 4: segmentation አ+ወ+ርሶሙ -> stem ርሶሙ (canon/Dillmann-attested) [weak person-prefix strip]
+አውፃዕካሆሙ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አውጻእካሆሙ
+አዓቅብ,2,RESIDUE,
+አዕላፋት,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አእላፋት
+አድኃኖሙ,2,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አድኃኖ+ሙ -> stem አድኃኖ
+አጋንንቲከ,2,RESIDUE,
+አግብዖ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አግብኦ
+አግኅሦሙ,2,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አግኅሦ+ሙ -> stem አግኅሦ
+ኢተወከሉ,2,SEG-EXACT,pass 4: segmentation ኢ+ተወከሉ -> stem ተወከሉ (canon/Dillmann-attested)
+ኢተዓደዉ,2,SEG-EXACT,pass 4: segmentation ኢ+ተዓደዉ -> stem ተዓደዉ (canon/Dillmann-attested)
+ኢትፈርሆ,2,SEG-EXACT,pass 4: segmentation ኢ+ትፈርሆ -> stem ትፈርሆ (canon/Dillmann-attested)
+ኢንትነሣእ,2,SEG-EXACT,pass 4: segmentation ኢ+ንትነሣእ -> stem ንትነሣእ (canon/Dillmann-attested)
+ኢያሤንዩ,2,SEG-EXACT,pass 4: segmentation ኢ+ያሤንዩ -> stem ያሤንዩ (canon/Dillmann-attested)
+ኢያከብሩኒ,2,SEG-EXACT,pass 4: segmentation ኢ+ያከብሩኒ -> stem ያከብሩኒ (canon/Dillmann-attested)
+ኢይንትግ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ነተገ (Dillmann n 4972) [direction exact, token ኢይንትግ]"
+እምንዑሶሙ,2,SEG-FOLD,pass 4: segmentation እም+ንዑሶሙ -> stem ንዑሶሙ (canon/Dillmann-attested)
+እምንዕሱ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እምንእሱ
+ኦሙ,2,ARTIFACT-SPLIT,"split-suffix sweep 2026-12-14: split-word tail: ዘአውጽኦሙ (2M 5:8), ያነሥኦሙ (2M 9:17)"
+ኦሰብእ,2,RESIDUE,
+ኬሉ,2,RESIDUE,
+ክሣድ,2,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ክሣድ (entry n 6068)
+ክውሉ,2,RESIDUE,
+ወሀከ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሰሌሖም (Dillmann n 10352); ዐይግ (Dillmann n 7308); ማይ (Dillmann n 1555) [direction form-reduced, reduced form ወሀ]"
+ወለነዋህ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወለነዋኅ
+ወሐይደ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወሀይደ; ወኀይደ
+ወሕንደኬ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ህንድ (Dillmann n 10175) [direction exact, token ወሕንደኬ]"
+ወመርደክዮስኒ,2,RESIDUE,
+ወመቃብዮስ,2,RESIDUE,
+ወመንሥኤ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ውዱቅ (Dillmann n 6759); መንሥኢ (Dillmann n 4811) [direction form-reduced, reduced form መንሥኤ]"
+ወሠዊዓ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ወእምድኅረዝ አዘዘ ከመ ይኅድግ ሠዊዓ ለእራውያ ዘውእቱ አሞራ (Dillmann n 12617); እራው (Dillmann n 12593) [direction form-reduced, reduced form ሠዊዓ]"
+ወሰተይ,2,RESIDUE,
+ወሰጊድ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ምስትንፋስ (Dillmann n 12425) [direction exact, token ወሰጊድ]"
+ወበልዓ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): መሾሚያ (Dillmann n 12808); አዝማች (Dillmann n 12737) [direction form-reduced, reduced form በልዓ]"
+ወበበፍሬሁ,2,SEG-EXACT,pass 4: segmentation ወ+በ+በፍሬሁ -> stem በፍሬሁ (canon/Dillmann-attested)
+ወቦእምኒሆሙ,2,RESIDUE,
+ወተሐከዩ,2,RESIDUE,
+ወተሠርግዎ,2,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወተሰርግዎ in ጥምዐት (Dillmann n 8804)
+ወተኃፍረ,2,RESIDUE,
+ወነግሃ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ጌሰም (Dillmann n 8643) [direction form-reduced, reduced form ነግ]"
+ወአልሐቆሙ,2,SEG-FOLD,pass 4: segmentation ወ+አልሐቆሙ -> stem አልሐቆሙ (canon/Dillmann-attested)
+ወአነሰ,2,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match አነሰ (entry n 5720)
+ወአጋንንቲሁ,2,RESIDUE,
+ወአፅንዓ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአጽንዓ
+ወኢሐርከ,2,SEG-EXACT,pass 4: segmentation ወ+ኢ+ሐር+ከ -> stem ሐር (canon/Dillmann-attested)
+ወኢተዓደወ,2,RESIDUE,
+ወኢተዓደዉ,2,SEG-EXACT,pass 4: segmentation ወ+ኢ+ተዓደዉ -> stem ተዓደዉ (canon/Dillmann-attested)
+ወኢንሠውዕ,2,SEG-EXACT,pass 4: segmentation ወ+ኢ+ንሠውዕ -> stem ንሠውዕ (canon/Dillmann-attested)
+ወኢይምህሩ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወኢይምሕሩ
+ወኢፈርሆ,2,SEG-EXACT,pass 4: segmentation ወ+ኢ+ፈርሆ -> stem ፈርሆ (canon/Dillmann-attested)
+ወእምብዝኃ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ገዘወ (Dillmann n 12390); ምስትንፋስ (Dillmann n 12425) [direction form-reduced, reduced form እምብዝኃ]"
+ወእሠሃል,2,RESIDUE,
+ወከተለ,2,RESIDUE,
+ወካእበ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወካዕበ
+ወዓሠነየ,2,RESIDUE,
+ወየኀዝኑ,2,RESIDUE,
+ወያመልኮሙ,2,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+ያመልኮ+ሙ -> stem ያመልኮ
+ወያወርደከ,2,RESIDUE,
+ወያጌብርዎሙ,2,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+ያጌብርዎ+ሙ -> stem ያጌብርዎ
+ወይትመሐፀኖሙ,2,RESIDUE,
+ወይኅርር,2,SEG-FOLD,pass 4: segmentation ወ+ይኅርር -> stem ይኅርር (canon/Dillmann-attested)
+ወይገብዑ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወይገብኡ
+ወደርብዮ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሄጰ (Dillmann n 97) [direction exact, token ወደርብዮ]"
+ወደንግፅ,2,RESIDUE,
+ወጊሠመ,2,RESIDUE,
+ወፀንዓ,2,SEG-FOLD,pass 4: segmentation ወ+ፀንዓ -> stem ፀንዓ (canon/Dillmann-attested)
+ወፀጕረ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወጸጕረ
+ወፂና,2,RESIDUE,
+ወፅዓት,2,RESIDUE,
+ወፈንቶስ,2,RESIDUE,
+ወፈድፋድሰ,2,RESIDUE,
+ውፁዓነ,2,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ውፁኣነ in አውሰበ (Dillmann n 6571); ውፁእ (Dillmann n 6873)
+ዓሠረ,2,RESIDUE,
+ዓሠኒ,2,RESIDUE,
+ዓርዘ,2,RESIDUE,
+ዓቢዮሙ,2,RESIDUE,
+ዕልዋን,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አርስስ (Dillmann n 5506); መናፍቅ (Dillmann n 5346); ዕልው (Dillmann n 6927) [direction exact, token ዕልዋን]"
+ዕውቅ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዕዉቅ (Dillmann n 7237) [direction exact, token ዕውቅ]"
+ዘአሠርቅ,2,SEG-EXACT,pass 4: segmentation ዘ+አ+ሠርቅ -> stem ሠርቅ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘኢይትኋለቍ,2,RESIDUE,
+ዘኵሎይመልክ,2,RESIDUE,
+ዘይበቍዖሙ,2,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘ+ይበቍዖ+ሙ -> stem ይበቍዖ
+ዘይትኄረሙ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘይትሔረሙ
+ዘይትዓደው,2,RESIDUE,
+ዘይግዕዞ,2,SEG-EXACT,pass 4: segmentation ዘ+ይ+ግዕዞ -> stem ግዕዞ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘፈ,2,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ወዘፈ (Dillmann n 6738); ዘፈነ (Dillmann n 7731) [direction body-reduced; direction body-reduced]
+ዘፈጠርዎ,2,RESIDUE,
+ዚአብሔር,2,RESIDUE,
+ዝብጠት,2,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ዝብጠት (entry n 7605)
+ዝኪ,2,RESIDUE,
+ዝዓለም,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተፀምደ (Dillmann n 9673); ነበረ (Dillmann n 4922); አስተሓመመ (Dillmann n 547) [direction exact, token ዝዓለም]"
+የሃቦ,2,RESIDUE,
+የኃዝኑ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሠሓቂ (Dillmann n 13467); ኅልው (Dillmann n 13040) [direction exact, token የኃዝኑ]"
+የዓብዱ,2,RESIDUE,
+ያለብሱ,2,RESIDUE,
+ያስተዓብዶሙ,2,RESIDUE,
+ያስተፌሥሖሙ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ልብስ (Dillmann n 283) [direction exact, token ያስተፌሥሖሙ]"
+ያኃልቆሙ,2,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ያኃልቆ+ሙ -> stem ያኃልቆ
+ያኃሥር,2,RESIDUE,
+ያድኅንዎሙ,2,SEG-EXACT,pass 4: segmentation ያድኅን+ዎሙ -> stem ያድኅን (canon/Dillmann-attested)
+ያጌብሮሙ,2,RESIDUE,
+ያጠፍዖሙ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ያጠፍኦሙ
+ይምህሮሙ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይምሕሮሙ
+ይምላዕ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይምላእ
+ይሥዕሮ,2,RESIDUE,
+ይሰፍሑ,2,SEG-EXACT,pass 4: segmentation ይ+ሰፍሑ -> stem ሰፍሑ (canon/Dillmann-attested) [weak person-prefix strip]
+ይበውዕ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ለሖሳስ (Dillmann n 208) [direction exact, token ይበውዕ]"
+ይትለዓክ,2,RESIDUE,
+ይትሔየዩ,2,RESIDUE,
+ይትሔየዮሙ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይትሄየዮሙ
+ይትኄረም,2,RESIDUE,
+ይትፈተኑ,2,RESIDUE,
+ይኳንንዎሙ,2,SEG-EXACT,pass 4: segmentation ይኳንን+ዎሙ -> stem ይኳንን (canon/Dillmann-attested)
+ይወድይዋ,2,RESIDUE,
+ይዜምው,2,RESIDUE,
+ይግብሩ,2,SEG-EXACT,pass 4: segmentation ይ+ግብሩ -> stem ግብሩ (canon/Dillmann-attested) [weak person-prefix strip]
+ይጠፍዑ,2,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይጠፍኡ
+ገሃነመ,2,RESIDUE,
+ገብዓ,2,RESIDUE,
+ገፋዕያኒሆሙ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተበቃሊ (Dillmann n 3954) [direction exact, token ገፋዕያኒሆሙ]"
+ግልፍዋት,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ግልፎ (Dillmann n 8275) [direction exact, token ግልፍዋት]"
+ጠዋያን,2,RESIDUE,
+ጣዖታት,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቤት (Dillmann n 4114); ጣዖት (Dillmann n 9014); ምዝቡር (Dillmann n 7589) [direction exact, token ጣዖታት]"
+ጥዑማት,2,RESIDUE,
+ጽርዓት,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጸራዒት (Dillmann n 9276) [direction exact, token ጽርዓት]"
+ፈደይ,2,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ህየንተ (Dillmann n 75) [direction body-reduced]
+ፈጣሪክሙ,2,SEG-EXACT,pass 4: segmentation ፈጣሪ+ክሙ -> stem ፈጣሪ (canon/Dillmann-attested)
+ፈጸንተ,2,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሐመ (Dillmann n 543) [direction exact, token ፈጸንተ]"
+1ለካልኡ,1,RESIDUE,
+1ላዕለ,1,RESIDUE,
+1እምውስቲቶን,1,RESIDUE,
+4ዓመተ,1,RESIDUE,
+ሀለዉክሙ,1,SEG-EXACT,pass 4: segmentation ሀለዉ+ክሙ -> stem ሀለዉ (canon/Dillmann-attested)
+ሀለውውክሙ,1,RESIDUE,
+ሀሎጣዕመ,1,RESIDUE,
+ሀበ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ተቀርጸ (Dillmann n 3357); ብጽዕ (Dillmann n 4207); አጽደለ (Dillmann n 9554) [direction body-reduced; direction body-reduced]
+ሀብለ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሐብል (Dillmann n 742); ድንጋሌ (Dillmann n 8075) [direction exact, token ሀብለ]"
+ሀብል,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሀውለየ (Dillmann n 61); ሐብል (Dillmann n 742) [direction exact, token ሀብል]"
+ሀብልከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሀውለየ (Dillmann n 61); ሐብል (Dillmann n 742) [direction form-reduced, reduced form ሀብል]"
+ሂጵተ,1,RESIDUE,
+ሃለሌ,1,RESIDUE,
+ሃይትዌዳዕ,1,RESIDUE,
+ሄራን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኄራን
+ሄጰ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ሄጰ (entry n 97)
+ህልያን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሕልያን
+ህሩ,1,RESIDUE,
+ህቡረ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሕቡረ; ኅቡረ
+ህቡኒ,1,RESIDUE,
+ህየንቲሁ,1,RESIDUE,
+ህየንት,1,RESIDUE,
+ሆሤዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሆሴዕ (Dillmann n 10169) [direction exact, token ሆሤዕ]"
+ለ3አኃው,1,RESIDUE,
+ለ5አኃው,1,RESIDUE,
+ለሀወት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ለሐወት
+ለለጸብሐት,1,SEG-EXACT,pass 4: segmentation ለ+ለ+ጸብሐት -> stem ጸብሐት (canon/Dillmann-attested)
+ለሌ,1,RESIDUE,
+ለሌሎሙ,1,RESIDUE,
+ለልሕኵተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ልሕኵት (Dillmann n 199) [direction form-reduced, reduced form ልሕኵተ]"
+ለሐሣር,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ለኀሣር; ለኀሳር
+ለሐይድ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ለሀይድ
+ለሕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ላሕ (Dillmann n 12224) [direction exact, token ለሕ]"
+ለመቅሠ,1,RESIDUE,
+ለማሕቶተ,1,SEG-FOLD,pass 4: segmentation ለ+ማሕቶተ -> stem ማሕቶተ (canon/Dillmann-attested)
+ለም,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አኪታለም (Dillmann n 11916) [direction exact, token ለም]"
+ለምባርየ,1,RESIDUE,
+ለረአታይ,1,RESIDUE,
+ለረአይታዊ,1,SEG-FOLD,pass 4: segmentation ለ+ረአይታዊ -> stem ረአይታዊ (canon/Dillmann-attested)
+ለረዓይታዊ,1,RESIDUE,
+ለርሁባን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ለርኁባን
+ለርአሰሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ለ+ርአሰ+ሙ -> stem ርአሰ
+ለርእሰሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ለርእሰ+ሙ -> stem ለርእሰ
+ለሳሶል,1,RESIDUE,
+ለቈፅል,1,SEG-FOLD,pass 4: segmentation ለ+ቈፅል -> stem ቈፅል (canon/Dillmann-attested)
+ለቍራረ,1,RESIDUE,
+ለባሕተቱ,1,RESIDUE,
+ለብስት,1,RESIDUE,
+ለታህታይ,1,SEG-FOLD,pass 4: segmentation ለ+ታህታይ -> stem ታህታይ (canon/Dillmann-attested)
+ለታልየ,1,RESIDUE,
+ለኃጥዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቀሚጽ (Dillmann n 3267); ማኅበስ (Dillmann n 12879); ፉጠት (Dillmann n 12880) [direction form-reduced, reduced form ኃጥዕ]"
+ለኄራንሂ,1,RESIDUE,
+ለነሳሕያን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ነሳሒ (Dillmann n 4827) [direction form-reduced, reduced form ነሳሕያን]"
+ለነገሦት,1,RESIDUE,
+ለንፍሐተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቅጽበት (Dillmann n 3714); ተሰፍየ (Dillmann n 3154) [direction form-reduced, reduced form ንፍሐተ]"
+ለአልክምዎሙ,1,RESIDUE,
+ለአማላክት,1,RESIDUE,
+ለአማልክቲሁ5ቤተ,1,RESIDUE,
+ለአቢራት,1,RESIDUE,
+ለአከይ,1,RESIDUE,
+ለአጥፍዖ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ለአጥፍኦ
+ለኢአሜን,1,SEG-EXACT,pass 4: segmentation ለ+ኢ+አሜን -> stem አሜን (canon/Dillmann-attested)
+ለኢየሩሳልውም,1,RESIDUE,
+ለኣጢአቱ,1,RESIDUE,
+ለእርቃነ,1,SEG-FOLD,pass 4: segmentation ለ+እርቃነ -> stem እርቃነ (canon/Dillmann-attested)
+ለእኪይ,1,RESIDUE,
+ለእግ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ለእግዚአብሔር (2M 4:12; next token ዚአብሔር)
+ለእግዚአብ,1,RESIDUE,
+ለእግዝኢአብሔር,1,RESIDUE,
+ለከይሱ,1,RESIDUE,
+ለኵ,1,RESIDUE,
+ለወጺእ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አዘዘ (Dillmann n 5841) [direction body-reduced]
+ለውለደ,1,RESIDUE,
+ለውዘ,1,RESIDUE,
+ለዓቅብት,1,RESIDUE,
+ለዓጣሌ,1,RESIDUE,
+ለዕሃያላን,1,RESIDUE,
+ለዕጉሣን,1,RESIDUE,
+ለዕጐለ,1,RESIDUE,
+ለዘአሕሰመ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ለዘአሕሠመ
+ለዘአፅንዓከ,1,SEG-FOLD,pass 4: segmentation ለ+ዘአፅንዓ+ከ -> stem ዘአፅንዓ (canon/Dillmann-attested)
+ለዘአፍቀርክዎ,1,SEG-EXACT,pass 4: segmentation ለ+ዘ+አፍቀርክዎ -> stem አፍቀርክዎ (canon/Dillmann-attested)
+ለዘኢተጋነየ,1,SEG-EXACT,pass 4: segmentation ለ+ዘ+ኢ+ተጋነየ -> stem ተጋነየ (canon/Dillmann-attested)
+ለዘኢየዓቀቡ,1,SEG-EXACT,pass 4: segmentation ለ+ዘ+ኢ+የ+ዓቀቡ -> stem ዓቀቡ (canon/Dillmann-attested)
+ለዘኢይበቍዓከ,1,SEG-EXACT,pass 4: segmentation ለ+ዘ+ኢ+ይበቍዓከ -> stem ይበቍዓከ (canon/Dillmann-attested)
+ለዘኢገብር,1,SEG-EXACT,pass 4: segmentation ለ+ዘ+ኢ+ገብር -> stem ገብር (canon/Dillmann-attested)
+ለዘዓቀቦሙ,1,RESIDUE,
+ለዘዘራዕከ,1,SEG-FOLD,pass 4: segmentation ለ+ዘዘራዕከ -> stem ዘዘራዕከ (canon/Dillmann-attested)
+ለዘያስተጋብዑ,1,SEG-EXACT,pass 4: segmentation ለ+ዘ+ያስተጋብዑ -> stem ያስተጋብዑ (canon/Dillmann-attested)
+ለዘያጸድቆሙ,1,SEG-EXACT,pass 4: segmentation ለ+ዘ+ያጸድቆሙ -> stem ያጸድቆሙ (canon/Dillmann-attested)
+ለዘይኳንነከ,1,RESIDUE,
+ለዘይዴይኑ,1,RESIDUE,
+ለዘይፈቅር,1,SEG-EXACT,pass 4: segmentation ለ+ዘ+ይፈቅር -> stem ይፈቅር (canon/Dillmann-attested)
+ለዛቲቃል,1,RESIDUE,
+ለዞይቲሐት,1,RESIDUE,
+ለይረሰየኒ,1,SEG-EXACT,pass 4: segmentation ለ+ይ+ረሰየኒ -> stem ረሰየኒ (canon/Dillmann-attested) [weak person-prefix strip]
+ለዳ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሀየል (Dillmann n 76); ተባዕት (Dillmann n 4301) [direction body-reduced]
+ለገረግ,1,RESIDUE,
+ለጸላዕቱ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ኀጸወ (Dillmann n 4715) [direction form-reduced, reduced form ጸላዕቱ]"
+ለጺሩጻይዳን,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ጺሩጻይዳን (entry n 11248)
+ለጽሙዓን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ለጽሙኣን
+ለፍልፎ,1,RESIDUE,
+ሉሙ,1,RESIDUE,
+ሉብኦ,1,RESIDUE,
+ሊለ,1,RESIDUE,
+ላህያተ,1,RESIDUE,
+ላህይክሙ,1,SEG-EXACT,pass 4: segmentation ላህይ+ክሙ -> stem ላህይ (canon/Dillmann-attested)
+ላሌሆሙ,1,RESIDUE,
+ላቱ,1,RESIDUE,
+ላዕለመንግሥት,1,RESIDUE,
+ላዕል,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ላዕል (entry n 415)
+ላዕካኒሁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ላእካኒሁ
+ሌሁ,1,RESIDUE,
+ሌዋውያኒሆሙ,1,RESIDUE,
+ልሁኵት,1,RESIDUE,
+ልሁያተ,1,RESIDUE,
+ልሕኵተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ልሕኵት (Dillmann n 199) [direction exact, token ልሕኵተ]"
+ልብሰቶሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ላዕል (Dillmann n 415) [direction exact, token ልብሰቶሙ]"
+ልብኩ,1,RESIDUE,
+ልብክን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): በሊኅ (Dillmann n 3786) [direction exact, token ልብክን]"
+ልቦሙበእክል,1,RESIDUE,
+ልኖሙ,1,RESIDUE,
+ልደቂቀ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ልደት (Dillmann n 6439) [direction exact, token ልደቂቀ]"
+ሐልቃ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኀልቃ
+ሐመልሚላተ,1,RESIDUE,
+ሐመይዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ሐመይዎ+ሙ -> stem ሐመይዎ
+ሐመደወ,1,RESIDUE,
+ሐማደ,1,RESIDUE,
+ሐራሰ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ኀራሠ in ኀራስ (Dillmann n 4499)
+ሐርከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ኤፉድ (Dillmann n 5960); ጶዴሬ (Dillmann n 9103); ሜላት (Dillmann n 1076) [direction form-reduced, reduced form ሐር]"
+ሐተ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ብሕተ (Dillmann n 3831); በሐተ (Dillmann n 3836); ወሐደ (Dillmann n 6492) [direction body-reduced; direction body-reduced]
+ሐተትዎሙ,1,RESIDUE,
+ሐተከ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐተተ (Dillmann n 789) [direction body-reduced]
+ሐዊር,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ፍኖት (Dillmann n 10027); ብሕታዌ (Dillmann n 3846) [direction exact, token ሐዊር]"
+ሐዋኪ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ሀዋኪ in 
+ሐዋክያን,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ሀዋክያን in ሀዋኪ (Dillmann n 68)
+ሐዐ,1,RESIDUE,
+ሐዩ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐዝሐዝ (Dillmann n 901); አምነ (Dillmann n 5469); ፊንክስ (Dillmann n 10021) [direction body-reduced]
+ሐጣብያነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሐጣብ (Dillmann n 983); ቀዳሒ (Dillmann n 3605) [direction exact, token ሐጣብያነ]"
+ሐፀራ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ሐጸራ in ሐጸረ (Dillmann n 986)
+ሐፀን,1,RESIDUE,
+ሐፍስ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ሐፍሥ in 
+ሒር,1,RESIDUE,
+ሕሊናት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ኅሊና (Dillmann n 4428); ራእይ (Dillmann n 2245); አውዓዪ (Dillmann n 12373) [direction exact, token ሕሊናት]"
+ሕት,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐተተ (Dillmann n 789) [direction body-reduced]
+ሕየንተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ህየንተ
+ሕጻውንተ,1,RESIDUE,
+መሀርክዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) መሀርክዎ+ሙ -> stem መሀርክዎ
+መሀርኮሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: መሐርኮሙ
+መላዒ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: መላኢ in 
+መልእልተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: መልዕልተ
+መሐር,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): መሐረ (Dillmann n 1146) [direction body-reduced]
+መሐርክዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) መሐርክዎ+ሙ -> stem መሐርክዎ
+መሐሮ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መሐረ (Dillmann n 1146) [direction exact, token መሐሮ]"
+መሐዘኒሆሙ,1,RESIDUE,
+መመሐዛኒሃ,1,RESIDUE,
+መምላክያነ,1,RESIDUE,
+መምዕለይ,1,RESIDUE,
+መምዕልያን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መምዕሊ (Dillmann n 6936) [direction exact, token መምዕልያን]"
+መሥዋተ,1,RESIDUE,
+መራራን,1,RESIDUE,
+መራናታ,1,RESIDUE,
+መርሆሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): መዐርዒር (Dillmann n 1503) [direction form-reduced, reduced form መር]"
+መርስቱ,1,RESIDUE,
+መርበብተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መሥገርት (Dillmann n 2001); መርበብት (Dillmann n 2174); ረበበ (Dillmann n 2169) [direction exact, token መርበብተ]"
+መርዒቱ,1,RESIDUE,
+መሳኬ,1,RESIDUE,
+መስተዓግሠ,1,RESIDUE,
+መስተዓግሣነ,1,RESIDUE,
+መስፍርት,1,RESIDUE,
+መቃስመ,1,RESIDUE,
+መቃቢሰ,1,RESIDUE,
+መቃቢስሃ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match መቃቢስ (entry n 10281)
+መቃቢስኒ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match መቃቢስ (entry n 10281)
+መቃብሰ,1,RESIDUE,
+መቃብዮስ,1,RESIDUE,
+መቃጽሐ,1,RESIDUE,
+መቢይ,1,RESIDUE,
+መተሕተ,1,RESIDUE,
+መትሕተምዕማቀ,1,RESIDUE,
+መነብርት,1,RESIDUE,
+መናግንተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መንድድ (Dillmann n 5169); መንገን (Dillmann n 1411); መፍልሕ (Dillmann n 9808) [direction exact, token መናግንተ]"
+መናፍስቲከ,1,RESIDUE,
+መናፍቃን,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): መናፍቅ (Dillmann n 5346); ዕልው (Dillmann n 6927); አስተጣበበ (Dillmann n 8897) [direction body-reduced; direction body-reduced]
+መንብረ,1,RESIDUE,
+መንትዕተ,1,RESIDUE,
+መንደፈ,1,RESIDUE,
+መንግሥቱከመ,1,RESIDUE,
+መንጦላእተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: መንጦላዕተ
+መካቢስ,1,RESIDUE,
+መኰራኵር,1,RESIDUE,
+መዊዓ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: መዊኣ
+መዋዕሌክሙ,1,RESIDUE,
+መዋጽሕቲሆሙ,1,RESIDUE,
+መደንግጾ,1,RESIDUE,
+መድኃኒቱ,1,RESIDUE,
+መገበክሙ,1,SEG-EXACT,pass 4: segmentation መገበ+ክሙ -> stem መገበ (canon/Dillmann-attested)
+መጠው,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ተፈርነሰ (Dillmann n 9909) [direction body-reduced]
+መጸብሐን,1,RESIDUE,
+መጽሑፍ,1,RESIDUE,
+መፃ,1,RESIDUE,
+መፍሕተ,1,RESIDUE,
+መፍርህተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መፍርህ (Dillmann n 9893) [direction exact, token መፍርህተ]"
+ሙባዓ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሙባኣ
+ሙታንሂ,1,RESIDUE,
+ሙኮኑ,1,RESIDUE,
+ሙዓት,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ሙኣት in ምዉእ (Dillmann n 1484)
+ሙጸሮሙ,1,RESIDUE,
+ሚዛኖሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መስፈርት (Dillmann n 3127) [direction exact, token ሚዛኖሙ]"
+ማሕተወ,1,RESIDUE,
+ማሕደሮሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ማኅደሮሙ
+ማርያኒሆሙ,1,RESIDUE,
+ማኀደረክሙ,1,RESIDUE,
+ማኀድር,1,RESIDUE,
+ማኅተቶሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ማሕተቶሙ
+ማኅየዊት,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ማሕየዊት in ሞት (Dillmann n 1475)
+ማኅደሮሙበብርሃን,1,RESIDUE,
+ማዕሊተ,1,RESIDUE,
+ማዕምራን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ማእምራን
+ማዕስ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ማእስ (Dillmann n 1416); ምጺጺት (Dillmann n 9551) [direction exact, token ማዕስ]"
+ማዕኮት,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ማእኮት in ማእኰት (Dillmann n 5801)
+ማዕኰት,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ማእኰት in 
+ማዕደተ,1,RESIDUE,
+ማዕድ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቀበላ (Dillmann n 3418); ኅብስት (Dillmann n 4574); ማእድ (Dillmann n 1427) [direction exact, token ማዕድ]"
+ሜዶና,1,RESIDUE,
+ምሉ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሉል (Dillmann n 391) [direction exact, token ምሉ]"
+ምሉሐን,1,RESIDUE,
+ምልሕ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ምልሕ (entry n 13210)
+ምልዓተ,1,RESIDUE,
+ምልዕተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ፓድረ (Dillmann n 12843) [direction exact, token ምልዕተ]"
+ምሤተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ምሴተ
+ምራት,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ምራት (entry n 12030)
+ምሬተ,1,RESIDUE,
+ምሬት,1,RESIDUE,
+ምርኣተ,1,RESIDUE,
+ምርዓተ,1,RESIDUE,
+ምርጉዝ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ምርጉዝ (entry n 13288)
+ምሮትከ,1,RESIDUE,
+ምሰአል,1,RESIDUE,
+ምስሐለ,1,RESIDUE,
+ምስሐል,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ምሥሀል
+ምስሕ,1,RESIDUE,
+ምስኢሆሙ,1,RESIDUE,
+ምኅርካ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ምህርካ
+ምኩናኑ,1,RESIDUE,
+ምክሆሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ምክሖሙ
+ምዉታነእስመ,1,RESIDUE,
+ምውቀ,1,RESIDUE,
+ምዎሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: አሕመምዎሙ (2M 10:17)
+ምዕመኑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ምእመኑ
+ምዕዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ምዕዎ+ሙ -> stem ምዕዎ
+ምይእዜ,1,RESIDUE,
+ምድሌሁ,1,RESIDUE,
+ምግባ,1,RESIDUE,
+ምግባሪኪ,1,RESIDUE,
+ምግባሮሙአላ,1,RESIDUE,
+ምግባሮን,1,RESIDUE,
+ምግብ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ምግብ (entry n 1602)
+ሞቅህዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሞቅሕዎ
+ሞትክሙሰ,1,RESIDUE,
+ሞዓ,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS15435IyasusMDM (ʾIyasus Moʿā Baʾǝda Māryām)
+ሞዓባውያን,1,RESIDUE,
+ሞዕዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሞእዎ
+ሞፃሕትየ,1,SEG-FOLD,pass 4: segmentation ሞፃሕት+የ -> stem ሞፃሕት (canon/Dillmann-attested)
+ሠመርክዎ,1,RESIDUE,
+ሠርጕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሰርጕ (Dillmann n 2623) [direction exact, token ሠርጕ]"
+ሠርጕሰ,1,RESIDUE,
+ሠተይነ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሰተይነ
+ሠናይትሰ,1,RESIDUE,
+ሠናይእለ,1,RESIDUE,
+ሠዓርክዎ,1,RESIDUE,
+ሠገላቲሆሙ,1,RESIDUE,
+ሣሕወ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሳሕወ
+ሣቀይዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ሣቀይዎ+ሙ -> stem ሣቀይዎ
+ሥልጣናት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሥልጣን (Dillmann n 1710); አርባብ (Dillmann n 2175) [direction exact, token ሥልጣናት]"
+ሥራናይ,1,RESIDUE,
+ሥርናይሰ,1,RESIDUE,
+ሥኑይ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ሥኑይ (entry n 1875)
+ሥእ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሥእነ (Dillmann n 1893) [direction body-reduced]
+ሥዕል,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ሥዕል (entry n 1932)
+ሥጋተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አብለየ (Dillmann n 3806) [direction exact, token ሥጋተ]"
+ሥጋነሰ,1,RESIDUE,
+ሥጥጣ,1,RESIDUE,
+ረሥዓተ,1,RESIDUE,
+ረሥዕዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ረስዕዎ
+ረሰይ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ዐቃቢ (Dillmann n 7113); ረሰየ (Dillmann n 2129); ከመ (Dillmann n 6045) [direction body-reduced; direction body-reduced]
+ረሰይኪ,1,RESIDUE,
+ረሲእ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ረሲዕ
+ረስየ,1,RESIDUE,
+ረስዮክመ,1,RESIDUE,
+ረአይ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ርእየ (Dillmann n 2239) [direction exact, token ረአይ]"
+ረውየት,1,RESIDUE,
+ረዓይ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ረኣይ in ረኣዪ (Dillmann n 2247)
+ሪሆሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ምግባሪሆሙ (1M 6:10)
+ራሕፀክሙ,1,RESIDUE,
+ራውያን,1,RESIDUE,
+ራዕዮሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ራእዮሙ
+ሬያተ,1,RESIDUE,
+ርሰይክዎሙ,1,RESIDUE,
+ርሱሐተ,1,RESIDUE,
+ርስሑ,1,RESIDUE,
+ርስአታ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ርሥአታ in ወድአ (Dillmann n 6764)
+ርስአን,1,SEG-EXACT,pass 4: segmentation ርስ+አን -> stem ርስ (canon/Dillmann-attested)
+ርስዓታ,1,RESIDUE,
+ርቅ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ንጥር (Dillmann n 5246); ቦአ (Dillmann n 4054); ስብኮ (Dillmann n 2727) [direction body-reduced; direction body-reduced]
+ርተ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): እሙር (Dillmann n 5451) [direction body-reduced]
+ርትእት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ርትዕት
+ርትዓተ,1,RESIDUE,
+ርእሱወበይእቲ,1,RESIDUE,
+ርኵሳት,1,RESIDUE,
+ርጁር,1,RESIDUE,
+ርጥብት,1,RESIDUE,
+ሮምሰ,1,RESIDUE,
+ሮድክዋ,1,RESIDUE,
+ሰልቦቱ,1,RESIDUE,
+ሰሕተተ,1,RESIDUE,
+ሰመከ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ሰመከ (entry n 2537)
+ሰሙ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሰሙን (Dillmann n 2533); ዘወረደ (Dillmann n 12348); ሕማም (Dillmann n 550) [direction body-reduced; direction body-reduced]
+ሰሚዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጻህቅ (Dillmann n 9121); ሰምዐ (Dillmann n 2545); ሕዋስ (Dillmann n 869) [direction exact, token ሰሚዕ]"
+ሰማዕካ,1,RESIDUE,
+ሰማይላዕለ,1,RESIDUE,
+ሰቁኢለ,1,RESIDUE,
+ሰበዎተ,1,RESIDUE,
+ሰብሰብ,1,RESIDUE,
+ሰነን,1,RESIDUE,
+ሰንብዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሰንብኡ
+ሰንዳሊ,1,RESIDUE,
+ሰዋቅ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ስዋቅ (Dillmann n 2956); ሱቀት (Dillmann n 12264) [direction exact, token ሰዋቅ]"
+ሰዱዳነ,1,RESIDUE,
+ሰጊዶ,1,RESIDUE,
+ሰግዱ,1,RESIDUE,
+ሰጠጣ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሠጠጣ
+ሰፈ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሰፈነ (Dillmann n 3137); እስፍንቱ (Dillmann n 5593); ሰፈፈ (Dillmann n 3170) [direction body-reduced; direction body-reduced]
+ሰፊሆሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ርሒብ (Dillmann n 2051); ረፋኢ (Dillmann n 2421); ረፊእ (Dillmann n 13693) [direction form-reduced, reduced form ሰፊ]"
+ሰፊደ,1,RESIDUE,
+ሱርርት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሡርርት
+ሲሰይክዎሙ,1,RESIDUE,
+ሲሰዮሙ,1,RESIDUE,
+ሳህዮሙ,1,RESIDUE,
+ሳሕት,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ሳሕት (entry n 2495)
+ስሕተቱ,1,RESIDUE,
+ስሱዓን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሥሡዕ (Dillmann n 1741) [direction exact, token ስሱዓን]"
+ስስዕታ,1,RESIDUE,
+ስቃየ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሥቃየ
+ስተናቢሮ,1,RESIDUE,
+ስእንከ,1,RESIDUE,
+ስካ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ስካ (entry n 10447)
+ስዕለቶሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ስእለቶሙ
+ስዕዎ,1,RESIDUE,
+ስዮሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ይሴስዮሙ (1M 28:19)
+ስጋድያነ,1,RESIDUE,
+ሶቤሂ,1,RESIDUE,
+ቀሠፎሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ቀሰፎሙ
+ቀሩብ,1,RESIDUE,
+ቀርኔዎን,1,RESIDUE,
+ቀብከ,1,RESIDUE,
+ቀነዮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ቀነዮ+ሙ -> stem ቀነዮ
+ቀናዒ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ቀናኢ
+ቀዊም,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቀዋም (Dillmann n 3551); ርቱዕ (Dillmann n 2201) [direction exact, token ቀዊም]"
+ቀየን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቃየን (Dillmann n 10493) [direction exact, token ቀየን]"
+ቀድከ,1,RESIDUE,
+ቂቅሐ,1,RESIDUE,
+ቂዕከ,1,RESIDUE,
+ቃሊ,1,RESIDUE,
+ቃያል,1,RESIDUE,
+ቅብዓ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐበለ (Dillmann n 740); ሕምዛዊ (Dillmann n 13057) [direction body-reduced; direction body-reduced]
+ቅብዖ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ቅብኦ
+ቅኀዓታት,1,RESIDUE,
+ቅዶመ,1,RESIDUE,
+ቅጽሮሙ,1,RESIDUE,
+ቅፍርናሆሙ,1,RESIDUE,
+ቆጵሮሰ,1,RESIDUE,
+ቈላአ,1,RESIDUE,
+ቈፅለ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ቈጽለ
+ቍላተ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): በቍል (Dillmann n 3960) [direction body-reduced]
+ቍላፋን,1,RESIDUE,
+ቍልዒየ,1,RESIDUE,
+ቍፅለ,1,RESIDUE,
+በ1ገጽ,1,RESIDUE,
+በሀበ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: በኀበ
+በህብል,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: በሕብል
+በህይብ,1,RESIDUE,
+በለውከ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match በለው (entry n 12104)
+በለይስ,1,RESIDUE,
+በላዕያነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): በላዒ (Dillmann n 3802); ማእኰት (Dillmann n 5801) [direction exact, token በላዕያነ]"
+በልዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መሾሚያ (Dillmann n 12808); አዝማች (Dillmann n 12737) [direction exact, token በልዓ]"
+በሐሚተ,1,RESIDUE,
+በሐኪትከ,1,RESIDUE,
+በመርገው,1,RESIDUE,
+በመሰጴጦምያ,1,RESIDUE,
+በማሕቶተ,1,SEG-FOLD,pass 4: segmentation በ+ማሕቶተ -> stem ማሕቶተ (canon/Dillmann-attested)
+በማዕይተ,1,RESIDUE,
+በም,1,RESIDUE,
+በምግባሮሙእስመ,1,RESIDUE,
+በሣሕል,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: በሣህል
+በሥረተ,1,SEG-FOLD,pass 4: segmentation በ+ሥረተ -> stem ሥረተ (canon/Dillmann-attested)
+በሥርቅ,1,SEG-FOLD,pass 4: segmentation በ+ሥርቅ -> stem ሥርቅ (canon/Dillmann-attested)
+በረዓይ,1,SEG-FOLD,pass 4: segmentation በ+ረዓይ -> stem ረዓይ (canon/Dillmann-attested)
+በራዕዮሙ,1,SEG-FOLD,pass 4: segmentation በ+ራዕዮሙ -> stem ራዕዮሙ (canon/Dillmann-attested)
+በር,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አሞሌ (Dillmann n 12485) [direction exact, token በር]"
+በርቀ,1,RESIDUE,
+በርኩ,1,RESIDUE,
+በርክሙ,1,SEG-EXACT,pass 4: segmentation በር+ክሙ -> stem በር (canon/Dillmann-attested)
+በርዕየተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: በርእየተ
+በቅንዓተብእሲት,1,RESIDUE,
+በቍላ,1,RESIDUE,
+በቍምቍኒ,1,RESIDUE,
+በበሊዓ,1,RESIDUE,
+በበአቶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) በ+በ+አቶ+ሙ -> stem አቶ
+በበእገዋሊሁ,1,RESIDUE,
+በበዓቱ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አስተሓያጺ (Dillmann n 13136) [direction form-reduced, reduced form በዓቱ]"
+በበዲር,1,RESIDUE,
+በተኪንዎ,1,RESIDUE,
+በተዓድዎ,1,RESIDUE,
+በታሐቱ,1,SEG-FOLD,pass 4: segmentation በ+ታሐቱ -> stem ታሐቱ (canon/Dillmann-attested)
+በታባዕት,1,RESIDUE,
+በትምይንተሰ,1,RESIDUE,
+በትእዛኡ,1,RESIDUE,
+በትዕ,1,RESIDUE,
+በንዕሶን,1,RESIDUE,
+በንፍሐተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቅጽበት (Dillmann n 3714); ተሰፍየ (Dillmann n 3154) [direction form-reduced, reduced form ንፍሐተ]"
+በአሊወ,1,SEG-FOLD,pass 4: segmentation በ+አሊወ -> stem አሊወ (canon/Dillmann-attested)
+በአምሳሌተ,1,RESIDUE,
+በአከየ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አክየ (Dillmann n 5804) [direction form-reduced, reduced form አከየ]"
+በአዕዖዳተ,1,RESIDUE,
+በአድክሞ,1,RESIDUE,
+በኢያምሮ,1,RESIDUE,
+በእሰት,1,RESIDUE,
+በእንቲዓሁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: በእንቲኣሁ
+በእከየምግባሮሙ,1,RESIDUE,
+በእያእምሮ,1,RESIDUE,
+በከቱ,1,RESIDUE,
+በከቲለ,1,RESIDUE,
+በካልከ,1,RESIDUE,
+በካይያነ,1,RESIDUE,
+በክድሜክሙ,1,RESIDUE,
+በኮረብ,1,RESIDUE,
+በኵሉን,1,RESIDUE,
+በወርክ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) በ+ወር+ክ -> stem ወር
+በውሁዳን,1,SEG-FOLD,pass 4: segmentation በ+ውሁዳን -> stem ውሁዳን (canon/Dillmann-attested)
+በውቲትኪ,1,RESIDUE,
+በውግረተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ደመቀ (Dillmann n 7866); ውግረት (Dillmann n 6794) [direction exact, token በውግረተ]"
+በዐምፆ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ዐመፀ (Dillmann n 6955) [direction form-reduced, reduced form ዐምፆ]"
+በዕበደሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) በዕበደ+ሙ -> stem በዕበደ
+በዕከተ,1,RESIDUE,
+በዘሀሎክሙ,1,SEG-EXACT,pass 4: segmentation በዘሀሎ+ክሙ -> stem በዘሀሎ (canon/Dillmann-attested)
+በዘመሐርክሙ,1,SEG-FOLD,pass 4: segmentation በ+ዘ+መሐር+ክሙ -> stem መሐር (canon/Dillmann-attested)
+በዘሰምዓ,1,SEG-EXACT,pass 4: segmentation በ+ዘ+ሰምዓ -> stem ሰምዓ (canon/Dillmann-attested)
+በዘቀትሎሙ,1,SEG-EXACT,pass 4: segmentation በ+ዘ+ቀትሎሙ -> stem ቀትሎሙ (canon/Dillmann-attested)
+በዘታረብሁ,1,RESIDUE,
+በዘትጌሥፅ,1,SEG-EXACT,pass 4: segmentation በ+ዘ+ትጌሥፅ -> stem ትጌሥፅ (canon/Dillmann-attested)
+በዘኢተሐዘብከ,1,SEG-EXACT,pass 4: segmentation በ+ዘ+ኢተሐዘብከ -> stem ኢተሐዘብከ (canon/Dillmann-attested)
+በዘያጠፍዖሙ,1,SEG-FOLD,pass 4: segmentation በ+ዘ+ያጠፍዖሙ -> stem ያጠፍዖሙ (canon/Dillmann-attested)
+በዘይትአኰቱ,1,SEG-EXACT,pass 4: segmentation በ+ዘ+ይትአኰቱ -> stem ይትአኰቱ (canon/Dillmann-attested)
+በዘይትዓሠዩ,1,RESIDUE,
+በዘይኴንኖሙ,1,SEG-EXACT,pass 4: segmentation በ+ዘ+ይኴንኖሙ -> stem ይኴንኖሙ (canon/Dillmann-attested)
+በዘገብርነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሳድስ (Dillmann n 3034); ገብር (Dillmann n 8428) [direction form-reduced, reduced form ዘገብር]"
+በዝሙር,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ዝሙር (entry n 7509)
+በየውሐተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: በየውሀተ
+በደርብዮ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ደርበየ (Dillmann n 7912) [direction form-reduced, reduced form ደርብዮ]"
+በደወ,1,RESIDUE,
+በዲብነ,1,RESIDUE,
+በድኃሪ,1,RESIDUE,
+በገዚፋን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ገዚፍ (Dillmann n 8624) [direction exact, token በገዚፋን]"
+በግዝፈተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ግዝፈት (Dillmann n 8627) [direction exact, token በግዝፈተ]"
+በጎድ,1,RESIDUE,
+በጥብጣቢ,1,RESIDUE,
+በጳዝዮን,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ጳዝዮን (entry n 9101)
+በፀዓትከ,1,RESIDUE,
+በፅልዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: በጽልእ
+በፅንዓ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: በጽንዓ
+በፆሕብ,1,RESIDUE,
+በፈካደ,1,RESIDUE,
+በፈዓ,1,RESIDUE,
+ቡርከ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ቡር (entry n 11855)
+ቢሦሙ,1,RESIDUE,
+ቢትክሙ,1,SEG-EXACT,pass 4: segmentation ቢት+ክሙ -> stem ቢት (canon/Dillmann-attested)
+ባላት,1,NAME-PROBABLE,"pass 6: name hunt — {""cue"": ""genealogy"", ""refs"": [""2 Meqabyan 10:3""]}"
+ባላዕሌየ,1,RESIDUE,
+ባላዕነ,1,RESIDUE,
+ባሕሩሰ,1,RESIDUE,
+ባሕርሰ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተሀውከ (Dillmann n 66) [direction exact, token ባሕርሰ]"
+ባቁዕ,1,RESIDUE,
+ባዕተ,1,RESIDUE,
+ብልዓ,1,RESIDUE,
+ብሕውሰ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ምጕሕያ (Dillmann n 8298); ብሕውስ (Dillmann n 3858) [direction exact, token ብሕውሰ]"
+ብር,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ዘብር (Dillmann n 11364); አርማስቆስ (Dillmann n 5498); አጽንዐ (Dillmann n 9393) [direction body-reduced; direction body-reduced]
+ብርሰን,1,RESIDUE,
+ብሮሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ይቀብሮሙ (2M 7:9)
+ብቋዕኩ,1,RESIDUE,
+ብበከ,1,RESIDUE,
+ብነውስተ,1,RESIDUE,
+ብእሲተእ,1,RESIDUE,
+ብእደ,1,RESIDUE,
+ብኩ,1,RESIDUE,
+ብዓ,1,RESIDUE,
+ብዕለክሙ,1,SEG-EXACT,pass 4: segmentation ብዕለ+ክሙ -> stem ብዕለ (canon/Dillmann-attested)
+ብዕራዮ,1,RESIDUE,
+ብድወት,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ብድወት (entry n 4164)
+ተሀከይከ,1,RESIDUE,
+ተላቢ,1,RESIDUE,
+ተሐወሩ,1,RESIDUE,
+ተሐየዩ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ተሀየዩ
+ተሐየይኩኪ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ተሀየይኩኪ
+ተሐየይክዋ,1,RESIDUE,
+ተሐይጠት,1,RESIDUE,
+ተሕክዮ,1,RESIDUE,
+ተመኀደቡ,1,RESIDUE,
+ተመውዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ተመውኡ
+ተመውዓ,1,RESIDUE,
+ተመይጦታ,1,RESIDUE,
+ተማልዖሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተማልዐ (Dillmann n 1122) [direction exact, token ተማልዖሙ]"
+ተማሰሎ,1,RESIDUE,
+ተማእከኒ,1,RESIDUE,
+ተማዕኩ,1,RESIDUE,
+ተምዕዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አስተሐዘበ (Dillmann n 908) [direction exact, token ተምዕዓ]"
+ተምዕዖ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተምዕዐ (Dillmann n 1518) [direction exact, token ተምዕዖ]"
+ተሠወሩ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ተሰወሩ
+ተሠውዑ,1,RESIDUE,
+ተረሰይኪ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተረስየ (Dillmann n 2131) [direction form-reduced, reduced form ተረሰይ]"
+ተረሰዮ,1,RESIDUE,
+ተራከብዎ,1,RESIDUE,
+ተሰመዩ,1,RESIDUE,
+ተሰቅየ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ተሰቅየ (entry n 2670)
+ተሰበሩ,1,RESIDUE,
+ተሰነኣዉ,1,RESIDUE,
+ተሰደድከ,1,RESIDUE,
+ተሰፈውዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተሰፈወ (Dillmann n 3149) [direction form-reduced, reduced form ተሰፈው]"
+ተቃንዖ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ተቃንኦ
+ተቃውም,1,RESIDUE,
+ተበቅሎ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ተበቀለ (Dillmann n 3952) [direction body-reduced]
+ተበዓዱ,1,RESIDUE,
+ተበዓድኪ,1,RESIDUE,
+ተባረዩ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተባረየ (Dillmann n 3913) [direction exact, token ተባረዩ]"
+ተባርዮ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ተባርዮ (entry n 13776)
+ተባኢሶ,1,RESIDUE,
+ተብለነ,1,RESIDUE,
+ተኃድጉ,1,RESIDUE,
+ተኃጉሉ,1,RESIDUE,
+ተኃጕሎቶሙ,1,RESIDUE,
+ተኃፍር,1,RESIDUE,
+ተነጽሕ,1,RESIDUE,
+ተአምርታተ,1,RESIDUE,
+ተአቲቶ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መክረሚያ (Dillmann n 12661) [direction exact, token ተአቲቶ]"
+ተአዘዞ,1,RESIDUE,
+ተወከሎ,1,RESIDUE,
+ተዓለ,1,RESIDUE,
+ተዓምነ,1,RESIDUE,
+ተዓሥራ,1,RESIDUE,
+ተዓርርኑ,1,RESIDUE,
+ተዓወርክዎ,1,RESIDUE,
+ተዓውር,1,RESIDUE,
+ተዓውርከ,1,RESIDUE,
+ተዓውርኮ,1,RESIDUE,
+ተዓየርኮሙ,1,RESIDUE,
+ተዓይልሂ,1,RESIDUE,
+ተዓደዉእምትእዛዙ,1,RESIDUE,
+ተዓደዊ,1,RESIDUE,
+ተዓደዋ,1,RESIDUE,
+ተዓገሡኒ,1,RESIDUE,
+ተዓገሡኬ,1,RESIDUE,
+ተዘከርዎሙ,1,SEG-EXACT,pass 4: segmentation ተዘከር+ዎሙ -> stem ተዘከር (canon/Dillmann-attested)
+ተዘግቡ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቤት (Dillmann n 4114) [direction exact, token ተዘግቡ]"
+ተደሊዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ተደሊዎ+ሙ -> stem ተደሊዎ
+ተደፍነ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ተደፍነ (entry n 8200)
+ተጋደለ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ተጋደለ (entry n 8669)
+ተጸወዋ,1,RESIDUE,
+ተጼውዑኒ,1,RESIDUE,
+ተፀልም,1,RESIDUE,
+ተፃረርካሁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተፃረረ (Dillmann n 9685) [direction exact, token ተፃረርካሁ]"
+ተፈለጥከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተፈልጠ (Dillmann n 9845) [direction form-reduced, reduced form ተፈለጥ]"
+ተፈሥሖ,1,RESIDUE,
+ታልዕል,1,RESIDUE,
+ታሕቲከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ታሕታዊ (Dillmann n 4242) [direction form-reduced, reduced form ታሕቲ]"
+ታመልኮሙ,1,RESIDUE,
+ታመስል,1,RESIDUE,
+ታመክንዩ,1,RESIDUE,
+ታመጽኦሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ታመጽኦ+ሙ -> stem ታመጽኦ
+ታሰተዓብይኑ,1,RESIDUE,
+ታስተአምኖሙ,1,RESIDUE,
+ታስተፌሥሕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተዛወገ (Dillmann n 7674) [direction exact, token ታስተፌሥሕ]"
+ታበቍል,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): በቈለ (Dillmann n 3958) [direction exact, token ታበቍል]"
+ታነሥአከ,1,RESIDUE,
+ታነውህ,1,RESIDUE,
+ታክብር,1,RESIDUE,
+ታወርደ,1,RESIDUE,
+ታወጽእ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ምዕራፍ (Dillmann n 7054); ግኑዝ (Dillmann n 8501) [direction exact, token ታወጽእ]"
+ታወጽኦ,1,RESIDUE,
+ታወፅኦ,1,RESIDUE,
+ታውጽኦ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ታውፅኦ
+ታዕካዘበሰማይ,1,RESIDUE,
+ታድኅኑ,1,RESIDUE,
+ታድክም,1,RESIDUE,
+ታገብዓ,1,RESIDUE,
+ታግርር,1,RESIDUE,
+ትሔስዎ,1,RESIDUE,
+ትመሐሮ,1,SEG-EXACT,pass 4: segmentation ት+መሐሮ -> stem መሐሮ (canon/Dillmann-attested) [weak person-prefix strip]
+ትምይንቱ,1,RESIDUE,
+ትሠርፅ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ትሠርጽ
+ትሠውእ,1,RESIDUE,
+ትሣቀዩ,1,RESIDUE,
+ትሤኒዩኃሪት,1,RESIDUE,
+ትረሰዮ,1,SEG-EXACT,pass 4: segmentation ት+ረሰዮ -> stem ረሰዮ (canon/Dillmann-attested) [weak person-prefix strip]
+ትሬኢዮሙ,1,RESIDUE,
+ትሬእያ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አብለየ (Dillmann n 3806) [direction exact, token ትሬእያ]"
+ትርዕድ,1,RESIDUE,
+ትሰማዕ,1,SEG-EXACT,pass 4: segmentation ት+ሰማዕ -> stem ሰማዕ (canon/Dillmann-attested) [weak person-prefix strip]
+ትሰብሕ,1,RESIDUE,
+ትሰት,1,RESIDUE,
+ትስሕበከ,1,RESIDUE,
+ትቀሥሮ,1,RESIDUE,
+ትቅል,1,RESIDUE,
+ትቅሥፍ,1,SEG-EXACT,pass 4: segmentation ት+ቅሥፍ -> stem ቅሥፍ (canon/Dillmann-attested) [weak person-prefix strip]
+ትቅርፆሙ,1,RESIDUE,
+ትበውሐ,1,SEG-EXACT,pass 4: segmentation ት+በውሐ -> stem በውሐ (canon/Dillmann-attested) [weak person-prefix strip]
+ትባዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ትባኡ
+ትብጻሕክሙ,1,SEG-EXACT,pass 4: segmentation ትብጻሕ+ክሙ -> stem ትብጻሕ (canon/Dillmann-attested)
+ትብጽሐከ,1,RESIDUE,
+ትተልወከ,1,RESIDUE,
+ትትሊዓሉ,1,RESIDUE,
+ትትልዎሙ,1,SEG-EXACT,pass 4: segmentation ት+ትል+ዎሙ -> stem ትል (canon/Dillmann-attested) [weak person-prefix strip]
+ትትሐረስ,1,SEG-EXACT,pass 4: segmentation ት+ት+ሐረስ -> stem ሐረስ (canon/Dillmann-attested) [weak person-prefix strip]
+ትትመዓዖሙ,1,RESIDUE,
+ትትማልዖ,1,RESIDUE,
+ትትሜክሂ,1,RESIDUE,
+ትትርዓዮሙ,1,RESIDUE,
+ትትቀትል,1,SEG-EXACT,pass 4: segmentation ት+ትቀትል -> stem ትቀትል (canon/Dillmann-attested) [weak person-prefix strip]
+ትትቃጸበኒ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተቀጸበ (Dillmann n 3712) [direction exact, token ትትቃጸበኒ]"
+ትትነሣ,1,RESIDUE,
+ትትነሣዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ትትነሣእ
+ትትነሥኡ,1,SEG-EXACT,pass 4: segmentation ት+ትነሥኡ -> stem ትነሥኡ (canon/Dillmann-attested) [weak person-prefix strip]
+ትትነሥእ,1,SEG-EXACT,pass 4: segmentation ት+ትነሥእ -> stem ትነሥእ (canon/Dillmann-attested) [weak person-prefix strip]
+ትትነብር,1,SEG-EXACT,pass 4: segmentation ት+ትነብር -> stem ትነብር (canon/Dillmann-attested) [weak person-prefix strip]
+ትትኩነን,1,RESIDUE,
+ትትኳነኑ,1,RESIDUE,
+ትትኳነን,1,RESIDUE,
+ትትወደስ,1,SEG-EXACT,pass 4: segmentation ት+ት+ወ+ደስ -> stem ደስ (canon/Dillmann-attested) [weak person-prefix strip]
+ትትዒበይ,1,RESIDUE,
+ትትዒየሮ,1,RESIDUE,
+ትትዓሠሪ,1,RESIDUE,
+ትትዓሠይ,1,RESIDUE,
+ትትዓበይ,1,RESIDUE,
+ትትዓየርዎ,1,RESIDUE,
+ትትጋነይ,1,RESIDUE,
+ትትፌጻሕ,1,RESIDUE,
+ትኅርምት,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ትሕርምት in 
+ትነቅሐ,1,SEG-FOLD,pass 4: segmentation ት+ነቅሐ -> stem ነቅሐ (canon/Dillmann-attested) [weak person-prefix strip]
+ትነበብ,1,SEG-EXACT,pass 4: segmentation ት+ነበብ -> stem ነበብ (canon/Dillmann-attested) [weak person-prefix strip]
+ትኔስሕ,1,RESIDUE,
+ትኖሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ይፈትኖሙ (1M 4:34)
+ትኢዝዙኒ,1,RESIDUE,
+ትእም,1,RESIDUE,
+ትእኅዝ,1,SEG-EXACT,pass 4: segmentation ት+እኅዝ -> stem እኅዝ (canon/Dillmann-attested) [weak person-prefix strip]
+ትኩሳን,1,RESIDUE,
+ትክሀድ,1,RESIDUE,
+ትክሃል,1,RESIDUE,
+ትክላዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ትክላእ
+ትኰንንሕዝበ,1,RESIDUE,
+ትዌውዕ,1,RESIDUE,
+ትው,1,RESIDUE,
+ትውህቡ,1,RESIDUE,
+ትውርዱ,1,RESIDUE,
+ትውኅዘ,1,SEG-FOLD,pass 4: segmentation ት+ውኅዘ -> stem ውኅዘ (canon/Dillmann-attested) [weak person-prefix strip]
+ትዒምፆ,1,RESIDUE,
+ትዕይርቱ,1,RESIDUE,
+ትዘግቡ,1,SEG-EXACT,pass 4: segmentation ት+ዘግቡ -> stem ዘግቡ (canon/Dillmann-attested) [weak person-prefix strip]
+ትዝከር,1,RESIDUE,
+ትዝግብ,1,RESIDUE,
+ትየ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አዝነመ (Dillmann n 7619) [direction body-reduced]
+ትጉሕ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ትጉህ in 
+ትግብር,1,SEG-EXACT,pass 4: segmentation ት+ግብር -> stem ግብር (canon/Dillmann-attested) [weak person-prefix strip]
+ትግብዑ,1,SEG-FOLD,pass 4: segmentation ት+ግብዑ -> stem ግብዑ (canon/Dillmann-attested) [weak person-prefix strip]
+ትፀንዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ትጸንዕ
+ትፀውጎ,1,RESIDUE,
+ትፃዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ትጻእ; ትፃእ
+ትፈ,1,RESIDUE,
+ትፈነዉ,1,SEG-EXACT,pass 4: segmentation ት+ፈነዉ -> stem ፈነዉ (canon/Dillmann-attested) [weak person-prefix strip]
+ትፈድዮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ትፈድዮ+ሙ -> stem ትፈድዮ
+ቶሳሕካሁ,1,RESIDUE,
+ኀሡረ,1,RESIDUE,
+ኀሩ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ሀሩ
+ኀበብ,1,RESIDUE,
+ኂራን,1,RESIDUE,
+ኃላፊተ,1,RESIDUE,
+ኃላፍያን,1,RESIDUE,
+ኃልቅ,1,RESIDUE,
+ኃሠሡ,1,RESIDUE,
+ኃሠሩ,1,RESIDUE,
+ኃሠራ,1,RESIDUE,
+ኃሡማነ,1,RESIDUE,
+ኃረጎሙ,1,RESIDUE,
+ኃብዑ,1,RESIDUE,
+ኃው,1,RESIDUE,
+ኃይሎሂ,1,RESIDUE,
+ኃዲገክሙ,1,RESIDUE,
+ኃጐል,1,RESIDUE,
+ኃጕለ,1,RESIDUE,
+ኃጣእክዎ,1,RESIDUE,
+ኃጥኦ,1,RESIDUE,
+ኅስት,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ሕስት in 
+ኅቡዐኒ,1,RESIDUE,
+ኅቡዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኅቡእ
+ኅጠቱ,1,RESIDUE,
+ኅጠታተ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ዛጐል (Dillmann n 7700); ሐመር (Dillmann n 560); አንጸፈ (Dillmann n 5296) [direction body-reduced]
+ኅጠት,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ኅጠት (entry n 4688)
+ኊልቈሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ኊልቈ+ሙ -> stem ኊልቈ
+ነሀቤ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ነሃቢ (Dillmann n 4765) [direction exact, token ነሀቤ]"
+ነራስ,1,RESIDUE,
+ነርፍስየ,1,RESIDUE,
+ነቅሐ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ነቅሀ
+ነቅሑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ነቅሁ
+ነከር,1,RESIDUE,
+ነክሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ወሐፀነክሙ (1M 14:19)
+ነዋኀተወይበስል,1,RESIDUE,
+ነዳዕተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ነዳእተ
+ነድስ,1,RESIDUE,
+ነድስክሙ,1,RESIDUE,
+ነገሡ,1,RESIDUE,
+ነፋስት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ነፋስ (Dillmann n 5325) [direction exact, token ነፋስት]"
+ነፋፂተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ነፋጺተ
+ነፍሐ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ልብስ (Dillmann n 283); ነፍኀ (Dillmann n 5347); በኵሐ (Dillmann n 4027) [direction exact, token ነፍሐ]"
+ነፍሣቲሆሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ነፍሳቲሆሙ
+ነፍሰቶሙ,1,RESIDUE,
+ነፍሳቲ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ተነዝኀ (Dillmann n 5105); መላኪ (Dillmann n 1103); ነፍስ (Dillmann n 5324) [direction body-reduced; direction body-reduced]
+ነፍሳቲነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተነዝኀ (Dillmann n 5105); መላኪ (Dillmann n 1103); ነፍስ (Dillmann n 5324) [direction exact, token ነፍሳቲነ]"
+ነፍዳት,1,RESIDUE,
+ኑዕ,1,RESIDUE,
+ኑፃዕ,1,RESIDUE,
+ናምሩድ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ናምሩድ (entry n 10643)
+ናቡከደነ,1,RESIDUE,
+ናውዕያ,1,RESIDUE,
+ናዘዞሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጾታ (Dillmann n 9463) [direction exact, token ናዘዞሙ]"
+ናዝዞ,1,RESIDUE,
+ንሁ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ንሁይ (Dillmann n 4775) [direction body-reduced]
+ንርብሐ,1,RESIDUE,
+ንስአለከ,1,RESIDUE,
+ንብረ,1,RESIDUE,
+ንእኅዘክሙ,1,RESIDUE,
+ንክሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ወይከውንክሙ (3M 8:6)
+ንወርሳ,1,RESIDUE,
+ንውሩ,1,RESIDUE,
+ንዕሳ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ንእሳ
+ንዕሶሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ንእሶሙ
+ንዕበዮሙነ,1,SEG-EXACT,pass 4: segmentation ን+ዕበዮሙ+ነ -> stem ዕበዮሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ንዮሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ወመሠንዮሙ (1M 6:22)
+ንጉፋነ,1,RESIDUE,
+ንግ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ኅለት (Dillmann n 4404); አርሜስ (Dillmann n 12135) [direction body-reduced]
+ንግሥታተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ንግሥት (Dillmann n 5190) [direction exact, token ንግሥታተ]"
+ንጸርፎሙ,1,RESIDUE,
+ንጽሕና,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ንጽሕና (entry n 5278)
+ንጽኡ,1,RESIDUE,
+ንፍሐተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቅጽበት (Dillmann n 3714); ተሰፍየ (Dillmann n 3154) [direction exact, token ንፍሐተ]"
+ኖባ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ኖባ (entry n 11416)
+አሀብክዎ,1,RESIDUE,
+አህመሞሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አሕመሞሙ
+አህባለ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አሕባለ; አኅባለ
+አህባል,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አሕባል; አኅባል
+አለውከ,1,SEG-FOLD,pass 4: segmentation አለው+ከ -> stem አለው (canon/Dillmann-attested)
+አሊለክሙ,1,RESIDUE,
+አላውያን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዐላውያን
+አሌለለ,1,RESIDUE,
+አሌሳ,1,RESIDUE,
+አልባብ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ፈታኒ (Dillmann n 9995); ዐውድ (Dillmann n 7253); ደብር (Dillmann n 7972) [direction exact, token አልባብ]"
+አልብክንፈርሃ,1,RESIDUE,
+አልኅምተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አልህምተ; አልሕምተ
+አልፀቀት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አልጸቀት
+አሐሥም,1,RESIDUE,
+አሐሰዩ,1,RESIDUE,
+አሐዜ,1,RESIDUE,
+አሐፅፅ,1,RESIDUE,
+አሕመ,1,RESIDUE,
+አሕሩግ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሐረግ (Dillmann n 665); ሐርጌ (Dillmann n 666); አሑር (Dillmann n 5428) [direction exact, token አሕሩግ]"
+አሕፀዕኩ,1,RESIDUE,
+አመንደብዎሙ,1,SEG-EXACT,pass 4: segmentation አ+መንደብ+ዎሙ -> stem መንደብ (canon/Dillmann-attested) [weak person-prefix strip]
+አመክንዮ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match አመክንዮ (entry n 13364)
+አሚናቱ,1,RESIDUE,
+አማላክት,1,RESIDUE,
+አማሰንኮ,1,RESIDUE,
+አማኅፀኖሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አ+ማኅፀኖ+ሙ -> stem ማኅፀኖ [weak person-prefix strip]
+አሜኔሴር,1,RESIDUE,
+አምላ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ኵሉ (Dillmann n 5982); ጠብጠበ (Dillmann n 8905); አምላክ (Dillmann n 1108) [direction body-reduced; direction body-reduced]
+አምላኩእመሬት,1,RESIDUE,
+አምልኮትየ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match አምልኮት (entry n 13221)
+አምብዓ,1,RESIDUE,
+አምተ,1,RESIDUE,
+አምኮቶ,1,RESIDUE,
+አምዑዕክኒ,1,RESIDUE,
+አምዓዓኒ,1,RESIDUE,
+አምዓዕክዎ,1,RESIDUE,
+አምዕዑ,1,RESIDUE,
+አምዕዖሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አምዕዖ+ሙ -> stem አምዕዖ
+አምዕዖተ,1,RESIDUE,
+አምፅዓኒ,1,RESIDUE,
+አሠምርዎ,1,RESIDUE,
+አሥጠሞ,1,RESIDUE,
+አረሲስ,1,RESIDUE,
+አረባማያን,1,RESIDUE,
+አረትዕ,1,RESIDUE,
+አራዝ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዐራዝ
+አርትዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቀበላ (Dillmann n 3418) [direction exact, token አርትዓ]"
+አርኃቃሁ,1,RESIDUE,
+አርወያ,1,RESIDUE,
+አርጋኖን,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match አርጋኖን (entry n 5542)
+አርጤክሰስ,1,RESIDUE,
+አሰሐተ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: አሠኀተ in 
+አሰሐትዎ,1,RESIDUE,
+አሰሐትያ,1,RESIDUE,
+አሰበእምሶርያ,1,RESIDUE,
+አሰቦሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዐሰቦሙ
+አስሐተኮሙ,1,RESIDUE,
+አስሐትከ,1,RESIDUE,
+አስሐትኮሙ,1,RESIDUE,
+አስሕት,1,SEG-FOLD,pass 4: segmentation አ+ስሕት -> stem ስሕት (canon/Dillmann-attested) [weak person-prefix strip]
+አስበ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዐስበ
+አስተሐወዙ,1,RESIDUE,
+አስተምህርኩ,1,RESIDUE,
+አስተምሕርኩ,1,RESIDUE,
+አስተሥርየ,1,RESIDUE,
+አስተርአይናከ,1,RESIDUE,
+አስተርአይዎሙ,1,RESIDUE,
+አስተስረየ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match አስተስረየ (entry n 2606)
+አስተባዝኀ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match አስተባዝኀ (entry n 4101)
+አስተጋባዕኪዮሙ,1,RESIDUE,
+አስተጋባዕይነ,1,RESIDUE,
+አስተጋባዖኪ,1,RESIDUE,
+አስተጋብዖት,1,RESIDUE,
+አስተጠአመ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: አስተጠዐመ in 
+አስተፍሥሁኒ,1,RESIDUE,
+አስካሊሃ,1,RESIDUE,
+አስይፍ,1,RESIDUE,
+አቀትል,1,SEG-EXACT,pass 4: segmentation አ+ቀትል -> stem ቀትል (canon/Dillmann-attested) [weak person-prefix strip]
+አቃቤሁ,1,SEG-FOLD,pass 4: segmentation አቃቤ+ሁ -> stem አቃቤ (canon/Dillmann-attested)
+አቅረብኩ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አቅረበ (Dillmann n 3322) [direction body-reduced]
+አቅድሜከ,1,SEG-EXACT,pass 4: segmentation አ+ቅድሜከ -> stem ቅድሜከ (canon/Dillmann-attested) [weak person-prefix strip]
+አቍያጽ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ልብስ (Dillmann n 283); ቍይጽ (Dillmann n 3597) [direction exact, token አቍያጽ]"
+አቍፅል,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አቍጽል
+አበዊ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ንጥር (Dillmann n 5246); አዕረፈ (Dillmann n 7051); ግሡጽ (Dillmann n 8356) [direction body-reduced; direction body-reduced]
+አበውዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አበውእ
+አቢ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አበየ (Dillmann n 5647) [direction body-reduced]
+አቢዮሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዐቢዮሙ
+አባሳሆሙ,1,SEG-EXACT,pass 4: segmentation አ+ባሳ+ሆሙ -> stem ባሳ (canon/Dillmann-attested) [weak person-prefix strip]
+አባይ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሐባሊ (Dillmann n 747); አባዊ (Dillmann n 5646) [direction exact, token አባይ]"
+አቤሐሰ,1,RESIDUE,
+አብለክሙ,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS15321AblaSellus (ʾAbla Śǝllus)
+አብሎቶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አብሎቶ+ሙ -> stem አብሎቶ
+አብሕ,1,RESIDUE,
+አብክቋላቲሁ,1,RESIDUE,
+አብጽሕዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አብጽሕዎ+ሙ -> stem አብጽሕዎ
+አትክልተ,1,SEG-EXACT,pass 4: segmentation አ+ትክልተ -> stem ትክልተ (canon/Dillmann-attested) [weak person-prefix strip]
+አኀለቆሙ,1,RESIDUE,
+አኀበ,1,RESIDUE,
+አኀዜ,1,RESIDUE,
+አኀደጋሁ,1,SEG-EXACT,pass 4: segmentation አ+ኀደጋሁ -> stem ኀደጋሁ (canon/Dillmann-attested) [weak person-prefix strip]
+አኃሥር,1,RESIDUE,
+አኃዝኩ,1,RESIDUE,
+አኃዝክዋ,1,RESIDUE,
+አኃዝክዎን,1,RESIDUE,
+አኃዝያነ,1,RESIDUE,
+አኅለፎ,1,RESIDUE,
+አኅደሮ,1,RESIDUE,
+አነጻሁ,1,SEG-EXACT,pass 4: segmentation አ+ነጻ+ሁ -> stem ነጻ (canon/Dillmann-attested) [weak person-prefix strip]
+አንሀ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አንሀየ (Dillmann n 4773) [direction body-reduced]
+አንሥኦቶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አንሥኦቶ+ሙ -> stem አንሥኦቶ
+አንበርክ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አንበር+ክ -> stem አንበር
+አንተሒ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አንተሂ
+አንትኪ,1,SEG-EXACT,pass 4: segmentation አ+ንትኪ -> stem ንትኪ (canon/Dillmann-attested) [weak person-prefix strip]
+አንግሦተ,1,RESIDUE,
+አንጠየኒ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match አንጠየ (entry n 5258)
+አንጺሮ,1,RESIDUE,
+አአብድ,1,SEG-EXACT,pass 4: segmentation አ+አብድ -> stem አብድ (canon/Dillmann-attested) [weak person-prefix strip]
+አኢያስተአዝብ,1,RESIDUE,
+አእ,1,RESIDUE,
+አእመርከሰ,1,RESIDUE,
+አእምርኩ,1,RESIDUE,
+አእምኔከ,1,SEG-EXACT,pass 4: segmentation አ+እምኔከ -> stem እምኔከ (canon/Dillmann-attested) [weak person-prefix strip]
+አእግዚአብሔር,1,SEG-EXACT,pass 4: segmentation አ+እግዚአብሔር -> stem እግዚአብሔር (canon/Dillmann-attested) [weak person-prefix strip]
+አከ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ለአከ (Dillmann n 346); ሐፀየ (Dillmann n 1025); ፈነወ (Dillmann n 10022) [direction body-reduced; direction body-reduced]
+አከዮሙ,1,RESIDUE,
+አከዮን,1,RESIDUE,
+አኩ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ለአከ (Dillmann n 346); ምስኳዐ ምሕያከ መላእክት (Dillmann n 12254); ምስኳዕ (Dillmann n 12329) [direction body-reduced]
+አኬሜሌክ,1,RESIDUE,
+አክ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ለአከ (Dillmann n 346); ጥብሕ (Dillmann n 8875); አክየ (Dillmann n 5804) [direction body-reduced; direction body-reduced]
+አክማሪሁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): እትወት (Dillmann n 5676); ክምር (Dillmann n 6053) [direction exact, token አክማሪሁ]"
+አክራንድስ,1,RESIDUE,
+አኳንነኪ,1,RESIDUE,
+አወርድሂ,1,RESIDUE,
+አወሴክ,1,RESIDUE,
+አውርሰከ,1,RESIDUE,
+አውበንቃወ,1,RESIDUE,
+አውክዑኒ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አውክዐ (Dillmann n 6691) [direction exact, token አውክዑኒ]"
+አውዓይከነ,1,RESIDUE,
+አውዓይካሁ,1,RESIDUE,
+አውዓዮን,1,RESIDUE,
+አውየውክሙ,1,RESIDUE,
+አውድቀኒ,1,RESIDUE,
+አውፆዕካሁ,1,RESIDUE,
+አዓሥዮሙ,1,RESIDUE,
+አዓብዮ,1,RESIDUE,
+አዓትት,1,RESIDUE,
+አዕለውኮ,1,RESIDUE,
+አዕላፈ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አእላፈ
+አዕሚረክሙ,1,SEG-FOLD,pass 4: segmentation አ+ዕሚረ+ክሙ -> stem ዕሚረ (canon/Dillmann-attested) [weak person-prefix strip]
+አዕበይክዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አ+ዕበይ+ዎሙ+ክ -> stem ዕበይ [weak person-prefix strip]
+አዕበድክዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አ+ዕበድ+ዎሙ+ክ -> stem ዕበድ [weak person-prefix strip]
+አዕብዮቶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አዕብዮቶ+ሙ -> stem አዕብዮቶ
+አዕዕምተ,1,RESIDUE,
+አዕዕምቲሆሙ,1,RESIDUE,
+አዕይን,1,RESIDUE,
+አዕይንቲ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ጽሉል (Dillmann n 9130); አንሥአ (Dillmann n 4803); ተጸለለ (Dillmann n 9129) [direction body-reduced; direction body-reduced]
+አዕፃደተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አዕጻደተ
+አዖረ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match አዖረ (entry n 7225)
+አዘዙሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አዘዙ+ሙ -> stem አዘዙ
+አዝማነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሞገድ (Dillmann n 6832); ዕልወት (Dillmann n 6928); አኅለፈ (Dillmann n 4434) [direction exact, token አዝማነ]"
+አዝኖሙኀበ,1,RESIDUE,
+አየረ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አድሐከ (Dillmann n 7831) [direction exact, token አየረ]"
+አይህ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አይኅ
+አደይን,1,SEG-EXACT,pass 4: segmentation አ+ደይን -> stem ደይን (canon/Dillmann-attested) [weak person-prefix strip]
+አድኀኑ,1,SEG-EXACT,pass 4: segmentation አ+ድኀኑ -> stem ድኀኑ (canon/Dillmann-attested) [weak person-prefix strip]
+አድኀኖቶሙ,1,RESIDUE,
+አድኃንክዎ,1,RESIDUE,
+አድኃንዎሙ,1,RESIDUE,
+አድከምኩ,1,RESIDUE,
+አድዋሌሆሙ,1,RESIDUE,
+አድዋሌክሙ,1,RESIDUE,
+አገብሩ,1,SEG-EXACT,pass 4: segmentation አ+ገብሩ -> stem ገብሩ (canon/Dillmann-attested) [weak person-prefix strip]
+አገብሮ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አገበረ (Dillmann n 8422) [direction body-reduced]
+አጋንንቲሁ,1,RESIDUE,
+አጋዕዝቲሆሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አጋእዝቲሆሙ
+አግበር,1,SEG-EXACT,pass 4: segmentation አ+ግበር -> stem ግበር (canon/Dillmann-attested) [weak person-prefix strip]
+አግብዖሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አግብኦሙ
+አግኀሦሙ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: አግሐሦሙ in አግሐሠ (Dillmann n 8286)
+አግዘፍከ,1,SEG-EXACT,pass 4: segmentation አ+ግዘፍ+ከ -> stem ግዘፍ (canon/Dillmann-attested) [weak person-prefix strip]
+አግድፍ,1,SEG-EXACT,pass 4: segmentation አ+ግድፍ -> stem ግድፍ (canon/Dillmann-attested) [weak person-prefix strip]
+አጠበቦሙ,1,RESIDUE,
+አጥመቃ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አጥመቀ (Dillmann n 8794) [direction exact, token አጥመቃ]"
+አጥረዋይ,1,RESIDUE,
+አጥብኡ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አጥብዑ
+አጥብዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አጥብዐ (Dillmann n 8913) [direction exact, token አጥብዓ]"
+አጥፋዕክዋ,1,RESIDUE,
+አጥፍዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አጥፍእ
+አጥፍዕክሙ,1,SEG-FOLD,pass 4: segmentation አጥፍዕ+ክሙ -> stem አጥፍዕ (canon/Dillmann-attested)
+አፅንዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: አጽንዑ
+አፈክሮ,1,SEG-EXACT,pass 4: segmentation አ+ፈክሮ -> stem ፈክሮ (canon/Dillmann-attested) [weak person-prefix strip]
+አፍህርቲሃ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: አፍኅርቲሃ in ሐገፋ (Dillmann n 979); አፍርኅት (Dillmann n 9907)
+አፍርሁክሙ,1,RESIDUE,"pass 4: ambiguous segmentation, left unresolved (rival stems: አፍር via አፍር+ክሙ+ሁ; ፍርሁ via አ+ፍርሁ+ክሙ)"
+አፍርህዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) አ+ፍርህዎ+ሙ -> stem ፍርህዎ [weak person-prefix strip]
+አፍቀር,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): መርወይ (Dillmann n 2292); ሐው (Dillmann n 887) [direction body-reduced]
+ኡሀለዉ,1,RESIDUE,
+ኡረተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዑረተ
+ኢሀለዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዘብድ (Dillmann n 7599) [direction exact, token ኢሀለዎ]"
+ኢሀሉ,1,SEG-EXACT,pass 4: segmentation ኢ+ሀሉ -> stem ሀሉ (canon/Dillmann-attested)
+ኢለምኒ,1,RESIDUE,
+ኢለነፍስ,1,SEG-EXACT,pass 4: segmentation ኢ+ለነፍስ -> stem ለነፍስ (canon/Dillmann-attested)
+ኢሐውሩ,1,SEG-EXACT,pass 4: segmentation ኢ+ሐውሩ -> stem ሐውሩ (canon/Dillmann-attested)
+ኢሐፀ,1,SEG-EXACT,pass 4: segmentation ኢ+ሐፀ -> stem ሐፀ (canon/Dillmann-attested)
+ኢሖረት,1,SEG-EXACT,pass 4: segmentation ኢ+ሖረት -> stem ሖረት (canon/Dillmann-attested)
+ኢሠረፀ,1,SEG-EXACT,pass 4: segmentation ኢ+ሠረፀ -> stem ሠረፀ (canon/Dillmann-attested)
+ኢረሥዓ,1,SEG-FOLD,pass 4: segmentation ኢ+ረሥዓ -> stem ረሥዓ (canon/Dillmann-attested)
+ኢረሰየ,1,SEG-EXACT,pass 4: segmentation ኢ+ረሰየ -> stem ረሰየ (canon/Dillmann-attested)
+ኢረስየ,1,RESIDUE,
+ኢቆማ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ቆም (Dillmann n 3549); ግድም (Dillmann n 8680); ኑኅ (Dillmann n 5077) [direction body-reduced]
+ኢበላህኮ,1,RESIDUE,
+ኢበልያ,1,SEG-EXACT,pass 4: segmentation ኢ+በልያ -> stem በልያ (canon/Dillmann-attested)
+ኢበመትሕተ,1,SEG-EXACT,pass 4: segmentation ኢ+በመትሕተ -> stem በመትሕተ (canon/Dillmann-attested)
+ኢበከይነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አብከየ (Dillmann n 4036) [direction exact, token ኢበከይነ]"
+ኢተሐየዮሙ,1,RESIDUE,
+ኢተምዕዓ,1,SEG-EXACT,pass 4: segmentation ኢ+ተምዕዓ -> stem ተምዕዓ (canon/Dillmann-attested)
+ኢተኀፈርነ,1,RESIDUE,
+ኢተከሉ,1,SEG-EXACT,pass 4: segmentation ኢ+ተከሉ -> stem ተከሉ (canon/Dillmann-attested)
+ኢተወክፍዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ኢተወክፍዎ+ሙ -> stem ኢተወክፍዎ
+ኢተዓደወ,1,RESIDUE,
+ኢተዓደውከ,1,RESIDUE,
+ኢተዓደውዎ,1,RESIDUE,
+ኢተገሥከ,1,RESIDUE,
+ኢታምጽኦ,1,SEG-EXACT,pass 4: segmentation ኢ+ታምጽኦ -> stem ታምጽኦ (canon/Dillmann-attested)
+ኢታበውዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢታበውእ
+ኢታጥፍዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢታጥፍኡ
+ኢትለፈውዋ,1,RESIDUE,
+ኢትምህርከ,1,SEG-EXACT,pass 4: segmentation ኢ+ትምህር+ከ -> stem ትምህር (canon/Dillmann-attested)
+ኢትስግድኑ,1,RESIDUE,
+ኢትበቍል,1,SEG-EXACT,pass 4: segmentation ኢ+ትበቍል -> stem ትበቍል (canon/Dillmann-attested)
+ኢትባዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢትባእ
+ኢትቤቀልኪ,1,RESIDUE,
+ኢትትመካሁ,1,SEG-EXACT,pass 4: segmentation ኢ+ት+ት+መካ+ሁ -> stem መካ (canon/Dillmann-attested) [weak person-prefix strip]
+ኢትትመክሁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢትትመክሑ
+ኢትትኃፈር,1,RESIDUE,
+ኢትትአመንዋ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተአምነ (Dillmann n 5471); እገሌ (Dillmann n 5907) [direction form-reduced, reduced form ኢትትአመን]"
+ኢትትዓደዉ,1,SEG-EXACT,pass 4: segmentation ኢ+ትትዓደዉ -> stem ትትዓደዉ (canon/Dillmann-attested)
+ኢትኄየሎሙ,1,RESIDUE,
+ኢትኄየዮ,1,RESIDUE,
+ኢትከብር,1,SEG-EXACT,pass 4: segmentation ኢ+ትከብር -> stem ትከብር (canon/Dillmann-attested)
+ኢትዌለጥ,1,RESIDUE,
+ኢትዜከር,1,SEG-EXACT,pass 4: segmentation ኢ+ትዜከር -> stem ትዜከር (canon/Dillmann-attested)
+ኢትይነሥኡ,1,SEG-EXACT,pass 4: segmentation ኢ+ት+ይነሥኡ -> stem ይነሥኡ (canon/Dillmann-attested) [weak person-prefix strip]
+ኢትጋደልከ,1,RESIDUE,
+ኢትፈሥሑ,1,RESIDUE,
+ኢትፈክድ,1,RESIDUE,
+ኢትፈዲ,1,SEG-EXACT,pass 4: segmentation ኢ+ትፈዲ -> stem ትፈዲ (canon/Dillmann-attested)
+ኢኃደጉ,1,SEG-EXACT,pass 4: segmentation ኢ+ኃደጉ -> stem ኃደጉ (canon/Dillmann-attested)
+ኢነምር,1,SEG-EXACT,pass 4: segmentation ኢ+ነምር -> stem ነምር (canon/Dillmann-attested)
+ኢነቅዓ,1,SEG-EXACT,pass 4: segmentation ኢ+ነቅዓ -> stem ነቅዓ (canon/Dillmann-attested)
+ኢነአምሮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ኢነአምሮ+ሙ -> stem ኢነአምሮ
+ኢንሠውዕ,1,SEG-EXACT,pass 4: segmentation ኢ+ንሠውዕ -> stem ንሠውዕ (canon/Dillmann-attested)
+ኢንሰጠወከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተሰጥወ (Dillmann n 3097) [direction exact, token ኢንሰጠወከ]"
+ኢንስግድ,1,SEG-EXACT,pass 4: segmentation ኢ+ንስግድ -> stem ንስግድ (canon/Dillmann-attested)
+ኢንትማላዕ,1,RESIDUE,
+ኢንትነሣእእሙታን,1,RESIDUE,
+ኢንፈድየኩ,1,RESIDUE,
+ኢአሚኖትከ,1,SEG-EXACT,pass 4: segmentation ኢ+አሚኖት+ከ -> stem አሚኖት (canon/Dillmann-attested)
+ኢአምንዎ,1,SEG-EXACT,pass 4: segmentation ኢ+አምንዎ -> stem አምንዎ (canon/Dillmann-attested)
+ኢአቀቡ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢዐቀቡ
+ኢአቀብኪ,1,SEG-FOLD,pass 4: segmentation ኢ+አቀብ+ኪ -> stem አቀብ (canon/Dillmann-attested)
+ኢአከሎሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አከለ (Dillmann n 5775) [direction exact, token ኢአከሎሙ]"
+ኢእዝዙ,1,RESIDUE,
+ኢወረዶ,1,RESIDUE,
+ኢወርድ,1,SEG-EXACT,pass 4: segmentation ኢ+ወርድ -> stem ወርድ (canon/Dillmann-attested)
+ኢውእቱ,1,SEG-EXACT,pass 4: segmentation ኢ+ውእቱ -> stem ውእቱ (canon/Dillmann-attested)
+ኢዓ,1,RESIDUE,
+ኢዓቀብክሙ,1,SEG-EXACT,pass 4: segmentation ኢ+ዓቀብ+ክሙ -> stem ዓቀብ (canon/Dillmann-attested)
+ኢዓቀብክን,1,SEG-EXACT,pass 4: segmentation ኢ+ዓቀብ+ክን -> stem ዓቀብ (canon/Dillmann-attested)
+ኢዓአቀብኪ,1,RESIDUE,
+ኢየሐልዉ,1,SEG-FOLD,pass 4: segmentation ኢ+የሐልዉ -> stem የሐልዉ (canon/Dillmann-attested)
+ኢየሐወሩ,1,RESIDUE,
+ኢየኃሥሩ,1,RESIDUE,
+ኢየኃዝነኒ,1,RESIDUE,
+ኢየኃድጉ,1,SEG-EXACT,pass 4: segmentation ኢ+የኃድጉ -> stem የኃድጉ (canon/Dillmann-attested)
+ኢየኃፍሮ,1,RESIDUE,
+ኢየአምሩክሙ,1,SEG-EXACT,pass 4: segmentation ኢየአምሩ+ክሙ -> stem ኢየአምሩ (canon/Dillmann-attested)
+ኢየአምርሩ,1,RESIDUE,
+ኢየከብሩኒ,1,RESIDUE,
+ኢየዓቀቡ,1,SEG-EXACT,pass 4: segmentation ኢ+የ+ዓቀቡ -> stem ዓቀቡ (canon/Dillmann-attested)
+ኢየዓቀብኩሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ኢ+የ+ዓቀብኩ+ሙ -> stem ዓቀብኩ
+ኢየዓቀብክን,1,SEG-EXACT,pass 4: segmentation ኢ+የ+ዓቀብ+ክን -> stem ዓቀብ (canon/Dillmann-attested)
+ኢየዓቅቡ,1,SEG-EXACT,pass 4: segmentation ኢ+የዓቅቡ -> stem የዓቅቡ (canon/Dillmann-attested)
+ኢየዓቡ,1,RESIDUE,
+ኢየዓቢ,1,SEG-EXACT,pass 4: segmentation ኢ+የዓቢ -> stem የዓቢ (canon/Dillmann-attested)
+ኢየዓብዩኒ,1,RESIDUE,
+ኢያለብውኮ,1,RESIDUE,
+ኢያልበስከ,1,RESIDUE,
+ኢያመልክዎ,1,SEG-EXACT,pass 4: segmentation ኢ+ያመልክዎ -> stem ያመልክዎ (canon/Dillmann-attested)
+ኢያመልክዎሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አምለከ (Dillmann n 1099) [direction exact, token ኢያመልክዎሙ]"
+ኢያማስና,1,SEG-EXACT,pass 4: segmentation ኢ+ያማስና -> stem ያማስና (canon/Dillmann-attested)
+ኢያሠንየ,1,RESIDUE,
+ኢያስ,1,RESIDUE,
+ኢያስተርእዩ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): እማሬ (Dillmann n 5453) [direction exact, token ኢያስተርእዩ]"
+ኢያስተባልሀክሙ,1,RESIDUE,
+ኢያስተፂንሶሙ,1,RESIDUE,
+ኢያስትቱ,1,RESIDUE,
+ኢያበድር,1,SEG-EXACT,pass 4: segmentation ኢ+ያበድር -> stem ያበድር (canon/Dillmann-attested)
+ኢያብቍሉ,1,RESIDUE,
+ኢያቦክ,1,RESIDUE,
+ኢያነድዩ,1,RESIDUE,
+ኢያነጹ,1,RESIDUE,
+ኢያእመርካ,1,RESIDUE,
+ኢያውዒክሙ,1,SEG-EXACT,pass 4: segmentation ኢያውዒ+ክሙ -> stem ኢያውዒ (canon/Dillmann-attested)
+ኢያዕርፉ,1,SEG-EXACT,pass 4: segmentation ኢ+ያዕርፉ -> stem ያዕርፉ (canon/Dillmann-attested)
+ኢያጠብዑ,1,RESIDUE,
+ኢያጠፍዖሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢያጠፍኦሙ
+ኢያጥብዑ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ደምዐ (Dillmann n 7883) [direction body-reduced]
+ኢያጥፍዖሙ,1,SEG-FOLD,pass 4: segmentation ኢ+ያጥፍዖሙ -> stem ያጥፍዖሙ (canon/Dillmann-attested)
+ኢያፈቅረከ,1,SEG-EXACT,pass 4: segmentation ኢ+ያፈቅረከ -> stem ያፈቅረከ (canon/Dillmann-attested)
+ኢያፈጥን,1,SEG-EXACT,pass 4: segmentation ኢ+ያፈጥን -> stem ያፈጥን (canon/Dillmann-attested)
+ኢያፍአምከ,1,RESIDUE,
+ኢይሕፅፅ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ኢይሕጽጽ in ሐጸጸ (Dillmann n 997)
+ኢይመልዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢይመልእ
+ኢይመስሉ,1,SEG-EXACT,pass 4: segmentation ኢ+ይመስሉ -> stem ይመስሉ (canon/Dillmann-attested)
+ኢይምህሩኒ,1,RESIDUE,
+ኢይምሕዉ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መሐወ (Dillmann n 1162) [direction exact, token ኢይምሕዉ]"
+ኢይሠዓር,1,SEG-FOLD,pass 4: segmentation ኢ+ይሠዓር -> stem ይሠዓር (canon/Dillmann-attested)
+ኢይሠየሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጸሓፊ (Dillmann n 9220); መምህር (Dillmann n 1046) [direction exact, token ኢይሠየሙ]"
+ኢይሠጠሙ,1,SEG-EXACT,pass 4: segmentation ኢ+ይሠጠሙ -> stem ይሠጠሙ (canon/Dillmann-attested)
+ኢይሠጠውክሙ,1,SEG-EXACT,pass 4: segmentation ኢ+ይሠጠው+ክሙ -> stem ይሠጠው (canon/Dillmann-attested)
+ኢይረግም,1,SEG-EXACT,pass 4: segmentation ኢ+ይረግም -> stem ይረግም (canon/Dillmann-attested)
+ኢይርግም,1,SEG-EXACT,pass 4: segmentation ኢ+ይርግም -> stem ይርግም (canon/Dillmann-attested)
+ኢይሰዱ,1,SEG-EXACT,pass 4: segmentation ኢ+ይሰዱ -> stem ይሰዱ (canon/Dillmann-attested)
+ኢይሴስይዋ,1,SEG-EXACT,pass 4: segmentation ኢ+ይሴስይዋ -> stem ይሴስይዋ (canon/Dillmann-attested)
+ኢይስሐብክሙ,1,SEG-EXACT,pass 4: segmentation ኢ+ይስሐብክሙ -> stem ይስሐብክሙ (canon/Dillmann-attested)
+ኢይበቍልኑ,1,SEG-EXACT,pass 4: segmentation ኢ+ይበቍልኑ -> stem ይበቍልኑ (canon/Dillmann-attested)
+ኢይበቍአከ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ኢይበቍዐከ in ተፈወሰ (Dillmann n 10051)
+ኢይበቍዓነ,1,RESIDUE,
+ኢይበቍዓከ,1,SEG-EXACT,pass 4: segmentation ኢ+ይበቍዓከ -> stem ይበቍዓከ (canon/Dillmann-attested)
+ኢይበቍዓክሙ,1,RESIDUE,
+ኢይብልዕ,1,RESIDUE,
+ኢይተሔየዮሙ,1,RESIDUE,
+ኢይትሔየዩ,1,RESIDUE,
+ኢይትመክሁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢይትመክሑ
+ኢይትመዕ,1,RESIDUE,
+ኢይትርፍ,1,SEG-EXACT,pass 4: segmentation ኢ+ይትርፍ -> stem ይትርፍ (canon/Dillmann-attested)
+ኢይትቤከሉ,1,RESIDUE,
+ኢይትኃሥሥ,1,RESIDUE,
+ኢይትኃደግ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተኃደገ (Dillmann n 4671) [direction exact, token ኢይትኃደግ]"
+ኢይትኋለቍ,1,RESIDUE,
+ኢይትዌለጡ,1,RESIDUE,
+ኢይትዓቀፍ,1,SEG-EXACT,pass 4: segmentation ኢ+ይትዓቀፍ -> stem ይትዓቀፍ (canon/Dillmann-attested)
+ኢይትዓደወ,1,RESIDUE,
+ኢይትፈለጥ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቢጽ (Dillmann n 4142); ተበዐደ (Dillmann n 4088); ተፈልጠ (Dillmann n 9845) [direction exact, token ኢይትፈለጥ]"
+ኢይኃልፉ,1,RESIDUE,
+ኢይነደዩ,1,RESIDUE,
+ኢይከልዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ኢይከልእ
+ኢይክልዖሙ,1,SEG-FOLD,pass 4: segmentation ኢ+ይክልዖሙ -> stem ይክልዖሙ (canon/Dillmann-attested)
+ኢይክኃሉ,1,RESIDUE,
+ኢይወርዱ,1,SEG-EXACT,pass 4: segmentation ኢ+ይወርዱ -> stem ይወርዱ (canon/Dillmann-attested)
+ኢይወፍዕ,1,RESIDUE,
+ኢይደልዖሙ,1,RESIDUE,
+ኢይድኃኑ,1,RESIDUE,
+ኢይፄነሰ,1,RESIDUE,
+ኢይፈርዩ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዐጽቅ (Dillmann n 7387); ፈርየ (Dillmann n 9917) [direction exact, token ኢይፈርዩ]"
+ኢገብርከ,1,SEG-EXACT,pass 4: segmentation ኢ+ገብርከ -> stem ገብርከ (canon/Dillmann-attested)
+ኢገብአ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ለቅለቀ (Dillmann n 260) [direction exact, token ኢገብአ]"
+ኢገብዑ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ኢገብኡ in ድኅሪተ (Dillmann n 8014)
+ኢጸባሕክሙ,1,RESIDUE,
+ኢጾምከ,1,SEG-EXACT,pass 4: segmentation ኢ+ጾምከ -> stem ጾምከ (canon/Dillmann-attested)
+ኤሎፍላውያነ,1,RESIDUE,
+ኤሎፍላውያን,1,RESIDUE,
+እለብስ,1,RESIDUE,
+እለይገብሩ,1,RESIDUE,
+እሊዓየ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እሊኣየ
+እሌ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match እሌ (entry n 12500)
+እሌለኪ,1,RESIDUE,
+እሑብ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እሁብ
+እመትሕት,1,RESIDUE,
+እመትክል,1,RESIDUE,
+እመንተከ,1,RESIDUE,
+እመንፈሰ,1,RESIDUE,
+እሙንት,1,RESIDUE,
+እማእዘንት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እማዕዘንት
+እም2ዘመደ,1,RESIDUE,
+እም4ነፋሳት,1,RESIDUE,
+እም4ነፍሳት,1,RESIDUE,
+እምሄጳተ,1,RESIDUE,
+እምልብሶሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ግዙፍ (Dillmann n 8623); ዐለለ (Dillmann n 6909); መጥባሕት (Dillmann n 8879) [direction form-reduced, reduced form ልብሶሙ]"
+እምሕንደኬ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ህንድ (Dillmann n 10175) [direction form-reduced, reduced form ሕንደኬ]"
+እምሰሲትከ,1,RESIDUE,
+እምሰቲሆሙ,1,RESIDUE,
+እምሰከቦሙ,1,RESIDUE,
+እምሰኪን,1,RESIDUE,
+እምስቡሐኒሃ,1,RESIDUE,
+እምበልዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): መሾሚያ (Dillmann n 12808); አዝማች (Dillmann n 12737) [direction form-reduced, reduced form በልዓ]"
+እምታዕሉ,1,RESIDUE,
+እምትእ,1,RESIDUE,
+እምኀሰየከ,1,SEG-FOLD,pass 4: segmentation እም+ኀሰየ+ከ -> stem ኀሰየ (canon/Dillmann-attested)
+እምኀበብ,1,RESIDUE,
+እምነደይ,1,RESIDUE,
+እምንዕሳ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እምንእሳ
+እምንዕስከ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እምንእስከ
+እምንዳቤክሙ,1,SEG-EXACT,pass 4: segmentation እምንዳቤ+ክሙ -> stem እምንዳቤ (canon/Dillmann-attested)
+እምአዕላፍ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ህየንተ (Dillmann n 75) [direction form-reduced, reduced form አዕላፍ]"
+እምአዕኪዮ,1,RESIDUE,
+እምአይንቲነ,1,RESIDUE,
+እምአግዕዎ,1,RESIDUE,
+እምካልዓኒከ,1,SEG-FOLD,pass 4: segmentation እም+ካልዓኒከ -> stem ካልዓኒከ (canon/Dillmann-attested)
+እምኬሎሙ,1,RESIDUE,
+እምውታምወትቀውም,1,RESIDUE,
+እምዕዓተኒ,1,RESIDUE,
+እምዕዕዎ,1,RESIDUE,
+እምዕዖቶ,1,RESIDUE,
+እምዘመድክሙ,1,SEG-EXACT,pass 4: segmentation እም+ዘመድ+ክሙ -> stem ዘመድ (canon/Dillmann-attested)
+እምዘርኦም,1,RESIDUE,
+እምዘርዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሊቅ (Dillmann n 159) [direction form-reduced, reduced form ዘርዓ]"
+እምዘሰምዓ,1,SEG-EXACT,pass 4: segmentation እም+ዘ+ሰምዓ -> stem ሰምዓ (canon/Dillmann-attested)
+እምዘአፉከ,1,SEG-EXACT,pass 4: segmentation እም+ዘ+አፉከ -> stem አፉከ (canon/Dillmann-attested)
+እምዘይትፌነዉ,1,SEG-EXACT,pass 4: segmentation እም+ዘ+ይትፌነዉ -> stem ይትፌነዉ (canon/Dillmann-attested)
+እምደብረሲና,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority places LOC2379DabraS (Dabra Sinā)
+እምግብርናት,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ግብርናት (entry n 8433)
+እምግብፃውያን,1,SEG-FOLD,pass 4: segmentation እም+ግብፃውያን -> stem ግብፃውያን (canon/Dillmann-attested)
+እምጠዕመ,1,RESIDUE,
+እሞቅስሞ,1,RESIDUE,
+እሠሩ,1,RESIDUE,
+እሥጠሞሙ,1,RESIDUE,
+እራሱ,1,RESIDUE,
+እሬስይክሙ,1,RESIDUE,
+እሰማዓ,1,RESIDUE,
+እሰምዓከ,1,RESIDUE,
+እሰብእ,1,RESIDUE,
+እሰኩ,1,RESIDUE,
+እሲዝዝ,1,RESIDUE,
+እስሐትካ,1,RESIDUE,
+እስሰኮ,1,RESIDUE,
+እበዊሆሙ,1,RESIDUE,
+እቤራተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዕቤራተ
+እብአከ,1,RESIDUE,
+እትሄየየኪ,1,RESIDUE,
+እትመሐፀኖ,1,RESIDUE,
+እትመከነይ,1,RESIDUE,
+እትመዓዖሙ,1,RESIDUE,
+እትማልዖሙ,1,RESIDUE,
+እትቃረኖሙ,1,RESIDUE,
+እትዒየረከ,1,RESIDUE,
+እትዓደዋ,1,RESIDUE,
+እኀጕልከ,1,RESIDUE,
+እኅዙ,1,RESIDUE,
+እንሳስሁ,1,RESIDUE,
+እንስሰ,1,RESIDUE,
+እንስሳተ,1,RESIDUE,
+እንትእዛዘ,1,RESIDUE,
+እንትጎ,1,RESIDUE,
+እንአ,1,RESIDUE,
+እንዘብከ,1,RESIDUE,
+እንዝ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ታቦት (Dillmann n 4291); ወእንዝ ነሥእዎ ወጾርዎ አርድእቲሁ በዝንግሪር ከመ መስብክተ ወይን
+                     ዓቢይ (Dillmann n 12385) [direction body-reduced]"
+እንፈስክምዎ,1,RESIDUE,
+እኢዝዝ,1,RESIDUE,
+እእሚሮሙ,1,RESIDUE,
+እከልዕ,1,RESIDUE,
+እኩዮሙ,1,RESIDUE,
+እኬ,1,RESIDUE,
+እክዮሙ,1,RESIDUE,
+እኰንክሙ,1,RESIDUE,
+እኵያተ,1,RESIDUE,
+እውስቴቶሙ,1,RESIDUE,
+እዓቀብዎ,1,RESIDUE,
+እዘሩ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዘረወ (Dillmann n 7559) [direction exact, token እዘሩ]"
+እዙዝ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አዙዝ (Dillmann n 5843) [direction exact, token እዙዝ]"
+እያምጻእክምዎ,1,RESIDUE,
+እያጥፍዕ,1,RESIDUE,
+እይዎሙ,1,SEG-EXACT,pass 4: segmentation እይ+ዎሙ -> stem እይ (canon/Dillmann-attested)
+እይፀንዑ,1,RESIDUE,
+እደዊሁን,1,RESIDUE,
+እግ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: እግዚአብሔር (1M 28:35; next token ዚአብሔር)
+እግዚአብሔርር,1,RESIDUE,
+እግዚዚአብሔር,1,RESIDUE,
+እጓክለ,1,RESIDUE,
+እጠበቦሙ,1,RESIDUE,
+እፈድየኪ,1,RESIDUE,
+እፍዚአብሔር,1,RESIDUE,
+ኦሁ,1,RESIDUE,
+ኦምእዴየ,1,RESIDUE,
+ኦነገሥት,1,RESIDUE,
+ኦአይሁዳዊ,1,RESIDUE,
+ኦዓብዳን,1,RESIDUE,
+ኦዕውረ,1,RESIDUE,
+ከሃድያን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ከሓድያን
+ከለዳውያንሰ,1,NAME-PROBABLE,"pass 6: name hunt — {""cue"": ""list"", ""refs"": [""2 Meqabyan 12:14""]}; {""cue"": ""title"", ""refs"": [""2 Meqabyan 12:14""]}"
+ከልዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ከልእ
+ከመታፍቅሮ,1,RESIDUE,
+ከሙነ,1,RESIDUE,
+ከምቶ,1,RESIDUE,
+ከርሥክሙ,1,SEG-FOLD,pass 4: segmentation ከ+ርሥክሙ -> stem ርሥክሙ (canon/Dillmann-attested)
+ከርን,1,RESIDUE,
+ከዓዌ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ከዓዊ (Dillmann n 6327) [direction exact, token ከዓዌ]"
+ከዕወተ,1,RESIDUE,
+ከዩ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): በከየ (Dillmann n 4035) [direction body-reduced]
+ከፍ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ከ (Dillmann n 5962) [direction exact, token ከፍ]"
+ኩነነ,1,RESIDUE,
+ኪዲኖ,1,RESIDUE,
+ካህ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): መሃሪ (Dillmann n 1045); አርአሰ (Dillmann n 2228); ካህን (Dillmann n 5974) [direction body-reduced]
+ካህናቲሆሙ,1,RESIDUE,
+ካሉ,1,RESIDUE,
+ካል,1,RESIDUE,
+ካልዓመ,1,RESIDUE,
+ካልዓኒሆሙ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ካልኣኒሆሙ in መስሕት (Dillmann n 2500)
+ካልዓኒክሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ካልኣኒክሙ
+ካልየ,1,RESIDUE,
+ክሉ,1,RESIDUE,
+ክሠት,1,RESIDUE,
+ክሣይ,1,RESIDUE,
+ክሣደክሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ክሳደክሙ
+ክሣዳ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መተረ (Dillmann n 1345) [direction exact, token ክሣዳ]"
+ክሣፍ,1,RESIDUE,
+ክራማቲሁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ፈድፋድ (Dillmann n 10083) [direction exact, token ክራማቲሁ]"
+ክቡዳተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቀኖና (Dillmann n 3491) [direction exact, token ክቡዳተ]"
+ክኔ,1,RESIDUE,
+ክክሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: አምላክክሙ (3M 9:20)
+ክዎ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: አምላክዎ (1M 2:12; previous token አምላ)
+ኮንዋ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ኮን (entry n 6291)
+ኰነንክዎሙ,1,RESIDUE,
+ኰንኖተነ,1,RESIDUE,
+ኵሉሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ኵሉ+ሙ -> stem ኵሉ
+ኵነነ,1,RESIDUE,
+ኵነኒሁ,1,RESIDUE,
+ኵይንዊሆሙ,1,RESIDUE,
+ወ2በአምሳለ,1,RESIDUE,
+ወ2ዓመታት,1,RESIDUE,
+ወሀለይከ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወሐለይከ
+ወሀበይት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወሐበይት
+ወሀኮ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወሐኮ
+ወሀያድያነ,1,RESIDUE,
+ወለሊሆኒ,1,RESIDUE,
+ወለሐለስትዮ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አግዐዘ (Dillmann n 8571) [direction form-reduced, reduced form ለሐለስትዮ]"
+ወለሐርገፃትኒ,1,RESIDUE,
+ወለመኰንንት,1,SEG-EXACT,pass 4: segmentation ወ+ለ+መኰንንት -> stem መኰንንት (canon/Dillmann-attested)
+ወለምለመክሙ,1,SEG-EXACT,pass 4: segmentation ወ+ለምለመ+ክሙ -> stem ለምለመ (canon/Dillmann-attested)
+ወለራጽዮን,1,RESIDUE,
+ወለሰ,1,RESIDUE,
+ወለስሕተት,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ስሕተት -> stem ስሕተት (canon/Dillmann-attested)
+ወለቀየንኒ,1,RESIDUE,
+ወለቅብዓ,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS13988QebaKrestos (Qǝbʿā Krǝstos)
+ወለቈርነነዓት,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ቈርነነዓት -> stem ቈርነነዓት (canon/Dillmann-attested)
+ወለብሔሞትኒ,1,RESIDUE,
+ወለብአሰ,1,RESIDUE,
+ወለታሕይ,1,RESIDUE,
+ወለአርጤማዲስ,1,RESIDUE,
+ወለአበሪ,1,RESIDUE,
+ወለአበዊነሰ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+አበዊነሰ -> stem አበዊነሰ (canon/Dillmann-attested)
+ወለአባሕኵ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+አባሕኵ -> stem አባሕኵ (canon/Dillmann-attested)
+ወለአናብርትኒ,1,RESIDUE,
+ወለአክይስትኒ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+አክይስትኒ -> stem አክይስትኒ (canon/Dillmann-attested)
+ወለአድምሰ,1,RESIDUE,
+ወለእሙንቱሰ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+እሙንቱሰ -> stem እሙንቱሰ (canon/Dillmann-attested)
+ወለእኀስሳ,1,RESIDUE,
+ወለእንጐታትኒ,1,RESIDUE,
+ወለእኩያንሰ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+እኩያንሰ -> stem እኩያንሰ (canon/Dillmann-attested)
+ወለውለደ,1,RESIDUE,
+ወለውክሙ,1,SEG-EXACT,pass 4: segmentation ወ+ለው+ክሙ -> stem ለው (canon/Dillmann-attested)
+ወለዓሣትኒ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ዓሣትኒ -> stem ዓሣትኒ (canon/Dillmann-attested)
+ወለዓበይተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቢትወደድ (Dillmann n 12258) [direction form-reduced, reduced form ለዓበይተ]"
+ወለዓከ,1,RESIDUE,
+ወለዓዕዋፍ,1,RESIDUE,
+ወለዕብን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወለእብን
+ወለዕፃዳቲሆሙ,1,RESIDUE,
+ወለዘርዖሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወለዘርኦሙ
+ወለዘተመይጠ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ዘተመይጠ -> stem ዘተመይጠ (canon/Dillmann-attested)
+ወለዘአክ,1,RESIDUE,
+ወለዘአክበረኒ,1,RESIDUE,
+ወለዘአዕበየኒ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ዘ+አዕበየኒ -> stem አዕበየኒ (canon/Dillmann-attested)
+ወለዘኢትበልዕ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ዘኢትበልዕ -> stem ዘኢትበልዕ (canon/Dillmann-attested)
+ወለዘውሰ,1,RESIDUE,
+ወለዘያጸድቁ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ዘ+ያጸድቁ -> stem ያጸድቁ (canon/Dillmann-attested)
+ወለዘጾላዕኩ,1,RESIDUE,
+ወለድኮ,1,RESIDUE,
+ወለገብርያነ,1,RESIDUE,
+ወለገነውተ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ገነውተ -> stem ገነውተ (canon/Dillmann-attested)
+ወለግልፍዋተ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ግልፍዋተ -> stem ግልፍዋተ (canon/Dillmann-attested)
+ወለጐጻጕጽ,1,SEG-EXACT,pass 4: segmentation ወ+ለ+ጐጻጕጽ -> stem ጐጻጕጽ (canon/Dillmann-attested)
+ወለጸላእቶሙሰ,1,RESIDUE,
+ወሉተሰ,1,RESIDUE,
+ወሊቱኒ,1,RESIDUE,
+ወላህያን,1,RESIDUE,
+ወላሕያን,1,RESIDUE,
+ወላደየት,1,RESIDUE,
+ወሌሊትሰ,1,RESIDUE,
+ወሌዋውያኒሆሙ,1,RESIDUE,
+ወልቦሙሰ,1,RESIDUE,
+ወሐልደዋ,1,RESIDUE,
+ወሐሰትያ,1,RESIDUE,
+ወሐቅየስነን,1,RESIDUE,
+ወሐፀባ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወኀፀባ in አጥመቀ (Dillmann n 8794)
+ወሔራን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወኄራን
+ወሔኖክ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወሄኖክ
+ወሕመሚ,1,RESIDUE,
+ወሕንቋቌ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሕንቃቄ (Dillmann n 800) [direction form-reduced, reduced form ሕንቋቌ]"
+ወሕፀፀ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወሕጸጸ; ወኅፀፀ
+ወሖፃዳት,1,SEG-FOLD,pass 4: segmentation ወ+ሖፃዳት -> stem ሖፃዳት (canon/Dillmann-attested)
+ወመላእክቲ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ጎር (Dillmann n 8547) [direction body-reduced]
+ወመልዓሌ,1,RESIDUE,
+ወመሐሊ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሀብሀብ (Dillmann n 6405) [direction form-reduced, reduced form መሐሊ]"
+ወመሐረ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match መሐረ (entry n 1145)
+ወመማክርት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ደራሲ (Dillmann n 7906) [direction exact, token ወመማክርት]"
+ወመሠ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወመሰ
+ወመሢጥ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match መሢጥ (entry n 13309)
+ወመሣውረ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወመሳውረ in መስቄ (Dillmann n 2675)
+ወመሥ,1,SEG-FOLD,pass 4: segmentation ወ+መሥ -> stem መሥ (canon/Dillmann-attested)
+ወመርሐክሙ,1,SEG-EXACT,pass 4: segmentation ወመርሐ+ክሙ -> stem ወመርሐ (canon/Dillmann-attested)
+ወመርቂ,1,RESIDUE,
+ወመርዒቶ,1,RESIDUE,
+ወመርደክዮስሃ,1,RESIDUE,
+ወመሰንቅ,1,RESIDUE,
+ወመስተሣሕል,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወመስተሣህል
+ወመስተሥሕል,1,RESIDUE,
+ወመቅዓን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጽዑቅ (Dillmann n 9501); አኤል (Dillmann n 11695) [direction exact, token ወመቅዓን]"
+ወመቅድሐ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): መብልኅ (Dillmann n 3788); መቅድሕ (Dillmann n 3609) [direction form-reduced, reduced form መቅድሐ]"
+ወመኅጐሊ,1,RESIDUE,
+ወመናፍቃን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መናፍቅ (Dillmann n 5346); ዕልው (Dillmann n 6927) [direction exact, token ወመናፍቃን]"
+ወመንሡተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወመንሱተ
+ወመካንት,1,RESIDUE,
+ወመኰንንሂ,1,RESIDUE,
+ወመዊዓ,1,SEG-FOLD,pass 4: segmentation ወ+መዊዓ -> stem መዊዓ (canon/Dillmann-attested)
+ወመዋድደ,1,RESIDUE,
+ወመድኃኒሆሙ,1,RESIDUE,
+ወመጠዓውያን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ማርተና (Dillmann n 12592) [direction form-reduced, reduced form መጠዓውያን]"
+ወመጢዉ,1,RESIDUE,
+ወመጥዓውያን,1,RESIDUE,
+ወመጽአተ,1,RESIDUE,
+ወመፀዉ,1,RESIDUE,
+ወመፋልሐተ,1,RESIDUE,
+ወሙቅ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ጽንጕን (Dillmann n 9406) [direction form-reduced, reduced form ሙቅ]"
+ወሚሎናት,1,RESIDUE,
+ወማሕቶተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወማኅቶተ
+ወማሕደሮ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወማኅደሮ
+ወማኀርክዎሙ,1,RESIDUE,
+ወማኅረኩ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ፈረስ (Dillmann n 9900) [direction form-reduced, reduced form ማኅረኩ]"
+ወማኅረክዎሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወማህረክዎሙ
+ወማኅረፀ,1,SEG-FOLD,pass 4: segmentation ወ+ማኅረፀ -> stem ማኅረፀ (canon/Dillmann-attested)
+ወማክርቲሁ,1,RESIDUE,
+ወማዕደተ,1,RESIDUE,
+ወምህረት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወምሕረት
+ወምሉዓን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወምሉኣን
+ወምሒክ,1,SEG-FOLD,pass 4: segmentation ወ+ምሒክ -> stem ምሒክ (canon/Dillmann-attested)
+ወምረራ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጣዕም (Dillmann n 9008) [direction exact, token ወምረራ]"
+ወምስትሥራየ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወምስትስራየ in ምስትስራይ (Dillmann n 2613); ምስኣል (Dillmann n 2864)
+ወምቅውሞሙኒ,1,RESIDUE,
+ወምናሴሰ,1,RESIDUE,
+ወምዕላይ,1,RESIDUE,
+ወምጕሕያ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ምጕሕያ (entry n 8298)
+ወምጠዓውያን,1,RESIDUE,
+ወሞዓባውያን,1,RESIDUE,
+ወሞፃሕተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወሞጻሕተ
+ወሠርዓ,1,RESIDUE,
+ወሠነዩ,1,RESIDUE,
+ወሢሠዮሙ,1,RESIDUE,
+ወሣዕሣዕ,1,SEG-FOLD,pass 4: segmentation ወ+ሣዕሣዕ -> stem ሣዕሣዕ (canon/Dillmann-attested)
+ወሥሙራነ,1,RESIDUE,
+ወሥርክ,1,SEG-FOLD,pass 4: segmentation ወ+ሥርክ -> stem ሥርክ (canon/Dillmann-attested)
+ወሥርያይኒ,1,RESIDUE,
+ወሥጋነሰ,1,RESIDUE,
+ወሦዓ,1,RESIDUE,
+ወረሥዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወረስዑ
+ወረርሁ,1,RESIDUE,
+ወረሰዋ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ወረሰ (entry n 6518)
+ወረሰይኪ,1,RESIDUE,
+ወረሰይካሁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ብጹሕ (Dillmann n 4196) [direction exact, token ወረሰይካሁ]"
+ወረሲአ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወረሲዐ
+ወረስይዋ,1,RESIDUE,
+ወረበቦ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ረበበ (Dillmann n 2169) [direction exact, token ወረበቦ]"
+ወረብቦ,1,RESIDUE,
+ወረአዮሙ,1,SEG-FOLD,pass 4: segmentation ወ+ረአዮሙ -> stem ረአዮሙ (canon/Dillmann-attested)
+ወረዊጽ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ረዊጽ (entry n 13667)
+ወረውዎሙ,1,SEG-EXACT,pass 4: segmentation ወረው+ዎሙ -> stem ወረው (canon/Dillmann-attested)
+ወረዶ,1,RESIDUE,
+ወረገምኮ,1,RESIDUE,
+ወራትዓ,1,RESIDUE,
+ወራዊት,1,RESIDUE,
+ወርሥዕናሆም,1,RESIDUE,
+ወርብብት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ርቡብ (Dillmann n 2171) [direction form-reduced, reduced form ርብብት]"
+ወርኀበ,1,RESIDUE,
+ወርኵሰት,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ርኵሰት (entry n 2260)
+ወርዙታ,1,RESIDUE,
+ወሰታይያነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): በላዒ (Dillmann n 3802) [direction exact, token ወሰታይያነ]"
+ወሰታይያን,1,RESIDUE,
+ወሰእንከ,1,RESIDUE,
+ወሰእኖሙ,1,RESIDUE,
+ወሰካር,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ሰካር (entry n 2891)
+ወሰዕንከ,1,RESIDUE,
+ወሰይጣንሰ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቢትወደድ (Dillmann n 12258) [direction form-reduced, reduced form ሰይጣንሰ]"
+ወሰደድ,1,RESIDUE,
+ወሰዱቃዊ,1,RESIDUE,
+ወሲራያት,1,SEG-FOLD,pass 4: segmentation ወ+ሲራያት -> stem ሲራያት (canon/Dillmann-attested)
+ወሲሰይኩክሙ,1,RESIDUE,
+ወሲሰዮሙ,1,RESIDUE,
+ወሲውሲግያ,1,RESIDUE,
+ወሳምራውያንሰ,1,RESIDUE,
+ወስስ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ረቂቅ (Dillmann n 2140) [direction form-reduced, reduced form ስስ]"
+ወስአንብዓ,1,RESIDUE,
+ወስዕኖሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወስእኖሙ
+ወሶአ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወሦዐ
+ወቀምሖሙኒ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወቀምኆሙኒ
+ወቀደሕያነ,1,RESIDUE,
+ወቃየንስ,1,RESIDUE,
+ወቅርንብ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ቅርንብ (entry n 3343)
+ወቅናዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወቅናእ
+ወቈሳቍሰ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ብሳጥ (Dillmann n 12279); ቦዘይሁብ መናጽፈ ዘከመ ሰርፍ ወብሳጥ (Dillmann n 12607) [direction form-reduced, reduced form ቈሳቍሰ]"
+ወቈፅልዕ,1,SEG-FOLD,pass 4: segmentation ወ+ቈፅልዕ -> stem ቈፅልዕ (canon/Dillmann-attested)
+ወቍሱላን,1,RESIDUE,
+ወቍንቍኒ,1,RESIDUE,
+ወበ1ቃል,1,RESIDUE,
+ወበላዕያን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): በላዒ (Dillmann n 3802); ሥሡዕ (Dillmann n 1741); ሰቃዪ (Dillmann n 2673) [direction form-reduced, reduced form በላዕያን]"
+ወበሐም,1,SEG-EXACT,pass 4: segmentation ወ+በ+ሐም -> stem ሐም (canon/Dillmann-attested)
+ወበሐትል,1,RESIDUE,
+ወበመልአኩ,1,SEG-EXACT,pass 4: segmentation ወ+በ+መልአኩ -> stem መልአኩ (canon/Dillmann-attested)
+ወበመሢጠ,1,SEG-EXACT,pass 4: segmentation ወ+በ+መሢጠ -> stem መሢጠ (canon/Dillmann-attested)
+ወበመራዕይከ,1,SEG-EXACT,pass 4: segmentation ወ+በ+መራዕይከ -> stem መራዕይከ (canon/Dillmann-attested)
+ወበመቅሠፍቱ,1,SEG-EXACT,pass 4: segmentation ወ+በ+መቅሠፍቱ -> stem መቅሠፍቱ (canon/Dillmann-attested)
+ወበመዛግብቲከ,1,SEG-EXACT,pass 4: segmentation ወ+በ+መዛግብቲከ -> stem መዛግብቲከ (canon/Dillmann-attested)
+ወበምህርካ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ምህርካ -> stem ምህርካ (canon/Dillmann-attested)
+ወበምንዳቤያት,1,SEG-EXACT,pass 4: segmentation ወ+በ+ምንዳቤያት -> stem ምንዳቤያት (canon/Dillmann-attested)
+ወበሣድስት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወበሳድስት
+ወበርሁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አሞሌ (Dillmann n 12485) [direction form-reduced, reduced form በር]"
+ወበርበሮሙሰ,1,RESIDUE,
+ወበርዓድ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ርዓድ -> stem ርዓድ (canon/Dillmann-attested)
+ወበሰማይሰ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ሰማይሰ -> stem ሰማይሰ (canon/Dillmann-attested)
+ወበሰጊድ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተግሀ (Dillmann n 4382) [direction form-reduced, reduced form በሰጊድ]"
+ወበስቲ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ስቲ -> stem ስቲ (canon/Dillmann-attested)
+ወበቀሲጠ,1,SEG-FOLD,pass 4: segmentation ወ+በ+ቀሲጠ -> stem ቀሲጠ (canon/Dillmann-attested)
+ወበበምርዉ,1,RESIDUE,
+ወበበሲሲቱ,1,RESIDUE,
+ወበበቍፅሉ,1,RESIDUE,
+ወበበተስናነ,1,SEG-EXACT,pass 4: segmentation ወ+በ+በ+ተስናነ -> stem ተስናነ (canon/Dillmann-attested)
+ወበበአድዋሌሆሙ,1,RESIDUE,
+ወበተሠርግዎ,1,SEG-FOLD,pass 4: segmentation ወ+በተሠርግዎ -> stem በተሠርግዎ (canon/Dillmann-attested)
+ወበተዓደዎ,1,RESIDUE,
+ወበትሕትናሁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ትሕትና (Dillmann n 4243); ፍድፉድ (Dillmann n 10082); አመንኳሲ (Dillmann n 13327) [direction form-reduced, reduced form በትሕትና; direction form-reduced, reduced form ወበትሕትና]"
+ወበትምክህቱ,1,RESIDUE,
+ወበትምይንተ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ትምይንተ -> stem ትምይንተ (canon/Dillmann-attested)
+ወበትንሣኤ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ክፍል (Dillmann n 6378); ትንሣኤ (Dillmann n 4810) [direction form-reduced, reduced form በትንሣኤ]"
+ወበትዕግልይ,1,RESIDUE,
+ወበኂሩቶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+በ+ኂሩቶ+ሙ -> stem ኂሩቶ
+ወበነቀዝ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተወድአ (Dillmann n 6765) [direction exact, token ወበነቀዝ]"
+ወበንብረቶሙ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ንብረቶሙ -> stem ንብረቶሙ (canon/Dillmann-attested)
+ወበንፍሐተ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ንፍሐተ -> stem ንፍሐተ (canon/Dillmann-attested)
+ወበአማሌቅ,1,SEG-EXACT,pass 4: segmentation ወ+በ+አማሌቅ -> stem አማሌቅ (canon/Dillmann-attested)
+ወበአምዕዖ,1,SEG-EXACT,pass 4: segmentation ወ+በ+አምዕዖ -> stem አምዕዖ (canon/Dillmann-attested)
+ወበአሰበ,1,SEG-EXACT,pass 4: segmentation ወ+በ+አሰበ -> stem አሰበ (canon/Dillmann-attested)
+ወበአስሕቶቱ,1,RESIDUE,
+ወበአውግሪሆሙ,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority places LOC4519Mandaf (Mandafarā)
+ወበአይቲ,1,SEG-EXACT,pass 4: segmentation ወ+በ+አይቲ -> stem አይቲ (canon/Dillmann-attested)
+ወበአድባሪሆሙ,1,SEG-EXACT,pass 4: segmentation ወ+በ+አድባሪሆሙ -> stem አድባሪሆሙ (canon/Dillmann-attested)
+ወበእተዝኪ,1,RESIDUE,
+ወበከዋው,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ከዋው (Dillmann n 6301) [direction exact, token ወበከዋው]"
+ወበኵነኔኑ,1,RESIDUE,
+ወበዊዖሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወበዊኦሙ
+ወበውኅዳተ,1,RESIDUE,
+ወበዓምፆ,1,RESIDUE,
+ወበዓቂበ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ዓቂበ -> stem ዓቂበ (canon/Dillmann-attested)
+ወበዓታት,1,RESIDUE,
+ወበዕቅፍት,1,SEG-EXACT,pass 4: segmentation ወ+በ+ዕቅፍት -> stem ዕቅፍት (canon/Dillmann-attested)
+ወበዕበዶሙ,1,SEG-FOLD,pass 4: segmentation ወ+በዕበዶሙ -> stem በዕበዶሙ (canon/Dillmann-attested)
+ወበዕብን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወበእብን
+ወበዕትወት,1,SEG-FOLD,pass 4: segmentation ወ+በ+ዕትወት -> stem ዕትወት (canon/Dillmann-attested)
+ወበዘሰምዑ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ዘሰምዑ -> stem ዘሰምዑ (canon/Dillmann-attested)
+ወበዘትሜህር,1,SEG-EXACT,pass 4: segmentation ወ+በ+ዘትሜህር -> stem ዘትሜህር (canon/Dillmann-attested)
+ወበዘኢይበቍዕ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ዘኢይበቍዕ -> stem ዘኢይበቍዕ (canon/Dillmann-attested)
+ወበዝናመ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ዝናመ -> stem ዝናመ (canon/Dillmann-attested)
+ወበደብረሲና,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority places LOC2379DabraS (Dabra Sinā)
+ወበጉዕትያ,1,RESIDUE,
+ወበግዝፈት,1,SEG-EXACT,pass 4: segmentation ወ+በ+ግዝፈት -> stem ግዝፈት (canon/Dillmann-attested)
+ወበጥብያት,1,RESIDUE,
+ወበጸሎቱ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቴጌር (Dillmann n 12405) [direction form-reduced, reduced form በጸሎቱ]"
+ወበፀዓቶሙ,1,RESIDUE,
+ወበፃማሂ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወበጻማሂ
+ወበፅሑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወበጽሑ
+ወበፍትሑ,1,SEG-EXACT,pass 4: segmentation ወ+በ+ፍትሑ -> stem ፍትሑ (canon/Dillmann-attested)
+ወቢሶሳት,1,RESIDUE,
+ወቢተተ,1,RESIDUE,
+ወባሕርያተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ኪስ (Dillmann n 6331) [direction form-reduced, reduced form ባሕርያተ]"
+ወባዕደንሂ,1,RESIDUE,
+ወብርህተ,1,RESIDUE,
+ወብነከመ,1,RESIDUE,
+ወብካሉ,1,RESIDUE,
+ወቦሱ,1,RESIDUE,
+ወቦአመ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተለተተ (Dillmann n 330) [direction exact, token ወቦአመ]"
+ወቦዓ,1,RESIDUE,
+ወቦዓተ,1,RESIDUE,
+ወተሀከ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ተሀከ (entry n 12907)
+ወተሐቀፎሙ,1,RESIDUE,
+ወተሐየይኪ,1,RESIDUE,
+ወተሐየይኪዮ,1,RESIDUE,
+ወተሕየየ,1,RESIDUE,
+ወተመሰሎ,1,RESIDUE,
+ወተመሰወ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተመስወ (Dillmann n 1310) [direction form-reduced, reduced form ተመሰወ]"
+ወተመይጥ,1,RESIDUE,
+ወተማላዕካሁ,1,RESIDUE,
+ወተማልዕዎሙ,1,RESIDUE,
+ወተማዕለዩ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተማዕለየ (Dillmann n 6935) [direction form-reduced, reduced form ተማዕለዩ]"
+ወተሠወሩ,1,SEG-FOLD,pass 4: segmentation ወ+ተሠወሩ -> stem ተሠወሩ (canon/Dillmann-attested)
+ወተሠውዕ,1,RESIDUE,
+ወተረሥዮ,1,RESIDUE,
+ወተረስዮ,1,RESIDUE,
+ወተሰናነ,1,RESIDUE,
+ወተሰካተየ,1,RESIDUE,
+ወተቃጽቦ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተቃጸበ (Dillmann n 3713) [direction form-reduced, reduced form ተቃጽቦ]"
+ወተቈጥዓ,1,RESIDUE,
+ወተበሊዖ,1,RESIDUE,
+ወተበቃሊ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ተበቃሊ (entry n 3954)
+ወተኃልቁ,1,RESIDUE,
+ወተኃድግ,1,RESIDUE,
+ወተአድዎ,1,SEG-FOLD,pass 4: segmentation ወ+ተአድዎ -> stem ተአድዎ (canon/Dillmann-attested)
+ወተአገሉ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወተዐገሉ
+ወተአጐለ,1,RESIDUE,
+ወተዐፀረ,1,RESIDUE,
+ወተዓበይክሙ,1,RESIDUE,
+ወተዓነዩ,1,RESIDUE,
+ወተዓነይ,1,RESIDUE,
+ወተዓወርዎ,1,RESIDUE,
+ወተዓጋልያነ,1,RESIDUE,
+ወተዓጥን,1,RESIDUE,
+ወተዕልፈተ,1,RESIDUE,
+ወተደፍነ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ተደፍነ (entry n 8200)
+ወተግኀሠ,1,RESIDUE,
+ወተጓህላውያን,1,RESIDUE,
+ወተጠይሮ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተጠየረ (Dillmann n 9029); ሐመር (Dillmann n 560); አንጸፈ (Dillmann n 5296) [direction form-reduced, reduced form ተጠይሮ]"
+ወተጸርዓ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወተፀርዓ
+ወተጼወዉ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወተፄወዉ
+ወተጼወዋ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወተፄወዋ
+ወተፀመሞ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወተጸመሞ
+ወተፈየትኮ,1,RESIDUE,
+ወተፈግዑ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተፈግዐ (Dillmann n 10089) [direction form-reduced, reduced form ተፈግዑ]"
+ወተፌሲ,1,RESIDUE,
+ወቲስሐ,1,RESIDUE,
+ወታሕዩ,1,RESIDUE,
+ወታት,1,RESIDUE,
+ወታኅሥር,1,RESIDUE,
+ወታነውኅ,1,RESIDUE,
+ወታከብር,1,RESIDUE,
+ወታወፅዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወታወጽእ; ወታወፅእ
+ወታገብዓከ,1,RESIDUE,
+ወታገዝፈ,1,RESIDUE,
+ወታገዝፍ,1,RESIDUE,
+ወታፂኑ,1,RESIDUE,
+ወትምሐል,1,RESIDUE,
+ወትሠልጥ,1,SEG-FOLD,pass 4: segmentation ወ+ትሠልጥ -> stem ትሠልጥ (canon/Dillmann-attested)
+ወትሠክሩ,1,SEG-FOLD,pass 4: segmentation ወ+ት+ሠክሩ -> stem ሠክሩ (canon/Dillmann-attested) [weak person-prefix strip]
+ወትረስዮ,1,SEG-EXACT,pass 4: segmentation ወ+ት+ረስዮ -> stem ረስዮ (canon/Dillmann-attested) [weak person-prefix strip]
+ወትርዓይ,1,RESIDUE,
+ወትስህብ,1,RESIDUE,
+ወትስሐት,1,RESIDUE,
+ወትትሐተት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተሐተተ (Dillmann n 791) [direction form-reduced, reduced form ትትሐተት]"
+ወትትማላዕ,1,RESIDUE,
+ወትትሜካህ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወትትሜካሕ
+ወትትኳነኑ,1,RESIDUE,
+ወትትኳነን,1,RESIDUE,
+ወትትወሀቦሙ,1,SEG-EXACT,pass 4: segmentation ወ+ት+ት+ወሀቦሙ -> stem ወሀቦሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ወትትዓሠዩ,1,RESIDUE,
+ወትትገብራ,1,SEG-EXACT,pass 4: segmentation ወ+ት+ትገብራ -> stem ትገብራ (canon/Dillmann-attested) [weak person-prefix strip]
+ወትትጌሣሕ,1,RESIDUE,
+ወትትፌሥሁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወትትፌሥሑ
+ወትንሥት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ነቀለ (Dillmann n 4864) [direction form-reduced, reduced form ትንሥት]"
+ወትንስት,1,SEG-FOLD,pass 4: segmentation ወ+ትንስት -> stem ትንስት (canon/Dillmann-attested)
+ወትኢቃወም,1,RESIDUE,
+ወትኬልሎ,1,RESIDUE,
+ወትዕዛዝየ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወትእዛዝየ
+ወትገምፁ,1,RESIDUE,
+ወትገብአ,1,SEG-EXACT,pass 4: segmentation ወ+ት+ገብአ -> stem ገብአ (canon/Dillmann-attested) [weak person-prefix strip]
+ወትጢይቆ,1,RESIDUE,
+ወትጸርፉ,1,RESIDUE,
+ወቶራት,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ቶራት (entry n 12855)
+ወኀርመተ,1,RESIDUE,
+ወኀያላት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ኀያል (Dillmann n 4629) [direction form-reduced, reduced form ኀያላት]"
+ወኂራን,1,RESIDUE,
+ወኅሡማን,1,SEG-FOLD,pass 4: segmentation ወ+ኅሡማን -> stem ኅሡማን (canon/Dillmann-attested)
+ወኅብለ,1,SEG-FOLD,pass 4: segmentation ወ+ኅብለ -> stem ኅብለ (canon/Dillmann-attested)
+ወኅዲ,1,RESIDUE,
+ወኆፃደተ,1,RESIDUE,
+ወኊልቍ,1,RESIDUE,
+ወነሳሕክሙ,1,RESIDUE,
+ወነጊሥ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ነግሠ (Dillmann n 5187) [direction form-reduced, reduced form ነጊሥ]"
+ወነግሂ,1,RESIDUE,
+ወነጸፈተ,1,RESIDUE,
+ወነፋስኒነበረት,1,RESIDUE,
+ወናጠፍዓ,1,NAME-PROBABLE,"pass 6: name hunt — {""cue"": ""list"", ""refs"": [""1 Meqabyan 2:14""]}; {""cue"": ""title"", ""refs"": [""1 Meqabyan 2:14""]}"
+ወናጠፍዕ,1,NAME-PROBABLE,"pass 6: name hunt — {""cue"": ""list"", ""refs"": [""1 Meqabyan 2:4""]}; {""cue"": ""title"", ""refs"": [""1 Meqabyan 2:4""]}"
+ወንልዕክ,1,SEG-FOLD,pass 4: segmentation ወ+ንልዕክ -> stem ንልዕክ (canon/Dillmann-attested)
+ወንሰምዓ,1,SEG-EXACT,pass 4: segmentation ወ+ን+ሰምዓ -> stem ሰምዓ (canon/Dillmann-attested) [weak person-prefix strip]
+ወንሰተይ,1,RESIDUE,
+ወንወሰደክሙ,1,SEG-EXACT,pass 4: segmentation ወ+ን+ወሰደክሙ -> stem ወሰደክሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ወንዒዎሙኒ,1,RESIDUE,
+ወአህደር,1,RESIDUE,
+ወአለበዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐለበ (Dillmann n 511) [direction form-reduced, reduced form አለበ]"
+ወአልሐቁክሙ,1,SEG-FOLD,pass 4: segmentation ወአልሐቁ+ክሙ -> stem ወአልሐቁ (canon/Dillmann-attested)
+ወአልኀቅዎሙ,1,SEG-FOLD,pass 4: segmentation ወ+አ+ልኀቅ+ዎሙ -> stem ልኀቅ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአልዓለት,1,RESIDUE,
+ወአልዓልከ,1,RESIDUE,
+ወአሕራገ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐረግ (Dillmann n 665) [direction form-reduced, reduced form አሕራገ]"
+ወአመተርኅዉ,1,RESIDUE,
+ወአማሌቃውያነ,1,RESIDUE,
+ወአማሌቃውያን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ዐማሌቃዊ (Dillmann n 11025) [direction form-reduced, reduced form አማሌቃውያን]"
+ወአምለኪባዕዳነ,1,RESIDUE,
+ወአሥረፅካ,1,RESIDUE,
+ወአሥተፌሥሆሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአስተፌሥሖሙ; ወአስተፌስሖሙ
+ወአርማሂሆሙ,1,RESIDUE,
+ወአርእይየ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ርእይየ -> stem ርእይየ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአርኩሱ,1,RESIDUE,
+ወአስመረሰ,1,RESIDUE,
+ወአስተሥሪ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአስተስሪ
+ወአስተርአይዎ,1,RESIDUE,
+ወአስተጋባዕከ,1,SEG-FOLD,pass 4: segmentation ወ+አስተጋባዕከ -> stem አስተጋባዕከ (canon/Dillmann-attested)
+ወአስተጥዕም,1,RESIDUE,
+ወአስፋር,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match አስፋር (entry n 5591)
+ወአቀም,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አቀመ (Dillmann n 3544) [direction body-reduced]
+ወአቀርበክሙ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ቀርበ+ክሙ -> stem ቀርበ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአቀድሞሙ,1,RESIDUE,
+ወአበቅ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወዐበቅ in ዐበቅ (Dillmann n 7156)
+ወአበውዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአበውእ
+ወአበይዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+አ+በ+ይዎሙ -> stem ይዎሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአቤልሰ,1,RESIDUE,
+ወአብጽንቲሆሙ,1,RESIDUE,
+ወአትናውያን,1,RESIDUE,
+ወአትኩን,1,SEG-EXACT,pass 4: segmentation ወ+አ+ትኩን -> stem ትኩን (canon/Dillmann-attested) [weak person-prefix strip]
+ወአትክልተ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ትክልተ -> stem ትክልተ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአትክልቲሆሙ,1,RESIDUE,
+ወአኃጕል,1,SEG-EXACT,pass 4: segmentation ወ+አ+ኃጕል -> stem ኃጕል (canon/Dillmann-attested) [weak person-prefix strip]
+ወአነውኅ,1,RESIDUE,
+ወአነደ,1,RESIDUE,
+ወአነግሦሙ,1,RESIDUE,
+ወአነፂ,1,RESIDUE,
+ወአናብርተ,1,SEG-FOLD,pass 4: segmentation ወ+አናብርተ -> stem አናብርተ (canon/Dillmann-attested)
+ወአንበሰ,1,RESIDUE,
+ወአንብሮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወአንብሮ+ሙ -> stem ወአንብሮ
+ወአንኃት,1,RESIDUE,
+ወአንገሥ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ንገሥ -> stem ንገሥ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአንገሦሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወአንገሦ+ሙ -> stem ወአንገሦ
+ወአንፅዓ,1,RESIDUE,
+ወአአመ,1,RESIDUE,
+ወአእንተ,1,SEG-FOLD,pass 4: segmentation ወ+አእንተ -> stem አእንተ (canon/Dillmann-attested)
+ወአእዩየ,1,SEG-EXACT,pass 4: segmentation ወ+አ+እዩየ -> stem እዩየ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአከብሮሙ,1,RESIDUE,
+ወአክኮኪ,1,RESIDUE,
+ወአክይያ,1,RESIDUE,
+ወአወዓይከነ,1,RESIDUE,
+ወአዋልዲኦሙ,1,RESIDUE,
+ወአውረሰክሙ,1,SEG-EXACT,pass 4: segmentation ወ+አውረሰ+ክሙ -> stem አውረሰ (canon/Dillmann-attested)
+ወአውርሶሙ,1,RESIDUE,
+ወአውአልዎሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአውዐልዎሙ
+ወአውከዮ,1,RESIDUE,
+ወአውዒ,1,RESIDUE,
+ወአውየው,1,RESIDUE,
+ወአውይው,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወዐውይው in ዐውየወ (Dillmann n 7246)
+ወአውፅዓክሙ,1,SEG-FOLD,pass 4: segmentation ወአውፅዓ+ክሙ -> stem ወአውፅዓ (canon/Dillmann-attested)
+ወአዓርግ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ዓርግ -> stem ዓርግ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአዕላፈ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአእላፈ
+ወአዕማት,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወአእማት in አመት (Dillmann n 5460); ጸጋ (Dillmann n 9592)
+ወአዕበየት,1,RESIDUE,
+ወአዕትቱ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአእትቱ
+ወአዘዞሙኢ,1,RESIDUE,
+ወአያውኅድ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ያውኅድ -> stem ያውኅድ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአይትረከብ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ይትረከብ -> stem ይትረከብ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአዲ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ዕጣን (Dillmann n 7374) [direction form-reduced, reduced form አዲ]"
+ወአድኀንዎሙ,1,RESIDUE,
+ወአድኂን,1,SEG-EXACT,pass 4: segmentation ወ+አ+ድኂን -> stem ድኂን (canon/Dillmann-attested) [weak person-prefix strip]
+ወአድኃንክዎሙ,1,RESIDUE,
+ወአድኅነኪ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ድኅነ+ኪ -> stem ድኅነ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአገብርዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ገብርዎሙ -> stem ገብርዎሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአጌያተ,1,RESIDUE,
+ወአግበር,1,SEG-EXACT,pass 4: segmentation ወ+አ+ግበር -> stem ግበር (canon/Dillmann-attested) [weak person-prefix strip]
+ወአግበርዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ግበርዎሙ -> stem ግበርዎሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአግባዕከ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአግባእከ
+ወአግብዕዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአግብእዎ
+ወአግኅሦሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+አግኅሦ+ሙ -> stem አግኅሦ
+ወአጠሊ,1,RESIDUE,
+ወአጠዊ,1,RESIDUE,
+ወአጥፋዕኩ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአጥፋእኩ
+ወአጥፍዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወአጥፍኡ
+ወአጥፍዓ,1,RESIDUE,
+ወአጵሎን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አጶሎን (Dillmann n 5926) [direction form-reduced, reduced form አጵሎን]"
+ወአጽድቅ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ጽድቅ -> stem ጽድቅ (canon/Dillmann-attested) [weak person-prefix strip]
+ወአፈልስክሙ,1,RESIDUE,
+ወአፈዮ,1,RESIDUE,
+ወአፍላጢስ,1,RESIDUE,
+ወአፍርህዎ,1,SEG-EXACT,pass 4: segmentation ወ+አ+ፍርህዎ -> stem ፍርህዎ (canon/Dillmann-attested) [weak person-prefix strip]
+ወኢሃይማኖት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ህጉል (Dillmann n 119); ምልሕ (Dillmann n 13210) [direction exact, token ወኢሃይማኖት]"
+ወኢለሥጋ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ለሥጋ -> stem ለሥጋ (canon/Dillmann-attested)
+ወኢለነዳይ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መበይን (Dillmann n 4127) [direction exact, token ወኢለነዳይ]"
+ወኢለንስሐ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ለንስሐ -> stem ለንስሐ (canon/Dillmann-attested)
+ወኢለከፉ,1,RESIDUE,
+ወኢመነንከ,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS6643MananLi (Manan Liban ʾAmade); Beta masaheft authority persons PRS6642MananAs (Manan ʾAsfāw)
+ወኢሙፃዕ,1,SEG-FOLD,pass 4: segmentation ወ+ኢ+ሙፃዕ -> stem ሙፃዕ (canon/Dillmann-attested)
+ወኢምልሕ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ምልሕ -> stem ምልሕ (canon/Dillmann-attested)
+ወኢምዕዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+ኢ+ምዕዎ+ሙ -> stem ምዕዎ
+ወኢረስዩኒ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ረስዩኒ -> stem ረስዩኒ (canon/Dillmann-attested)
+ወኢረስይዎ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ረስይዎ -> stem ረስይዎ (canon/Dillmann-attested)
+ወኢረገምኮ,1,RESIDUE,
+ወኢሰብሖ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ሰብሖ -> stem ሰብሖ (canon/Dillmann-attested)
+ወኢቀብኪ,1,RESIDUE,
+ወኢቀፈተ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ቀፈተ -> stem ቀፈተ (canon/Dillmann-attested)
+ወኢበልዑሰ,1,RESIDUE,
+ወኢበመልዕልተ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+በመልዕልተ -> stem በመልዕልተ (canon/Dillmann-attested)
+ወኢበመሳፍረ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መስፈርት (Dillmann n 3127) [direction exact, token ወኢበመሳፍረ]"
+ወኢበሰላም,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+በሰላም -> stem በሰላም (canon/Dillmann-attested)
+ወኢበዓረፍት,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+በ+ዓረፍት -> stem ዓረፍት (canon/Dillmann-attested)
+ወኢተሰምዑ,1,RESIDUE,
+ወኢተሰጥሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ተሰጥሙ -> stem ተሰጥሙ (canon/Dillmann-attested)
+ወኢተቀብዓት,1,RESIDUE,
+ወኢተክህሎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተክህለ (Dillmann n 5969); ነሶሰው (Dillmann n 2948) [direction form-reduced, reduced form ኢተክህሎ]"
+ወኢተወከፈ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ተወከፈ -> stem ተወከፈ (canon/Dillmann-attested)
+ወኢተዓበየ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ተዓበየ -> stem ተዓበየ (canon/Dillmann-attested)
+ወኢተዓደውክሙ,1,RESIDUE,
+ወኢተዓገሡ,1,RESIDUE,
+ወኢተዓገሥኪ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ተዓገሥ+ኪ -> stem ተዓገሥ (canon/Dillmann-attested)
+ወኢተዘከርከ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ተዘከርከ -> stem ተዘከርከ (canon/Dillmann-attested)
+ወኢታምል,1,RESIDUE,
+ወኢታንኅ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ፈተለ (Dillmann n 9962); ፀፈረ (Dillmann n 9784); አንኀ (Dillmann n 5075) [direction form-reduced, reduced form ኢታንኅ]"
+ወኢታንጥዩ,1,RESIDUE,
+ወኢታወርዱኒ,1,RESIDUE,
+ወኢታዕበዩ,1,RESIDUE,
+ወኢታዘከርክዎ,1,RESIDUE,
+ወኢታጸምዑ,1,RESIDUE,
+ወኢትሔሱ,1,RESIDUE,
+ወኢትሠውዑኑ,1,RESIDUE,
+ወኢትሥርቅ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወኢትስርቅ
+ወኢትርሣ,1,RESIDUE,
+ወኢትርሥኡ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወኢትርስዑ
+ወኢትርሥዖ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወኢትርስዖ
+ወኢትትሐሰብኪ,1,RESIDUE,
+ወኢትትሐይ,1,RESIDUE,
+ወኢትትገኃሡ,1,RESIDUE,
+ወኢትንሥእዋ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ት+ንሥእዋ -> stem ንሥእዋ (canon/Dillmann-attested) [weak person-prefix strip]
+ወኢትእዘዝዎ,1,RESIDUE,
+ወኢትወከሉ,1,RESIDUE,
+ወኢትዓደወ,1,RESIDUE,
+ወኢኀይል,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ኀይል -> stem ኀይል (canon/Dillmann-attested)
+ወኢኃደጎ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ኃደጎ -> stem ኃደጎ (canon/Dillmann-attested)
+ወኢነሰምዕ,1,RESIDUE,
+ወኢነግሩ,1,RESIDUE,
+ወኢናከብሮሙ,1,RESIDUE,
+ወኢንብል,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጥቡዕ (Dillmann n 8914) [direction exact, token ወኢንብል]"
+ወኢአለ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+አለ -> stem አለ (canon/Dillmann-attested)
+ወኢአልባሆሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+አልባ+ሆሙ -> stem አልባ (canon/Dillmann-attested)
+ወኢአምሥጦ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+አምሥጦ -> stem አምሥጦ (canon/Dillmann-attested)
+ወኢአፅምቲሆሙ,1,RESIDUE,
+ወኢእሊአሁ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+እሊአሁ -> stem እሊአሁ (canon/Dillmann-attested)
+ወኢክህሎሙ,1,RESIDUE,
+ወኢወውዎሙ,1,RESIDUE,
+ወኢዓቀብኪ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ዓቀብ+ኪ -> stem ዓቀብ (canon/Dillmann-attested)
+ወኢዓአቀቡ,1,RESIDUE,
+ወኢየሐስሙ,1,SEG-FOLD,pass 4: segmentation ወ+ኢየሐስሙ -> stem ኢየሐስሙ (canon/Dillmann-attested)
+ወኢየሐይወ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+የ+ሐይወ -> stem ሐይወ (canon/Dillmann-attested)
+ወኢየኀደጎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+የ+ኀደጎሙ -> stem ኀደጎሙ (canon/Dillmann-attested)
+ወኢየኃድር,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አውፋሪ (Dillmann n 12712) [direction form-reduced, reduced form ኢየኃድር]"
+ወኢየኃድጎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+ኢ+የኃድጎ+ሙ -> stem የኃድጎ
+ወኢየኃፍሩ,1,RESIDUE,
+ወኢየዓምጽዎሙ,1,RESIDUE,
+ወኢየዓርዝዋ,1,RESIDUE,
+ወኢየዓርፉ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+የዓርፉ -> stem የዓርፉ (canon/Dillmann-attested)
+ወኢያልህቅዋ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አልሀቀ (Dillmann n 156) [direction form-reduced, reduced form ኢያልህቅ]"
+ወኢያሐዩ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያሐዩ -> stem ያሐዩ (canon/Dillmann-attested)
+ወኢያሕፀፀ,1,SEG-FOLD,pass 4: segmentation ወ+ኢያሕፀፀ -> stem ኢያሕፀፀ (canon/Dillmann-attested)
+ወኢያመልኩ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያመልኩ -> stem ያመልኩ (canon/Dillmann-attested)
+ወኢያምዕዕዎ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያምዕዕዎ -> stem ያምዕዕዎ (canon/Dillmann-attested)
+ወኢያሠነይከ,1,RESIDUE,
+ወኢያሠነይኪ,1,RESIDUE,
+ወኢያርኃቆሙ,1,RESIDUE,
+ወኢያስተተ,1,RESIDUE,
+ወኢያስተፌሥሐ,1,RESIDUE,
+ወኢያስቲፂንሶሙ,1,RESIDUE,
+ወኢያስትት,1,RESIDUE,
+ወኢያስትኡ,1,RESIDUE,
+ወኢያብዕል,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያብዕል -> stem ያብዕል (canon/Dillmann-attested)
+ወኢያኀጥዖሙ,1,RESIDUE,
+ወኢያኅሥሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወኢያሕስሙ
+ወኢያኅዘነ,1,RESIDUE,
+ወኢያኅጐለ,1,RESIDUE,
+ወኢያነግፍዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያነግፍ+ዎሙ -> stem ያነግፍ (canon/Dillmann-attested)
+ወኢያአመርከ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያአመር+ከ -> stem ያአመር (canon/Dillmann-attested)
+ወኢያእመርኮ,1,RESIDUE,
+ወኢያከብሩ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያከብሩ -> stem ያከብሩ (canon/Dillmann-attested)
+ወኢያውኅድ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያውኅድ -> stem ያውኅድ (canon/Dillmann-attested)
+ወኢያደነግፅዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያደነግፅዎሙ -> stem ያደነግፅዎሙ (canon/Dillmann-attested)
+ወኢያድሕንዎሙ,1,SEG-FOLD,pass 4: segmentation ወ+ኢያድሕንዎሙ -> stem ኢያድሕንዎሙ (canon/Dillmann-attested)
+ወኢያገብርዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ያገብር+ዎሙ -> stem ያገብር (canon/Dillmann-attested)
+ወኢያገብዕ,1,SEG-FOLD,pass 4: segmentation ወ+ኢ+ያገብዕ -> stem ያገብዕ (canon/Dillmann-attested)
+ወኢያግብ,1,RESIDUE,
+ወኢያግዕሩ,1,RESIDUE,
+ወኢያጥፍዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወኢያጥፍኡ
+ወኢያጥፍዓ,1,SEG-FOLD,pass 4: segmentation ወ+ኢያጥፍዓ -> stem ኢያጥፍዓ (canon/Dillmann-attested)
+ወኢያጸምዕ,1,SEG-FOLD,pass 4: segmentation ወ+ኢያጸምዕ -> stem ኢያጸምዕ (canon/Dillmann-attested)
+ወኢያጸግቡ,1,RESIDUE,
+ወኢያፈቅርክሙ,1,SEG-EXACT,pass 4: segmentation ወኢያፈቅር+ክሙ -> stem ወኢያፈቅር (canon/Dillmann-attested)
+ወኢያፍርህዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢያፍርህ+ዎሙ -> stem ኢያፍርህ (canon/Dillmann-attested)
+ወኢይሂድዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይሂድ+ዎሙ -> stem ይሂድ (canon/Dillmann-attested)
+ወኢይሌሊ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይሌሊ -> stem ይሌሊ (canon/Dillmann-attested)
+ወኢይማህርኩ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይማህርኩ -> stem ይማህርኩ (canon/Dillmann-attested)
+ወኢይምህሮን,1,RESIDUE,
+ወኢይምሑ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይምሑ -> stem ይምሑ (canon/Dillmann-attested)
+ወኢይምሕኩክሙ,1,SEG-EXACT,pass 4: segmentation ወኢይምሕኩ+ክሙ -> stem ወኢይምሕኩ (canon/Dillmann-attested)
+ወኢይሠሃል,1,RESIDUE,
+ወኢይሠሃሎን,1,RESIDUE,
+ወኢይሬስዮ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይሬስዮ -> stem ይሬስዮ (canon/Dillmann-attested)
+ወኢይቀትል,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይቀትል -> stem ይቀትል (canon/Dillmann-attested)
+ወኢይቅሥፍክሙ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይቅሥፍ+ክሙ -> stem ይቅሥፍ (canon/Dillmann-attested)
+ወኢይተክል,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይተክል -> stem ይተክል (canon/Dillmann-attested)
+ወኢይትሔየይ,1,SEG-FOLD,pass 4: segmentation ወ+ኢ+ይትሔየይ -> stem ይትሔየይ (canon/Dillmann-attested)
+ወኢይትሔየይክሙ,1,SEG-FOLD,pass 4: segmentation ወ+ኢ+ይትሔየይ+ክሙ -> stem ይትሔየይ (canon/Dillmann-attested)
+ወኢይትሔየዮሙ,1,SEG-FOLD,pass 4: segmentation ወ+ኢ+ይትሔየዮሙ -> stem ይትሔየዮሙ (canon/Dillmann-attested)
+ወኢይትበቀልኪ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይትበቀል+ኪ -> stem ይትበቀል (canon/Dillmann-attested)
+ወኢይትኃባዕ,1,SEG-FOLD,pass 4: segmentation ወ+ኢ+ይትኃባዕ -> stem ይትኃባዕ (canon/Dillmann-attested)
+ወኢይትኋለቍ,1,RESIDUE,
+ወኢይትዓተቱ,1,RESIDUE,
+ወኢይትዓደዉ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይትዓደዉ -> stem ይትዓደዉ (canon/Dillmann-attested)
+ወኢይኪን,1,RESIDUE,
+ወኢይገምፁ,1,RESIDUE,
+ወኢይገፍዖ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ይገፍዖ -> stem ይገፍዖ (canon/Dillmann-attested)
+ወኢይፄነሱ,1,SEG-FOLD,pass 4: segmentation ወ+ኢ+ይፄነሱ -> stem ይፄነሱ (canon/Dillmann-attested)
+ወኢይፍልጦ,1,RESIDUE,
+ወኢይፍትሑ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አውገዘ (Dillmann n 6824) [direction form-reduced, reduced form ኢይፍትሑ]"
+ወኢደናግለ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ደናግለ -> stem ደናግለ (canon/Dillmann-attested)
+ወኢገርሆሙ,1,SEG-FOLD,pass 4: segmentation ወ+ኢ+ገርሆሙ -> stem ገርሆሙ (canon/Dillmann-attested)
+ወኢጸለይከ,1,SEG-EXACT,pass 4: segmentation ወ+ኢ+ጸለይከ -> stem ጸለይከ (canon/Dillmann-attested)
+ወኢፈቅደ,1,RESIDUE,
+ወኣማፅያን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወዓማፅያን
+ወኤሎፍሊ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አሎፍሊ (Dillmann n 5425) [direction form-reduced, reduced form ኤሎፍሊ]"
+ወኤምሕርከ,1,RESIDUE,
+ወኤዊዎን,1,RESIDUE,
+ወእመላክትየ,1,RESIDUE,
+ወእመዚ,1,RESIDUE,
+ወእሙቱሰ,1,RESIDUE,
+ወእሙንቱይንግሩ,1,RESIDUE,
+ወእማህረከ,1,RESIDUE,
+ወእማኅርክ,1,RESIDUE,
+ወእማእዚ,1,RESIDUE,
+ወእምቀትለ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተንተነ (Dillmann n 4316) [direction form-reduced, reduced form እምቀትለ]"
+ወእምተወክሎ,1,SEG-EXACT,pass 4: segmentation ወ+እም+ተወክሎ -> stem ተወክሎ (canon/Dillmann-attested)
+ወእምታሰሕት,1,RESIDUE,
+ወእምአመሰ,1,SEG-EXACT,pass 4: segmentation ወ+እም+አመሰ -> stem አመሰ (canon/Dillmann-attested)
+ወእምአምልኮትየ,1,SEG-EXACT,pass 4: segmentation ወ+እም+አምልኮት+የ -> stem አምልኮት (canon/Dillmann-attested)
+ወእምአይቲ,1,SEG-EXACT,pass 4: segmentation ወ+እም+አይቲ -> stem አይቲ (canon/Dillmann-attested)
+ወእምዕበዮሙ,1,SEG-EXACT,pass 4: segmentation ወ+እም+ዕበዮሙ -> stem ዕበዮሙ (canon/Dillmann-attested)
+ወእምድሬሁሰ,1,RESIDUE,
+ወእምግባር,1,RESIDUE,
+ወእምግብረ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ግብር (Dillmann n 8427); ትሩፍ (Dillmann n 4271); ተሴሰየ (Dillmann n 3016) [direction form-reduced, reduced form እምግብረ]"
+ወእምጥፍዓ,1,RESIDUE,
+ወእሣሐል,1,SEG-FOLD,pass 4: segmentation ወ+እሣሐል -> stem እሣሐል (canon/Dillmann-attested)
+ወእሰማዕ,1,RESIDUE,
+ወእሰምዓከ,1,RESIDUE,
+ወእበውዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወእበውእ
+ወእቱሰ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): መሃሪ (Dillmann n 1045); ስናን (Dillmann n 12309) [direction body-reduced]
+ወእትመየጠክሙ,1,RESIDUE,
+ወእትቤከለኪ,1,RESIDUE,
+ወእትትገኃሥ,1,RESIDUE,
+ወእትዌከፍ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ነሥአ (Dillmann n 4801) [direction form-reduced, reduced form እትዌከፍ]"
+ወእቶስሕ,1,RESIDUE,
+ወእንተኒኢተስሕት,1,RESIDUE,
+ወእንታክትኒ,1,RESIDUE,
+ወእክዩም,1,RESIDUE,
+ወእዕለተ,1,RESIDUE,
+ወእገሊት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): እገሌ (Dillmann n 5907) [direction exact, token ወእገሊት]"
+ወእፄውዉ,1,RESIDUE,
+ወኦሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወኦ+ሙ -> stem ወኦ
+ወከተ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ወከተ (entry n 6685)
+ወከዋለ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ከወላ (Dillmann n 6273) [direction form-reduced, reduced form ከዋለ]"
+ወከዓዉ,1,RESIDUE,
+ወኪልቅያ,1,RESIDUE,
+ወኪሩበ,1,RESIDUE,
+ወካህናቲሆሙ,1,RESIDUE,
+ወካበ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተስዕረ (Dillmann n 2989) [direction form-reduced, reduced form ካበ]"
+ወክ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ወክብዓ (2M 4:19; next token ብዓ)
+ወክሉል,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ክሉል (entry n 5989)
+ወክሎሙ,1,RESIDUE,
+ወክብሪት,1,RESIDUE,
+ወክውሉ,1,RESIDUE,
+ወኵነኒየ,1,RESIDUE,
+ወኵነኔለእመ,1,RESIDUE,
+ወኵነኔንሁ,1,RESIDUE,
+ወኵኔኒ,1,RESIDUE,
+ወኵዓትዋ,1,RESIDUE,
+ወወሀአ,1,RESIDUE,
+ወወራውረ,1,RESIDUE,
+ወወርህ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወወርኅ
+ወወቃስያን,1,SEG-FOLD,pass 4: segmentation ወ+ወቃስያን -> stem ወቃስያን (canon/Dillmann-attested)
+ወወዶዮ,1,RESIDUE,
+ወወጻይዎሙ,1,RESIDUE,
+ወዊኖ,1,RESIDUE,
+ወውሰት,1,RESIDUE,
+ወውአተ,1,RESIDUE,
+ወውእቶሙሰ,1,RESIDUE,
+ወውዋዒሆሙ,1,RESIDUE,
+ወዓልያን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ወዓሊ (Dillmann n 6715) [direction exact, token ወዓልያን]"
+ወዓማጽያን,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወዓማፅያን
+ወዓምፆ,1,RESIDUE,
+ወዓሠረከ,1,RESIDUE,
+ወዓሣዕነ,1,RESIDUE,
+ወዓረዝኩክሙ,1,RESIDUE,
+ወዓርኅቅ,1,RESIDUE,
+ወዓሳፍ,1,RESIDUE,
+ወዓቀበክሙ,1,SEG-EXACT,pass 4: segmentation ወ+ዓቀበ+ክሙ -> stem ዓቀበ (canon/Dillmann-attested)
+ወዓቀቦሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወዓቀቦ+ሙ -> stem ወዓቀቦ
+ወዓቅምዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ዓቅም+ዎሙ -> stem ዓቅም (canon/Dillmann-attested)
+ወዓበዩ,1,RESIDUE,
+ወዓነሂ,1,RESIDUE,
+ወዓአርገዎሙ,1,RESIDUE,
+ወዓደወ,1,RESIDUE,
+ወዓጠኑ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሎዛን (Dillmann n 435) [direction exact, token ወዓጠኑ]"
+ወዓፀዊ,1,RESIDUE,
+ወዕልፍ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወእልፍ
+ወዕሤቶሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወዕሴቶሙ
+ወዕበይሰ,1,RESIDUE,
+ወዕዝኑሂ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወእዝኑሂ
+ወዕዩ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ዕዩይ (Dillmann n 7307) [direction body-reduced]
+ወዕጠ,1,RESIDUE,
+ወዕፀብጦሙ,1,RESIDUE,
+ወዕፂያተ,1,RESIDUE,
+ወዕፄይያተ,1,RESIDUE,
+ወዘለምዑ,1,RESIDUE,
+ወዘሲበት,1,SEG-FOLD,pass 4: segmentation ወ+ዘሲበት -> stem ዘሲበት (canon/Dillmann-attested)
+ወዘበበአግዋሊሁ,1,SEG-EXACT,pass 4: segmentation ወ+ዘ+በ+በ+አግዋሊሁ -> stem አግዋሊሁ (canon/Dillmann-attested)
+ወዘበዕልዕ,1,RESIDUE,
+ወዘበፀደይ,1,SEG-FOLD,pass 4: segmentation ወ+ዘ+በ+ፀደይ -> stem ፀደይ (canon/Dillmann-attested)
+ወዘትሔሰዎ,1,RESIDUE,
+ወዘነገርነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ውዳሴ (Dillmann n 6751) [direction form-reduced, reduced form ዘነገርነ]"
+ወዘአረር,1,SEG-EXACT,pass 4: segmentation ወ+ዘ+አረር -> stem አረር (canon/Dillmann-attested)
+ወዘኢያጸግበክሙ,1,RESIDUE,
+ወዘኢይረብሐብክሙ,1,RESIDUE,
+ወዘኢይሰግድ,1,SEG-EXACT,pass 4: segmentation ወ+ዘ+ኢይሰግድ -> stem ኢይሰግድ (canon/Dillmann-attested)
+ወዘኢይትቤቀሎ,1,SEG-EXACT,pass 4: segmentation ወ+ዘ+ኢ+ይትቤቀሎ -> stem ይትቤቀሎ (canon/Dillmann-attested)
+ወዘዘቅተ,1,RESIDUE,
+ወዘያብዕል,1,SEG-EXACT,pass 4: segmentation ወ+ዘ+ያብዕል -> stem ያብዕል (canon/Dillmann-attested)
+ወዘይኄይል,1,SEG-EXACT,pass 4: segmentation ወ+ዘ+ይኄይል -> stem ይኄይል (canon/Dillmann-attested)
+ወዘፈቃድ,1,SEG-EXACT,pass 4: segmentation ወ+ዘ+ፈቃድ -> stem ፈቃድ (canon/Dillmann-attested)
+ወዘፈነ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ወዘፈ; ዘፈነ (entry n 6738)
+ወዘፈን,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ዘፈን (entry n 7733)
+ወዘፈኖሙ,1,RESIDUE,
+ወዝሁር,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወዝኁር
+ወዝልጉሳነ,1,RESIDUE,
+ወዝብለ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዝብል (Dillmann n 7576) [direction exact, token ወዝብለ]"
+ወዝናማተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አንሳሕስሐ (Dillmann n 2478) [direction exact, token ወዝናማተ]"
+ወየሃውት,1,RESIDUE,
+ወየሐሰብ,1,SEG-EXACT,pass 4: segmentation ወ+የ+ሐሰብ -> stem ሐሰብ (canon/Dillmann-attested)
+ወየሐነቆ,1,SEG-FOLD,pass 4: segmentation ወ+የ+ሐነቆ -> stem ሐነቆ (canon/Dillmann-attested)
+ወየሐንፃ,1,SEG-FOLD,pass 4: segmentation ወ+የሐንፃ -> stem የሐንፃ (canon/Dillmann-attested)
+ወየሐዑ,1,RESIDUE,
+ወየሐይዱ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወየሀይዱ
+ወየሐይጱ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወየሀይጱ
+ወየሐደሱ,1,RESIDUE,
+ወየሐድሱ,1,SEG-EXACT,pass 4: segmentation ወ+የ+ሐድሱ -> stem ሐድሱ (canon/Dillmann-attested)
+ወየመጽአ,1,SEG-EXACT,pass 4: segmentation ወ+የ+መጽአ -> stem መጽአ (canon/Dillmann-attested)
+ወየበዝኅ,1,SEG-EXACT,pass 4: segmentation ወ+የ+በዝኅ -> stem በዝኅ (canon/Dillmann-attested)
+ወየዋሃ,1,RESIDUE,
+ወየውሃት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): የውሀት (Dillmann n 7778) [direction form-reduced, reduced form የውሃት]"
+ወየዐርጋ,1,SEG-EXACT,pass 4: segmentation ወ+የ+ዐርጋ -> stem ዐርጋ (canon/Dillmann-attested)
+ወየዓሥር,1,SEG-EXACT,pass 4: segmentation ወ+የ+ዓሥር -> stem ዓሥር (canon/Dillmann-attested)
+ወየዓሥዮሙ,1,RESIDUE,
+ወየዓክሉ,1,RESIDUE,
+ወያለብሶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+ያለብሶ+ሙ -> stem ያለብሶ
+ወያሐትተከ,1,RESIDUE,
+ወያመነድብዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ያመነድብ+ዎሙ -> stem ያመነድብ (canon/Dillmann-attested)
+ወያማኅፅንዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ያማኅፅን+ዎሙ -> stem ያማኅፅን (canon/Dillmann-attested)
+ወያሠርፅ,1,SEG-FOLD,pass 4: segmentation ወ+ያሠርፅ -> stem ያሠርፅ (canon/Dillmann-attested)
+ወያረሥዑከ,1,RESIDUE,
+ወያረኩሱ,1,RESIDUE,
+ወያሰቅቅዉ,1,RESIDUE,
+ወያስቆቁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አስቆቀወ (Dillmann n 2666) [direction form-reduced, reduced form ያስቆቁ]"
+ወያስተሐቆሩ,1,RESIDUE,
+ወያስተርአዮሙ,1,RESIDUE,
+ወያስተጥዕሙ,1,RESIDUE,
+ወያስተፌሥሐ,1,RESIDUE,
+ወያበልዕ,1,RESIDUE,
+ወያቲክዘኒ,1,RESIDUE,
+ወያቴክዘኒ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቀለየ (Dillmann n 3224) [direction exact, token ወያቴክዘኒ]"
+ወያነግፍዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ያነግፍ+ዎሙ -> stem ያነግፍ (canon/Dillmann-attested)
+ወያነግፎ,1,RESIDUE,
+ወያነጕዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አንጕዐ (Dillmann n 5212) [direction exact, token ወያነጕዕ]"
+ወያወፅ,1,RESIDUE,
+ወያደምዑ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አድምዐ (Dillmann n 7884) [direction form-reduced, reduced form ያደምዑ]"
+ወያገብርዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ያገብር+ዎሙ -> stem ያገብር (canon/Dillmann-attested)
+ወያገብዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወያገብእ
+ወያጊብሩ,1,RESIDUE,
+ወያጌብሮሙ,1,RESIDUE,
+ወያግዕር,1,RESIDUE,
+ወያጠብዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አጥበወ (Dillmann n 8908) [direction form-reduced, reduced form ያጠብዎ]"
+ወያጠፍዕዎሙ,1,SEG-FOLD,pass 4: segmentation ወ+ያጠፍዕዎሙ -> stem ያጠፍዕዎሙ (canon/Dillmann-attested)
+ወያጸንዖን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አጽንዐ (Dillmann n 9393) [direction form-reduced, reduced form ያጸንዖን]"
+ወያጸግቦሙ,1,RESIDUE,
+ወያፈክሮሙ,1,RESIDUE,
+ወይሁድ,1,RESIDUE,
+ወይሆቦሙ,1,RESIDUE,
+ወይሔምይዎሙ,1,SEG-FOLD,pass 4: segmentation ወ+ይሔምይዎሙ -> stem ይሔምይዎሙ (canon/Dillmann-attested)
+ወይመርህዎ,1,SEG-FOLD,pass 4: segmentation ወ+ይመርህዎ -> stem ይመርህዎ (canon/Dillmann-attested)
+ወይመስለኪ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+መስለ+ኪ -> stem መስለ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይሬዕይዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወይሬእይዎ
+ወይሰተዩ,1,RESIDUE,
+ወይሰእሎሙ,1,RESIDUE,
+ወይሰክዮሙ,1,RESIDUE,
+ወይሰድዎሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ንንዶራት (Dillmann n 4994) [direction exact, token ወይሰድዎሙ]"
+ወይቀልየኒ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቀለየ (Dillmann n 3224) [direction exact, token ወይቀልየኒ]"
+ወይቅባዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቀብአ (Dillmann n 3429) [direction form-reduced, reduced form ይቅባዕ]"
+ወይበርብርዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): በርበረ (Dillmann n 3889) [direction form-reduced, reduced form ይበርብር]"
+ወይብልዖሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+ይብልዖ+ሙ -> stem ይብልዖ
+ወይተመየጡ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ተመየጡ -> stem ተመየጡ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይተነሣእ,1,RESIDUE,
+ወይቴፈሥሑ,1,RESIDUE,
+ወይትለዓክዎ,1,RESIDUE,
+ወይትሊዓሉ,1,RESIDUE,
+ወይትሊዓል,1,RESIDUE,
+ወይትሐሰበከ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ት+ሐሰበ+ከ -> stem ሐሰበ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይትረ,1,RESIDUE,
+ወይትቀሥፋ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ት+ቀሥፋ -> stem ቀሥፋ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይትቃረንዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተቃረነ (Dillmann n 3339) [direction form-reduced, reduced form ይትቃረን]"
+ወይትቃፀቡ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወይትቃጸቡ
+ወይትቤቀለከ,1,RESIDUE,
+ወይትቤቀላ,1,RESIDUE,
+ወይትኄይስ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ትኄይስ -> stem ትኄይስ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይትነሣዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወይትነሣእ
+ወይትነሥኦ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ት+ነሥኦ -> stem ነሥኦ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይትናኣገሮሙ,1,RESIDUE,
+ወይትአመኖሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወይትአመኖ+ሙ -> stem ወይትአመኖ
+ወይትክዙ,1,RESIDUE,
+ወይትኰከኑ,1,RESIDUE,
+ወይትኳነኑ,1,RESIDUE,
+ወይትዌ,1,RESIDUE,
+ወይትዌከፎሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተወክፈ (Dillmann n 6699) [direction form-reduced, reduced form ይትዌከፎሙ]"
+ወይትዓገሡ,1,RESIDUE,
+ወይትገሃሡ,1,SEG-FOLD,pass 4: segmentation ወ+ይትገሃሡ -> stem ይትገሃሡ (canon/Dillmann-attested)
+ወይትፋፀይ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወይትፋጸይ
+ወይትፌሥሁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወይትፌሥሑ
+ወይኅሡ,1,RESIDUE,
+ወይኋልቆሙ,1,RESIDUE,
+ወይናዝዙ,1,RESIDUE,
+ወይናዝዝዎሙ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ናዝዝዎሙ -> stem ናዝዝዎሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይኖም,1,RESIDUE,
+ወይከም,1,RESIDUE,
+ወይከውሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወይከው+ሙ -> stem ወይከው
+ወይከውኑ1መንፈስ,1,RESIDUE,
+ወይከውንክሙ,1,SEG-EXACT,pass 4: segmentation ወይከውን+ክሙ -> stem ወይከውን (canon/Dillmann-attested)
+ወይክዕው,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ክዕው -> stem ክዕው (canon/Dillmann-attested) [weak person-prefix strip]
+ወይኰልርዕ,1,RESIDUE,
+ወይወሀብ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ወሀብ -> stem ወሀብ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይወድየከ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ወድየ+ከ -> stem ወድየ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይውሰደ,1,RESIDUE,
+ወይውኅጥ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጻጹት (Dillmann n 9607) [direction exact, token ወይውኅጥ]"
+ወይዒምፁ,1,RESIDUE,
+ወይዓሥዮሙ,1,RESIDUE,
+ወይዝርውዎ,1,RESIDUE,
+ወይደመም,1,RESIDUE,
+ወይጠብኡ,1,SEG-FOLD,pass 4: segmentation ወ+ይ+ጠብኡ -> stem ጠብኡ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይጠብዑ,1,SEG-EXACT,pass 4: segmentation ወ+ይ+ጠብዑ -> stem ጠብዑ (canon/Dillmann-attested) [weak person-prefix strip]
+ወይጤየሩ,1,RESIDUE,
+ወይጸልል,1,RESIDUE,
+ወይጸርፍ,1,SEG-FOLD,pass 4: segmentation ወ+ይጸርፍ -> stem ይጸርፍ (canon/Dillmann-attested)
+ወይጸይዎሙ,1,RESIDUE,
+ወይጽግቡ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ጸግበ (Dillmann n 9581) [direction form-reduced, reduced form ይጽግቡ]"
+ወይፀንዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወይጸንዑ
+ወይፀውርዎሙውስተ,1,RESIDUE,
+ወይፈርን,1,RESIDUE,
+ወይፈቅሮሙ,1,RESIDUE,
+ወይፈክሮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ወ+ይ+ፈክሮ+ሙ -> stem ፈክሮ [weak person-prefix strip]
+ወይፈድፍዱ,1,RESIDUE,
+ወደሚኒ,1,RESIDUE,
+ወደምሮ,1,RESIDUE,
+ወደባትረ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ድብቱር (Dillmann n 7992) [direction form-reduced, reduced form ደባትረ]"
+ወደባትራተ,1,RESIDUE,
+ወደብተረ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ወልተወ (Dillmann n 6414) [direction form-reduced, reduced form ደብተረ]"
+ወደኅፅ,1,RESIDUE,
+ወደደቂቀ,1,RESIDUE,
+ወደጎነሂ,1,RESIDUE,
+ወደፈነ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ወደፈ; ደፈነ (entry n 6785)
+ወዱግና,1,RESIDUE,
+ወዲማሶ,1,RESIDUE,
+ወዲባጋተ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አርዋ (Dillmann n 12800); ፈርጅ (Dillmann n 12594) [direction body-reduced]
+ወዲያብሎስሂ,1,RESIDUE,
+ወድሉ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ደለወ (Dillmann n 7802) [direction form-reduced, reduced form ድሉ]"
+ወድምመ,1,RESIDUE,
+ወድሰ,1,RESIDUE,
+ወገሃነውተ,1,RESIDUE,
+ወገሠጹ,1,RESIDUE,
+ወገሠፁ,1,RESIDUE,
+ወገሢሦ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሕዋስ (Dillmann n 869) [direction exact, token ወገሢሦ]"
+ወገረምዎሙ,1,RESIDUE,
+ወገብዓ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወገብኣ
+ወገአሩ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወገዐሩ
+ወገዓረተ,1,RESIDUE,
+ወገፍታዒ,1,SEG-FOLD,pass 4: segmentation ወ+ገፍታዒ -> stem ገፍታዒ (canon/Dillmann-attested)
+ወጉባዔሆሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቀድሐ (Dillmann n 3599) [direction form-reduced, reduced form ጉባዔ]"
+ወግሙናን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ግሙን (Dillmann n 8326) [direction form-reduced, reduced form ግሙናን]"
+ወግዖ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ወግዐ (Dillmann n 6820); ነድሐ (Dillmann n 5134) [direction exact, token ወግዖ]"
+ወግዩረ,1,RESIDUE,
+ወጐየዩ,1,RESIDUE,
+ወጐጻጕጻን,1,RESIDUE,
+ወጠልማ,1,RESIDUE,
+ወጠረጴዛት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ጠረጴዛ (Dillmann n 8832) [direction form-reduced, reduced form ጠረጴዛት]"
+ወጠዖተ,1,RESIDUE,
+ወጣዖቶን,1,RESIDUE,
+ወጥባዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ጠብዐ (Dillmann n 8912) [direction form-reduced, reduced form ጥባዕ]"
+ወጥፉር,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ጥፉር (entry n 9066)
+ወጰርቱስ,1,RESIDUE,
+ወጸለዮ,1,RESIDUE,
+ወጸሐፍቲሆሙ,1,RESIDUE,
+ወጸወውኩ,1,RESIDUE,
+ወጺሩጻይዳንሰ,1,RESIDUE,
+ወጻላእቶሙ,1,RESIDUE,
+ወጻመ,1,RESIDUE,
+ወጽልሁት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወጽልሑት
+ወጽልሑታ,1,RESIDUE,
+ወጽልሕዋነ,1,RESIDUE,
+ወጽልዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ጸልዕ (Dillmann n 9172); ተዳደቀ (Dillmann n 8166) [direction form-reduced, reduced form ጽልዕ]"
+ወጽባዕ,1,RESIDUE,
+ወጽንንዐ,1,RESIDUE,
+ወጽጋባተ,1,RESIDUE,
+ወጽግመ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ወፅግመ in ይምን (Dillmann n 7750); ድኅረ (Dillmann n 8013); ፅግም (Dillmann n 9773)
+ወጽጡህ,1,RESIDUE,
+ወጾራኅክሙ,1,RESIDUE,
+ወጾርሑ,1,RESIDUE,
+ወፀሐይሰ,1,RESIDUE,
+ወፀቃውዓ,1,SEG-FOLD,pass 4: segmentation ወ+ፀቃውዓ -> stem ፀቃውዓ (canon/Dillmann-attested)
+ወፀብሐ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወጸብሐ
+ወፀውነ,1,RESIDUE,
+ወፀዓቱ,1,RESIDUE,
+ወፀግቡ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወጸግቡ
+ወፄወውሙ,1,RESIDUE,
+ወፅወውዎሙ,1,RESIDUE,
+ወፅዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወጽኡ; ወፅኡ
+ወፅዓ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ወፅኣ
+ወፈ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ወፈየ (Dillmann n 6899); ትውዝፍት (Dillmann n 6740); ዘወፈ (Dillmann n 7676) [direction body-reduced; direction body-reduced]
+ወፈታሑ,1,RESIDUE,
+ወፊንቶስ,1,RESIDUE,
+ወፋሕለ,1,RESIDUE,
+ወፍ,1,RESIDUE,
+ወፍሡሐን,1,RESIDUE,
+ወፍሮሙ,1,RESIDUE,
+ወፓፒራ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ፓፒራ (entry n 10156)
+ዊሆሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: አበዊሆሙ (3M 9:16)
+ዊት,1,RESIDUE,
+ዊትኒ,1,RESIDUE,
+ዊክሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ለአበዊክሙ (1M 14:19)
+ዋሲ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዋሲ ጋሲ (Dillmann n 11018); ጋሲ (Dillmann n 11178) [direction exact, token ዋሲ]"
+ዋዕተ,1,RESIDUE,
+ዌከፍ,1,RESIDUE,
+ውልድክሙ,1,RESIDUE,
+ውመንግሥተ,1,RESIDUE,
+ውርሑቃነ,1,RESIDUE,
+ውርዙታ,1,RESIDUE,
+ውርዝውትከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ውርዝው (Dillmann n 6550) [direction form-reduced, reduced form ውርዝውት]"
+ውስጦሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ውስጥ (Dillmann n 6596); ሠተረ (Dillmann n 1851) [direction exact, token ውስጦሙ]"
+ውታን,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሕይወት (Dillmann n 944) [direction body-reduced]
+ውኅጠቶሙ,1,RESIDUE,
+ውንሚጡ,1,RESIDUE,
+ውአሰሰለ,1,RESIDUE,
+ውአንተኒ,1,RESIDUE,
+ውኢያብደርከ,1,RESIDUE,
+ውእመሂ,1,RESIDUE,
+ውእስቱ,1,RESIDUE,
+ውእቲኪ,1,RESIDUE,
+ውኩል,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ውኩል (entry n 6677)
+ውኵሎሙ,1,RESIDUE,
+ውያን,1,RESIDUE,
+ውዮዲትሃ,1,RESIDUE,
+ውዱቃን,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ውዱቅ (Dillmann n 6759); መንሥኢ (Dillmann n 4811) [direction exact, token ውዱቃን]"
+ውገፍትዖን,1,RESIDUE,
+ውጉዐ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ውጉአ
+ውጌርጌሴዎን,1,RESIDUE,
+ዐብ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐዘለ (Dillmann n 896); እመ (Dillmann n 5436); ሰፈነ (Dillmann n 3137) [direction body-reduced; direction body-reduced]
+ዐፀ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዐፀፀ (Dillmann n 7434); ዐፅ (Dillmann n 7435) [direction exact, token ዐፀ]"
+ዓለውከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ዐልዋ (Dillmann n 6931) [direction form-reduced, reduced form ዓለው]"
+ዓመዳ,1,RESIDUE,
+ዓመዶ,1,RESIDUE,
+ዓመፅኩኩ,1,RESIDUE,
+ዓሠር,1,RESIDUE,
+ዓሠርክሙ,1,RESIDUE,
+ዓሠርዎሙ,1,RESIDUE,
+ዓሠሮሙ,1,RESIDUE,
+ዓሠነይከ,1,RESIDUE,
+ዓሠነይኩ,1,RESIDUE,
+ዓሠንዩ,1,RESIDUE,
+ዓሰቦ,1,RESIDUE,
+ዓሰቦሙ,1,RESIDUE,
+ዓቀመ,1,RESIDUE,
+ዓቍረ,1,RESIDUE,
+ዓበዩ,1,RESIDUE,
+ዓበይክሙ,1,RESIDUE,
+ዓባኡ,1,RESIDUE,
+ዓብቍሎ,1,RESIDUE,
+ዓውደሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዓውደ+ሙ -> stem ዓውደ
+ዓውጹ,1,RESIDUE,
+ዓዓርግ,1,RESIDUE,
+ዓይኖ,1,RESIDUE,
+ዓድግ,1,RESIDUE,
+ዓፀርዎ,1,RESIDUE,
+ዓፄ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቃል (Dillmann n 3542); ሐፄ (Dillmann n 1031) [direction exact, token ዓፄ]"
+ዔሦሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ይትዔሦሙ (1M 36:23)
+ዔበይ,1,RESIDUE,
+ዔገሎ,1,RESIDUE,
+ዕልዉ,1,RESIDUE,
+ዕልፈ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እልፈ
+ዕሙነ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እሙነ
+ዕሥረተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እስረተ
+ዕሥርተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እስርተ
+ዕሩቀኒሆሙ,1,RESIDUE,
+ዕቅቡ,1,RESIDUE,
+ዕቢራተ,1,RESIDUE,
+ዕት,1,RESIDUE,
+ዕክለ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እክለ
+ዕክል,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እክል
+ዕክልኒ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እክልኒ
+ዕዕዎ,1,RESIDUE,
+ዕዮተ,1,RESIDUE,
+ዕገብር,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እገብር
+ዕጐለተ,1,RESIDUE,
+ዕጐሊሁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: እጐሊሁ
+ዕጣኖሙ,1,RESIDUE,
+ዖሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ወኢያግብዖሙ (2M 4:20)
+ዖማክሙ,1,SEG-EXACT,pass 4: segmentation ዖማ+ክሙ -> stem ዖማ (canon/Dillmann-attested)
+ዖድዎ,1,RESIDUE,
+ዘሀለዩ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘሐለዩ
+ዘመሐርዋ,1,RESIDUE,
+ዘመርውል,1,RESIDUE,
+ዘመቃቢስ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match መቃቢስ (entry n 10281)
+ዘመነንዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): አስቆረረ (Dillmann n 2659) [direction form-reduced, reduced form መነንዎ]"
+ዘመንገነ,1,RESIDUE,
+ዘማህርኩ,1,RESIDUE,
+ዘሞዓ,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS15435IyasusMDM (ʾIyasus Moʿā Baʾǝda Māryām)
+ዘሞዖ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ዘሞኦ in አብረቀ (Dillmann n 3885); አጥናን (Dillmann n 8949)
+ዘሠምረት,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS11541QMSamrat (Qǝddǝst Māryām Śamrat)
+ዘሢመ,1,RESIDUE,
+ዘረዓይ,1,SEG-FOLD,pass 4: segmentation ዘ+ረዓይ -> stem ረዓይ (canon/Dillmann-attested)
+ዘራዕኮ,1,RESIDUE,
+ዘርዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሊቅ (Dillmann n 159) [direction exact, token ዘርዓ]"
+ዘርዓከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሊቅ (Dillmann n 159) [direction form-reduced, reduced form ዘርዓ]"
+ዘሰርያ,1,RESIDUE,
+ዘሰትየተ,1,RESIDUE,
+ዘሰፅዓ,1,RESIDUE,
+ዘሴሰየክሙ,1,SEG-EXACT,pass 4: segmentation ዘ+ሴሰየ+ክሙ -> stem ሴሰየ (canon/Dillmann-attested)
+ዘቀትልከነ,1,SEG-EXACT,pass 4: segmentation ዘ+ቀትል+ነ+ከ -> stem ቀትል (canon/Dillmann-attested)
+ዘቀዳሚኑ,1,RESIDUE,
+ዘበሰ,1,RESIDUE,
+ዘበአምሳ,1,SEG-EXACT,pass 4: segmentation ዘ+በ+አምሳ -> stem አምሳ (canon/Dillmann-attested)
+ዘበጥዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘበጥዎ+ሙ -> stem ዘበጥዎ
+ዘብሃን,1,SEG-EXACT,pass 4: segmentation ዘብ+ሃን -> stem ዘብ (canon/Dillmann-attested)
+ዘተመነዩ,1,RESIDUE,
+ዘተምሕሩ,1,SEG-FOLD,pass 4: segmentation ዘ+ተምሕሩ -> stem ተምሕሩ (canon/Dillmann-attested)
+ዘተነፍሐት,1,RESIDUE,
+ዘተእኅዝከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ተእኅዘ (Dillmann n 5695) [direction form-reduced, reduced form ተእኅዝከ]"
+ዘተከልካ,1,RESIDUE,
+ዘተካየድኪ,1,RESIDUE,
+ዘተዓየሩ,1,RESIDUE,
+ዘተዓደወ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ገራድ (Dillmann n 12510) [direction body-reduced]
+ዘተዓደወት,1,RESIDUE,
+ዘተዓደዎ,1,RESIDUE,
+ዘተዓጸዎ,1,RESIDUE,
+ዘታመከኒ,1,RESIDUE,
+ዘታመክንዩ,1,RESIDUE,
+ዘታስት,1,RESIDUE,
+ዘትሜሕሮሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘትሜህሮሙ
+ዘትተርፍ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): በድው (Dillmann n 4162) [direction form-reduced, reduced form ትተርፍ]"
+ዘትዓዕዋቀ,1,RESIDUE,
+ዘችንገለ,1,RESIDUE,
+ዘኀለ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ኅሊና (Dillmann n 4428); ቅጽበት (Dillmann n 3714); ኀለየ (Dillmann n 4422) [direction body-reduced]
+ዘኂረውክሙ,1,RESIDUE,
+ዘኃረዩ,1,RESIDUE,
+ዘነሣአካሁ,1,RESIDUE,
+ዘነከዮሙ,1,RESIDUE,
+ዘንሜህረከ,1,RESIDUE,
+ዘንተኬ,1,RESIDUE,
+ዘንችበለ,1,RESIDUE,
+ዘአሁብ,1,RESIDUE,
+ዘአለሐቶሙ,1,RESIDUE,
+ዘአመኅፀንዎሙ,1,RESIDUE,
+ዘአመገበከ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match አመገበ (entry n 1599)
+ዘአማኅፀኖሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘአማኅፀኖ+ሙ -> stem ዘአማኅፀኖ
+ዘአምላ,1,RESIDUE,
+ዘአምዓዕኩ,1,RESIDUE,
+ዘአሥቀይ,1,RESIDUE,
+ዘአስሐትከ,1,RESIDUE,
+ዘአስተጋባዕከ,1,SEG-FOLD,pass 4: segmentation ዘ+አስተጋባዕከ -> stem አስተጋባዕከ (canon/Dillmann-attested)
+ዘአስተጋብዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘአስተጋብኡ
+ዘአኅጣዕክዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘ+አ+ኅጣዕ+ዎሙ+ክ -> stem ኅጣዕ [weak person-prefix strip]
+ዘአንፀርከ,1,SEG-EXACT,pass 4: segmentation ዘ+አ+ን+ፀርከ -> stem ፀርከ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘአውጽ,1,RESIDUE,
+ዘአውፃዕከ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘአውፃእከ
+ዘአውፃዕኩክሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘአውጻእኩክሙ; ዘአውፃእኩክሙ
+ዘአዘዝክሙ,1,SEG-EXACT,pass 4: segmentation ዘ+አ+ዘዝ+ክሙ -> stem ዘዝ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘአዘዝክሙኒ,1,RESIDUE,
+ዘአድኀንዎ,1,RESIDUE,
+ዘአድኃ,1,RESIDUE,
+ዘአድኃነክሙ,1,RESIDUE,
+ዘአድኃኖሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘአድኃኖ+ሙ -> stem ዘአድኃኖ
+ዘአገብርዎሙ,1,SEG-EXACT,pass 4: segmentation ዘአገብር+ዎሙ -> stem ዘአገብር (canon/Dillmann-attested)
+ዘአግዘፍከ,1,SEG-EXACT,pass 4: segmentation ዘ+አ+ግዘፍ+ከ -> stem ግዘፍ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘአጠረየ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐጸረ (Dillmann n 986) [direction form-reduced, reduced form አጠረ]"
+ዘአጥርየ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሐጹር (Dillmann n 992) [direction form-reduced, reduced form አጥር]"
+ዘኢመሠጠ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+መሠጠ -> stem መሠጠ (canon/Dillmann-attested)
+ዘኢሰማዕኪ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ሰማዕ+ኪ -> stem ሰማዕ (canon/Dillmann-attested)
+ዘኢበቈለ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ጽሕደት (Dillmann n 9211); በቈለ (Dillmann n 3958); ሥርው (Dillmann n 1793) [direction form-reduced, reduced form ኢበቈለ]"
+ዘኢተአምኖ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ተአምኖ -> stem ተአምኖ (canon/Dillmann-attested)
+ዘኢተዓደዉ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ተዓደዉ -> stem ተዓደዉ (canon/Dillmann-attested)
+ዘኢትሐለየ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ት+ሐለየ -> stem ሐለየ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘኢትቤቀለከ,1,RESIDUE,
+ዘኢትዓደዉ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ት+ዓደዉ -> stem ዓደዉ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘኢትጽሕፈ,1,RESIDUE,
+ዘኢትፈጥሩ,1,RESIDUE,
+ዘኢከረዩ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ከረዩ -> stem ከረዩ (canon/Dillmann-attested)
+ዘኢውኅጠቶ,1,RESIDUE,
+ዘኢየዓርብ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+የዓርብ -> stem የዓርብ (canon/Dillmann-attested)
+ዘኢያሠነይክሙ,1,RESIDUE,
+ዘኢያርህብ,1,SEG-FOLD,pass 4: segmentation ዘ+ኢ+ያርህብ -> stem ያርህብ (canon/Dillmann-attested)
+ዘኢይሠውእ,1,SEG-FOLD,pass 4: segmentation ዘ+ኢይሠውእ -> stem ኢይሠውእ (canon/Dillmann-attested)
+ዘኢይቀብል,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቀብለ (Dillmann n 3410) [direction exact, token ዘኢይቀብል]"
+ዘኢይትረክብ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ይትረክብ -> stem ይትረክብ (canon/Dillmann-attested)
+ዘኢይትበከል,1,RESIDUE,
+ዘኢይትቤከል,1,RESIDUE,
+ዘኢይእኅዘኪ,1,RESIDUE,
+ዘኢይዝዝ,1,RESIDUE,
+ዘኢገብርክሙ,1,SEG-EXACT,pass 4: segmentation ዘ+ኢ+ገብርክሙ -> stem ገብርክሙ (canon/Dillmann-attested)
+ዘእምተረፍኩ,1,SEG-EXACT,pass 4: segmentation ዘ+እም+ተረፍኩ -> stem ተረፍኩ (canon/Dillmann-attested)
+ዘእሴሲ,1,RESIDUE,
+ዘእቅሥፍ,1,RESIDUE,
+ዘእንቢሌየ,1,RESIDUE,
+ዘእኳንን,1,RESIDUE,
+ዘእኳንንኵሎ,1,RESIDUE,
+ዘእፈዱ,1,RESIDUE,
+ዘከትልከነ,1,SEG-EXACT,pass 4: segmentation ዘ+ከ+ትል+ነ+ከ -> stem ትል (canon/Dillmann-attested)
+ዘክሉይመልክ,1,RESIDUE,
+ዘክሎ,1,RESIDUE,
+ዘወሀበክ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘወሀበ+ክ -> stem ዘወሀበ
+ዘውኀጥዎ,1,RESIDUE,
+ዘውኅጦሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘ+ውኅጦ+ሙ -> stem ውኅጦ
+ዘዓሠርቅ,1,RESIDUE,
+ዘዓሠነየ,1,RESIDUE,
+ዘዓቀብክዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘ+ዓቀብ+ዎሙ+ክ -> stem ዓቀብ
+ዘዓቀቦ,1,RESIDUE,
+ዘዘርዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሊቅ (Dillmann n 159) [direction form-reduced, reduced form ዘርዓ]"
+ዘዘርዓከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሊቅ (Dillmann n 159) [direction form-reduced, reduced form ዘርዓ]"
+ዘዚአሀ,1,RESIDUE,
+ዘዚእክሙ,1,RESIDUE,
+ዘየሐንቆ,1,SEG-FOLD,pass 4: segmentation ዘ+የሐንቆ -> stem የሐንቆ (canon/Dillmann-attested)
+ዘየዓክብ,1,RESIDUE,
+ዘያሊቡ,1,RESIDUE,
+ዘያሠቅያ,1,RESIDUE,
+ዘያስተርአ,1,RESIDUE,
+ዘያንጸባርቁ,1,RESIDUE,
+ዘያንፀበርቅ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘያንጸበርቅ
+ዘያከብረከ,1,RESIDUE,
+ዘያከብሮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘ+ያከብሮ+ሙ -> stem ያከብሮ
+ዘያዐርሁ,1,RESIDUE,
+ዘያደነግፁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ቀጽዐ (Dillmann n 3715) [direction form-reduced, reduced form ያደነግፁ]"
+ዘያፈክሮ,1,RESIDUE,
+ዘይምህሮ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘይምሕሮ
+ዘይምህኮሙ,1,SEG-FOLD,pass 4: segmentation ዘ+ይምህኮሙ -> stem ይምህኮሙ (canon/Dillmann-attested)
+ዘይሠርሩ,1,SEG-FOLD,pass 4: segmentation ዘ+ይሠርሩ -> stem ይሠርሩ (canon/Dillmann-attested)
+ዘይሤወረከ,1,RESIDUE,
+ዘይሥዕረከ,1,SEG-EXACT,pass 4: segmentation ዘ+ይ+ሥዕረ+ከ -> stem ሥዕረ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘይሥዕሮ,1,RESIDUE,
+ዘይሰ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ጥያቄ (Dillmann n 9041); ሰከየ (Dillmann n 2922) [direction body-reduced]
+ዘይሰይመከ,1,SEG-FOLD,pass 4: segmentation ዘ+ይ+ሰይመ+ከ -> stem ሰይመ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘይሴስያ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ዐረዘ (Dillmann n 7023) [direction form-reduced, reduced form ይሴስያ]"
+ዘይበልዓ,1,SEG-EXACT,pass 4: segmentation ዘ+ይ+በልዓ -> stem በልዓ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘይበቍዓክሙ,1,RESIDUE,
+ዘይትመ,1,RESIDUE,
+ዘይትሜክሁ,1,SEG-FOLD,pass 4: segmentation ዘ+ይትሜክሁ -> stem ይትሜክሁ (canon/Dillmann-attested)
+ዘይትረዓይ,1,SEG-FOLD,pass 4: segmentation ዘ+ይ+ት+ረዓይ -> stem ረዓይ (canon/Dillmann-attested) [weak person-prefix strip]
+ዘይትቤቀሎን,1,RESIDUE,
+ዘይትኀባዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘይትኀባእ
+ዘይትአመና,1,RESIDUE,
+ዘይትፈከድ,1,RESIDUE,
+ዘይኂይለ,1,RESIDUE,
+ዘይከልዓኒ,1,RESIDUE,
+ዘይወቅሶሙ,1,RESIDUE,
+ዘይዔብስ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘይኤብስ
+ዘይዞንም,1,RESIDUE,
+ዘይገ,1,RESIDUE,
+ዘይገብሩን,1,RESIDUE,
+ዘይገፍዖሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ዘ+ይገፍዖ+ሙ -> stem ይገፍዖ
+ዘይጌሥፆ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ዘይጌሥጾ in ተኀጥአ (Dillmann n 4691)
+ዘይጐሥእ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ዘይጐሥዕ
+ዘይጻረራ,1,RESIDUE,
+ዘይጼጉ,1,RESIDUE,
+ዘደኀሪ,1,RESIDUE,
+ዘገፍዓ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ገፍዐ (Dillmann n 8742) [direction form-reduced, reduced form ገፍዓ]"
+ዘጌመ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ጌመ (entry n 8630)
+ዘፈቅሮ,1,RESIDUE,
+ዘፈኖሙ,1,RESIDUE,
+ዘፈጠሩክሙ,1,SEG-EXACT,pass 4: segmentation ዘፈጠሩ+ክሙ -> stem ዘፈጠሩ (canon/Dillmann-attested)
+ዘፈጠርክምዎሙ,1,RESIDUE,
+ዘፍቀድከ,1,RESIDUE,
+ዚአየውእቱ,1,RESIDUE,
+ዚእግዚአብ,1,RESIDUE,
+ዛዙ,1,RESIDUE,
+ዜማ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ዜማ (entry n 7500)
+ዝሙንቱ,1,RESIDUE,
+ዝብ,1,RESIDUE,
+ዝብጠተ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መሰንቆ (Dillmann n 2804); ዝብጠት (Dillmann n 7605); ማሕምም (Dillmann n 555) [direction exact, token ዝብጠተ]"
+ዝኢይነውም,1,RESIDUE,
+ዝይትቃወም,1,RESIDUE,
+የሃቦሙ,1,RESIDUE,
+የሐንቅ,1,RESIDUE,
+የብአክዩ,1,RESIDUE,
+የኃልፉ,1,RESIDUE,
+የኃሥረከ,1,RESIDUE,
+የኃዝነኒ,1,RESIDUE,
+የኃድገከ,1,RESIDUE,
+የኃፍሩ,1,RESIDUE,
+የአርፍ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: የዐርፍ
+የአብዮሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: የዐብዮሙ
+የዋሃ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሤመ (Dillmann n 1951); ህርቡዳን (Dillmann n 12898) [direction body-reduced]
+የዋሕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: የዋህ
+የዓልውዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ዐልዋ (Dillmann n 6931) [direction form-reduced, reduced form ዓልው]"
+የዓምፁ,1,RESIDUE,
+የዓሥዮሙ,1,RESIDUE,
+የዓርሩ,1,RESIDUE,
+የዓርርኑ,1,RESIDUE,
+የዓቅዑ,1,RESIDUE,
+የዓብዮሙ,1,RESIDUE,
+የዓክቡ,1,RESIDUE,
+የዓወይው,1,RESIDUE,
+የዓጥቁ,1,RESIDUE,
+የዓፅርዋ,1,RESIDUE,
+ያለብሶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ያለብሶ+ሙ -> stem ያለብሶ
+ያለብዎ,1,RESIDUE,
+ያመስሉ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አምሰለ (Dillmann n 1261) [direction body-reduced]
+ያመነዝዝዎሙ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አመንዘዘ (Dillmann n 5116) [direction body-reduced]
+ያመጽ,1,RESIDUE,
+ያመጽአ,1,RESIDUE,
+ያምዕዕዎሙ,1,SEG-EXACT,pass 4: segmentation ያምዕዕ+ዎሙ -> stem ያምዕዕ (canon/Dillmann-attested)
+ያምጽእዎም,1,RESIDUE,
+ያምጽኦሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ያምጽኦ+ሙ -> stem ያምጽኦ
+ያምጽዕዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ያምጽእዎ; ያምፅዕዎ
+ያራኅርኅ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አራኅርኀ (Dillmann n 2208) [direction exact, token ያራኅርኅ]"
+ያርብህኒህየ,1,RESIDUE,
+ያሰጥሙክሙ,1,SEG-EXACT,pass 4: segmentation ያሰጥሙ+ክሙ -> stem ያሰጥሙ (canon/Dillmann-attested)
+ያስተኃፍረከ,1,RESIDUE,
+ያስተዋድድ,1,RESIDUE,
+ያስተዓብድዎ,1,RESIDUE,
+ያስተፈሥሆሙ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ያስተፈሥሖሙ in አስተፍሥሐ (Dillmann n 9876)
+ያቀብዖሙ,1,RESIDUE,
+ያበቍ,1,RESIDUE,
+ያብዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ያብእ
+ያተ,1,RESIDUE,
+ያተርፉ,1,RESIDUE,
+ያተጋብዑ,1,RESIDUE,
+ያቲሕቶሙ,1,RESIDUE,
+ያኅልቆሙ,1,RESIDUE,
+ያነሐሲ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አናሕሰየ (Dillmann n 4785) [direction exact, token ያነሐሲ]"
+ያነሥ,1,RESIDUE,
+ያነሥአከ,1,RESIDUE,
+ያነቅሖሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ያነቅሖ+ሙ -> stem ያነቅሖ
+ያነውኀ,1,RESIDUE,
+ያነግሦሙ,1,RESIDUE,
+ያኑኅ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አንኀ (Dillmann n 5075) [direction exact, token ያኑኅ]"
+ያንድዱ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): መንድድ (Dillmann n 5169); ከላድዮን (Dillmann n 12552) [direction exact, token ያንድዱ]"
+ያከብሮሙ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አሥበጠ (Dillmann n 1848) [direction body-reduced]
+ያወርድክሙ,1,SEG-EXACT,pass 4: segmentation ያወርድ+ክሙ -> stem ያወርድ (canon/Dillmann-attested)
+ያወጽኦን,1,RESIDUE,
+ያውሥኡክሙ,1,RESIDUE,
+ያውርድዎሙ,1,SEG-EXACT,pass 4: segmentation ያውርድ+ዎሙ -> stem ያውርድ (canon/Dillmann-attested)
+ያውርዶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ያውርዶ+ሙ -> stem ያውርዶ
+ያውዕይዎሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጽጕ (Dillmann n 9604) [direction exact, token ያውዕይዎሙ]"
+ያውያን,1,RESIDUE,
+ያውፅዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ያውፅኡ
+ያዓብያ,1,RESIDUE,
+ያዓድዎሙ,1,RESIDUE,
+ያዓፅዎን,1,RESIDUE,
+ያዕክዩ,1,RESIDUE,
+ያገብአ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አግብአ (Dillmann n 8456) [direction body-reduced]
+ያገኤብር,1,RESIDUE,
+ያገዝፍ,1,RESIDUE,
+ያጌብሩ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አገበረ (Dillmann n 8422) [direction body-reduced]
+ያጌብር,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አገበረ (Dillmann n 8422) [direction body-reduced]
+ያጕይየ,1,RESIDUE,
+ያጠብዎን,1,RESIDUE,
+ያጥፍዖሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ያጥፍኦሙ
+ያጸንሑከ,1,RESIDUE,
+ያጸግብ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጽዉን (Dillmann n 9467); አጽገበ (Dillmann n 9582) [direction exact, token ያጸግብ]"
+ያፈ,1,RESIDUE,
+ያፈቅርዎሙ,1,SEG-EXACT,pass 4: segmentation ያፈቅር+ዎሙ -> stem ያፈቅር (canon/Dillmann-attested)
+ያፈትወከ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): አፍተወ (Dillmann n 9999) [direction body-reduced]
+ያፈክሮሙ,1,RESIDUE,
+ይሁቡሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ይሁቡ+ሙ -> stem ይሁቡ
+ይሃረኒ,1,RESIDUE,
+ይሄይስ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይኄይስ
+ይህክዋ,1,RESIDUE,
+ይለትይ,1,SEG-EXACT,pass 4: segmentation ይ+ለ+ትይ -> stem ትይ (canon/Dillmann-attested) [weak person-prefix strip]
+ይሑዳ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይሁዳ
+ይሔሰዉ,1,RESIDUE,
+ይመስልክሙ,1,SEG-EXACT,pass 4: segmentation ይመስል+ክሙ -> stem ይመስል (canon/Dillmann-attested)
+ይመከንዩ,1,RESIDUE,
+ይማህርክ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ማህረከ (Dillmann n 28) [direction exact, token ይማህርክ]"
+ይሜጥዎሙ,1,SEG-EXACT,pass 4: segmentation ይ+ሜጥዎሙ -> stem ሜጥዎሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ይምህኮሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይምሕኮሙ
+ይምሐርዎሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይምሀርዎሙ
+ይሞቅሶሙ,1,RESIDUE,
+ይሠራዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተሠርዐ (Dillmann n 1801) [direction exact, token ይሠራዕ]"
+ይሠርክ,1,SEG-EXACT,pass 4: segmentation ይ+ሠርክ -> stem ሠርክ (canon/Dillmann-attested) [weak person-prefix strip]
+ይሠቀይ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ይሰቀይ in እንበለ (Dillmann n 5735)
+ይሣለቅዎሙ,1,SEG-EXACT,pass 4: segmentation ይሣለቅ+ዎሙ -> stem ይሣለቅ (canon/Dillmann-attested)
+ይሣረር,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ይሳረር in ተሣረረ (Dillmann n 1759)
+ይሣቀይዎሙ,1,SEG-EXACT,pass 4: segmentation ይሣቀይ+ዎሙ -> stem ይሣቀይ (canon/Dillmann-attested)
+ይሥዑ,1,RESIDUE,
+ይሥዓርከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ሥዕረ (Dillmann n 1936) [direction form-reduced, reduced form ይሥዓር]"
+ይሥዕነከሁ,1,SEG-FOLD,pass 4: segmentation ይ+ሥዕነ+ሁ+ከ -> stem ሥዕነ (canon/Dillmann-attested) [weak person-prefix strip]
+ይረ,1,RESIDUE,
+ይረስእዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይረስዕዎ
+ይረእይዎሙ,1,RESIDUE,
+ይረክበኒ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዕጹብ (Dillmann n 7394) [direction exact, token ይረክበኒ]"
+ይረድዕዎሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይረድእዎሙ
+ይሩፁምስሌሃ,1,RESIDUE,
+ይራእዩ,1,SEG-EXACT,pass 4: segmentation ይ+ራእዩ -> stem ራእዩ (canon/Dillmann-attested) [weak person-prefix strip]
+ይርኁቁ,1,RESIDUE,
+ይሰምይዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ይሰምይዎ+ሙ -> stem ይሰምይዎ
+ይሰቅልዎሙ,1,SEG-EXACT,pass 4: segmentation ይ+ሰቅል+ዎሙ -> stem ሰቅል (canon/Dillmann-attested) [weak person-prefix strip]
+ይሰትርዎሙ,1,SEG-FOLD,pass 4: segmentation ይሰትር+ዎሙ -> stem ይሰትር (canon/Dillmann-attested)
+ይሰክር,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ሠገረ (Dillmann n 1985) [direction body-reduced]
+ይሰይሞ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይሠይሞ
+ይሰይሞሙ,1,SEG-FOLD,pass 4: segmentation ይ+ሰይሞሙ -> stem ሰይሞሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ይሰድዱ,1,RESIDUE,
+ይሲስይዎ,1,RESIDUE,
+ይሳለቅዎን,1,RESIDUE,
+ይሴ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ልሕጽ (Dillmann n 222); ሕራር (Dillmann n 637) [direction body-reduced]
+ይስህብዋ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይስሕብዋ
+ይስሐቱ,1,RESIDUE,
+ይስብሕ,1,SEG-EXACT,pass 4: segmentation ይ+ስብሕ -> stem ስብሕ (canon/Dillmann-attested) [weak person-prefix strip]
+ይስተጋብኡ,1,SEG-EXACT,pass 4: segmentation ይ+ስተጋብኡ -> stem ስተጋብኡ (canon/Dillmann-attested) [weak person-prefix strip]
+ይስትይዋ,1,RESIDUE,
+ይስዕሮ,1,RESIDUE,
+ይቀ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ቃነየ (Dillmann n 3514); ቀነየ (Dillmann n 3518) [direction body-reduced]
+ይቀበልዎሙ,1,RESIDUE,
+ይቀንዮሙ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ቀነየ (Dillmann n 3518) [direction exact, token ይቀንዮሙ]"
+ይበቍልኬ,1,RESIDUE,
+ይበክያ,1,RESIDUE,
+ይባልህዎሙ,1,RESIDUE,
+ይባቡ,1,RESIDUE,
+ይተመሐፀኖሙ,1,RESIDUE,
+ይቲሐታ,1,RESIDUE,
+ይቲሐት,1,RESIDUE,
+ይትሃከሎሙ,1,RESIDUE,
+ይትለዓኩ,1,RESIDUE,
+ይትሊዓል,1,RESIDUE,
+ይትሔየይ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይትኄየይ
+ይትመላህ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይትመላሕ; ይትመላኅ
+ይትመሐፀኖሙ,1,RESIDUE,
+ይትመዓዓኒ,1,RESIDUE,
+ይትመይጥ,1,SEG-EXACT,pass 4: segmentation ይ+ትመይጥ -> stem ትመይጥ (canon/Dillmann-attested) [weak person-prefix strip]
+ይትማዕለይዎ,1,RESIDUE,
+ይትማዕአይዎ,1,RESIDUE,
+ይትሜጠዉክሙኒ,1,RESIDUE,
+ይትረእዩ,1,RESIDUE,
+ይትቃረኑክሙ,1,SEG-EXACT,pass 4: segmentation ይትቃረኑ+ክሙ -> stem ይትቃረኑ (canon/Dillmann-attested)
+ይትቄበል,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ወገረ (Dillmann n 6789) [direction body-reduced]
+ይትበቀለከ,1,SEG-EXACT,pass 4: segmentation ይ+ት+በቀለ+ከ -> stem በቀለ (canon/Dillmann-attested) [weak person-prefix strip]
+ይትባላዕ,1,RESIDUE,
+ይትቤቀሎን,1,RESIDUE,
+ይትቤዘዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አብ (Dillmann n 5601) [direction exact, token ይትቤዘዎ]"
+ይትኃለቁ,1,RESIDUE,
+ይትኃሠሠከ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ተኃሠሠ (Dillmann n 4476) [direction body-reduced]
+ይትኃሠሣ,1,RESIDUE,
+ይትናበብ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተናበበ (Dillmann n 4940) [direction exact, token ይትናበብ]"
+ይትንሥኡ,1,SEG-EXACT,pass 4: segmentation ይ+ትንሥኡ -> stem ትንሥኡ (canon/Dillmann-attested) [weak person-prefix strip]
+ይትአመንዎሙ,1,SEG-EXACT,pass 4: segmentation ይትአመን+ዎሙ -> stem ይትአመን (canon/Dillmann-attested)
+ይትአኃዝ,1,RESIDUE,
+ይትኤዘዝዎሙ,1,SEG-EXACT,pass 4: segmentation ይትኤዘዝ+ዎሙ -> stem ይትኤዘዝ (canon/Dillmann-attested)
+ይትከሉ,1,RESIDUE,
+ይትኳነን,1,RESIDUE,
+ይትኴነኖ,1,RESIDUE,
+ይትወቀሱ,1,RESIDUE,
+ይትዋቀሱ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይትዋቀሡ
+ይትዋቅስ,1,RESIDUE,
+ይትዓረክዎሙ,1,SEG-EXACT,pass 4: segmentation ይትዓረክ+ዎሙ -> stem ይትዓረክ (canon/Dillmann-attested)
+ይትዓተት,1,RESIDUE,
+ይትዓደዋ,1,SEG-EXACT,pass 4: segmentation ይ+ት+ዓደዋ -> stem ዓደዋ (canon/Dillmann-attested) [weak person-prefix strip]
+ይትዓደው,1,RESIDUE,
+ይትዓፅዋ,1,RESIDUE,
+ይትዔዘዙክሙ,1,SEG-FOLD,pass 4: segmentation ይትዔዘዙ+ክሙ -> stem ይትዔዘዙ (canon/Dillmann-attested)
+ይትዔየሩ,1,RESIDUE,
+ይትገሃሡ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይትገኃሡ
+ይትገኣሡ,1,RESIDUE,
+ይትጋብዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይትጋብኡ
+ይትፈሥሑበመንግሥቱ,1,RESIDUE,
+ይትፈጽሑ,1,RESIDUE,
+ይትፌሥሁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይትፌሥሑ
+ይትፌሥሐ,1,RESIDUE,
+ይኀድግዎሙ,1,RESIDUE,
+ይኄርው,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ኄረወ (Dillmann n 4639) [direction exact, token ይኄርው]"
+ይነቁዕ,1,RESIDUE,
+ይነደድ,1,RESIDUE,
+ይነጽሮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ይ+ነጽሮ+ሙ -> stem ነጽሮ [weak person-prefix strip]
+ይናዝዝዎሙ,1,SEG-EXACT,pass 4: segmentation ይ+ናዝዝዎሙ -> stem ናዝዝዎሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ይናፍቁ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ናፈቀ (Dillmann n 5333) [direction body-reduced]
+ይንሥዕዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይንሥእዎ
+ይኤምፁ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይዔምፁ
+ይኤርዩ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ይዔርዩ in ዐረየ (Dillmann n 7029)
+ይእምኑ,1,RESIDUE,
+ይከ,1,RESIDUE,
+ይኳንነከ,1,RESIDUE,
+ይኵንዎ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ኮነ (Dillmann n 6290) [direction form-reduced, reduced form ይኵን]"
+ይዌህክዎሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ይዌህክዎ+ሙ -> stem ይዌህክዎ
+ይውክልቶ,1,RESIDUE,
+ይውዕል,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዘ (Dillmann n 7441); ወዐለ (Dillmann n 6711) [direction exact, token ይውዕል]"
+ይዑድ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዖደ (Dillmann n 7249) [direction exact, token ይዑድ]"
+ይዓድዉ,1,RESIDUE,
+ይዔሥር,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዐሠረ (Dillmann n 6970) [direction exact, token ይዔሥር]"
+ይዕሉ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ዐለወ (Dillmann n 6924) [direction exact, token ይዕሉ]"
+ይዕሢከ,1,SEG-FOLD,pass 4: segmentation ይዕሢ+ከ -> stem ይዕሢ (canon/Dillmann-attested)
+ይዕሥሩኒ,1,RESIDUE,
+ይዕቀቦ,1,SEG-EXACT,pass 4: segmentation ይ+ዕቀቦ -> stem ዕቀቦ (canon/Dillmann-attested) [weak person-prefix strip]
+ይዕቅቡ,1,RESIDUE,
+ይዝቲ,1,RESIDUE,
+ይየውሆሙ,1,SEG-EXACT,pass 4: segmentation ይ+የውሆሙ -> stem የውሆሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ይድኀጽ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ይድኀፅ in ድኅፀ (Dillmann n 8038)
+ይድኃኑ,1,RESIDUE,
+ይድኃን,1,RESIDUE,
+ይገ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ገነየ (Dillmann n 8506); ልሳን (Dillmann n 257) [direction body-reduced; direction body-reduced]
+ይገብረ,1,SEG-EXACT,pass 4: segmentation ይ+ገብረ -> stem ገብረ (canon/Dillmann-attested) [weak person-prefix strip]
+ይግበረ,1,SEG-EXACT,pass 4: segmentation ይ+ግበረ -> stem ግበረ (canon/Dillmann-attested) [weak person-prefix strip]
+ይጠሐሉ,1,RESIDUE,
+ይጠፍዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይጠፍእ
+ይጣዕጣዕ,1,RESIDUE,
+ይጸልዖ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይጸልኦ; ይፀልኦ
+ይጸብዑከ,1,RESIDUE,"pass 4: ambiguous segmentation, left unresolved (rival stems: ይጸብዑ via ይጸብዑ+ከ; ጸብዑከ via ይ+ጸብዑከ)"
+ይጸአቁ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ይጸዐቁ in ተጻዐቀ (Dillmann n 9500)
+ይጼልለክሙ,1,RESIDUE,
+ይጼልልዎሙ,1,SEG-EXACT,pass 4: segmentation ይጼልል+ዎሙ -> stem ይጼልል (canon/Dillmann-attested)
+ይጾልዑኒ,1,RESIDUE,
+ይፀልዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይጸልኡ
+ይፀብዖሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይፀብኦሙ
+ይፃረሩኪ,1,RESIDUE,
+ይፃዑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይፃኡ
+ይፄወውዎሙ,1,SEG-EXACT,pass 4: segmentation ይ+ፄወውዎሙ -> stem ፄወውዎሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ይፄውዕዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይጼውዕዎ
+ይፅባዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይጽባእ
+ይፅብዕዎሙ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ይጽብእዎሙ; ይጽብዕዎሙ; ይፅብእዎሙ
+ይፈ,1,RESIDUE,
+ይፈርሁክሙ,1,SEG-EXACT,pass 4: segmentation ይ+ፈርሁክሙ -> stem ፈርሁክሙ (canon/Dillmann-attested) [weak person-prefix strip]
+ይፈድዮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ይፈድዮ+ሙ -> stem ይፈድዮ
+ይፈጥርክሙ,1,SEG-EXACT,pass 4: segmentation ይፈጥር+ክሙ -> stem ይፈጥር (canon/Dillmann-attested)
+ይፈጽምዎሙ,1,SEG-EXACT,pass 4: segmentation ይፈጽም+ዎሙ -> stem ይፈጽም (canon/Dillmann-attested)
+ይፍትንከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ፈተነ (Dillmann n 9989) [direction form-reduced, reduced form ይፍትን]"
+ይፍዲ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ካዕበት (Dillmann n 6313); ትርብዕት (Dillmann n 2196); ፈደየ (Dillmann n 10071) [direction exact, token ይፍዲ]"
+ይፍጥርከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ፈጠረ (Dillmann n 10098) [direction form-reduced, reduced form ይፍጥር]"
+ዮምበዕክሙ,1,RESIDUE,
+ዮፍታሔ,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS10369Yoftahe (Yoftāhe Nǝguśe)
+ደለውከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ደለወ (Dillmann n 7802) [direction exact, token ደለውከ]"
+ደሕፅ,1,RESIDUE,
+ደብተብራ,1,RESIDUE,
+ደኅፅ,1,RESIDUE,
+ደንፃውያነ,1,RESIDUE,
+ደይዎሙ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ምስኳዐ ምሕያከ መላእክት (Dillmann n 12254); ምስኳዕ (Dillmann n 12329); ምንዳድ (Dillmann n 5168) [direction body-reduced]
+ደፈርከ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ደፈረ (Dillmann n 8193) [direction exact, token ደፈርከ]"
+ዱኒ,1,RESIDUE,
+ዱግ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ኅዱግ (Dillmann n 4673) [direction exact, token ዱግ]"
+ዲቤሆሙእንዘ,1,RESIDUE,
+ዳኅፅ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ዳኅፅ (entry n 8040)
+ዳዊይ,1,RESIDUE,
+ዳይን,1,RESIDUE,
+ድሜሁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ደማትርዮስ (Dillmann n 11100) [direction form-reduced, reduced form ድሜ]"
+ድሞፀ,1,RESIDUE,
+ድረ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ምምጻእ (Dillmann n 1661); አውፅአ (Dillmann n 6871); መጋቢ (Dillmann n 1604) [direction body-reduced]
+ድንፅዋነ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ድንጽዋነ in ድንጽው (Dillmann n 8094)
+ድዮሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ትፈድዮሙ (1M 5:32)
+ድፈቂቀ,1,RESIDUE,
+ገሀነም,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): አዘከረ (Dillmann n 7647); ገሃነም (Dillmann n 8222) [direction exact, token ገሀነም]"
+ገሃሡ,1,RESIDUE,
+ገልቡ,1,RESIDUE,
+ገልዓድኒ,1,RESIDUE,
+ገራኀተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ገራሀተ
+ገራዊሆሙ,1,RESIDUE,
+ገቢር,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተአኀወ (Dillmann n 5690); ዐጸድ (Dillmann n 7410); ተከልአ (Dillmann n 6008) [direction exact, token ገቢር]"
+ገብረእኩየ,1,RESIDUE,
+ገብሩእኪት,1,RESIDUE,
+ገብዓት,1,RESIDUE,
+ገነታቲሁ,1,RESIDUE,
+ገውዘ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ገውዝ (Dillmann n 8551) [direction exact, token ገውዘ]"
+ገደገደ,1,RESIDUE,
+ገዱሰ,1,RESIDUE,
+ጊላቡሂ,1,RESIDUE,
+ጊሚ,1,RESIDUE,
+ጊዜሑ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጊዜሁ
+ጊጋዮሙ,1,RESIDUE,
+ጋኒነ,1,RESIDUE,
+ጌሠማ,1,RESIDUE,
+ጌዴዎንሰ,1,RESIDUE,
+ግሥት,1,RESIDUE,
+ግባሮሙ,1,RESIDUE,
+ግብሩን,1,RESIDUE,
+ግዝፈተ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ግዝፈት (Dillmann n 8627) [direction body-reduced]
+ጐጻጕጽ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጸድፍ (Dillmann n 9576); ጐፃጕፅ (Dillmann n 8735) [direction exact, token ጐጻጕጽ]"
+ጕንዳ,1,NAME-CONFIRMED,pass 6: name hunt — Beta masaheft authority persons PRS11579Harb (Ḥarb Gʷǝndā)
+ጠላ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሰዋ (Dillmann n 12291); ምዝር (Dillmann n 1541) [direction exact, token ጠላ]"
+ጠሮ,1,RESIDUE,
+ጠሮሙ,1,ARTIFACT-SPLIT,split-suffix sweep 2026-12-14: split-word tail: ዘፈጠሮሙ (2M 3:8)
+ጠሰይክዎሙበመዓትየ,1,RESIDUE,
+ጠዋዕያን,1,RESIDUE,
+ጠይቀክሙ,1,RESIDUE,
+ጠይቁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሕቅ (Dillmann n 724); ጠየቀ (Dillmann n 9037) [direction exact, token ጠይቁ]"
+ጣዕማ,1,RESIDUE,
+ጣዖታቲሆሙ,1,RESIDUE,
+ጣዖቶም,1,RESIDUE,
+ጥልምያኮስ,1,RESIDUE,
+ጥረታተ,1,RESIDUE,
+ጥሪተክሙ,1,SEG-EXACT,pass 4: segmentation ጥሪተ+ክሙ -> stem ጥሪተ (canon/Dillmann-attested)
+ጥቆማ,1,RESIDUE,
+ጥብጣቢ,1,RESIDUE,
+ጥፍዓቶሙ,1,RESIDUE,
+ጥፍዕክሙ,1,RESIDUE,
+ጸላዒ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ሠገረ (Dillmann n 1992) [direction exact, token ጸላዒ]"
+ጸሐየ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ጸሐየ (entry n 9202)
+ጸዋጋነ,1,RESIDUE,
+ጸያቂ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ጸያቂ (entry n 9539)
+ጸጕር,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ጸጕር (entry n 9579)
+ጹሙኦ,1,RESIDUE,
+ጹገ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ፁገ
+ጺርጻይዳን,1,RESIDUE,
+ጺዕ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ጺእ in 
+ጻሕራተ,1,RESIDUE,
+ጻዕሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ጻዕ+ሙ -> stem ጻዕ
+ጽሉት,1,RESIDUE,
+ጽላዒሁ,1,SEG-FOLD,pass 4: segmentation ጽላዒ+ሁ -> stem ጽላዒ (canon/Dillmann-attested)
+ጽላዕከኒ,1,RESIDUE,
+ጽልት,1,RESIDUE,
+ጽልዕ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጸልዕ (Dillmann n 9172); ተዳደቀ (Dillmann n 8166) [direction exact, token ጽልዕ]"
+ጽርፈተ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ፅርፈተ
+ጽዋሁ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-stem): ስያሕ (Dillmann n 3011) [direction form-reduced, reduced form ጽዋ]"
+ጽድክ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ጽድ+ክ -> stem ጽድ
+ፀላዕያአ,1,RESIDUE,
+ፀሮሙሰብላንዮስ,1,RESIDUE,
+ፀቢዖቶ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጸቢኦቶ
+ፀባብ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጸባብ
+ፀባዖተ,1,RESIDUE,
+ፀብዓ,1,RESIDUE,
+ፀንዓ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጸንዓ
+ፀወኖ,1,RESIDUE,
+ፀዋጋውብ,1,RESIDUE,
+ፀውኖ,1,RESIDUE,
+ፀውዕዎ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጸውእዎ; ጸውዕዎ
+ፀደይ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጸደይ
+ፂዋኒ,1,RESIDUE,
+ፃሕለ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ጻሕለ in ሠዐለ (Dillmann n 1928); ዘፋኒ (Dillmann n 7735); ጻሕል (Dillmann n 9185)
+ፃዖተ,1,RESIDUE,
+ፅንሰተ,1,RESIDUE,
+ፅንዕ,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጽንዕ
+ፆላዕት,1,FOLD-CANON,pass 3: orthographic-fold match in canon corpus: ጾላእት; ጾላዕት
+ፈልሐ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ፈልሐ (entry n 11403)
+ፈቀድ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ፈቃዲ (Dillmann n 9957) [direction exact, token ፈቀድ]"
+ፈቅደ,1,RESIDUE,
+ፈታዊሃ,1,DILLMANN-HEADWORD,pass 1: Dillmann lemma-form headword match ፈታዊ (entry n 10004)
+ፈታዕብዩ,1,RESIDUE,
+ፈኃርኩኪ,1,RESIDUE,
+ፈነውክሙ,1,DILLMANN-BODY,pass 2: whole-token match in Dillmann entry bodies (body-stem): ግዑዝ (Dillmann n 8573); ግዕዛን (Dillmann n 8577) [direction body-reduced]
+ፈካደ,1,RESIDUE,
+ፈየአምሩ,1,RESIDUE,
+ፈደዩ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ህየንተ (Dillmann n 75) [direction exact, token ፈደዩ]"
+ፈደዮን,1,RESIDUE,
+ፈድ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ተወጥሐ (Dillmann n 6837) [direction exact, token ፈድ]"
+ፈጠረክሙ,1,SEG-EXACT,pass 4: segmentation ፈጠረ+ክሙ -> stem ፈጠረ (canon/Dillmann-attested)
+ፈጠሪከ,1,RESIDUE,
+ፈጠርነ,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ምልክና (Dillmann n 1106) [direction exact, token ፈጠርነ]"
+ፈጢሮ,1,RESIDUE,
+ፈጣሪሀ,1,RESIDUE,
+ፈጣራ,1,RESIDUE,
+ፈጥን,1,RESIDUE,
+ፋህሉ,1,FOLD-DILLMANN,pass 3: orthographic-fold match in Dillmann: ፋሕሉ in ፈሐል (Dillmann n 9861)
+ፋደ,1,RESIDUE,
+ፌሥሑ,1,RESIDUE,
+ፍሞቱ,1,RESIDUE,
+ፍሩህ,1,DILLMANN-HEADWORD,pass 1: exact Dillmann headword match ፍሩህ (entry n 9888)
+ፍራ,1,RESIDUE,
+ፍሬያት,1,DILLMANN-BODY,"pass 2: whole-token match in Dillmann entry bodies (body-exact): ጣዕም (Dillmann n 9008); ፍሬ (Dillmann n 9919) [direction exact, token ፍሬያት]"
+ፍቃደ,1,RESIDUE,
+ፍቅሮሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ፍቅሮ+ሙ -> stem ፍቅሮ
+ፍቶሙ,1,SEG-SUFFIX,pass 5: segmentation with extended suffix inventory (-ሙ/-ክ) ፍቶ+ሙ -> stem ፍቶ
+ፍኖ,1,RESIDUE,
+ፍዳሰ,1,RESIDUE,
+ግ,1,RESIDUE,

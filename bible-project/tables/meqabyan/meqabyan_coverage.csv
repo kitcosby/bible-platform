@@ -1,0 +1,5 @@
+book,tokens,A_exact_tokens,A_exact_pct,B_stem_tokens,B_stem_pct,C_unique_tokens,C_unique_pct
+1 Meqabyan,12113,9601,79.26,553,4.57,1959,16.17
+2 Meqabyan,6651,5338,80.26,308,4.63,1005,15.11
+3 Meqabyan,3530,2767,78.39,200,5.67,563,15.95
+TOTAL,22294,17706,79.42,1061,4.76,3527,15.82
