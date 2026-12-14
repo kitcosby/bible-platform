@@ -50,3 +50,17 @@ This repository commit records the snapshot identity and verification instructio
 3. Inspect the archive with `pg_restore -l`.
 4. Restore only into a newly created, isolated staging/reconciliation database.
 5. Compare table counts and key coverage before using it for tests.
+
+## Repository migration disposition
+
+The canonical repository is now `kitcosby/bible-platform`. The original 1.4 GB release asset remains hosted in the historical `kitcosby/bible-project` repository at:
+
+- Release: https://github.com/kitcosby/bible-project/releases/tag/staging-snapshot-2026-11-12
+- Tag target: `0efec41a80b2e8f751734c47ce7d076badc6fa85`
+- Asset: `bible_search_stage_20261109_20261112.dump`
+- Size: `1,489,597,846` bytes
+- GitHub-reported digest: `sha256:501e87f49995e0bc5d13b6d9c98e918a3729f5620f32d988823ea2875e988c92`
+
+**Disposition:** retain this release and its asset in the historical repository as the authoritative immutable copy. Do not duplicate the 1.49 GB asset in the canonical repository or commit it to Git history. This manifest in `bible-platform` is the canonical pointer and provenance record. The legacy release is not a production backup and must never be restored over production.
+
+No re-upload, asset deletion, tag movement, or restore was performed as part of this migration.

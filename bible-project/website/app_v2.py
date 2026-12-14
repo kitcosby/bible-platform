@@ -2221,6 +2221,208 @@ def _greek_lemma_gloss():
     return _GREEK_LEMMA_GLOSS
 
 
+_GNTS_BRIDGE_GLOSS = None
+
+
+def _gnts_bridge_gloss():
+    """lemma_source -> gloss via the gnts_lemma_strongs bridge
+    (build_gnts_strongs_bridge.py, CR-009): lemma -> Strong's ->
+    most frequent LXX gloss for that Strong's (the gloss_of pattern
+    of build_gntb_bridge.py). Disputed and unassigned lemmas are
+    absent from the map, so their gloss stays ''. Degrades to {}
+    if the bridge table is missing.
+
+    Pass 5 (CR-009, 2026-12-09): when a lemma's Strong's has no
+    LXX gloss at all, the Dodson fallback table
+    (strongs_gloss_fallback, build_strongs_gloss_fallback.py;
+    Dodson Greek-English Lexicon, public domain) supplies the
+    gloss -- gloss_brief when non-empty, else gloss_long. The
+    LXX gloss always wins where it exists. A missing fallback
+    table degrades to the pre-pass-5 behaviour.
+
+    Pass 6 phase 2 (CR-009, 2026-12-10): for proper-name
+    lemmas, the name's literal meaning is appended in
+    parentheses after the gloss -- 'Dorcas (a gazelle)' --
+    from the strongs_name_meaning table
+    (build_strongs_name_meaning.py; meanings stated in so
+    many words by the TBESG Meaning field, STEP Bible /
+    Tyndale House, CC BY 4.0, or by Dodson). Only names
+    whose lexicon entry states a meaning carry one; a
+    missing meaning table degrades to the pass-5
+    behaviour.
+
+    Pass 7 (CR-009, 2026-12-11): when a lemma's Strong's
+    has no LXX gloss and no Dodson fallback entry either,
+    the TBESG fallback table (strongs_gloss_fallback_tbesg,
+    build_strongs_gloss_fallback_tbesg.py; the TBESG brief
+    gloss, STEP Bible / Tyndale House, CC BY 4.0, with
+    Kit-approved typo corrections recorded in that table)
+    supplies the gloss. This tier exists for the TBESG
+    extended Strong's numbers (> G5624) and the few classic
+    numbers no other house source glosses. A missing TBESG
+    table degrades to the pass-6 behaviour.
+    Pass 9 (CR-009, 2026-12-13): two ruled display steps
+    run last. (a) The dual step: a lemma whose Strong's
+    carries a row in strongs_gloss_dual
+    (build_gnts_strongs_ruling_phrase.py) displays the
+    stored sense pair joined with ' - ' INSTEAD of the
+    machinery gloss -- built for the epistasis homograph
+    (G1999 'a gathering, concourse, tumult' - G20447
+    'superintendence, attention'); any future homograph
+    reuses it by adding a row. (b) The phrase step: a
+    lemma listed in gnts_phrase_display displays the
+    ruled phrase string INSTEAD of its per-lemma gloss
+    -- Kit's interjection display ruling (2026-12-13):
+    the spoken-cry phrases (the cry from the cross,
+    Talitha cumi, Maranatha, Corban) display as a phrase
+    unit, translation followed by the original in
+    parentheses. A missing table degrades to the pass-8
+    behaviour in both steps.
+
+    Pass 11 (CR-009, 2026-12-13): one further ruled
+    step runs after the phrase step. A lemma listed in
+    gnts_lemma_gloss_ruling
+    (build_gnts_strongs_ruling_correction.py) displays
+    Kit's ruled gloss INSTEAD of the machinery gloss --
+    built for the koprion correction: koprion's
+    pass-10 assignment to G8071 (korion, 'coriander')
+    was a false friend, and Kit ruled the rendering
+    'shit' (the number is now G2874, kopria, whose
+    TBESG/Abbott-Smith entry carries koprion as the
+    neuter dung word, Luk.13:8). The step is
+    lemma-keyed, so the machinery gloss of the shared
+    number is untouched -- kopria still displays
+    'dung hill'. A missing ruling table degrades to
+    the pass-10 behaviour."""
+    global _GNTS_BRIDGE_GLOSS
+    if _GNTS_BRIDGE_GLOSS is not None:
+        return _GNTS_BRIDGE_GLOSS
+    b = bible()
+    try:
+        gloss_of = {}
+        for r in b.execute(
+                'SELECT strongs, gloss, COUNT(*) AS n FROM lxx_words '
+                'WHERE strongs IS NOT NULL AND gloss IS NOT NULL '
+                'AND gloss <> %s GROUP BY strongs, gloss', ('',)):
+            if r['strongs'] not in gloss_of or \
+                    r['n'] > gloss_of[r['strongs']][0]:
+                gloss_of[r['strongs']] = (r['n'], r['gloss'])
+        bridge_rows = b.execute(
+            'SELECT lemma, strongs FROM gnts_lemma_strongs '
+            'WHERE strongs IS NOT NULL').fetchall()
+        out = {}
+        for r in bridge_rows:
+            g = gloss_of.get(r['strongs'])
+            if g:
+                out[r['lemma']] = g[1]
+        try:
+            fallback_of = {}
+            for r in b.execute(
+                    'SELECT strongs, gloss_brief, gloss_long '
+                    'FROM strongs_gloss_fallback'):
+                fb = r['gloss_brief'] or r['gloss_long']
+                if fb:
+                    fallback_of[r['strongs']] = fb
+            for r in bridge_rows:
+                if r['lemma'] not in out:
+                    fb = fallback_of.get(r['strongs'])
+                    if fb:
+                        out[r['lemma']] = fb
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            tbesg_of = {}
+            for r in b.execute(
+                    'SELECT strongs, gloss '
+                    'FROM strongs_gloss_fallback_tbesg'):
+                if r['gloss']:
+                    tbesg_of[r['strongs']] = r['gloss']
+            for r in bridge_rows:
+                if r['lemma'] not in out:
+                    tg = tbesg_of.get(r['strongs'])
+                    if tg:
+                        out[r['lemma']] = tg
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            meaning_of = {}
+            for r in b.execute(
+                    'SELECT strongs, meaning '
+                    'FROM strongs_name_meaning'):
+                if r['meaning']:
+                    meaning_of[r['strongs']] = r['meaning']
+            for r in bridge_rows:
+                if r['lemma'] in out:
+                    mn = meaning_of.get(r['strongs'])
+                    if mn:
+                        out[r['lemma']] = out[r['lemma']] + \
+                            ' (' + mn + ')'
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            dual_of = {}
+            for r in b.execute(
+                    'SELECT strongs, gloss_primary, '
+                    'gloss_secondary FROM strongs_gloss_dual'):
+                if r['gloss_primary'] and r['gloss_secondary']:
+                    dual_of[r['strongs']] = (r['gloss_primary'],
+                                              r['gloss_secondary'])
+            for r in bridge_rows:
+                d = dual_of.get(r['strongs'])
+                if d:
+                    out[r['lemma']] = d[0] + ' - ' + d[1]
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            phrase_of = {}
+            for r in b.execute(
+                    'SELECT lemma, display '
+                    'FROM gnts_phrase_display'):
+                if r['display']:
+                    phrase_of[r['lemma']] = r['display']
+            for r in bridge_rows:
+                pd = phrase_of.get(r['lemma'])
+                if pd:
+                    out[r['lemma']] = pd
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        try:
+            ruling_of = {}
+            for r in b.execute(
+                    'SELECT lemma, gloss '
+                    'FROM gnts_lemma_gloss_ruling'):
+                if r['gloss']:
+                    ruling_of[r['lemma']] = r['gloss']
+            for r in bridge_rows:
+                rg = ruling_of.get(r['lemma'])
+                if rg:
+                    out[r['lemma']] = rg
+        except Exception:
+            try:
+                b.rollback()
+            except Exception:
+                pass
+        _GNTS_BRIDGE_GLOSS = out
+    except Exception:
+        _GNTS_BRIDGE_GLOSS = {}
+    return _GNTS_BRIDGE_GLOSS
+
+
 _GREEK_LEX = None
 
 
@@ -2546,14 +2748,16 @@ def _api_verse_nt(n, c, v, vrow, with_variants=True):
                     for w in rows]
             else:
                 rows = b.execute(
-                    'SELECT position, surface, lemma, morph '
+                    'SELECT position, surface, lemma_source, morph '
                     'FROM gnts_words WHERE gnt_verse_id=%s '
                     'ORDER BY position', (vr['gnt_verse_id'],)).fetchall()
                 greek_words_variants[key] = [
                     {'pos': w['position'], 'greek': w['surface'],
                      'translit': None, 'strongs': None,
-                     'morph': w['morph'], 'lemma': w['lemma'],
-                     'gloss': lemma_gloss.get(w['lemma'], ''),
+                     'morph': w['morph'], 'lemma': w['lemma_source'],
+                     'gloss': _gnts_bridge_gloss().get(
+                         w['lemma_source'],
+                         lemma_gloss.get(w['lemma_source'], '')),
                      'kjv': ' '.join(tal.get(w['position'], [])) or None,
                      'ylt': ' '.join(tyl.get(w['position'], [])) or None,
                      'ylt_computed': True}

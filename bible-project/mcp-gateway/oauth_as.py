@@ -38,7 +38,7 @@ ORIGIN = os.environ.get(
     "MCPGW_PUBLIC_ORIGIN", "https://lampy.taila7a335.ts.net"
 ).rstrip("/")
 RESOURCE = ORIGIN + "/mcp"
-SCOPES = ["read", "write", "offline_access"]
+SCOPES = ["read", "write", "data", "offline_access"]
 LOCK = threading.Lock()
 REQ_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
@@ -61,7 +61,8 @@ def _sha(text):
 
 
 # ------------------------------------------------------------------ tokens
-def issue_access_token(client_label, scopes=None, expires_in=3600):
+def issue_access_token(client_label, scopes=None, expires_in=3600,
+                       client_id=None):
     # The token carries the scopes the owner approved for the grant
     # (offline_access is a grant property, not a token scope). A write
     # grant implies read; an empty grant degrades to read, never to
@@ -83,6 +84,7 @@ def issue_access_token(client_label, scopes=None, expires_in=3600):
             {
                 "id": token_id,
                 "label": client_label,
+                "client_id": client_id,
                 "sha256": _sha(secret),
                 "scopes": token_scopes,
                 "created": int(time.time()),
@@ -106,7 +108,6 @@ def issue_refresh_token(client_id, scope):
         }
         _save(REFRESH_FILE, "tokens", store)
     return plaintext
-
 
 # ------------------------------------------------------------------ pages
 def _page(title, body):
@@ -385,7 +386,8 @@ async def token(request: Request):
         access_scopes = [s for s in rec["scope"].split()
                          if s != "offline_access"]
         access = issue_access_token(f"oauth:{_client['client_name']}",
-                                    scopes=access_scopes)
+                                    scopes=access_scopes,
+                                    client_id=client_id)
         resp = {
             "access_token": access,
             "token_type": "Bearer",
@@ -407,7 +409,8 @@ async def token(request: Request):
         access_scopes = [s for s in rec["scope"].split()
                          if s != "offline_access"]
         access = issue_access_token(f"oauth:{_client['client_name']}",
-                                    scopes=access_scopes)
+                                    scopes=access_scopes,
+                                    client_id=client_id)
         return JSONResponse(
             {
                 "access_token": access,
@@ -468,7 +471,7 @@ AGENT_CARD = {
                     "measured_endpoints": [RESOURCE],
                     "conduct_record": (
                         GATE + "/history?endpoint="
-                        "https%3A%2F%2Flampy.taila7a335.ts.net%2Fmcp"
+                        + urllib.parse.quote(RESOURCE, safe="")
                     ),
                     "verdict_recipe": GATE + "/spec",
                     "witness_intake": "https://ledger.horizonshield.dev/witness",

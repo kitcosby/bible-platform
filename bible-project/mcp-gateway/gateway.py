@@ -31,10 +31,13 @@ import hmac
 import json
 import os
 import re
+import secrets
 import socket
+import sqlite3
 import stat
 import subprocess
 import tempfile
+import threading
 import time
 import urllib.request
 import urllib.error
@@ -44,6 +47,7 @@ from pathlib import Path
 import psycopg2
 from oauth_as import PUBLIC_PREFIXES, mount_oauth
 from mcp.server.fastmcp import FastMCP
+from gateway_lifecycle import AccessLifecycleMiddleware, GatewayLifecycle, make_uvicorn_server
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
@@ -52,9 +56,18 @@ BASE = Path("/home/mcpgw")
 SECRETS = BASE / "secrets"
 TOKEN_STORE = SECRETS / "tokens.json"
 PG_CRED_FILE = SECRETS / "pg_mcp_ro.password"
+PG_RW_CRED_FILE = SECRETS / "pg_mcp_rw.password"
+PG_WRITE_STATE_FILE = SECRETS / "pg_write_state.json"
+PG_DUMP_BIN = "/usr/local/pgsql/bin/pg_dump"
+PG_RESTORE_BIN = "/usr/local/pgsql/bin/pg_restore"
+SUPERVISOR_CONF = "/etc/supervisor/conf.d/lampy.conf"
+DUMP_DIR = BASE / "dumps"
 AUDIT_LOG = BASE / "logs" / "audit.jsonl"
+WATCHDOG_STATUS_PATH = Path("/run/lampy/watchdog/status.json")
 HOST = os.environ.get("MCPGW_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MCPGW_PORT", "8765"))
+REQUEST_TIMEOUT_SECONDS = float(os.environ.get("MCPGW_REQUEST_TIMEOUT_SECONDS", "120"))
+ACCESS_LIFECYCLE = GatewayLifecycle()
 ALLOWED_HOSTS = os.environ.get(
     "MCPGW_ALLOWED_HOSTS", "127.0.0.1:*,localhost:*"
 ).split(",")
@@ -68,13 +81,43 @@ REPOS = {
     "bible-project": BASE / "projects" / "bible-project",
     "BibleApp": BASE / "projects" / "BibleApp",
 }
+# Kit, 2026-12-08: the Lampy tool may read every database on this
+# PostgreSQL instance. mcp_ro holds CONNECT + SELECT on all tables in all
+# schemas of each database below (templates excluded - not connectable
+# targets). New databases must be added here AND granted to mcp_ro.
 PG_DATABASES = [
+    "artifact_catalog",
     "bible",
     "bible_app",
+    "bible_app_debug",
+    "bible_app_pwa_stage_20261109",
+    "bible_dump_audit_20261112",
+    "bible_greek_bridge_test_20261106",
+    "bible_hebrew_variant_shadow_20261107",
+    "bible_reconcile_20261111",
+    "bible_restore_verify_20261106",
     "bible_search_prod_20261111",
     "bible_search_stage_20261109",
-    "bible_reconcile_20261111",
-    "bible_hebrew_variant_shadow_20261107",
+    "ceg_app_fixture_20261201",
+    "ceg_ddl_fixture_20261202",
+    "ceg_ddl_fixture_inc48_20261202",
+    "ceg_ddl_fixture_inc48b_20261202",
+    "ceg_ddl_fixture_inc49_20261202",
+    "ceg_ddl_fixture_inc49_export_20261202",
+    "ceg_fixture_20261201",
+    "ceg_inc50_20261202",
+    "ceg_inc50_replay_20261202",
+    "ceg_inc51_20261202",
+    "ceg_inc53_20261203",
+    "ceg_inc54_concurrency_20261203",
+    "ceg_inc55_real_source_20261203",
+    "ceg_inc56_annotation_boundary_20261203",
+    "forum",
+    "gwen_lab_bible",
+    "gwen_lab_rtheory",
+    "gwen_training",
+    "postgres",
+    "rtheory",
 ]
 DENY_COMPONENT = re.compile(
     r"((^|\.)env($|\.)|\.envrc$|secret|credential|\.key$|\.pem$"
@@ -108,7 +151,7 @@ OUTBOX_DIR = QUEUE_DIR / "outbox"
 MESSAGE_TYPES = ("note", "question", "decision", "handoff", "blocker",
                  "urgent")
 MESSAGE_ID_RE = re.compile(
-    r"^\d{8}T\d{6}Z-(note|question|decision|handoff|blocker|urgent)"
+    r"^\d{8}T\d{6}(?:\d{6})?Z-(note|question|decision|handoff|blocker|urgent)"
     r"-[a-z0-9][a-z0-9-]{0,63}$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 TASK_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
@@ -241,6 +284,16 @@ mcp = FastMCP(
         + [f"https://{h}" for h in ALLOWED_HOSTS],
     ),
 )
+# The gateway's own release version, reported as serverInfo.version
+# in the MCP initialize handshake (the SDK otherwise reports its own
+# package version there). v2.0.0 (2026-12-08): the full admin tool
+# set (31 tools) plus approval-time privilege tiers (full / data /
+# read) and the configurable public origin. v2.1.0 (2026-12-09):
+# James mail tools (34 tools) - mail_list / mail_get / mail_send,
+# each caller fenced to its own mailbox by server-side identity.
+GATEWAY_VERSION = "2.1.0"
+mcp._mcp_server.version = GATEWAY_VERSION
+
 RO = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
 
 
@@ -477,6 +530,59 @@ def pg_schema(database: str, table: str = "") -> dict:
     return {"database": database, "table": table or None, "columns": rows}
 
 
+def _sql_code_skeleton(stmt):
+    """The statement with string-literal, quoted-identifier, and
+    comment contents blanked to spaces. The keyword and semicolon
+    checks run against this skeleton, so prose stored as DATA (a
+    training lesson whose text mentions 'create', 'copy', or ';')
+    is not mistaken for SQL code, while every keyword in a code
+    position is still seen. PostgreSQL parses literals as data, so
+    a keyword inside one can never act as a statement keyword; the
+    scan keeps its full force exactly where execution could."""
+    out = []
+    i, n = 0, len(stmt)
+    while i < n:
+        c = stmt[i]
+        if c == "'" or c == '"':
+            quote = c
+            j = i + 1
+            while j < n:
+                if stmt[j] == quote:
+                    if j + 1 < n and stmt[j + 1] == quote:
+                        j += 2
+                        continue
+                    j += 1
+                    break
+                j += 1
+            out.append(quote + " " * max(0, j - i - 2) + quote)
+            i = j
+        elif c == "$":
+            m = re.match(r"\$[A-Za-z_][A-Za-z_0-9]*\$|\$\$", stmt[i:])
+            if m:
+                tag = m.group(0)
+                end = stmt.find(tag, i + len(tag))
+                j = n if end == -1 else end + len(tag)
+                out.append(" " * (j - i))
+                i = j
+            else:
+                out.append(c)
+                i += 1
+        elif stmt.startswith("--", i):
+            j = stmt.find("\n", i)
+            j = n if j == -1 else j
+            out.append(" " * (j - i))
+            i = j
+        elif stmt.startswith("/*", i):
+            j = stmt.find("*/", i + 2)
+            j = n if j == -1 else j + 2
+            out.append(" " * (j - i))
+            i = j
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
 SQL_FORBIDDEN = re.compile(
     r"\b(insert|update|delete|drop|alter|create|grant|revoke|truncate|copy|"
     r"vacuum|analyze|call|do|merge|replace|lock|comment|reindex|cluster|"
@@ -492,11 +598,12 @@ def pg_query(database: str, sql: str) -> dict:
     the read-only transaction default, and the mcp_ro role's grants.
     Rows capped at 200."""
     stmt = sql.strip().rstrip(";").strip()
-    if ";" in stmt:
+    code = _sql_code_skeleton(stmt)
+    if ";" in code:
         raise ValueError("a single statement only (no semicolons)")
-    if not re.match(r"(?is)^(select|with)\b", stmt):
+    if not re.match(r"(?is)^(select|with)\b", code):
         raise ValueError("only SELECT / WITH queries are permitted")
-    if SQL_FORBIDDEN.search(stmt):
+    if SQL_FORBIDDEN.search(code):
         raise ValueError("statement contains a forbidden keyword")
     conn = pg_connect(database)
     try:
@@ -513,6 +620,89 @@ def pg_query(database: str, sql: str) -> dict:
         conn.rollback()
         conn.close()
         audit({"kind": "tool", "tool": "pg_query", "database": database})
+
+
+SQL_WRITE_FORBIDDEN = re.compile(
+    r"\b(create|drop|alter|grant|revoke|truncate|copy|vacuum|analyze|call|do|"
+    r"merge|replace|lock|comment|reindex|cluster|refresh|security|definer)\b",
+    re.IGNORECASE,
+)
+
+
+def _pg_write_enabled() -> bool:
+    """Server-side pg_write toggle (Kit, 2026-12-08). Flipped only on
+    the host via gw_admin.py pg-write on|off; an absent or unreadable
+    state file means OFF."""
+    try:
+        return json.loads(PG_WRITE_STATE_FILE.read_text()).get("enabled") is True
+    except Exception:  # noqa: BLE001 - fail closed
+        return False
+
+
+def pg_write_connect(database):
+    if database not in PG_DATABASES:
+        raise ValueError(
+            f"database {database!r} not allowlisted; choose from {PG_DATABASES}"
+        )
+    cred = PG_RW_CRED_FILE.read_text().strip()
+    return psycopg2.connect(
+        host="127.0.0.1", dbname=database, user="mcp_rw", password=cred,
+        connect_timeout=10,
+    )
+
+
+def _watchdog_status_fields(path=WATCHDOG_STATUS_PATH) -> dict:
+    """Read independent status; missing and stale data never imply health."""
+    unavailable = {
+        "gateway_process_state": "UNKNOWN", "local_mcp_state": "UNKNOWN",
+        "public_mcp_state": "UNAVAILABLE", "gateway_release_id": None,
+        "git_sha": None, "gateway_process_start_time": None,
+        "mcp_protocol_version": None, "mcp_server_version": None,
+        "registered_tool_count": None,
+        "canonical_tool_manifest_sha256": None, "expected_manifest_count": None,
+        "expected_manifest_sha256": None, "manifest_status": "UNAVAILABLE",
+        "watchdog_state": "UNAVAILABLE", "last_successful_full_probe": None,
+        "consecutive_failures": None, "watchdog_restart_count": None,
+        "circuit_breaker": None, "observation_timestamp": None,
+        "snapshot_age_seconds": None, "status_source": "independent_watchdog",
+    }
+    try:
+        if not Path(path).is_file() or Path(path).stat().st_size > 65536:
+            return unavailable
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        observed = datetime.fromisoformat(data["observed_at"]).timestamp()
+        age = max(0, int(time.time() - observed))
+        fields = {
+            "gateway_process_state": data.get("gateway_process_state", "UNKNOWN"),
+            "local_mcp_state": data.get("local_mcp_state", "UNKNOWN"),
+            "public_mcp_state": data.get("public_mcp_state", "UNAVAILABLE"),
+            "gateway_release_id": data.get("gateway_release_id"),
+            "git_sha": data.get("git_sha"),
+            "gateway_process_start_time": data.get("gateway_process_start_time"),
+            "mcp_protocol_version": data.get("mcp_protocol_version"),
+            "mcp_server_version": data.get("mcp_server_version"),
+            "registered_tool_count": data.get("registered_tool_count"),
+            "canonical_tool_manifest_sha256": data.get("manifest_sha256"),
+            "expected_manifest_count": data.get("expected_manifest_count"),
+            "expected_manifest_sha256": data.get("expected_manifest_sha256"),
+            "manifest_status": data.get("manifest_status", "UNAVAILABLE"),
+            "watchdog_state": data.get("watchdog_state", "UNKNOWN"),
+            "last_successful_full_probe": data.get("last_successful_full_probe"),
+            "consecutive_failures": data.get("consecutive_failures"),
+            "watchdog_restart_count": data.get("watchdog_restart_count"),
+            "circuit_breaker": data.get("circuit_breaker"),
+            "observation_timestamp": data.get("observed_at"),
+            "snapshot_age_seconds": age,
+            "status_source": "independent_watchdog",
+        }
+        if age > 60:
+            fields["local_mcp_state"] = "STALE"
+            fields["watchdog_state"] = "STALE"
+            if fields["manifest_status"] == "MATCH":
+                fields["manifest_status"] = "UNAVAILABLE"
+        return fields
+    except Exception:
+        return unavailable
 
 
 @mcp.tool(annotations=RO)
@@ -558,6 +748,8 @@ def svc_probe() -> dict:
                 "by-word/238432"
             ),
         },
+        "qa0006_audit_tail": _audit_log_check(),
+        "watchdog": _watchdog_status_fields(),
     }
 
 
@@ -588,6 +780,20 @@ def _require_write():
     if "write" not in scopes:
         raise ValueError(
             "this tool requires the 'write' scope "
+            f"(token scopes: {scopes or 'none'})"
+        )
+
+
+def _require_data_write():
+    """Data-tier write gate (Kit, 2026-12-08): connections approved
+    at the 'data' tier (scope 'data') may use the data-write tools -
+    pg_write, pg_dump, fs_write, fs_edit, inbox_send, inbox_ack -
+    but not the host-administration tools, which keep requiring the
+    full 'write' scope via _require_write()."""
+    scopes = _current_scopes()
+    if "write" not in scopes and "data" not in scopes:
+        raise ValueError(
+            "this tool requires the 'write' or 'data' scope "
             f"(token scopes: {scopes or 'none'})"
         )
 
@@ -625,12 +831,409 @@ def _root_helper(req, timeout=40):
 
 
 @mcp.tool(annotations=WR)
+def pg_write(database: str, sql: str) -> dict:
+    """Run ONE INSERT / UPDATE / DELETE against an explicitly named
+    allowlisted database, as the mcp_rw role. Triple-gated: the
+    caller's token must carry the 'write' or 'data' scope, the server-side
+    pg-write toggle must be ON (gw_admin.py pg-write on, on the host;
+    default OFF), and the statement must be DML only - DDL and
+    administrative statements are refused. Commits on success and
+    returns the affected row count; the statement is audit-logged."""
+    _require_data_write()
+    if not _pg_write_enabled():
+        raise ValueError(
+            "pg_write is toggled OFF on the server "
+            "(gw_admin.py pg-write on enables it)"
+        )
+    stmt = sql.strip().rstrip(";").strip()
+    code = _sql_code_skeleton(stmt)
+    if ";" in code:
+        raise ValueError("a single statement only (no semicolons)")
+    if SQL_WRITE_FORBIDDEN.search(code):
+        raise ValueError("statement contains a forbidden keyword (DML only)")
+    if re.match(r"(?is)^(insert|update|delete)\b", code):
+        pass
+    elif re.match(r"(?is)^with\b", code) and re.search(
+        r"\)\s*(insert|update|delete)\b", code, re.IGNORECASE
+    ):
+        pass
+    else:
+        raise ValueError(
+            "only INSERT / UPDATE / DELETE statements are permitted"
+        )
+    conn = pg_write_connect(database)
+    try:
+        cur = conn.cursor()
+        cur.execute(stmt)
+        n = cur.rowcount
+        conn.commit()
+        return {"database": database, "rowcount": n, "committed": True}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+        audit({"kind": "tool", "tool": "pg_write", "database": database,
+               "statement": stmt[:500]})
+
+
+@mcp.tool(annotations=WR)
+def pg_dump(database: str, format: str = "custom",
+            schema_only: bool = False) -> dict:
+    """Start a pg_dump of an allowlisted database into the gateway's
+    dumps directory, running as the read-only mcp_ro role in a
+    background thread - poll pg_dump_status for completion. Requires
+    the 'write' or 'data' scope: a dump is a full copy of the data. Formats:
+    custom (compressed, pg_restore-ready) or plain (SQL text)."""
+    _require_data_write()
+    if database not in PG_DATABASES:
+        raise ValueError(
+            f"database {database!r} not allowlisted; choose from {PG_DATABASES}"
+        )
+    if format not in ("custom", "plain"):
+        raise ValueError("format must be 'custom' or 'plain'")
+    DUMP_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        DUMP_DIR.chmod(0o700)
+    except OSError:
+        pass
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    dump_id = f"{database}-{stamp}-{secrets.token_hex(2)}"
+    path = DUMP_DIR / (dump_id + (".dump" if format == "custom" else ".sql"))
+    sidecar = DUMP_DIR / (dump_id + ".json")
+    argv = [PG_DUMP_BIN, "-h", "127.0.0.1", "-U", "mcp_ro",
+            "-d", database, "-F", "c" if format == "custom" else "p",
+            "-f", str(path)]
+    if schema_only:
+        argv.append("--schema-only")
+    env = {**os.environ,
+           "PGPASSWORD": PG_CRED_FILE.read_text().strip()}
+    state = {
+        "dump_id": dump_id, "database": database, "format": format,
+        "schema_only": bool(schema_only), "path": str(path),
+        "status": "running",
+        "started_at": datetime.now(timezone.utc).isoformat(),
+        "finished_at": None, "size": None, "sha256": None,
+        "error": None, "gateway_pid": os.getpid(),
+    }
+    sidecar.write_text(json.dumps(state, indent=2))
+
+    def _run():
+        try:
+            proc = subprocess.run(argv, env=env, capture_output=True,
+                                  text=True, timeout=3600)
+            if proc.returncode == 0:
+                h = hashlib.sha256()
+                with open(path, "rb") as f:
+                    for chunk in iter(lambda: f.read(1 << 20), b""):
+                        h.update(chunk)
+                state.update(status="done", size=path.stat().st_size,
+                             sha256=h.hexdigest())
+            else:
+                state.update(status="failed",
+                             error=(proc.stderr or "")[:500])
+        except Exception as e:  # noqa: BLE001 - recorded, never hidden
+            state.update(status="failed", error=str(e)[:500])
+        state["finished_at"] = datetime.now(timezone.utc).isoformat()
+        try:
+            sidecar.write_text(json.dumps(state, indent=2))
+        except OSError:
+            pass
+
+    threading.Thread(target=_run, daemon=True).start()
+    audit({"kind": "tool", "tool": "pg_dump", "database": database,
+           "dump_id": dump_id, "format": format,
+           "schema_only": bool(schema_only)})
+    return {"dump_id": dump_id, "database": database, "path": str(path),
+            "status": "running"}
+
+
+@mcp.tool(annotations=RO)
+def pg_dump_status(dump_id: str = "") -> dict:
+    """Status of pg_dump jobs: one dump when dump_id is given, else the
+    20 most recent. A dump left 'running' by a gateway restart is
+    reported as interrupted - its partial file is not a backup."""
+    if not DUMP_DIR.is_dir():
+        return {"dumps": []}
+    if dump_id:
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", dump_id):
+            raise ValueError("invalid dump_id")
+        files = [DUMP_DIR / (dump_id + ".json")]
+    else:
+        files = sorted(DUMP_DIR.glob("*.json"),
+                       key=lambda f: f.stat().st_mtime, reverse=True)[:20]
+    out = []
+    for f in files:
+        try:
+            st = json.loads(f.read_text())
+        except Exception:  # noqa: BLE001 - skip unreadable sidecars
+            continue
+        if st.get("status") == "running" and \
+                st.get("gateway_pid") != os.getpid():
+            st = {**st, "status": "interrupted",
+                  "error": "gateway restarted while the dump was running"}
+        out.append(st)
+    audit({"kind": "tool", "tool": "pg_dump_status",
+           "dump_id": dump_id or None})
+    return {"dumps": out}
+
+
+def _dump_record(dump_id):
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", dump_id or ""):
+        raise ValueError("invalid dump_id")
+    sidecar = DUMP_DIR / (dump_id + ".json")
+    if not sidecar.is_file():
+        raise ValueError(f"unknown dump_id: {dump_id}")
+    return sidecar, json.loads(sidecar.read_text())
+
+
+def _write_sidecar(sidecar, state):
+    tmp = sidecar.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(state, indent=2))
+    tmp.replace(sidecar)
+
+
+@mcp.tool(annotations=WR)
+def pg_dump_delete(dump_id: str) -> dict:
+    """Delete a finished dump and its status record. Refuses dumps
+    still running. Requires the 'write' scope."""
+    _require_write()
+    sidecar, st = _dump_record(dump_id)
+    if st.get("status") == "running" and \
+            st.get("gateway_pid") == os.getpid():
+        raise ValueError("dump is still running")
+    path = Path(st["path"])
+    removed = []
+    for f in (path, sidecar):
+        try:
+            f.unlink()
+            removed.append(f.name)
+        except FileNotFoundError:
+            pass
+    audit({"kind": "tool", "tool": "pg_dump_delete", "dump_id": dump_id})
+    return {"dump_id": dump_id, "deleted": removed}
+
+
+@mcp.tool(annotations=WR)
+async def pg_restore_verify(dump_id: str) -> dict:
+    """Verify a custom-format dump by restoring it into a throwaway
+    database and comparing the restored table count against the
+    dump's own table of contents. The restore runs on the host as the
+    PostgreSQL superuser (a detached script the gateway launches and
+    polls), so extensions and ownership restore faithfully - a
+    non-superuser restore silently loses extension-dependent tables.
+    The scratch database is dropped by the script itself. Runs in
+    the background; the outcome lands in the dump's pg_dump_status
+    record under 'verify'. 'passed' means every table in the dump
+    landed; the record also carries the pg_restore exit code and the
+    restore log tail for judgement. Plain (SQL) dumps are refused.
+    Requires the 'write' scope."""
+    _require_write()
+    sidecar, st = _dump_record(dump_id)
+    if st.get("status") != "done":
+        raise ValueError(f"dump is not complete (status {st.get('status')})")
+    if st.get("format") != "custom":
+        raise ValueError("only custom-format dumps can be restore-verified")
+    prev = st.get("verify") or {}
+    if prev.get("status") == "running" and \
+            prev.get("gateway_pid") == os.getpid():
+        raise ValueError("a verify is already running for this dump")
+    scratch = "restore_verify_" + datetime.now(timezone.utc).strftime(
+        "%Y%m%d%H%M%S")
+    verify = {"status": "running", "scratch_db": scratch,
+              "started_at": datetime.now(timezone.utc).isoformat(),
+              "finished_at": None, "expected_tables": None,
+              "restored_tables": None, "total_rows": None,
+              "restore_exit": None, "error": None,
+              "gateway_pid": os.getpid()}
+    st["verify"] = verify
+    _write_sidecar(sidecar, st)
+    dump_path = st["path"]
+
+    def _finish(**kw):
+        verify.update(kw)
+        verify["finished_at"] = datetime.now(timezone.utc).isoformat()
+        try:
+            _, fresh = _dump_record(dump_id)
+            fresh["verify"] = verify
+            _write_sidecar(sidecar, fresh)
+        except Exception:  # noqa: BLE001 - best effort record
+            pass
+
+    def _run():
+        pgbin = "/usr/local/pgsql/bin"
+        result_path = DUMP_DIR / (scratch + ".result.json")
+        log_path = DUMP_DIR / (scratch + ".log")
+        script_path = DUMP_DIR / (scratch + ".sh")
+        copy_path = f"/tmp/{scratch}.dump"
+        count_sql = (
+            "SELECT count(*) FROM pg_tables WHERE schemaname NOT IN "
+            "('pg_catalog','information_schema')")
+        script = f"""#!/bin/bash
+RUN="/usr/sbin/runuser -u postgres --"
+cp {dump_path} {copy_path}
+$RUN {pgbin}/createdb {scratch}
+$RUN {pgbin}/pg_restore -d {scratch} {copy_path} > {log_path} 2>&1
+EXIT=$?
+TABLES=$($RUN {pgbin}/psql -d {scratch} -t -A -c "{count_sql}")
+SUMSQL="SELECT 0"
+for T in $($RUN {pgbin}/psql -d {scratch} -t -A -c "SELECT format('%I.%I', schemaname, tablename) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema')"); do SUMSQL="$SUMSQL + (SELECT count(*) FROM $T)"; done
+ROWS=$($RUN {pgbin}/psql -d {scratch} -t -A -c "$SUMSQL")
+printf '{{"restore_exit": %s, "restored_tables": %s, "total_rows": %s}}\n' "$EXIT" "${{TABLES:-0}}" "${{ROWS:-0}}" > {result_path}
+$RUN {pgbin}/dropdb --if-exists --force {scratch}
+rm -f {copy_path}
+"""
+        try:
+            listing = subprocess.run(
+                [PG_RESTORE_BIN, "--list", dump_path],
+                capture_output=True, text=True, timeout=120)
+            expected = 0
+            for line in listing.stdout.splitlines():
+                if "; " not in line:
+                    continue
+                toks = line.split("; ", 1)[1].split()
+                desc = toks[2:]
+                if desc and desc[0] == "TABLE" and \
+                        (len(desc) < 2 or desc[1] != "DATA"):
+                    expected += 1
+            script_path.write_text(script)
+            script_path.chmod(0o700)
+            _root_helper({"op": "exec",
+                          "command": f"setsid /bin/bash {script_path} "
+                                     f"> /dev/null 2>&1 < /dev/null &",
+                          "cwd_root": "projects", "cwd_subpath": "",
+                          "timeout": 30}, 60)
+            deadline = time.time() + 3600
+            while time.time() < deadline:
+                if result_path.is_file():
+                    break
+                time.sleep(3)
+            if not result_path.is_file():
+                raise ValueError("verify script did not report in 3600s")
+            res = json.loads(result_path.read_text())
+            err = None
+            if log_path.is_file():
+                tail = log_path.read_text(errors="replace")[-500:]
+                err = tail or None
+            _finish(
+                status="passed"
+                if res["restored_tables"] == expected else "failed",
+                expected_tables=expected,
+                restored_tables=res["restored_tables"],
+                total_rows=res["total_rows"],
+                restore_exit=res["restore_exit"], error=err)
+        except Exception as e:  # noqa: BLE001 - recorded, never hidden
+            _finish(status="failed", error=str(e)[:500])
+        finally:
+            for f in (script_path, result_path, log_path):
+                try:
+                    f.unlink()
+                except OSError:
+                    pass
+
+    threading.Thread(target=_run, daemon=True).start()
+    audit({"kind": "tool", "tool": "pg_restore_verify",
+           "dump_id": dump_id, "scratch_db": scratch})
+    return {"dump_id": dump_id, "verify_status": "running",
+            "scratch_db": scratch}
+
+
+async def _supervisor_status() -> dict:
+    res = await asyncio.to_thread(
+        _root_helper,
+        {"op": "exec",
+         "command": f"supervisorctl -c {SUPERVISOR_CONF} status",
+         "cwd_root": "projects", "cwd_subpath": "", "timeout": 30}, 60)
+    out = {}
+    for line in res["stdout"].splitlines():
+        parts = line.split(None, 2)
+        if len(parts) >= 2:
+            out[parts[0]] = line.strip()
+    return out
+
+
+@mcp.tool(annotations=WR)
+async def svc_control(program: str, action: str) -> dict:
+    """Control a supervisor program: action status, start, stop, or
+    restart. The program must exist in supervisor's live program list.
+    Stopping or restarting mcp-gateway through itself is refused -
+    the call would not survive its own restart; use the host path.
+    Requires the 'write' scope."""
+    _require_write()
+    if action not in ("status", "start", "stop", "restart"):
+        raise ValueError("action must be status, start, stop, or restart")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", program or ""):
+        raise ValueError("invalid program name")
+    live = await _supervisor_status()
+    if program not in live:
+        raise ValueError(
+            f"unknown program {program!r}; known: {sorted(live)}")
+    if program == "mcp-gateway" and action in ("stop", "restart"):
+        raise ValueError(
+            "refusing to stop/restart mcp-gateway through itself - "
+            "use the host path")
+    result = None
+    if action != "status":
+        res = await asyncio.to_thread(
+            _root_helper,
+            {"op": "exec",
+             "command": f"supervisorctl -c {SUPERVISOR_CONF} "
+                        f"{action} {program}",
+             "cwd_root": "projects", "cwd_subpath": "", "timeout": 60},
+            90)
+        result = (res["stdout"] or res["stderr"]).strip()[:300]
+        live = await _supervisor_status()
+    audit({"kind": "tool", "tool": "svc_control", "program": program,
+           "action": action})
+    return {"program": program, "action": action, "result": result,
+            "status_line": live.get(program)}
+
+
+@mcp.tool(annotations=RO)
+async def log_tail(source: str, lines: int = 50) -> dict:
+    """Tail a log. Sources: 'audit' for the gateway audit log, or
+    'svc:<program>' / 'svc:<program>:stderr' for a supervisor
+    program's log, read through supervisord so per-program log paths
+    are always right (supervisord's own tail window applies). Lines
+    capped at 500."""
+    n = max(1, min(int(lines), 500))
+    if source == "audit":
+        data = b""
+        if AUDIT_LOG.is_file():
+            with open(AUDIT_LOG, "rb") as f:
+                f.seek(0, os.SEEK_END)
+                size = f.tell()
+                f.seek(max(0, size - (1 << 20)))
+                data = f.read()
+        picked = data.decode("utf-8", "replace").splitlines()[-n:]
+        return {"source": source, "lines": picked}
+    m = re.fullmatch(r"svc:([A-Za-z0-9_.-]+)(?::(stderr))?", source or "")
+    if not m:
+        raise ValueError("source must be 'audit' or 'svc:<program>'")
+    program, stream = m.group(1), m.group(2) or "stdout"
+    live = await _supervisor_status()
+    if program not in live:
+        raise ValueError(
+            f"unknown program {program!r}; known: {sorted(live)}")
+    res = await asyncio.to_thread(
+        _root_helper,
+        {"op": "exec",
+         "command": f"supervisorctl -c {SUPERVISOR_CONF} tail "
+                    f"{program} {stream}",
+         "cwd_root": "projects", "cwd_subpath": "", "timeout": 30}, 60)
+    picked = res["stdout"].splitlines()[-n:]
+    audit({"kind": "tool", "tool": "log_tail", "source": source})
+    return {"source": source, "lines": picked,
+            "truncated": bool(res.get("stdout_truncated"))}
+
+
+@mcp.tool(annotations=WR)
 async def fs_write(root: str, subpath: str, content: str) -> dict:
     """Create or overwrite a UTF-8 text file inside a writable root
     (projects, bible-website, bible-data, stage, bible-app-api), making
     parent directories as needed. Max 1 MB. Secret-shaped paths are
-    denied by the same rule as reads. Requires the 'write' scope."""
-    _require_write()
+    denied by the same rule as reads. Requires the 'write' or 'data' scope."""
+    _require_data_write()
     safe_path(root, subpath, roots=WRITE_ROOTS)
     data = content.encode("utf-8")
     if len(data) > MAX_WRITE_BYTES:
@@ -651,8 +1254,8 @@ async def fs_edit(root: str, subpath: str, old: str, new: str) -> dict:
     """Replace the single occurrence of `old` with `new` in a text file
     inside a writable root. Refuses when `old` occurs zero times or more
     than once, so an edit can never land ambiguously. Requires the
-    'write' scope."""
-    _require_write()
+    'write' or 'data' scope."""
+    _require_data_write()
     safe_path(root, subpath, roots=WRITE_ROOTS)
     if not old:
         raise ValueError("old must be non-empty")
@@ -731,7 +1334,10 @@ def _parse_header(text):
         if ":" not in line:
             raise ValueError(f"header line {i + 1} is not 'key: value'")
         key, _, value = line.partition(":")
-        header[key.strip()] = value.strip()
+        key = key.strip()
+        if key in header:
+            raise ValueError(f"duplicate header field: {key}")
+        header[key] = value.strip()
     raise ValueError("no blank line separating header from body")
 
 
@@ -796,6 +1402,7 @@ def _ack_state(message_id):
         return _ack_state_at(afd,message_id)
     except FileNotFoundError: return None,None,None
     except OSError as e: return None,None,f"unparseable ack: {e.strerror or e}"
+    except ValueError as e: return None,None,f"ack unavailable: {e}"
     finally:
         for fd in (afd,ifd,qfd):
             if fd is not None: os.close(fd)
@@ -871,6 +1478,359 @@ def _load_message(message_id):
         raise ValueError(f"message {message_id} is malformed: {reason}")
     return msg
 
+def _legacy_entry_at(dfd, name, namespace):
+    """Describe one non-canonical legacy entry without changing it."""
+    try:
+        st = os.stat(name, dir_fd=dfd, follow_symlinks=False)
+    except FileNotFoundError:
+        return {"namespace": namespace, "name": name,
+                "reason": "entry disappeared during scan"}
+    if stat.S_ISLNK(st.st_mode):
+        return {"namespace": namespace, "name": name,
+                "reason": "symlink; never followed", "kind": "symlink"}
+    if not stat.S_ISREG(st.st_mode):
+        return {"namespace": namespace, "name": name,
+                "reason": "not a regular file", "kind": "other"}
+    data, reason = _read_regular_at(dfd, name)
+    row = {"namespace": namespace, "name": name,
+           "size": st.st_size, "mtime_ns": st.st_mtime_ns,
+           "mode": oct(stat.S_IMODE(st.st_mode)),
+           "uid": st.st_uid, "gid": st.st_gid, "kind": "regular_file"}
+    if data is None:
+        row["reason"] = reason
+        return row
+    row["sha256"] = hashlib.sha256(data).hexdigest()
+    try:
+        decoded = data.decode("utf-8")
+    except UnicodeDecodeError:
+        row["reason"] = "not UTF-8 text"
+        return row
+    if namespace == "messages":
+        if not name.endswith(".md"):
+            row["reason"] = "not a markdown message filename"
+            return row
+        stem = name[:-3]
+        if not MESSAGE_ID_RE.fullmatch(stem):
+            row["reason"] = "filename is not a valid current message id"
+            return row
+        _, reason = _parse_message_bytes(data, stem)
+        if reason is None:
+            return None
+        row["reason"] = reason
+        return row
+    # Legacy acknowledgement files are checked against the current ack contract.
+    if not name.endswith(".ack.md"):
+        row["reason"] = "not an acknowledgement filename"
+        return row
+    stem = name[:-7]
+    try:
+        header, _ = _parse_header(decoded)
+    except ValueError as exc:
+        row["reason"] = f"ack header: {exc}"
+        return row
+    if header.get("id") != stem:
+        row["reason"] = "ack header id does not match filename"
+    elif header.get("state") not in ACK_STATES:
+        row["reason"] = f"ack state {header.get('state')!r} is not valid"
+    elif not header.get("created"):
+        row["reason"] = "ack missing created timestamp"
+    else:
+        return None
+    return row
+
+
+def _legacy_namespace_fd(namespace):
+    qfd = _open_absolute_dir_nofollow(QUEUE_DIR)
+    try:
+        ifd = _open_child_dir(qfd, "inbox")
+    finally:
+        os.close(qfd)
+    if namespace == "messages":
+        return ifd
+    if namespace == "acks":
+        try:
+            afd = _open_child_dir(ifd, "acks")
+        finally:
+            os.close(ifd)
+        return afd
+    os.close(ifd)
+    raise ValueError("namespace must be 'messages' or 'acks'")
+
+
+@mcp.tool(annotations=RO)
+def inbox_legacy_status(namespace: str = "messages", offset: int = 0,
+                        limit: int = 100) -> dict:
+    """Read-only inventory of historical inbox/ack files rejected by the
+    current canonical parser. Reports exact filenames, parser reason,
+    size, metadata and SHA-256; never edits files or infers missing fields.
+    Use offset/limit for pagination. namespace is messages or acks."""
+    if namespace not in ("messages", "acks"):
+        raise ValueError("namespace must be 'messages' or 'acks'")
+    if offset < 0 or not 1 <= limit <= 200:
+        raise ValueError("offset must be >= 0 and limit between 1 and 200")
+    dfd = _legacy_namespace_fd(namespace)
+    try:
+        names = sorted(os.listdir(dfd))
+        candidates = []
+        for name in names:
+            if name in ("README.md", "LEDGER.md") or name.startswith("."):
+                continue
+            if namespace == "messages":
+                if not name.endswith(".md") or name.endswith(".ack.md"):
+                    continue
+            elif not name.endswith(".ack.md"):
+                continue
+            row = _legacy_entry_at(dfd, name, namespace)
+            if row is not None:
+                candidates.append(row)
+        audit({"kind": "tool", "tool": "inbox_legacy_status",
+               "namespace": namespace, "issues": len(candidates)})
+        return {"namespace": namespace, "issue_count": len(candidates),
+                "offset": offset, "limit": limit,
+                "entries": candidates[offset:offset + limit],
+                "next_offset": (offset + limit if offset + limit < len(candidates) else None),
+                "read_only": True}
+    finally:
+        os.close(dfd)
+
+
+@mcp.tool(annotations=RO)
+def inbox_legacy_read(namespace: str, filename: str) -> dict:
+    """Read one exact legacy inbox or ack filename as-is. Returns its
+    byte hash and raw UTF-8 text (or base64 for non-UTF-8 bytes), without
+    parsing missing fields into invented metadata. Read-only; no ack writes."""
+    if namespace not in ("messages", "acks"):
+        raise ValueError("namespace must be 'messages' or 'acks'")
+    if (not isinstance(filename, str) or not filename or filename.startswith(".")
+            or "/" in filename or "\\" in filename or filename in (".", "..")
+            or not filename.endswith(".md")):
+        raise ValueError("filename must be one exact non-hidden .md basename")
+    if namespace == "acks" and not filename.endswith(".ack.md"):
+        raise ValueError("ack filename must end in .ack.md")
+    if namespace == "messages" and filename.endswith(".ack.md"):
+        raise ValueError("ack files belong to namespace='acks'")
+    dfd = _legacy_namespace_fd(namespace)
+    try:
+        data, reason = _read_regular_at(dfd, filename)
+        if data is None:
+            raise ValueError(f"legacy file unavailable: {reason}")
+        digest = hashlib.sha256(data).hexdigest()
+        try:
+            raw_text = data.decode("utf-8")
+            encoding = "utf-8"
+            raw_base64 = None
+        except UnicodeDecodeError:
+            raw_text = None
+            encoding = "binary"
+            raw_base64 = base64.b64encode(data).decode("ascii")
+        st = os.stat(filename, dir_fd=dfd, follow_symlinks=False)
+        audit({"kind": "tool", "tool": "inbox_legacy_read",
+               "namespace": namespace, "name": filename,
+               "sha256": digest})
+        return {"namespace": namespace, "filename": filename,
+                "size": len(data), "sha256": digest, "encoding": encoding,
+                "raw_text": raw_text, "raw_base64": raw_base64,
+                "mtime_ns": st.st_mtime_ns, "read_only": True}
+    finally:
+        os.close(dfd)
+
+
+def _load_message(message_id):
+    """Validate/read message using a pinned queue and inbox directory fds."""
+    if not MESSAGE_ID_RE.fullmatch(message_id or ""):
+        raise ValueError(f"invalid message id: {message_id!r}")
+    qfd = None; ifd = None; fd = None
+    try:
+        qfd = _open_absolute_dir_nofollow(QUEUE_DIR)
+        ifd = os.open("inbox", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                      dir_fd=qfd)
+        fd = os.open(f"{message_id}.md", os.O_RDONLY | os.O_NOFOLLOW,
+                     dir_fd=ifd)
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError("message is not a regular file")
+        chunks=[]; total=0
+        while True:
+            chunk=os.read(fd, 65536)
+            if not chunk: break
+            total += len(chunk)
+            if total > MAX_READ_BYTES: raise ValueError("message exceeds read cap")
+            chunks.append(chunk)
+        data=b''.join(chunks)
+    except FileNotFoundError:
+        raise ValueError(f"unknown message id: {message_id}")
+    except OSError as e:
+        reason = "is a symlink" if e.errno == errno.ELOOP else (e.strerror or e)
+        raise ValueError(f"message {message_id} cannot be read: {reason}")
+    finally:
+        if fd is not None: os.close(fd)
+        if ifd is not None: os.close(ifd)
+        if qfd is not None: os.close(qfd)
+    msg, reason = _parse_message_bytes(data, message_id)
+    if msg is None:
+        raise ValueError(f"message {message_id} is malformed: {reason}")
+    return msg
+
+# ---------------------------------------------------------------- artifact catalog
+CATALOG_DB = Path("/home/mcpgw/projects/artifact-catalog/catalog.db")
+OLLAMA_EMBED_URL = "http://127.0.0.1:11434/api/embeddings"
+EMBED_MODEL = "nomic-embed-text"
+
+
+def _catalog():
+    conn = sqlite3.connect(f"file:{CATALOG_DB}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def _catalog_pg():
+    cred = PG_CRED_FILE.read_text().strip()
+    conn = psycopg2.connect(
+        host="127.0.0.1", dbname="artifact_catalog", user="mcp_ro",
+        password=cred, connect_timeout=10,
+    )
+    conn.set_session(readonly=True)
+    return conn
+
+
+def _embed_text(text):
+    req = urllib.request.Request(
+        OLLAMA_EMBED_URL,
+        data=json.dumps({"model": EMBED_MODEL, "prompt": text}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read())["embedding"]
+
+
+@mcp.tool(annotations=RO)
+def catalog_find(query: str = "", source_system: str = "", kind: str = "",
+                 limit: int = 25) -> dict:
+    """Search the artifact catalog (GPT queue packages and files, CEG
+    graphs and suites, registry baselines, QA/CR evidence) by artifact
+    id, title, source path, or covered subject (a QA/CR id or a WP5
+    ordinal). Returns catalog references only, never file contents."""
+    limit = max(1, min(int(limit), 100))
+    q = f"%{query}%"
+    sql = """SELECT a.artifact_pk, a.public_id, a.source_system, a.source_key,
+                    a.kind, a.title, v.hash_basis, v.manifest_absent
+             FROM artifacts a
+             JOIN artifact_versions v ON v.artifact_fk = a.artifact_pk
+              AND v.revision = (SELECT MAX(revision) FROM artifact_versions
+                                WHERE artifact_fk = a.artifact_pk)
+             WHERE (a.public_id LIKE ? OR a.title LIKE ? OR a.source_key LIKE ?
+                    OR EXISTS (SELECT 1 FROM coverage c
+                               WHERE c.artifact_fk = a.artifact_pk
+                               AND c.subject_key LIKE ?))
+               AND (? = '' OR a.source_system = ?)
+               AND (? = '' OR a.kind = ?)
+             ORDER BY a.public_id LIMIT ?"""
+    out = []
+    with _catalog() as conn:
+        rows = conn.execute(sql, (q, q, q, q, source_system, source_system,
+                                  kind, kind, limit)).fetchall()
+        for r in rows:
+            covers = [f"{c[0]}:{c[1]}" for c in conn.execute(
+                "SELECT subject_type, subject_key FROM coverage "
+                "WHERE artifact_fk = ? LIMIT 8", (r["artifact_pk"],))]
+            out.append({"id": r["public_id"], "kind": r["kind"],
+                        "system": r["source_system"], "key": r["source_key"],
+                        "title": r["title"], "covers": covers,
+                        "hash_basis": r["hash_basis"],
+                        "manifest_absent": bool(r["manifest_absent"])})
+    audit({"kind": "tool", "tool": "catalog_find", "query": query,
+           "results": len(out)})
+    return {"count": len(out), "artifacts": out}
+
+
+@mcp.tool(annotations=RO)
+def catalog_show(artifact_id: str) -> dict:
+    """Full catalog record for one artifact: current version (SHA-256,
+    size, hash basis, location), every covered subject, and its
+    embedding chunk count. Unknown ids are refused, never a dump."""
+    with _catalog() as conn:
+        row = conn.execute(
+            "SELECT * FROM artifacts WHERE public_id = ?",
+            (artifact_id,)).fetchone()
+        if row is None:
+            raise ValueError(f"unknown artifact id: {artifact_id!r}")
+        ver = conn.execute(
+            "SELECT * FROM artifact_versions WHERE artifact_fk = ? "
+            "ORDER BY revision DESC LIMIT 1", (row["artifact_pk"],)).fetchone()
+        covers = [f"{c[0]}:{c[1]}" for c in conn.execute(
+            "SELECT subject_type, subject_key FROM coverage "
+            "WHERE artifact_fk = ?", (row["artifact_pk"],))]
+    pg = _catalog_pg()
+    try:
+        with pg.cursor() as cur:
+            cur.execute("SELECT count(*) FROM artifact_embedding_store "
+                        "WHERE artifact_id = %s", (artifact_id,))
+            chunks = cur.fetchone()[0]
+    finally:
+        pg.close()
+    audit({"kind": "tool", "tool": "catalog_show", "id": artifact_id})
+    return {"id": artifact_id, "kind": row["kind"],
+            "system": row["source_system"],
+            "instance": row["source_instance"], "key": row["source_key"],
+            "title": row["title"],
+            "version": {"revision": ver["revision"], "sha256": ver["sha256"],
+                        "size_bytes": ver["size_bytes"],
+                        "hash_basis": ver["hash_basis"],
+                        "manifest_absent": bool(ver["manifest_absent"]),
+                        "location": ver["location"],
+                        "captured_at": ver["captured_at"]},
+            "covers": covers, "embedding_chunks": chunks}
+
+
+@mcp.tool(annotations=RO)
+def catalog_neighbors(artifact_id: str = "", text: str = "",
+                      limit: int = 8) -> dict:
+    """Nearest artifacts by embedding (nomic-embed-text in pgvector).
+    Give exactly one of artifact_id (neighbors of that artifact) or
+    text (artifacts whose content is closest in meaning to the text).
+    Distances are cosine distances: smaller is closer."""
+    if bool(artifact_id) == bool(text):
+        raise ValueError("give exactly one of artifact_id or text")
+    limit = max(1, min(int(limit), 25))
+    pg = _catalog_pg()
+    try:
+        with pg.cursor() as cur:
+            if artifact_id:
+                cur.execute("SELECT count(*) FROM artifact_embedding_store "
+                            "WHERE artifact_id = %s AND chunk_seq = 0",
+                            (artifact_id,))
+                if cur.fetchone()[0] == 0:
+                    raise ValueError(
+                        f"unknown or unembedded artifact id: {artifact_id!r}")
+                cur.execute(
+                    "SELECT artifact_id, embedding <=> (SELECT embedding "
+                    "FROM artifact_embedding_store WHERE artifact_id = %s "
+                    "AND chunk_seq = 0) AS d FROM artifact_embedding_store "
+                    "WHERE chunk_seq = 0 AND artifact_id <> %s "
+                    "ORDER BY d LIMIT %s", (artifact_id, artifact_id, limit))
+            else:
+                vec = _embed_text(text)
+                lit = "[" + ",".join(repr(float(x)) for x in vec) + "]"
+                cur.execute(
+                    "SELECT artifact_id, embedding <=> %s::vector AS d "
+                    "FROM artifact_embedding_store WHERE chunk_seq = 0 "
+                    "ORDER BY d LIMIT %s", (lit, limit))
+            rows = cur.fetchall()
+    finally:
+        pg.close()
+    titles = {}
+    with _catalog() as conn:
+        for aid, _d in rows:
+            r = conn.execute("SELECT title FROM artifacts WHERE public_id = ?",
+                             (aid,)).fetchone()
+            titles[aid] = r["title"] if r else None
+    audit({"kind": "tool", "tool": "catalog_neighbors",
+           "artifact_id": artifact_id or None, "text_query": bool(text),
+           "results": len(rows)})
+    return {"neighbors": [{"id": aid, "title": titles.get(aid),
+                           "cosine_distance": round(float(d), 4)}
+                          for aid, d in rows]}
+
+
 @mcp.tool(annotations=RO)
 def inbox_status() -> dict:
     """Check the Muse->GPT inbox (gpt-queue/inbox): how many messages
@@ -901,13 +1861,16 @@ def inbox_read(message_id: str) -> dict:
     (written-not-received / read / acted). Unknown or invalid ids are
     refused with a precise error - never a directory dump."""
     msg = _load_message(message_id)
-    state, _, _ = _ack_state(message_id)
+    state, _, problem = _ack_state(message_id)
     audit({"kind": "tool", "tool": "inbox_read", "id": message_id})
-    return {**msg, "ack_state": state or "written-not-received"}
+    result = {**msg, "ack_state": state or "written-not-received"}
+    if problem is not None:
+        result["ack_problem"] = problem
+    return result
 
 @mcp.tool(annotations=WR)
 def inbox_ack(message_id: str, state: str) -> dict:
-    _require_write()
+    _require_data_write()
     if state not in ACK_STATES:
         raise ValueError(f"state must be one of {list(ACK_STATES)}")
     _load_message(message_id)
@@ -967,6 +1930,12 @@ def inbox_ack(message_id: str, state: str) -> dict:
                 existing, hdr = header['state'], header
         except FileNotFoundError:
             pass
+        except (UnicodeDecodeError, ValueError):
+            # A malformed existing ack (non-UTF8 bytes, unparseable
+            # header, over the read cap) is treated as no valid existing
+            # ack: fall through and write the new ack (QA-0011).
+            # Mirrors _ack_state_at's handling.
+            pass
         if existing is not None and ACK_RANK[existing] >= ACK_RANK[state]:
             audit({"kind":"tool","tool":"inbox_ack","id":message_id,
                    "state":existing,"updated":False})
@@ -978,6 +1947,7 @@ def inbox_ack(message_id: str, state: str) -> dict:
                  f"agent: {agent}\n\nAcknowledged via the Lampy plugin inbox_ack tool.\n")
         tmp_name=f".{message_id}.ack.{os.getpid()}.{time.time_ns()}.tmp"
         tmp_fd=None
+        durability_note=None
         try:
             tmp_fd=os.open(tmp_name, os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,
                            0o600, dir_fd=dfd)
@@ -985,7 +1955,13 @@ def inbox_ack(message_id: str, state: str) -> dict:
                 tmp_fd=None; f.write(content); f.flush(); os.fsync(f.fileno())
             os.replace(tmp_name, f"{message_id}.ack.md", src_dir_fd=dfd,
                       dst_dir_fd=dfd)
-            os.fsync(dfd)
+            try:
+                os.fsync(dfd)
+            except OSError:
+                # os.replace has already published the ack; a directory
+                # fsync failure after publish is a durability caveat,
+                # not a failed ack (QA-0011). Report success, note it.
+                durability_note="directory fsync failed after publish"
         except OSError as e:
             raise ValueError(f"cannot write ack for {message_id}: {e.strerror or e}")
         finally:
@@ -994,8 +1970,11 @@ def inbox_ack(message_id: str, state: str) -> dict:
             except FileNotFoundError: pass
         audit({"kind":"tool","tool":"inbox_ack","id":message_id,
                "state":state,"updated":True})
-        return {"id":message_id,"state":state,"created":created,
+        result={"id":message_id,"state":state,"created":created,
                 "agent":agent,"updated":True}
+        if durability_note is not None:
+            result["durability"]=durability_note
+        return result
     finally:
         os.close(lock_fd)
         os.close(dfd)
@@ -1069,7 +2048,7 @@ def _message_census():
     cutoff=datetime.now(timezone.utc)-timedelta(hours=24); old=[]
     for m in messages:
         if m["ack_state"] is None:
-            try: ts=datetime.strptime(m["id"][:8]+m["id"][9:15],"%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+            try: ts=datetime.strptime(m["created"],"%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
             except ValueError: continue
             if ts<cutoff: old.append(m["id"])
     return {"total":len(messages),"malformed":issues,"duplicate_ids":sorted(k for k,v in counts.items() if v>1),"unacked_older_than_24h":old}
@@ -1081,9 +2060,9 @@ def _read_absolute_regular(path,limit=None):
         fd=os.open(Path(path).name,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=parent)
         st=os.fstat(fd)
         if not stat.S_ISREG(st.st_mode): raise OSError(errno.EINVAL,"not a regular file")
-        if limit is not None and st.st_size>limit: raise OSError(errno.EFBIG,"file exceeds read limit")
         if limit is None: return True
-        if st.st_size>limit: raise OSError(errno.EFBIG,"file exceeds read limit")
+        # A limit bounds how much is read, not how large the file may be:
+        # read only the last `limit` bytes so a growing log stays visible (QA-0006).
         os.lseek(fd,max(0,st.st_size-limit),os.SEEK_SET)
         return os.read(fd,limit)
     except FileNotFoundError: return None if limit is not None else False
@@ -1168,6 +2147,10 @@ def _parse_message_bytes(data, stem):
     for key in ("id", "from", "to", "type", "task", "created"):
         if key not in header:
             return None, f"missing header field: {key}"
+    if not header["from"].strip():
+        return None, "empty header field: from"
+    if not header["to"].strip():
+        return None, "empty header field: to"
     if header["id"] != stem:
         return None, "header id does not match filename"
     if header["type"] != stem.split("-")[1]:
@@ -1205,8 +2188,8 @@ def inbox_send(type: str, slug: str, body: str, task: str = "none") -> dict:
     the UTC time with microsecond precision. Publication is atomic
     and append-only: an existing message is never overwritten.
     Fails closed if the outbox is not writable. Requires the
-    'write' scope."""
-    _require_write()
+    'write' or 'data' scope."""
+    _require_data_write()
     if type not in MESSAGE_TYPES:
         raise ValueError(
             f"type must be one of {list(MESSAGE_TYPES)}, got {type!r}")
@@ -1306,14 +2289,303 @@ def _dir_check(path):
 
 
 
+# ---------------------------------------------------------------- mail
+# James mail tools (2026-12-09; Kit-approved tailnet channel build).
+# The caller can only ever reach its OWN mailbox: the identity is
+# resolved server-side from the authenticated token, never from a tool
+# argument - the tools take no mailbox parameter at all. OAuth access
+# tokens minted by oauth_as carry their client_id; the client record's
+# "mail_identity" field names that client's mailbox. Admin-minted
+# bearer tokens resolve through the admin-managed map in
+# secrets/mail_identities.json (token id -> mailbox local part).
+# kit@ and claude@ are hard-refused below regardless of any mapping:
+# Kit's mailbox is his alone, and Muse's lane reaches its mailbox by
+# other means. Passwords are read from secrets/mail_passwords.json at
+# call time; they are never logged, returned, or placed in an error.
+MAIL_DOMAIN = "lampy.taila7a335.ts.net"
+MAIL_PASSWORDS_FILE = SECRETS / "mail_passwords.json"
+MAIL_IDENTITIES_FILE = SECRETS / "mail_identities.json"
+OAUTH_CLIENTS_FILE = SECRETS / "oauth_clients.json"
+MAIL_ACCOUNTS = ("kit", "Muse", "gpt", "gwen", "gemini", "grok")
+MAIL_FORBIDDEN_IDENTITIES = ("kit", "Muse")
+MAIL_IMAP_HOST = MAIL_DOMAIN
+MAIL_IMAP_PORT = 1993
+MAIL_SMTP_HOST = MAIL_DOMAIN
+MAIL_SMTP_PORT = 2587
+MAIL_BODY_CAP = 32 * 1024
+MAIL_FOLDER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$")
+MAIL_UID_RE = re.compile(r"^\d{1,12}$")
+
+
+def _mail_passwords():
+    """Mailbox passwords keyed by local part, read fresh at call time.
+    Non-account keys in the file (keystore, timestamps) are excluded."""
+    try:
+        data = json.loads(MAIL_PASSWORDS_FILE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items()
+            if k in MAIL_ACCOUNTS and isinstance(v, str) and v}
+
+
+def _mail_identity_map():
+    try:
+        data = json.loads(MAIL_IDENTITIES_FILE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _oauth_client_record(client_id):
+    try:
+        data = json.loads(OAUTH_CLIENTS_FILE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    clients = data.get("clients", data) if isinstance(data, dict) else {}
+    rec = clients.get(client_id) if isinstance(clients, dict) else None
+    return rec if isinstance(rec, dict) else {}
+
+
+def _mail_identity():
+    """Resolve the caller's mailbox identity from the in-flight token.
+    Fail closed at every step; raises ValueError with a precise reason.
+    Returns the mailbox local part (e.g. "gpt")."""
+    token_id = _current_token_id()
+    if not token_id:
+        raise ValueError("mail tools require an authenticated caller")
+    identity = None
+    token_rec = next(
+        (t for t in load_tokens() if t.get("id") == token_id), None)
+    client_id = (token_rec or {}).get("client_id")
+    if client_id:
+        identity = _oauth_client_record(client_id).get("mail_identity")
+    if identity is None:
+        identity = _mail_identity_map().get(token_id)
+    if identity is None:
+        raise ValueError(
+            "no mail identity is configured for this caller; "
+            "mail tools are refused")
+    identity = str(identity).strip().lower()
+    if identity in MAIL_FORBIDDEN_IDENTITIES:
+        raise ValueError(
+            f"mailbox {identity}@{MAIL_DOMAIN} is not reachable "
+            "through the gateway")
+    if identity not in _mail_passwords():
+        raise ValueError(
+            f"mail identity {identity!r} has no mailbox on this server")
+    return identity
+
+
+def _mail_connect_imap(identity):
+    import imaplib
+    import ssl
+    ctx = ssl.create_default_context()
+    conn = imaplib.IMAP4_SSL(
+        MAIL_IMAP_HOST, MAIL_IMAP_PORT, ssl_context=ctx, timeout=30)
+    try:
+        conn.login(f"{identity}@{MAIL_DOMAIN}",
+                   _mail_passwords()[identity])
+    except Exception:  # noqa: BLE001 - never surface the credential path
+        try:
+            conn.logout()
+        except Exception:  # noqa: BLE001
+            pass
+        raise ValueError(
+            f"mail login failed for {identity}@{MAIL_DOMAIN}")
+    return conn
+
+
+def _mail_check_folder(folder):
+    if not MAIL_FOLDER_RE.match(folder or ""):
+        raise ValueError(f"invalid folder name {folder!r}")
+    return folder
+
+
+def _mail_header(msg, name):
+    return str(msg.get(name, "")).replace("\r", " ").replace(
+        "\n", " ").strip()
+
+
+@mcp.tool(annotations=RO)
+def mail_list(limit: int = 20, folder: str = "INBOX") -> dict:
+    """List messages in YOUR OWN James mailbox (the mailbox bound to
+    your gateway identity - there is no way to name another mailbox).
+    Newest first: uid, from, subject, date, and whether each message
+    has been seen. limit defaults to 20 and is capped at 50."""
+    identity = _mail_identity()
+    folder = _mail_check_folder(folder)
+    limit = max(1, min(int(limit or 20), 50))
+    import email as _email
+    conn = _mail_connect_imap(identity)
+    try:
+        typ, _ = conn.select(folder, readonly=True)
+        if typ != "OK":
+            raise ValueError(f"folder {folder!r} is not available")
+        typ, data = conn.uid("SEARCH", None, "ALL")
+        uids = data[0].split() if typ == "OK" and data and data[0] else []
+        total = len(uids)
+        messages = []
+        for uid in uids[-limit:][::-1]:
+            typ, fetched = conn.uid(
+                "FETCH", uid,
+                "(FLAGS BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
+            raw, flags = b"", ""
+            if typ == "OK":
+                for part in fetched or []:
+                    if isinstance(part, tuple):
+                        flags = part[0].decode("utf-8", "replace")
+                        raw = part[1] or b""
+            msg = _email.message_from_bytes(raw)
+            messages.append({
+                "uid": uid.decode(),
+                "from": _mail_header(msg, "From"),
+                "subject": _mail_header(msg, "Subject"),
+                "date": _mail_header(msg, "Date"),
+                "seen": "\\Seen" in flags,
+            })
+    finally:
+        try:
+            conn.logout()
+        except Exception:  # noqa: BLE001
+            pass
+    audit({"kind": "tool", "tool": "mail_list", "mailbox": identity,
+           "folder": folder, "returned": len(messages), "total": total})
+    return {"mailbox": f"{identity}@{MAIL_DOMAIN}", "folder": folder,
+            "total": total, "messages": messages}
+
+
+@mcp.tool(annotations=RO)
+def mail_get(uid: str, folder: str = "INBOX") -> dict:
+    """Read one message from YOUR OWN James mailbox by the uid that
+    mail_list returned: full headers plus the text body (capped at
+    32 KB; "truncated" says when the cap cut the body). Reading does
+    not mark the message seen."""
+    identity = _mail_identity()
+    folder = _mail_check_folder(folder)
+    if not MAIL_UID_RE.match(str(uid or "")):
+        raise ValueError("uid must be the numeric uid from mail_list")
+    import email as _email
+    from email import policy
+    conn = _mail_connect_imap(identity)
+    try:
+        typ, _ = conn.select(folder, readonly=True)
+        if typ != "OK":
+            raise ValueError(f"folder {folder!r} is not available")
+        typ, fetched = conn.uid("FETCH", str(uid), "(FLAGS BODY.PEEK[])")
+        raw, flags = b"", ""
+        if typ == "OK":
+            for part in fetched or []:
+                if isinstance(part, tuple):
+                    flags = part[0].decode("utf-8", "replace")
+                    raw = part[1] or b""
+        if not raw:
+            raise ValueError(f"no message with uid {uid} in {folder}")
+    finally:
+        try:
+            conn.logout()
+        except Exception:  # noqa: BLE001
+            pass
+    msg = _email.message_from_bytes(raw, policy=policy.default)
+    body = ""
+    if msg.is_multipart():
+        part = msg.get_body(preferencelist=("plain", "html"))
+        if part is not None:
+            body = part.get_content()
+    else:
+        try:
+            body = msg.get_content()
+        except Exception:  # noqa: BLE001 - unusual content type
+            payload = msg.get_payload(decode=True) or b""
+            body = payload.decode("utf-8", "replace")
+    if not isinstance(body, str):
+        body = str(body)
+    truncated = len(body) > MAIL_BODY_CAP
+    if truncated:
+        body = body[:MAIL_BODY_CAP] + "\n[body truncated at 32 KB]"
+    audit({"kind": "tool", "tool": "mail_get", "mailbox": identity,
+           "folder": folder, "uid": str(uid), "truncated": truncated})
+    return {
+        "mailbox": f"{identity}@{MAIL_DOMAIN}", "folder": folder,
+        "uid": str(uid), "from": _mail_header(msg, "From"),
+        "to": _mail_header(msg, "To"),
+        "subject": _mail_header(msg, "Subject"),
+        "date": _mail_header(msg, "Date"),
+        "seen": "\\Seen" in flags,
+        "body": body, "truncated": truncated,
+    }
+
+
+@mcp.tool(annotations=WR)
+def mail_send(to: str, subject: str, body: str) -> dict:
+    """Send mail AS your own James mailbox identity through the
+    authenticated submission port. Recipients must be inside
+    lampy.taila7a335.ts.net (the server is tailnet-only); a bare local
+    part (e.g. "kit") is accepted, and several recipients may be
+    comma-separated. External addresses are refused."""
+    _require_data_write()
+    identity = _mail_identity()
+    recipients = []
+    for chunk in re.split(r"[,;]", to or ""):
+        addr = chunk.strip()
+        if not addr:
+            continue
+        if "@" not in addr:
+            addr = f"{addr}@{MAIL_DOMAIN}"
+        local, _, domain = addr.rpartition("@")
+        if not local or domain.lower() != MAIL_DOMAIN:
+            raise ValueError(
+                f"recipient {addr!r} refused: mail_send delivers only "
+                f"within {MAIL_DOMAIN}")
+        recipients.append(f"{local}@{MAIL_DOMAIN}")
+    if not recipients:
+        raise ValueError("at least one recipient is required")
+    import smtplib
+    import ssl
+    from email.message import EmailMessage
+    msg = EmailMessage()
+    msg["From"] = f"{identity}@{MAIL_DOMAIN}"
+    msg["To"] = ", ".join(recipients)
+    msg["Subject"] = subject
+    msg.set_content(body)
+    ctx = ssl.create_default_context()
+    try:
+        with smtplib.SMTP(MAIL_SMTP_HOST, MAIL_SMTP_PORT,
+                          timeout=30) as smtp:
+            smtp.starttls(context=ctx)
+            smtp.login(f"{identity}@{MAIL_DOMAIN}",
+                       _mail_passwords()[identity])
+            smtp.send_message(msg)
+    except Exception as e:  # noqa: BLE001 - sanitized, carries no secret
+        raise ValueError(f"mail send failed: {str(e)[:200]}")
+    audit({"kind": "tool", "tool": "mail_send", "mailbox": identity,
+           "to": recipients, "result": "sent"})
+    return {"sent": True, "from": f"{identity}@{MAIL_DOMAIN}",
+            "to": recipients, "subject": subject}
+
+
 def main():
     import uvicorn
 
     app = mcp.streamable_http_app()
     mount_oauth(app)
+    # Add lifecycle first so auth remains the outer middleware. During drain,
+    # authenticated callers get retryable 503; in-flight MCP requests have a
+    # bounded deadline and ambiguous operations are never replayed here.
+    app.add_middleware(
+        AccessLifecycleMiddleware, lifecycle=ACCESS_LIFECYCLE,
+        request_timeout_seconds=REQUEST_TIMEOUT_SECONDS,
+        on_ambiguous=lambda: audit({
+            "kind": "request_outcome_unknown", "outcome": "AMBIGUOUS_OUTCOME",
+        }))
     app.add_middleware(AuthMiddleware)
     audit({"kind": "gateway_start", "host": HOST, "port": PORT})
-    uvicorn.run(app, host=HOST, port=PORT, log_level="warning")
+    server = make_uvicorn_server(
+        app, ACCESS_LIFECYCLE, host=HOST, port=PORT,
+        request_timeout_seconds=REQUEST_TIMEOUT_SECONDS,
+        graceful_shutdown_seconds=10, log_level="warning")
+    server.run()
 
 
 if __name__ == "__main__":

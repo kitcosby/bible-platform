@@ -137,13 +137,14 @@ def now_id(typ, slug):
 # ------------------------------------------------------- registration (10)
 tools = gateway.mcp._tool_manager.list_tools()
 names = sorted(t.name for t in tools)
-ORIGINAL = ["exec_run", "fs_edit", "fs_list", "fs_read", "fs_search",
-            "fs_write", "git_branches", "git_diff", "git_log",
-            "git_status", "pg_databases", "pg_query", "pg_schema",
-            "svc_probe"]
+ORIGINAL = ["catalog_find", "catalog_neighbors", "catalog_show", "exec_run",
+            "fs_edit", "fs_list", "fs_read", "fs_search", "fs_write",
+            "git_branches", "git_diff", "git_log", "git_status",
+            "inbox_legacy_read", "inbox_legacy_status", "pg_databases",
+            "pg_query", "pg_schema", "svc_probe"]
 NEW = ["inbox_ack", "inbox_diagnostics", "inbox_read", "inbox_send",
        "inbox_status"]
-record("10: 19 tools registered, original 14 unchanged",
+record("10: 24 tools registered, prior 19 unchanged, five ported",
        names == sorted(ORIGINAL + NEW), ", ".join(names))
 
 # fs_list smoke against a patched scratch root
@@ -222,6 +223,13 @@ record("6/7: send publishes a well-formed reply to the outbox",
        and sp.name == sent["id"] + ".md"
        and shdr.get("from") == "gpt" and shdr.get("to") == "claude"
        and shdr.get("type") == "note" and "Reply body from GPT." in sbody)
+# Newly sent IDs include microseconds; prove those IDs remain readable/acknowledgeable.
+sent_copy = qa / "inbox" / f"{sent['id']}.md"
+sent_copy.write_bytes(sp.read_bytes())
+sent_read = gateway.inbox_read(sent["id"])
+sent_ack = gateway.inbox_ack(sent["id"], "read")
+record("6: microsecond ID from send can be read and acknowledged",
+       sent_read["id"] == sent["id"] and sent_ack["state"] == "read")
 sent2 = gateway.inbox_send("note", "e2e-reply", "Second reply.", "none")
 record("6: back-to-back sends never collide or overwrite",
        sent2["id"] != sent["id"] and Path(sent2["path"]).is_file()
@@ -240,7 +248,7 @@ expect_value_error("6: send refuses an empty body",
 qb = bind_queue(Path(tempfile.mkdtemp(prefix="cr001-b-")) / "gpt-queue")
 OLD = "20261110T060000Z-note-old-unacked"
 write_msg(qb, OLD, created="2026-11-10T06:00:00Z", body="old")
-FRESH = now_id("note", "fresh-unacked")
+FRESH = "20261110T060100Z-note-fresh-unacked"
 write_msg(qb, FRESH,
           created=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
           body="fresh")
@@ -346,7 +354,7 @@ expect_value_error("9: send against a missing outbox fails closed",
 # nobody with a scratch /tmp venv mirroring the gateway's dependencies.
 def prepare_worker():
     stage = Path(tempfile.mkdtemp(prefix="cr001-stage-"))
-    for f in ("gateway.py", "oauth_as.py", "inbox_tools_test.py"):
+    for f in ("gateway.py", "gateway_lifecycle.py", "oauth_as.py", "inbox_tools_test.py"):
         shutil.copy2(HERE / f, stage / f)
         os.chmod(stage / f, 0o644)  # copies inherit 660 root:root
     os.chmod(stage, 0o755)

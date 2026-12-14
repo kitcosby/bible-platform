@@ -18,7 +18,14 @@ Tables (rebuilt each run; the TR tables from build_nt.py are the
 primary text and are NOT touched):
   gntb_books / gntb_verses / gntb_words   Byzantine
   gnts_books / gnts_verses / gnts_words   SBLGNT (extra columns:
-                                          lemma, norm form)
+                                          lemma, norm form,
+                                          lemma_source)
+  QA-0010 contract note: gnts_words.lemma carries MorphGNT's
+  NORMALIZED WORD (parts[5]) -- legacy behaviour, preserved because
+  build_gnts_bridge.py consumes it as a normalized-form heuristic.
+  gnts_words.lemma_source carries MorphGNT's true LEMMA (parts[6]);
+  app consumers that promise a lemma (variant route, /gword) read
+  lemma_source. gnts_words.norm holds MorphGNT's WORD (parts[4]).
   gnt_variants  per corpus verse and tradition:
                 status 'same' | 'variant' | 'absent', plus rows with
                 corpus_verse_id NULL for tradition verses that have
@@ -84,9 +91,11 @@ def parse_sbl():
                 ref = parts[0]
                 ch, v = int(ref[2:4]), int(ref[4:6])
                 pos, parse = parts[1], parts[2]
-                form, norm, lemma = parts[3], parts[4], parts[5]
+                form, norm, lemma, lemma_source = \
+                    parts[3], parts[4], parts[5], parts[6]
                 out.setdefault((bid, ch, v), []).append(
-                    (form, norm, lemma, f'{pos} {parse}'))
+                    (form, norm, lemma, lemma_source,
+                     f'{pos} {parse}'))
     return out
 
 
@@ -146,8 +155,8 @@ def main():
       verse INTEGER, text TEXT);
     CREATE INDEX idx_gnts_ref ON gnts_verses(book_id, chapter, verse);
     CREATE TABLE gnts_words (gnt_verse_id INTEGER, position INTEGER,
-      surface TEXT, norm TEXT, lemma TEXT, morph TEXT,
-      PRIMARY KEY (gnt_verse_id, position));
+      surface TEXT, norm TEXT, lemma TEXT, lemma_source TEXT,
+      morph TEXT, PRIMARY KEY (gnt_verse_id, position));
     CREATE TABLE gnt_variants (corpus_verse_id INTEGER,
       tradition TEXT, status TEXT, basis TEXT, detail TEXT);
     CREATE INDEX idx_gntvar ON gnt_variants(corpus_verse_id, tradition);
@@ -180,9 +189,11 @@ def main():
         db.execute("INSERT INTO gnts_verses VALUES (?,?,?,?,?,?)",
                    (gid, vmap.get(ref), *ref,
                     ' '.join(w[0] for w in sbl[ref])))
-        for pos, (form, norm, lemma, morph) in enumerate(sbl[ref], 1):
-            db.execute("INSERT INTO gnts_words VALUES (?,?,?,?,?,?)",
-                       (gid, pos, form, norm, lemma, morph))
+        for pos, (form, norm, lemma, lemma_source, morph) \
+                in enumerate(sbl[ref], 1):
+            db.execute("INSERT INTO gnts_words VALUES (?,?,?,?,?,?,?)",
+                       (gid, pos, form, norm, lemma, lemma_source,
+                        morph))
     print(f'gnts_verses {gid}')
 
     # Variant summary against the TR primary.
