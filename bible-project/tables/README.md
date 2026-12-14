@@ -97,3 +97,20 @@ reopened and re-ruled **"and eating"** by Kit the same day
 objects; root በልዐ "eat," Leslau p.95); item 8, ተሐየዮሙ, was unheld and
 ruled **"he forsook them"** (Leslau p.222). The full correction history
 is kept in `sources/meqabyan/RULINGS_2026-12-14.md`.
+
+## `meqabyan/meqabyan_gloss.csv`
+
+Export of the `meqabyan_gloss` table built into `bible_v2.db` on
+2026-12-14 by `build_meqabyan_gloss.py` (build record:
+`sources/meqabyan/GLOSS_LAYER_2026-12-14.md`). One row per distinct
+Ge'ez form in Meqabyan I–III (9,276 forms / 22,294 tokens): `form`,
+`tokens`, `bucket` (coverage-study bucket A/B/C), `gloss` (verbatim
+from source; NULL where no gloss is attested — never guessed),
+`gloss_lang` (`en` for Kit's rulings and Leslau, `la` for Dillmann
+entry text), `route` (the attestation route that produced the row),
+`target` (variant/stem target where the route resolves through one),
+`entry_n` (Dillmann entry number where applicable), `proper_name`,
+`evidence`. Measured coverage: 3,485 forms / 10,706 tokens (48.0%)
+glossed. Dillmann-derived rows carry DillmannData's **CC BY-SA-NC
+4.0** terms (see `COPYRIGHT.md`); Kit's rulings and the route/evidence
+apparatus are the project's own.

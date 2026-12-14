@@ -141,8 +141,14 @@ Prologue verses (the KJVA module carries the Prologue as a single
 unnumbered preface block) plus 14 verses folded into neighbouring
 KJV verses in chs. 29, 33, 35, 36, 41, 44 — and 10,420
 `lxx_alignment` gloss-bridge rows, 55.8474% of book 71's 18,658
+Greek words aligned), and book 72 (Baruch) on 2026-12-14
+(TIER1-ENGLISH-72 — 3,365 `kjv_words` rows, English rendering on
+140/141 grid verses = 99.2908% — the single GAP is 3:35, folded into
+KJV 3:34, and the KJVA module's Baruch ch. 6 is the Epistle of
+Jeremy, a separate work, unassigned here — and 1,585
+`lxx_alignment` gloss-bridge rows, 60.7745% of book 72's 2,608
 Greek words aligned). The Tier 1 per-book English-rendering and
-word-alignment steps for books 67–71 are now complete. Full record:
+word-alignment steps for books 67–72 are now complete. Full record:
 `NOTATION_LEDGER.md` §15.
 
 **Greek gloss bridge (CR-009) — CLOSED (2026-12-14).** Every Greek
