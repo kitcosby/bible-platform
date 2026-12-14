@@ -58,7 +58,23 @@ count). Full per-book records are in
 `NOTATION_LEDGER.md` §15 and `website/STATUS.md` (2026-12-07 Wisdom,
 2026-12-08 Sirach). Next in the settled order: Baruch (72), then the
 rest of Tier 1; rendering ingest and word alignment per book follow
-the grid layer and are still owed for books 67–71.
+the grid layer. (Corrected 2026-12-14: the rendering/alignment steps
+for books 67–71, described in this paragraph's original text as still
+owed, were completed 2026-12-09→13 — TIER1-ENGLISH-67 through
+TIER1-ENGLISH-71 in the ledger — so no per-book steps remain open for
+books 67–71.)
+
+Status update 2026-12-14 (verified from the live `bible_v2.db` this
+run): Baruch = book 72 is also LIVE at the grid layer (141 verses,
+5 chapters; 141 `lxx_crosswalk` links, relation `lxx_only`, basis
+`tier1-promotion-2026-12-06`). Corpus now **72 books / 34,109
+verses** (counts read directly from the live DB this run; FK
+violations independently re-counted at 176,042, no new — full
+`foreign_key_check`, all violations in `kjv_words`; pre-apply backup
+`bible_v2.db.bak-tier1-baruch-pre`). Baruch's English-rendering
+ingest and word alignment are the per-book steps now owed, for book
+72. Next in the settled order: Epistle of Jeremiah (73), then the
+rest of Tier 1.
 
 ## Tier 1 — union of traditions (66 → 88)
 
@@ -114,8 +130,8 @@ files are raw scan OCR awaiting cleanup before ingestion. Record:
 now has a provenance-recorded PD text in hand or a verified LXX source.
 Excluded set: Meqabyan I–III only. This round's merge ceiling: **97
 books**. Remaining work is ingestion: Tier 1 grid promotions continue
-(Baruch = book 72 next, as of the 2026-12-08 status update above —
-Judith, Wisdom, and Sirach promotions are done), then per-book
+(Epistle of Jeremiah = book 73 next, as of the 2026-12-14 status
+update above — promotions through Baruch (72) are done), then per-book
 rendering/alignment, then the English-text
 books (Tiers 2–4 + 4 Ezra) on the same grid pattern.
 
