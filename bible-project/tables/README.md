@@ -91,11 +91,9 @@ Kit's batch-1 rulings on the top-20 residue forms (2026-12-14), from
 `sources/meqabyan/DOSSIERS_BATCH1_HELD_2026-12-14.md`. Columns: `item`
 (the top-20 number), `form`, `tokens`, `ruling`, `basis`.
 
-**Pending decision, recorded not resolved:** item 3, ወበሊዓ, stands in
-this table **as ruled** — "plunder" (Kit, 2026-12-14). A later
-occurrence-level dossier (all five occurrences take food objects:
-sacrificed meat, carrion, swine flesh; root በልዐ "eat") recommends
-reopening it as "and eating (of…)". That correction decision is Kit's
-and is pending separately; this table publishes the record as it stands
-and does not pre-empt it. Item 8, ተሐየዮሙ, is recorded as HELD — no
-gloss ruled.
+**Correction note:** item 3, ወበሊዓ, was first ruled "plunder" and was
+reopened and re-ruled **"and eating"** by Kit the same day
+(2026-12-14), on occurrence evidence (all five occurrences take food
+objects; root በልዐ "eat," Leslau p.95); item 8, ተሐየዮሙ, was unheld and
+ruled **"he forsook them"** (Leslau p.222). The full correction history
+is kept in `sources/meqabyan/RULINGS_2026-12-14.md`.
