@@ -145,6 +145,25 @@ Greek words aligned). The Tier 1 per-book English-rendering and
 word-alignment steps for books 67–71 are now complete. Full record:
 `NOTATION_LEDGER.md` §15.
 
+**Greek gloss bridge (CR-009) — CLOSED (2026-12-14).** Every Greek
+lemma in `bible_v2.db` now carries a Strong's assignment and a
+displayable English gloss: `gnts_lemma_strongs` holds 5,461 rows
+covering all 5,461 lemmas and all 137,554 Greek tokens (100%).
+Glosses resolve at query time through the chain: LXX gloss → Dodson
+fallback (`strongs_gloss_fallback`, 5,408 entries, consulted only
+where the LXX gloss is empty) → TBESG tier
+(`strongs_gloss_fallback_tbesg`, 82 rows) → dual-gloss and
+phrase-display tables → the lemma ruling table
+(`gnts_lemma_gloss_ruling`, 31 rows — Kit's verse-by-verse
+judgments, recorded verbatim). The final 49 lemmas, which no
+automated route could settle, were ruled by Kit verse by verse in
+ten batches and built across CR-009 passes 12–22 (PRs #49–#62);
+`gnts_strongs_review.csv` is now empty (header only). One documented
+exception: ῥυπαρεύω (Rev 22:11) has no Strong's number of its own in
+any source on hand and displays "be filthy still" on G4510 —
+borrowed, and recorded as a borrow. Registry record: CR-009 rev24,
+evidence chain head 437.
+
 **Kethiv/Qere coverage (2026-10-15, KQ-NO-WORD-91).** `word_variants` in
 `bible_v2.db` now holds 529,769 rows: 528,565 spelling variants (unchanged)
 plus 1,204 textual MT qere rows (up from 1,127). A verse-local
