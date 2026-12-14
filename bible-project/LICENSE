@@ -37,3 +37,15 @@ https://creativecommons.org/licenses/by-sa/4.0/), and they remain
 under that license. Any redistribution of that material, or of
 adaptations of it, must carry the same attribution and license
 terms.
+
+The Dillmann lexicon data used by this project (the
+`tables/dillmann/` table and the Meqabyan lexicon passes) derives
+from DillmannData, Beta maṣāḥǝft: Manuscripts of Ethiopia and
+Eritrea (Universität Hamburg). The digital encoding is licensed
+under the Creative Commons Attribution-ShareAlike-NonCommercial
+4.0 International license (CC BY-SA-NC 4.0,
+https://creativecommons.org/licenses/by-sa-nc/4.0/), as declared
+in the source files' own licence elements. The underlying text,
+Dillmann's *Lexicon Linguae Aethiopicae* (1865), is public domain.
+The NonCommercial term means the Dillmann-derived table is not
+cleared for commercial reuse.
