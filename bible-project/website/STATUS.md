@@ -768,3 +768,10 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   English are exactly the 50 documented GAPs. The Tier 1 per-book
   steps for books 67–71 are now complete. Local DB only — no
   PostgreSQL ship, no GitHub push.
+
+## 2026-12-15 — TIER1-EPJER-73: Epistle of Jeremiah promoted as Tier 1 book 73 (grid layer)
+
+- Epistle of Jeremiah promoted as Tier 1 book 73, closed at grid layer. Greek title verified from Rahlfs (heading ΕΠΙΣΤΟΛΗ ΙΕΡΕΜΙΟΥ): Ἐπιστολὴ Ἰερεμίου.
+- Pre-apply backup `bible_v2.db.bak-tier1-epjer-pre` md5-identical to live pre-state (344ab9b7c823e00d1d2de15a75241e05). Trial on a DB copy passed exactly (books 75→76, verses 35,513→35,586, grid 73, crosswalk 73, FK 176,042→176,042, quick_check ok) and double-promotion refusal verified on the trial copy (ABORT: book_id 73 already exists, exit 1); live apply produced identical numbers and committed.
+- Independent read-back (not script output): book 73 grid (chapter,verse) sequence identical in order to lxx_verses EpJer sequence, grid verse_ids 35,514–35,586 consecutive, 73 lxx_crosswalk pairs (relation lxx_only, basis tier1-promotion-2026-12-06) matching that sequence, pre-existing books/verses rows byte-unchanged vs backup (ordered-row md5s 6e3ea222faa71b59d936145480b984aa / ad0e86a51ae5d48d2a3646c68f1e21a1), full PRAGMA foreign_key_check independently re-counted at 176,042 (all pre-existing in kjv_words, no new), PRAGMA quick_check ok.
+- Corpus now 76 books / 35,586 verses. Recorded in NOTATION_LEDGER §10 (TIER1-EPJER-73) and §15 (Tier 1 promotion 7) and README Status. Follow-on (not part of this item): English-rendering ingest for book 73. Local commit only — GitHub push held for Sunday.
