@@ -151,11 +151,15 @@ Greek words aligned), and book 72 (Baruch) on 2026-12-14
 KJV 3:34, and the KJVA module's Baruch ch. 6 is the Epistle of
 Jeremy, a separate work, unassigned here — and 1,585
 `lxx_alignment` gloss-bridge rows, 60.7745% of book 72's 2,608
+Greek words aligned), and book 73 (Epistle of Jeremiah) on
+2026-12-16 (TIER1-ENGLISH-73 — 1,615 `kjv_words` rows from the KJVA
+module's Baruch ch. 6, the Epistle of Jeremy, English rendering on
+70/73 grid verses = 95.8904% — the 3 GAP verses (1:16, 1:43, 1:56)
+are folded into neighbouring KJV verses, and 4 KJV verses are
+unassigned/folded (6:1 the bare title, 6:14, 6:52, 6:59) — and 622
+`lxx_alignment` gloss-bridge rows, 48.4047% of book 73's 1,285
 Greek words aligned). The Tier 1 per-book English-rendering and
-word-alignment steps for books 67–72 are now complete. Book 73's
-English-rendering ingest + alignment (from the KJVA module's Baruch
-ch. 6, the Epistle of Jeremy, with a hand-adjudicated
-`tier1_remap_epjer.tsv`) remains a separate later item. Full record:
+word-alignment steps for books 67–73 are now complete. Full record:
 `NOTATION_LEDGER.md` §15.
 
 **Greek gloss bridge (CR-009) — CLOSED (2026-12-14).** Every Greek
