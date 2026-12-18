@@ -108,9 +108,15 @@ items in `NOTATION_LEDGER.md`; the deployment-verification gap is tracked in
 [issue #4](https://github.com/cosbykit-afk/bible-project/issues/4).
 
 **Corpus expansion, Tier 1 promotions (2026-12-06/07/08).** The grid layer of
-`bible_v2.db` now holds 71 books / 33,968 verses: Tobit (BA) = 67, Tobit
+`bible_v2.db` now holds 77 books / 36,510 verses: Tobit (BA) = 67, Tobit
 (Sinaiticus) = 68, Judith = 69, Wisdom of Solomon = 70 (435 verses,
-19 chapters), and Sirach = 71 (1,402 verses, 52 chapter values 0–51),
+19 chapters), Sirach = 71 (1,402 verses, 52 chapter values 0–51),
+Baruch = 72 (141 verses, 5 chapters), Epistle of Jeremiah = 73
+(73 verses, 1 chapter, vv. 0–72 incl. the superscription verse 0;
+grid layer promoted 2026-12-15, TIER1-EPJER-73), 1 Maccabees = 74
+(924 verses, 16 chapters; grid layer promoted 2026-12-17,
+TIER1-1MACC-74), and Meqabyan
+I–III = 93–95 (Tier 3, 1,404 verses),
 each promoted from the LXX tables by `promote_tier1_book.py`
 with `lxx_crosswalk` links (relation `lxx_only`, basis
 `tier1-promotion-2026-12-06`) and the no-new-FK-violations gate held at the
@@ -147,8 +153,17 @@ Greek words aligned), and book 72 (Baruch) on 2026-12-14
 KJV 3:34, and the KJVA module's Baruch ch. 6 is the Epistle of
 Jeremy, a separate work, unassigned here — and 1,585
 `lxx_alignment` gloss-bridge rows, 60.7745% of book 72's 2,608
+Greek words aligned), and book 73 (Epistle of Jeremiah) on
+2026-12-16 (TIER1-ENGLISH-73 — 1,615 `kjv_words` rows from the KJVA
+module's Baruch ch. 6, the Epistle of Jeremy, English rendering on
+70/73 grid verses = 95.8904% — the 3 GAP verses (1:16, 1:43, 1:56)
+are folded into neighbouring KJV verses, and 4 KJV verses are
+unassigned/folded (6:1 the bare title, 6:14, 6:52, 6:59) — and 622
+`lxx_alignment` gloss-bridge rows, 48.4047% of book 73's 1,285
 Greek words aligned). The Tier 1 per-book English-rendering and
-word-alignment steps for books 67–72 are now complete. Full record:
+word-alignment steps for books 67–73 are now complete; book 74
+(1 Maccabees) is grid-only so far — its English-rendering ingest and
+word alignment are the follow-on item. Full record:
 `NOTATION_LEDGER.md` §15.
 
 **Greek gloss bridge (CR-009) — CLOSED (2026-12-14).** Every Greek
