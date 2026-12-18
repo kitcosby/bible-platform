@@ -3159,6 +3159,12 @@ def api_search_variants():
             data=_json.dumps({
                 'model': 'nomic-embed-text:latest',
                 'prompt': normalized_q,
+                # Keep the small embedding model resident between searches.
+                # Measured (D3, 2026-12-18): Ollama's default 5-minute
+                # unload was the dominant latency term — endpoint 6.5s
+                # with a cold model vs 0.4-1.3s warm, while the exact and
+                # IVFFlat SQL stages are ~0.05-0.1s warm.
+                'keep_alive': '30m',
             }).encode(),
             headers={'Content-Type': 'application/json'})
         with urllib.request.urlopen(req, timeout=30) as resp:
