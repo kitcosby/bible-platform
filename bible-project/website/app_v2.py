@@ -1442,7 +1442,8 @@ def read_chapter(n, c):
               f'{opts}</select></label></div>')
     # study this chapter link
     study = (f'<p style="text-align:center"><a href="{u(f"/interlinear/{n}/{c}/1")}">'
-             f'Study this chapter in the interlinear →</a></p>')
+             f'Study this chapter in the interlinear →</a> | '
+             f'<a href="{u(f"/trilinear/{n}/{c}")}">Trilinear reader →</a></p>')
     body = (f'<style>{READ_CSS}</style>{picker}'
             f'<div class="read-head"><h2>{html.escape(book_name(n))} {c}</h2>'
             f'<div class="dim">{html.escape(trans["name"])}</div></div>'
@@ -3046,6 +3047,9 @@ def api_search():
     q = (request.args.get('q') or '').strip()
     if not q:
         return _api_json({'error': 'q required'}, 400)
+    corpus = (request.args.get('corpus') or 'en').strip().lower()
+    if corpus not in ('en', 'he', 'el'):
+        return _api_json({'error': 'corpus must be en, he or el'}, 400)
     try:
         limit = max(1, min(25, int(request.args.get('limit', 10))))
     except ValueError:
@@ -3062,22 +3066,47 @@ def api_search():
         return _api_json(
             {'error': 'embedding service unavailable'}, 503)
     vec = '[' + ','.join(repr(float(x)) for x in emb) + ']'
-    rows = bible().execute('''SELECT s.verse_id, s.chunk,
-            1 - (s.embedding <=> %s::vector) AS score,
-            vv.book_id, vv.chapter, vv.verse, bk.name_en
-        FROM ylt_verses_embedding_store s
-        JOIN verses vv ON vv.verse_id=s.verse_id
-        JOIN books bk ON bk.book_id=vv.book_id
-        ORDER BY s.embedding <=> %s::vector LIMIT %s''',
-        (vec, vec, limit)).fetchall()
+    if corpus == 'en':
+        rows = bible().execute('''SELECT s.verse_id, s.chunk,
+                1 - (s.embedding <=> %s::vector) AS score,
+                vv.book_id, vv.chapter, vv.verse, bk.name_en
+            FROM ylt_verses_embedding_store s
+            JOIN verses vv ON vv.verse_id=s.verse_id
+            JOIN books bk ON bk.book_id=vv.book_id
+            ORDER BY s.embedding <=> %s::vector LIMIT %s''',
+            (vec, vec, limit)).fetchall()
+        return _api_json([
+            {'book_id': r['book_id'], 'chapter': r['chapter'],
+             'verse': r['verse'],
+             'ref': f"{r['name_en']} {r['chapter']}:{r['verse']}",
+             'score': round(float(r['score']), 4),
+             'snippet': r['chunk'], 'source': 'ylt-computed'}
+            for r in rows])
+    store = ('hebrew_verses_embedding_store' if corpus == 'he'
+             else 'greek_verses_embedding_store')
+    source = 'hebrew-text' if corpus == 'he' else 'greek-text'
+    rows = bible().execute(f'''SELECT t.verse_id, t.chunk, t.score,
+                vv.book_id, vv.chapter, vv.verse, bk.name_en,
+                y.chunk AS ylt_chunk
+            FROM (SELECT DISTINCT ON (s.verse_id) s.verse_id, s.chunk,
+                    1 - (s.embedding <=> %s::vector) AS score,
+                    s.embedding <=> %s::vector AS dist
+                FROM {store} s
+                ORDER BY s.verse_id, s.embedding <=> %s::vector) t
+            JOIN verses vv ON vv.verse_id = t.verse_id
+            JOIN books bk ON bk.book_id = vv.book_id
+            LEFT JOIN ylt_verses_embedding_store y
+                ON y.verse_id = t.verse_id AND y.chunk_seq = 0
+            ORDER BY t.dist LIMIT %s''',
+        (vec, vec, vec, limit)).fetchall()
     return _api_json([
         {'book_id': r['book_id'], 'chapter': r['chapter'],
          'verse': r['verse'],
          'ref': f"{r['name_en']} {r['chapter']}:{r['verse']}",
          'score': round(float(r['score']), 4),
-         'snippet': r['chunk'], 'source': 'ylt-computed'}
+         'snippet': r['chunk'], 'source': source,
+         'ylt_snippet': r['ylt_chunk']}
         for r in rows])
-
 
 @app.route('/api/search/variants')
 def api_search_variants():
@@ -3411,6 +3440,647 @@ document.querySelectorAll('.tr-prev').forEach(function(sel){
     parts.append(f'<script>{js}</script>')
     return render_interlinear(f'{book_name(n)} {c}:{v} — interlinear',
                               ''.join(parts), trans)
+
+
+# ---------------------------------------------------------------- trilinear reader
+# Kit 2026-11-25: a reading page cycling English / Hebrew / Greek line
+# by line, verse by verse, with an independent version drop-down per
+# language and every word hyperlinked to its card. Hebrew words link
+# to the word card (/word/<word_id>); Greek words link to the Greek
+# card (/gword/<strongs>, or /gword/lemma:<lemma> for SBLGNT words,
+# which carry lemmas but no Strong's numbers); English words link to
+# the card of the original-language word they render wherever the
+# alignment data gives one. Unaligned KJV words are supplied words
+# and print in italics, the KJV's own convention.
+
+TRI_CSS = '''
+.tri{max-width:680px;margin:0 auto;color:#2a1f0d}
+.tri-verse{margin:0 0 18px 0}
+.tri-line{line-height:1.8;margin:2px 0}
+.tri-en{font-size:1.16em}
+.tri-he{font-size:1.32em}
+.tri-gr{font-size:1.14em}
+.tri .vnum{font-size:.68em;color:#8a6d3b;vertical-align:super;margin-right:6px}
+.tri .lang{display:inline-block;min-width:2.4em;font-size:.6em;letter-spacing:.08em;color:#8a6d3b}
+.tri a{color:inherit;text-decoration:none;border-bottom:1px dotted #c9b083}
+.tri a:hover{border-bottom:1px solid #5a3c0a;background:rgba(184,155,94,.14)}
+.tri-pickers{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.tri-pickers label{font-size:.85em;color:#5a4a2a}
+.tri-pickers select{font-size:1em;max-width:230px}
+.tri-note{text-align:center;color:#8a6d3b;font-size:.85em;margin:4px 0 14px}
+'''
+
+_TRI_GREEK_EDITIONS = {
+    'tr': ('gnt', 'Textus Receptus'),
+    'byz': ('gntb', 'Byzantine'),
+    'sbl': ('gnts', 'SBLGNT'),
+}
+
+
+def _tri_link(text, href):
+    if href:
+        return (f'<a href="{html.escape(href, quote=True)}">'
+                f'{html.escape(text)}</a>')
+    return html.escape(text)
+
+
+def _gword_href(strongs, lemma):
+    if strongs:
+        return u(f'/gword/{strongs}')
+    if lemma:
+        from urllib.parse import quote
+        return u('/gword/lemma:' + quote(lemma, safe=''))
+    return None
+
+
+def _tri_ot_lines(b, verse_id, en, heb, grk):
+    words = b.execute(
+        'SELECT word_id, pointed, unpointed FROM words '
+        'WHERE verse_id=%s ORDER BY word_pos', (verse_id,)).fetchall()
+    he_toks = []
+    for w in words:
+        surf = (w['pointed'] if heb == 'pointed'
+                else (w['unpointed'] or w['pointed'])) or ''
+        he_toks.append(_tri_link(surf, u(f"/word/{w['word_id']}")))
+    if en == 'ylt':
+        rows = b.execute(
+            'SELECT r.ylt_word, r.word_id FROM ylt_renderings r '
+            'JOIN words w ON w.word_id=r.word_id WHERE w.verse_id=%s '
+            'ORDER BY r.ylt_word_pos', (verse_id,)).fetchall()
+        en_html = ' '.join(
+            _tri_link(r['ylt_word'], u(f"/word/{r['word_id']}"))
+            for r in rows)
+    else:
+        al = {r['kjv_word_id']: r['hebrew_word_id'] for r in b.execute(
+            'SELECT kjv_word_id, hebrew_word_id FROM word_alignment '
+            'WHERE verse_id=%s AND kjv_word_id IS NOT NULL',
+            (verse_id,))}
+        toks = []
+        for k in b.execute(
+                'SELECT kjv_word_id, kjv_word FROM kjv_words '
+                'WHERE verse_id=%s ORDER BY kjv_pos', (verse_id,)):
+            hw = al.get(k['kjv_word_id'])
+            if hw:
+                toks.append(_tri_link(k['kjv_word'], u(f'/word/{hw}')))
+            else:
+                toks.append(f"<i>{html.escape(k['kjv_word'])}</i>")
+        en_html = ' '.join(toks)
+    gr_html = None
+    if grk == 'lxx':
+        rows = b.execute(
+            'SELECT x.lxx_verse_id, x.osis FROM lxx_crosswalk x '
+            'WHERE x.mt_verse_id=%s AND x.relation=%s',
+            (verse_id, 'same')).fetchall()
+        if rows:
+            prim = next((r for r in rows if r['osis'] == 'DanTh'),
+                        rows[0])
+            gws = b.execute(
+                'SELECT surface, strongs, lemma FROM lxx_words '
+                'WHERE verse_id=%s ORDER BY position',
+                (prim['lxx_verse_id'],)).fetchall()
+            gr_html = ' '.join(
+                _tri_link(gw['surface'],
+                          _gword_href(gw['strongs'], gw['lemma']))
+                for gw in gws)
+    return en_html, ' '.join(he_toks), gr_html
+
+
+def _tri_nt_lines(b, verse_id, en, grk):
+    tbl = _TRI_GREEK_EDITIONS[grk][0]
+    vr = b.execute(
+        f'SELECT gnt_verse_id FROM {tbl}_verses '
+        'WHERE corpus_verse_id=%s', (verse_id,)).fetchone()
+    gws = []
+    if vr:
+        cols = ('position, surface, NULL AS strongs, lemma_source AS lemma'
+                if tbl == 'gnts'
+                else 'position, surface, strongs, NULL AS lemma')
+        gws = b.execute(
+            f'SELECT {cols} FROM {tbl}_words '
+            'WHERE gnt_verse_id=%s ORDER BY position',
+            (vr['gnt_verse_id'],)).fetchall()
+    href_by_pos = {gw['position']: _gword_href(gw['strongs'],
+                                               gw['lemma'])
+                   for gw in gws}
+    gr_html = ' '.join(
+        _tri_link(gw['surface'], href_by_pos[gw['position']])
+        for gw in gws) or None
+    if en == 'ylt':
+        toks = []
+        if vr:
+            for r in b.execute(
+                    f'SELECT {tbl}_position AS pos, ylt_word '
+                    f'FROM {tbl}_ylt_renderings '
+                    f'WHERE {tbl}_verse_id=%s '
+                    f'ORDER BY {tbl}_position, ylt_word_pos',
+                    (vr['gnt_verse_id'],)):
+                toks.append(_tri_link(r['ylt_word'],
+                                      href_by_pos.get(r['pos'])))
+        en_html = ' '.join(toks)
+    else:
+        gal = {}
+        for r in b.execute(
+                f'SELECT kjv_pos, MIN({tbl}_position) AS pos '
+                f'FROM {tbl}_alignment WHERE corpus_verse_id=%s '
+                'GROUP BY kjv_pos', (verse_id,)):
+            gal[r['kjv_pos']] = r['pos']
+        toks = []
+        for k in b.execute(
+                'SELECT kjv_pos, kjv_word FROM kjv_words '
+                'WHERE verse_id=%s ORDER BY kjv_pos', (verse_id,)):
+            href = href_by_pos.get(gal.get(k['kjv_pos']))
+            if href:
+                toks.append(_tri_link(k['kjv_word'], href))
+            else:
+                toks.append(f"<i>{html.escape(k['kjv_word'])}</i>")
+        en_html = ' '.join(toks)
+    return en_html, gr_html
+
+
+@app.route('/trilinear')
+def trilinear_default():
+    return redirect(u('/trilinear/1/1'))
+
+
+@app.route('/trilinear/<int:n>/<int:c>')
+def trilinear(n, c):
+    b = bible()
+    if not b.execute('SELECT 1 FROM books WHERE book_id=%s',
+                     (n,)).fetchone():
+        return 'Unknown book', 404
+    en = request.args.get('en')
+    en = en if en in ('kjv', 'ylt') else 'kjv'
+    heb = request.args.get('heb')
+    heb = heb if heb in ('pointed', 'unpointed') else 'pointed'
+    valid_grk = ('lxx',) if n < 40 else tuple(_TRI_GREEK_EDITIONS)
+    grk = request.args.get('grk')
+    grk = grk if grk in valid_grk else valid_grk[0]
+    vrows = b.execute(
+        'SELECT verse_id, verse FROM verses WHERE book_id=%s '
+        'AND chapter=%s  ORDER BY verse',
+        (n, c)).fetchall()
+    if not vrows:
+        return 'Unknown chapter', 404
+    blocks = []
+    for vr in vrows:
+        v = vr['verse']
+        if n < 40:
+            en_html, he_html, gr_html = _tri_ot_lines(
+                b, vr['verse_id'], en, heb, grk)
+        else:
+            en_html, gr_html = _tri_nt_lines(b, vr['verse_id'],
+                                             en, grk)
+            he_html = None
+        lines = [f'<div class="tri-line tri-en">'
+                 f'<span class="vnum">{v}</span>'
+                 f'<span class="lang">ENG</span>{en_html}</div>']
+        if he_html:
+            lines.append(
+                f'<div class="tri-line tri-he" dir="rtl" lang="he">'
+                f'<span class="lang">HEB</span>{he_html}</div>')
+        if gr_html:
+            lines.append(
+                f'<div class="tri-line tri-gr" lang="grc">'
+                f'<span class="lang">GRK</span>{gr_html}</div>')
+        blocks.append(f'<div class="tri-verse" id="v{v}">'
+                      + ''.join(lines) + '</div>')
+    qs = f'en={en}&heb={heb}&grk={grk}'
+
+    def opts(name, pairs, cur, disabled=()):
+        out = []
+        for val, label in pairs:
+            s = ' selected' if val == cur else ''
+            d = ' disabled' if val in disabled else ''
+            out.append(f'<option value="{val}"{s}{d}>'
+                       f'{html.escape(label)}</option>')
+        return (f'<select name="{name}" onchange="this.form.submit()">'
+                + ''.join(out) + '</select>')
+
+    en_sel = opts('en', [('kjv', 'English — KJV'),
+                         ('ylt', "English — Young's Literal "
+                                 '(computed)')], en)
+    heb_sel = opts('heb', [('pointed', 'Hebrew — Masoretic (pointed)'),
+                           ('unpointed',
+                            'Hebrew — Masoretic (unpointed)')], heb,
+                   disabled=('pointed', 'unpointed') if n >= 40
+                   else ())
+    grk_sel = opts('grk',
+                   [('lxx', 'Greek — Septuagint (LXX)'),
+                    ('tr', 'Greek — Textus Receptus'),
+                    ('byz', 'Greek — Byzantine'),
+                    ('sbl', 'Greek — SBLGNT')], grk,
+                   disabled=('tr', 'byz', 'sbl') if n < 40
+                   else ('lxx',))
+    pickers = (f'<form class="tri-pickers" method="get" '
+               f'action="{u(f"/trilinear/{n}/{c}")}">'
+               f'<label>{en_sel}</label><label>{heb_sel}</label>'
+               f'<label>{grk_sel}</label></form>')
+    note = ''
+    if n >= 40:
+        note = ('<p class="tri-note">The New Testament books have no '
+                'Hebrew text in this corpus; the Greek is the '
+                'original.</p>')
+    elif en == 'ylt':
+        note = ('<p class="tri-note">Young\'s Literal lines are '
+                'computed best-effort renderings, not an authoritative '
+                'text.</p>')
+    chaps = [r['chapter'] for r in b.execute(
+        'SELECT DISTINCT chapter FROM verses WHERE book_id=%s '
+        ' ORDER BY chapter', (n,)).fetchall()]
+    books_all = [r['book_id'] for r in b.execute(
+        'SELECT book_id FROM books ORDER BY book_id').fetchall()]
+    prev = nxt = None
+    if c in chaps and chaps.index(c) > 0:
+        prev = (n, chaps[chaps.index(c) - 1])
+    elif books_all.index(n) > 0:
+        pb = books_all[books_all.index(n) - 1]
+        pch = b.execute(
+            'SELECT MAX(chapter) AS mc FROM verses WHERE book_id=%s'
+            '', (pb,)).fetchone()
+        if pch and pch['mc']:
+            prev = (pb, pch['mc'])
+    if c in chaps and chaps.index(c) < len(chaps) - 1:
+        nxt = (n, chaps[chaps.index(c) + 1])
+    elif books_all.index(n) < len(books_all) - 1:
+        nxt = (books_all[books_all.index(n) + 1], 1)
+    nav = '<div class="read-nav">'
+    nav += (f'<a href="{u(f"/trilinear/{prev[0]}/{prev[1]}?{qs}")}">'
+            f'← {html.escape(book_name(prev[0]))} {prev[1]}</a>'
+            if prev else '<span></span>')
+    nav += (f'<a href="{u(f"/trilinear/{nxt[0]}/{nxt[1]}?{qs}")}">'
+            f'{html.escape(book_name(nxt[0]))} {nxt[1]} →</a>'
+            if nxt else '<span></span>')
+    nav += '</div>'
+    body = (f'<style>{TRI_CSS}{READ_CSS}</style>'
+            f'<div class="read-head"><h2>'
+            f'{html.escape(book_name(n))} {c}</h2>'
+            f'<div class="dim">Trilinear reader</div></div>'
+            f'{pickers}{note}'
+            f'<div class="tri">{"".join(blocks)}</div>{nav}'
+            f'<p style="text-align:center">'
+            f'<a href="{u(f"/read/{n}/{c}")}">Reading view</a> | '
+            f'<a href="{u(f"/interlinear/{n}/{c}/1")}">'
+            f'Study this chapter in the interlinear →</a></p>')
+    return render(f'{book_name(n)} {c} — Trilinear', body,
+                  current_translation())
+
+
+@app.route('/gword/<path:key>')
+def gword(key):
+    """Greek word card: Strong's entry (lemma, gloss, occurrences)
+    or a lemma card for SBLGNT words, which carry no Strong's."""
+    b = bible()
+    key = key.strip()
+    occ_links = []
+
+    def occ_html(rows):
+        out = []
+        for r in rows:
+            href = u(f"/trilinear/{r['book_id']}/{r['chapter']}"
+                     f"#v{r['verse']}")
+            ref = (f"{book_name(r['book_id'])} "
+                   f"{r['chapter']}:{r['verse']}")
+            out.append(f'<li><a href="{href}">'
+                       f'{html.escape(ref)}</a></li>')
+        return ''.join(out)
+
+    if key.startswith('lemma:'):
+        lemma = key[len('lemma:'):]
+        gloss = _gnts_bridge_gloss().get(
+            lemma, _greek_lemma_gloss().get(lemma, ''))
+        rows = b.execute(
+            'SELECT gv.book_id, gv.chapter, gv.verse FROM gnts_words w '
+            'JOIN gnts_verses gv ON gv.gnt_verse_id=w.gnt_verse_id '
+            'WHERE w.lemma_source=%s ORDER BY gv.book_id, gv.chapter, '
+            'gv.verse LIMIT 200', (lemma,)).fetchall()
+        body = (f'<h2 lang="grc">{html.escape(lemma)}</h2>'
+                f'<p>Greek lemma'
+                + (f' — {html.escape(gloss)}' if gloss else '')
+                + f'</p><p>{len(rows)} occurrence(s) in the SBLGNT '
+                  f'text:</p><ul>{occ_html(rows)}</ul>')
+        return render(f'{lemma} — Greek word card', body,
+                      current_translation())
+    s = key.upper()
+    if not (s.startswith('G') and s[1:].isdigit()):
+        return 'Unknown Greek word', 404
+    s = 'G' + s[1:]
+    entry = _greek_lex().get(s)
+    if not entry:
+        return 'Unknown Greek word', 404
+    surf = b.execute(
+        'SELECT surface, COUNT(*) AS n FROM gnt_words '
+        'WHERE strongs=%s GROUP BY surface ORDER BY n DESC LIMIT 1',
+        (s,)).fetchone()
+    if not surf:
+        surf = b.execute(
+            'SELECT surface, COUNT(*) AS n FROM lxx_words '
+            'WHERE strongs=%s GROUP BY surface ORDER BY n DESC '
+            'LIMIT 1', (s,)).fetchone()
+    gnt_rows = b.execute(
+        'SELECT gv.book_id, gv.chapter, gv.verse FROM gnt_words w '
+        'JOIN gnt_verses gv ON gv.gnt_verse_id=w.gnt_verse_id '
+        'WHERE w.strongs=%s GROUP BY gv.book_id, gv.chapter, gv.verse '
+        'ORDER BY gv.book_id, gv.chapter, gv.verse LIMIT 200',
+        (s,)).fetchall()
+    lxx_rows = b.execute(
+        'SELECT vv.book_id, vv.chapter, vv.verse FROM lxx_words w '
+        'JOIN lxx_crosswalk x ON x.lxx_verse_id=w.verse_id '
+        'AND x.relation=%s JOIN verses vv ON vv.verse_id=x.mt_verse_id '
+        'WHERE w.strongs=%s GROUP BY vv.book_id, vv.chapter, vv.verse '
+        'ORDER BY vv.book_id, vv.chapter, vv.verse LIMIT 100',
+        ('same', s)).fetchall()
+    parts = [f'<h2 lang="grc">'
+             f'{html.escape(surf["surface"] if surf else "")}</h2>',
+             f'<p><b>{html.escape(s)}</b> — '
+             f'{html.escape(entry.get("lemma") or "")}'
+             + (f' — {html.escape(entry.get("gloss") or "")}'
+                if entry.get('gloss') else '') + '</p>',
+             '<p class="dim">Greek lexicon derived from LXX word '
+             'data (most frequent lemma/gloss per Strong\'s '
+             'number).</p>']
+    if gnt_rows:
+        parts.append(f'<h3>New Testament — {len(gnt_rows)} '
+                     f'verse(s)</h3><ul>{occ_html(gnt_rows)}</ul>')
+    if lxx_rows:
+        parts.append(f'<h3>Septuagint — {len(lxx_rows)} verse(s)</h3>'
+                     f'<ul>{occ_html(lxx_rows)}</ul>')
+    return render(f'{s} — Greek word card', ''.join(parts),
+                  current_translation())
+
+
+
+# ---------------------------------------------------------------- verse rhythm
+# Reconciliation 2026-12-18: Verse Rhythm ships in the single unified
+# app_v2.py but is enabled per-instance by environment, because Kit
+# qualified v1 on STAGING only (CR-003 PROPOSED; production deployment
+# gated). VERSE_RHYTHM_ENABLED=1 is set in the staging env file only;
+# prod/debug leave it unset and the routes answer 404.
+RHYTHM_ENABLED = os.environ.get('VERSE_RHYTHM_ENABLED', '') == '1'
+
+
+
+# Kit 2026-12-06: a verse at the desired interval (15 minutes to a day),
+# with organic Pandora-style feedback — like / dislike leans future
+# draws toward or away from a verse's neighborhood, leaning on the
+# bibliomancy draw rather than replacing it. In-app feed first;
+# push delivery is a later step (Kit's ruling, 2026-12-06).
+# Steering: verse embeddings (hebrew/greek verse stores in the corpus
+# DB). Taste vector = mean(liked) - 0.5 * mean(disliked); steered
+# draws take the nearest verses to that vector; 1 in 5 draws stays a
+# blind bibliomancy draw regardless.
+
+RHYTHM_MIN_MINUTES = 15
+RHYTHM_MAX_MINUTES = 1440
+RHYTHM_BLIND_SHARE = 0.20
+
+
+def _rhythm_ensure_tables():
+    db = appdb()
+    db.execute('''CREATE TABLE IF NOT EXISTS verse_rhythm_settings (
+        user_id BIGINT PRIMARY KEY,
+        interval_minutes INTEGER NOT NULL DEFAULT 60,
+        next_due TIMESTAMPTZ NOT NULL DEFAULT now(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT now())''')
+    db.execute('''CREATE TABLE IF NOT EXISTS verse_feed_items (
+        feed_id BIGSERIAL PRIMARY KEY,
+        user_id BIGINT NOT NULL,
+        verse_id BIGINT NOT NULL,
+        shown_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+        feedback SMALLINT,
+        feedback_at TIMESTAMPTZ)''')
+    db.execute('''CREATE INDEX IF NOT EXISTS verse_feed_user_idx
+        ON verse_feed_items(user_id, feed_id DESC)''')
+    db.commit()
+
+
+def _rhythm_parse_vector(text):
+    return [float(x) for x in text.strip().lstrip('[').rstrip(']').split(',')]
+
+
+def _rhythm_embedding(verse_id):
+    b = bible()
+    row = b.execute(
+        'SELECT embedding::text AS emb FROM hebrew_verses_embedding_store'
+        ' WHERE verse_id=%s LIMIT 1', (verse_id,)).fetchone()
+    if not row:
+        row = b.execute(
+            'SELECT embedding::text AS emb FROM greek_verses_embedding_store'
+            ' WHERE verse_id=%s LIMIT 1', (verse_id,)).fetchone()
+    return _rhythm_parse_vector(row['emb']) if row else None
+
+
+def _rhythm_taste_vector(liked, disliked):
+    def mean_vec(ids):
+        vecs = [v for v in (_rhythm_embedding(i) for i in ids) if v]
+        if not vecs:
+            return None
+        return [sum(col) / len(vecs) for col in zip(*vecs)]
+    lv = mean_vec(liked)
+    if lv is None:
+        return None
+    dv = mean_vec(disliked)
+    if dv is None:
+        return lv
+    return [a - 0.5 * d for a, d in zip(lv, dv)]
+
+
+def _rhythm_draw(user_id):
+    import random
+    db = appdb()
+    recent = [r['verse_id'] for r in db.execute(
+        'SELECT verse_id FROM verse_feed_items WHERE user_id=%s'
+        ' ORDER BY feed_id DESC LIMIT 60', (user_id,)).fetchall()]
+    fb = db.execute(
+        'SELECT verse_id, feedback FROM verse_feed_items'
+        ' WHERE user_id=%s AND feedback IS NOT NULL', (user_id,)).fetchall()
+    liked = [r['verse_id'] for r in fb if r['feedback'] > 0]
+    disliked = [r['verse_id'] for r in fb if r['feedback'] < 0]
+    if liked and random.random() >= RHYTHM_BLIND_SHARE:
+        taste = _rhythm_taste_vector(liked, disliked)
+        if taste:
+            vec = '[' + ','.join(repr(x) for x in taste) + ']'
+            b = bible()
+            rows = b.execute(
+                'SELECT verse_id FROM ('
+                '  SELECT verse_id, embedding FROM hebrew_verses_embedding_store'
+                '  UNION ALL'
+                '  SELECT verse_id, embedding FROM greek_verses_embedding_store'
+                ') s WHERE verse_id <> ALL(%s)'
+                ' ORDER BY embedding <=> %s::vector LIMIT 8',
+                (recent or [0], vec)).fetchall()
+            if rows:
+                return random.choice(rows)['verse_id']
+    row = bible().execute(
+        'SELECT verse_id FROM verses WHERE hidden=0 AND verse_id <> ALL(%s)'
+        ' AND EXISTS (SELECT 1 FROM kjv_words k WHERE k.verse_id=verses.verse_id)'
+        ' ORDER BY random() LIMIT 1', (recent or [0],)).fetchone()
+    return row['verse_id'] if row else None
+
+
+def _rhythm_verse_text(verse_id):
+    b = bible()
+    v = b.execute(
+        'SELECT book_id, chapter, verse FROM verses WHERE verse_id=%s',
+        (verse_id,)).fetchone()
+    if not v:
+        return None, None
+    t = b.execute(
+        "SELECT string_agg(kjv_word, ' ' ORDER BY kjv_pos) AS txt"
+        ' FROM kjv_words WHERE verse_id=%s', (verse_id,)).fetchone()
+    ref = f"{book_name(v['book_id'])} {v['chapter']}:{v['verse']}"
+    link = u(f"/verse/{v['book_id']}/{v['chapter']}/{v['verse']}")
+    return (t['txt'] if t else ''), (ref, link)
+
+
+def _rhythm_feedback_form(item, token):
+    fid = item['feed_id']
+    fb = item['feedback']
+    like_on = ' font-weight:bold;' if fb == 1 else ''
+    dislike_on = ' font-weight:bold;' if fb == -1 else ''
+    return (
+        f'<form method="post" action="{u("/rhythm/feedback")}"'
+        ' style="display:inline">'
+        f'<input type="hidden" name="csrf_token" value="{token}">'
+        f'<input type="hidden" name="feed_id" value="{fid}">'
+        f'<button type="submit" name="value" value="1"'
+        f' style="cursor:pointer;{like_on}">&#128077; Like</button>'
+        f'<button type="submit" name="value" value="-1"'
+        f' style="cursor:pointer;{dislike_on}">&#128078; Dislike</button>'
+        '</form>')
+
+
+@app.route('/rhythm')
+def rhythm():
+    if not RHYTHM_ENABLED:
+        return 'Not found', 404
+    user = current_user()
+    if not user:
+        return redirect(u('/login'))
+    _rhythm_ensure_tables()
+    db = appdb()
+    uid = user['user_id']
+    token = csrf_token()
+    st = db.execute(
+        'SELECT * FROM verse_rhythm_settings WHERE user_id=%s',
+        (uid,)).fetchone()
+    presets = [15, 30, 60, 120, 240, 480, 720, 1440]
+    options = ''.join(
+        f'<option value="{m}"'
+        + (' selected' if st and st['interval_minutes'] == m else '')
+        + f'>{m // 60}h</option>' if m >= 60 else
+        f'<option value="{m}"'
+        + (' selected' if st and st['interval_minutes'] == m else '')
+        + f'>{m}m</option>' for m in presets)
+    picker = (
+        f'<form method="post" action="{u("/rhythm/interval")}">'
+        f'<input type="hidden" name="csrf_token" value="{token}">'
+        '<label>New verse every '
+        f'<select name="interval_minutes">{options}</select></label> '
+        '<button type="submit" style="cursor:pointer">Set rhythm</button>'
+        '</form>')
+    if not st:
+        body = ('<h2>Your verse rhythm</h2>'
+                '<p>A verse at your interval — drawn by bibliomancy,'
+                ' leaning toward what you love. Like or dislike each'
+                ' verse and the draws will lean with you.</p>' + picker)
+        return render('Verse Rhythm', body)
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc)
+    latest = db.execute(
+        'SELECT * FROM verse_feed_items WHERE user_id=%s'
+        ' ORDER BY feed_id DESC LIMIT 1', (uid,)).fetchone()
+    current = latest
+    if not latest or (st['next_due'] and now >= st['next_due']):
+        vid = _rhythm_draw(uid)
+        if vid:
+            cur = db.execute(
+                'INSERT INTO verse_feed_items(user_id, verse_id)'
+                ' VALUES(%s,%s) RETURNING *', (uid, vid))
+            current = cur.fetchone()
+            db.execute(
+                "UPDATE verse_rhythm_settings SET next_due = now()"
+                " + (interval_minutes || ' minutes')::interval,"
+                ' updated_at = now() WHERE user_id=%s', (uid,))
+            db.commit()
+    parts = ['<h2>Your verse rhythm</h2>']
+    if current:
+        text, rl = _rhythm_verse_text(current['verse_id'])
+        if rl:
+            ref, link = rl
+            parts.append(
+                f'<blockquote style="font-size:1.25em;line-height:1.5">'
+                f'{text}</blockquote>'
+                f'<p><a href="{link}">{ref}</a> (KJV) &nbsp; '
+                + _rhythm_feedback_form(current, token) + '</p>')
+    parts.append(picker)
+    hist = db.execute(
+        'SELECT * FROM verse_feed_items WHERE user_id=%s'
+        ' ORDER BY feed_id DESC LIMIT 21', (uid,)).fetchall()
+    hist = [h for h in hist if not current or h['feed_id'] != current['feed_id']][:20]
+    if hist:
+        parts.append('<h3>Earlier verses</h3><ul>')
+        for h in hist:
+            text, rl = _rhythm_verse_text(h['verse_id'])
+            if rl:
+                ref, link = rl
+                parts.append(
+                    f'<li><a href="{link}">{ref}</a> — {text} '
+                    + _rhythm_feedback_form(h, token) + '</li>')
+        parts.append('</ul>')
+    return render('Verse Rhythm', ''.join(parts))
+
+
+@app.route('/rhythm/interval', methods=['POST'])
+def rhythm_interval():
+    if not RHYTHM_ENABLED:
+        return 'Not found', 404
+    user = current_user()
+    if not user:
+        return redirect(u('/login'))
+    if not _csrf_valid():
+        return 'Invalid form token', 400
+    _rhythm_ensure_tables()
+    try:
+        minutes = int(request.form.get('interval_minutes', '60'))
+    except ValueError:
+        minutes = 60
+    minutes = max(RHYTHM_MIN_MINUTES, min(RHYTHM_MAX_MINUTES, minutes))
+    db = appdb()
+    db.execute(
+        'INSERT INTO verse_rhythm_settings(user_id, interval_minutes, next_due)'
+        ' VALUES(%s,%s,now())'
+        ' ON CONFLICT (user_id) DO UPDATE SET'
+        ' interval_minutes=EXCLUDED.interval_minutes, next_due=now(),'
+        ' updated_at=now()', (user['user_id'], minutes))
+    db.commit()
+    return redirect(u('/rhythm'))
+
+
+@app.route('/rhythm/feedback', methods=['POST'])
+def rhythm_feedback():
+    if not RHYTHM_ENABLED:
+        return 'Not found', 404
+    user = current_user()
+    if not user:
+        return redirect(u('/login'))
+    if not _csrf_valid():
+        return 'Invalid form token', 400
+    _rhythm_ensure_tables()
+    try:
+        fid = int(request.form.get('feed_id', ''))
+        val = int(request.form.get('value', '0'))
+    except ValueError:
+        return 'Bad feedback', 400
+    if val not in (1, -1):
+        return 'Bad feedback', 400
+    db = appdb()
+    db.execute(
+        'UPDATE verse_feed_items SET feedback=%s, feedback_at=now()'
+        ' WHERE feed_id=%s AND user_id=%s',
+        (val, fid, user['user_id']))
+    db.commit()
+    return redirect(u('/rhythm'))
+
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', '5057'))
