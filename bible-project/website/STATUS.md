@@ -789,3 +789,33 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
 - Pre-apply backup `bible_v2.db.bak-tier1-1macc-pre` md5-identical to live pre-state (9d9ef3daaebc306abdacd51c004063fa). Trial on a DB copy via `promote_tier1_book.py --osis 1Mac --book-id 74` passed the full gate and double-promotion refusal was verified on the trial copy (ABORT: book_id 74 already exists, exit 1); live apply produced numbers identical to the trial.
 - Measured result: books 76 → 77, verses 35,586 → 36,510 (+924); 924 `lxx_crosswalk` links (relation `lxx_only`, basis `tier1-promotion-2026-12-06`; crosswalk total 27,729 → 28,653). Independent read-back: book 74 grid (chapter, verse) sequence identical in order to the `lxx_verses` 1Mac sequence, grid verse_ids 35,587–36,510 consecutive, 924 crosswalk pairs matching that sequence, pre-existing books/verses rows byte-unchanged vs the backup, FK violations 176,042 → 176,042 (all in `kjv_words`), `quick_check` ok.
 - Corpus now 77 books / 36,510 verses. Recorded in NOTATION_LEDGER §10 (TIER1-1MACC-74) and §15 (Tier 1 promotion 8) and README Status. Follow-on (not part of this item): English-rendering ingest + `lxx_alignment` for book 74. Local DB only — no PostgreSQL/laptop ship; committed locally only, GitHub push held for Sunday.
+
+## 2026-12-18 — PG ships authorized by Kit: SBLGNT bridge verified in PG; LXX-REALIGN shipped
+
+- Kit authorized both outstanding PostgreSQL ships in the Bible chat
+  (2026-12-18 ~09:20 PT).
+- **SBLGNT bridge — already fully in PG; verified, nothing to load.**
+  Row-for-row content comparison (SQLite vs PostgreSQL, canonical
+  dumps, set equality) found every table IDENTICAL: `gnts_alignment`
+  191,378; `gnts_ylt_renderings` 135,971; `gnts_words` 137,554
+  (incl. `lemma`/`lemma_source`); `gnts_lemma_strongs` 5,461;
+  `strongs_gloss_fallback` 5,408; `strongs_gloss_fallback_tbesg` 82;
+  `gnts_lemma_gloss_ruling` 31; `gnts_phrase_display` 10;
+  `strongs_gloss_dual` 1. The CR-009 passes had evidently applied to
+  PG as they ran (the bridge builder's PG-apply path); the pending
+  note surviving in the PM status was stale (it traced to the
+  2026-11-04 SBL-BRIDGE entry, whose load ran 2026-11-06). Ship
+  closed as verified-complete under Kit's authorization.
+- **LXX-REALIGN — shipped.** PG `lxx_crosswalk` held only the
+  numbering-v1 rows (24,273). The 585 content rows (content-v1 551 +
+  content-v2 34) were exported from SQLite and inserted insert-only
+  in one transaction (duplicate guard on mt/lxx/basis; 585 staged,
+  585 inserted, 0 skipped). Pre-ship backup on Lampy:
+  `/root/pg-backups/lxx_crosswalk-pre-realign-20261218.sql`.
+  Post-ship PG total 24,858 = numbering-v1 24,273 + content-v1 551
+  + content-v2 34; the shipped rows re-read from PG are set-identical
+  to the SQLite export (0 differences either way). Specimen: the
+  four hand-adjudicated R2 Jeremiah pairs are live (49:32→30:27,
+  50:44→27:44, 51:38→28:38, 51:55→28:55); Jeremiah content total 56.
+  The 3,795 `tier1-promotion-2026-12-06` crosswalk rows are NOT part
+  of this ship (Tier 1 corpus sync is a separate item).
