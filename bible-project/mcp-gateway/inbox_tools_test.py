@@ -4,12 +4,15 @@
 Drives the five new gateway tools (inbox_status / inbox_read /
 inbox_ack / inbox_send / inbox_diagnostics) directly against scratch
 queue directories, plus the registration and no-regression checks for
-the original fourteen tools. The gateway module is imported once with
+the pre-CR-001 tools. The gateway module is imported once with
 MCPGW_QUEUE_DIR pointed at a bootstrap scratch; scenarios then rebind
-the module's queue globals to their own scratch trees. Write-scope
-enforcement is bypassed here by patching _require_write (the real
-scope path is exercised over HTTP by the E2E round trip); the token
-identity is patched to a fixed test id.
+the module's queue globals to their own scratch trees. Caller scopes
+come from the request context via _current_scopes(); this suite stubs
+that source with a data-tier token so the real _require_data_write()
+gate (the one inbox_send / inbox_ack actually call) runs unmodified,
+and the scope block below stubs it down to read-only to check the
+denial. The real bearer-token path is exercised over HTTP by the E2E
+round trip; the token identity is patched to a fixed test id.
 
 The permission-denial block re-executes this file as uid/gid 65534
 (nobody) via setpriv, because the suite itself runs as root and root
@@ -57,7 +60,7 @@ def nobody_worker():
     Prints one JSON object with the observed outcomes."""
     sys.path.insert(0, str(HERE))
     import gateway
-    gateway._require_write = lambda: None  # scope is orthogonal here
+    gateway._current_scopes = lambda: ["read", "write", "data"]  # scope is orthogonal here
     gateway._current_token_id = lambda: "nobody-worker"
     # Never let a worker's audit() reach a real log: point it inside
     # the (non-writable) scratch queue, where the open fails and the
@@ -97,7 +100,12 @@ import gateway  # noqa: E402
 
 SCRATCH_AUDIT = BOOT / "audit.jsonl"
 gateway.AUDIT_LOG = SCRATCH_AUDIT
-gateway._require_write = lambda: None
+# The inbox write tools gate on _require_data_write(), which reads the
+# caller's scopes from the request context via _current_scopes(). Stub
+# that source with a data-tier token (admitted by the real gate, which
+# is also what every scenario below relies on) and stub the token
+# identity the same way; both are request-context reads, not gate code.
+gateway._current_scopes = lambda: ["read", "data"]
 gateway._current_token_id = lambda: "test-token-1"
 
 
@@ -144,8 +152,30 @@ ORIGINAL = ["catalog_find", "catalog_neighbors", "catalog_show", "exec_run",
             "pg_query", "pg_schema", "svc_probe"]
 NEW = ["inbox_ack", "inbox_diagnostics", "inbox_read", "inbox_send",
        "inbox_status"]
-record("10: 24 tools registered, prior 19 unchanged, five ported",
-       names == sorted(ORIGINAL + NEW), ", ".join(names))
+# Tools registered after CR-001 (mail tools, the pg/svc admin set, and
+# CR-005's inbox_send_status). When a tool is added to the gateway, add
+# its name here; the subset check keeps the CR-001 no-regression guard
+# meaningful even before this list is updated.
+LATER = ["inbox_send_status", "log_tail", "mail_get", "mail_list",
+         "mail_send", "pg_dump", "pg_dump_delete", "pg_dump_status",
+         "pg_restore_verify", "pg_write", "svc_control"]
+record("10: prior 19 tools unchanged, five CR-001 tools registered",
+       set(ORIGINAL + NEW) <= set(names), ", ".join(names))
+record("10: full registry matches the recorded current set (35 tools)",
+       names == sorted(ORIGINAL + NEW + LATER), ", ".join(names))
+
+# --------------------------------------------------------- scope gate
+# _require_data_write() is the first statement of inbox_ack and
+# inbox_send: a read-only token must be refused by the real gate.
+gateway._current_scopes = lambda: ["read"]
+expect_value_error("scope: read-only token refused by inbox_ack",
+                   lambda: gateway.inbox_ack(
+                       "20261113T060000Z-note-any", "read"),
+                   "requires the 'write' or 'data' scope")
+expect_value_error("scope: read-only token refused by inbox_send",
+                   lambda: gateway.inbox_send("note", "x", "body"),
+                   "requires the 'write' or 'data' scope")
+gateway._current_scopes = lambda: ["read", "data"]
 
 # fs_list smoke against a patched scratch root
 smoke_root = Path(tempfile.mkdtemp(prefix="cr001-roots-"))
