@@ -158,6 +158,25 @@ TASK_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 ACK_STATES = ("read", "acted")  # forward-only: rank increases only
 ACK_RANK = {state: rank for rank, state in enumerate(ACK_STATES, start=1)}
 
+# ---------------------------------------------------------------- CR-005
+# inbox_send idempotency. A caller may pass a `key`; the first call with
+# a key atomically reserves it in a SQLite marker store inside the queue
+# dir (the reservation, carrying the exact message id and content to be
+# published, is committed BEFORE anything is published), then publishes,
+# then finalizes the marker to state "sent" with the stored result.
+# A later call with the same key and the same payload replays the stored
+# result without re-sending; the same key with a different payload is a
+# deterministic conflict. A marker left in "reserved" state by a crash
+# between reservation and finalization is reconciled by the next call
+# with that key (and by inbox_send_status): if the message file exists
+# with the reserved content, the send is finalized; if it does not, the
+# reserved content is published exactly once. The store path derives
+# from QUEUE_DIR at call time so the MCPGW_QUEUE_DIR test hook and the
+# test suites' rebinding keep working. Fails closed: when a key is
+# supplied and the store cannot be opened, nothing is sent.
+IDEMPOTENCY_KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
+IDEMPOTENCY_STORE_NAME = "inbox-send-idempotency.db"
+
 
 # ---------------------------------------------------------------- audit
 def audit(event):
@@ -2178,8 +2197,204 @@ def _parse_message_bytes(data, stem):
 
 
 
+def _publish_outbox_message(message_id, content):
+    """Atomically publish `content` as OUTBOX_DIR/<message_id>.md.
+    Append-only: link(2) fails if the final name is taken, so an
+    existing message is never overwritten. Returns the final path.
+    Raises FileExistsError when the name is already taken (callers in
+    the idempotent path treat that as a possible prior publish and
+    verify the bytes); other OSErrors become ValueError."""
+    final = OUTBOX_DIR / f"{message_id}.md"
+    tmp = OUTBOX_DIR / (f".{message_id}.{os.getpid()}."
+                        f"{threading.get_ident()}.tmp")
+    try:
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+        with os.fdopen(fd, "w") as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+        # Atomic publish that can never overwrite an existing message:
+        # link(2) fails with FileExistsError if the final name is taken.
+        os.link(tmp, final)
+    except FileExistsError:
+        raise
+    except OSError as e:
+        raise ValueError(
+            f"cannot publish message to outbox {OUTBOX_DIR}: "
+            f"{e.strerror or e}")
+    finally:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+    return final
+
+
+def _idem_store_path():
+    return QUEUE_DIR / IDEMPOTENCY_STORE_NAME
+
+
+def _idem_connect():
+    """Open the idempotency marker store, creating its schema if
+    needed. Any failure is a ValueError: a keyed send whose store is
+    unavailable must fail closed, never fall back to an unkeyed send."""
+    path = _idem_store_path()
+    try:
+        conn = sqlite3.connect(str(path), timeout=30.0,
+                               isolation_level=None)
+        conn.execute("PRAGMA busy_timeout = 30000")
+        conn.execute("PRAGMA journal_mode = WAL")
+        conn.execute("PRAGMA synchronous = FULL")
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS inbox_send_keys ("
+            " key TEXT PRIMARY KEY,"
+            " payload_hash TEXT NOT NULL,"
+            " message_id TEXT NOT NULL,"
+            " type TEXT NOT NULL,"
+            " slug TEXT NOT NULL,"
+            " task TEXT NOT NULL,"
+            " content TEXT NOT NULL,"
+            " state TEXT NOT NULL CHECK (state IN ('reserved', 'sent')),"
+            " result_json TEXT,"
+            " created TEXT NOT NULL,"
+            " updated TEXT NOT NULL)")
+    except sqlite3.Error as e:
+        raise ValueError(
+            f"idempotency store unavailable at {path}: {e}; "
+            "refusing to send without a marker store")
+    return conn
+
+
+def _idem_payload_hash(type, slug, task, body):
+    canonical = json.dumps(
+        {"type": type, "slug": slug, "task": task, "body": body},
+        sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _idem_reserve(key, payload_hash, type, slug, task, body):
+    """Atomically claim `key`. Returns (row, reserved_by_me): when the
+    key was free, a fresh reservation (message id + exact content,
+    state 'reserved') has been committed and reserved_by_me is True;
+    when the key was already taken, row is the existing marker and
+    reserved_by_me is False. The claim is a single INSERT under
+    BEGIN IMMEDIATE with the key as PRIMARY KEY, so two concurrent
+    callers cannot both reserve the same key."""
+    now = datetime.now(timezone.utc)
+    message_id = (f"{now.strftime('%Y%m%dT%H%M%S')}"
+                  f"{now.microsecond:06d}Z-{type}-{slug}")
+    content = (
+        f"id: {message_id}\nfrom: gpt\nto: claude\ntype: {type}\n"
+        f"task: {task}\ncreated: {_iso_z(now)}\n\n{body}"
+    )
+    if not content.endswith("\n"):
+        content += "\n"
+    conn = _idem_connect()
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute(
+            "SELECT key, payload_hash, message_id, type, slug, task,"
+            " content, state, result_json, created, updated"
+            " FROM inbox_send_keys WHERE key = ?", (key,)).fetchone()
+        if row is not None:
+            conn.execute("COMMIT")
+            return row, False
+        stamp = _iso_z(now)
+        conn.execute(
+            "INSERT INTO inbox_send_keys (key, payload_hash, message_id,"
+            " type, slug, task, content, state, result_json, created,"
+            " updated) VALUES (?, ?, ?, ?, ?, ?, ?, 'reserved', NULL,"
+            " ?, ?)",
+            (key, payload_hash, message_id, type, slug, task, content,
+             stamp, stamp))
+        conn.execute("COMMIT")
+        return (key, payload_hash, message_id, type, slug, task, content,
+                "reserved", None, stamp, stamp), True
+    except sqlite3.Error as e:
+        try:
+            conn.execute("ROLLBACK")
+        except sqlite3.Error:
+            pass
+        raise ValueError(f"idempotency reservation failed: {e}")
+    finally:
+        conn.close()
+
+
+def _idem_finalize(key, message_id):
+    """Mark a reserved key 'sent' and store the exact result the
+    original caller received, so a replay returns it verbatim."""
+    result = {"id": message_id, "path": str(OUTBOX_DIR / f"{message_id}.md"),
+              "key": key, "idempotent_replay": False}
+    conn = _idem_connect()
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        conn.execute(
+            "UPDATE inbox_send_keys SET state = 'sent', result_json = ?,"
+            " updated = ? WHERE key = ?",
+            (json.dumps(result), _iso_z(datetime.now(timezone.utc)), key))
+        conn.execute("COMMIT")
+    except sqlite3.Error as e:
+        try:
+            conn.execute("ROLLBACK")
+        except sqlite3.Error:
+            pass
+        raise ValueError(f"idempotency finalization failed: {e}")
+    finally:
+        conn.close()
+    return result
+
+
+def _idem_reconcile(row):
+    """Drive a marker to a verified 'sent' state and return the stored
+    result. For a 'sent' marker, the stored result is returned as-is.
+    For a 'reserved' marker (a prior call crashed or is racing between
+    reservation and finalization): if the reserved message file is
+    already in the outbox, its bytes must equal the reserved content,
+    and the marker is finalized; if it is absent, the reserved content
+    is published exactly once under the reserved id and the marker is
+    finalized. A file whose bytes differ from the reserved content is
+    a deterministic conflict, never silently accepted."""
+    (key, _payload_hash, message_id, _type, _slug, _task, content, state,
+     result_json, _created, _updated) = row
+    if state == "sent":
+        result = json.loads(result_json)
+        result["idempotent_replay"] = True
+        return result
+    final = OUTBOX_DIR / f"{message_id}.md"
+    if final.is_file():
+        try:
+            existing = final.read_bytes()
+        except OSError as e:
+            raise ValueError(
+                f"cannot reconcile idempotency key {key!r}: message "
+                f"{message_id} exists but is unreadable: "
+                f"{e.strerror or e}")
+        if existing != content.encode("utf-8"):
+            raise ValueError(
+                f"idempotency reconciliation conflict for key {key!r}: "
+                f"outbox message {message_id} exists but its content "
+                "does not match the reserved payload; refusing to "
+                "send or accept it")
+    else:
+        try:
+            _publish_outbox_message(message_id, content)
+        except FileExistsError:
+            # A racing caller published it between our check and our
+            # link; accept only if the bytes are the reserved content.
+            if final.read_bytes() != content.encode("utf-8"):
+                raise ValueError(
+                    f"idempotency reconciliation conflict for key "
+                    f"{key!r}: outbox message {message_id} exists but "
+                    "its content does not match the reserved payload")
+    result = _idem_finalize(key, message_id)
+    result["idempotent_replay"] = True
+    result["recovered_reservation"] = True
+    return result
+
+
 @mcp.tool(annotations=WR)
-def inbox_send(type: str, slug: str, body: str, task: str = "none") -> dict:
+def inbox_send(type: str, slug: str, body: str, task: str = "none",
+               key: str = "") -> dict:
     """Send a message to Muse by publishing it to the GPT->Muse
     outbox (gpt-queue/outbox) in the channel's established format.
     `type` is one of note / question / decision / handoff / blocker /
@@ -2188,7 +2403,17 @@ def inbox_send(type: str, slug: str, body: str, task: str = "none") -> dict:
     the UTC time with microsecond precision. Publication is atomic
     and append-only: an existing message is never overwritten.
     Fails closed if the outbox is not writable. Requires the
-    'write' or 'data' scope."""
+    'write' or 'data' scope.
+
+    CR-005 idempotency: pass `key` (8-128 chars: letters, digits,
+    '.', '_', ':', '-', starting with a letter or digit) to make the
+    send safe to retry. The first call with a key reserves it
+    atomically, publishes, and stores the result; a retry with the
+    same key and the same type/slug/task/body returns the original
+    result with "idempotent_replay": true and sends nothing again;
+    the same key with a different payload is refused with a conflict
+    error. Verify any key afterwards with inbox_send_status. With no
+    key, the send behaves exactly as before (no deduplication)."""
     _require_data_write()
     if type not in MESSAGE_TYPES:
         raise ValueError(
@@ -2205,40 +2430,124 @@ def inbox_send(type: str, slug: str, body: str, task: str = "none") -> dict:
         raise ValueError("body larger than the 1 MB write cap")
     if not OUTBOX_DIR.is_dir():
         raise ValueError(f"outbox directory does not exist: {OUTBOX_DIR}")
-    now = datetime.now(timezone.utc)
-    message_id = (f"{now.strftime('%Y%m%dT%H%M%S')}"
-                  f"{now.microsecond:06d}Z-{type}-{slug}")
-    content = (
-        f"id: {message_id}\nfrom: gpt\nto: claude\ntype: {type}\n"
-        f"task: {task}\ncreated: {_iso_z(now)}\n\n{body}"
-    )
-    if not content.endswith("\n"):
-        content += "\n"
-    final = OUTBOX_DIR / f"{message_id}.md"
-    tmp = OUTBOX_DIR / f".{message_id}.{os.getpid()}.tmp"
-    try:
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
-        with os.fdopen(fd, "w") as f:
-            f.write(content)
-        # Atomic publish that can never overwrite an existing message:
-        # link(2) fails with FileExistsError if the final name is taken.
-        os.link(tmp, final)
-    except FileExistsError:
-        raise ValueError(
-            "message id already exists (append-only, refusing to "
-            f"overwrite): {message_id}")
-    except OSError as e:
-        raise ValueError(
-            f"cannot publish message to outbox {OUTBOX_DIR}: "
-            f"{e.strerror or e}")
-    finally:
+    if not key:
+        now = datetime.now(timezone.utc)
+        message_id = (f"{now.strftime('%Y%m%dT%H%M%S')}"
+                      f"{now.microsecond:06d}Z-{type}-{slug}")
+        content = (
+            f"id: {message_id}\nfrom: gpt\nto: claude\ntype: {type}\n"
+            f"task: {task}\ncreated: {_iso_z(now)}\n\n{body}"
+        )
+        if not content.endswith("\n"):
+            content += "\n"
         try:
-            tmp.unlink()
+            final = _publish_outbox_message(message_id, content)
+        except FileExistsError:
+            raise ValueError(
+                "message id already exists (append-only, refusing to "
+                f"overwrite): {message_id}")
+        audit({"kind": "tool", "tool": "inbox_send", "id": message_id,
+               "type": type, "task": task})
+        return {"id": message_id, "path": str(final)}
+    if not IDEMPOTENCY_KEY_RE.fullmatch(key):
+        raise ValueError(
+            f"invalid idempotency key {key!r}: 8-128 chars of letters, "
+            "digits, '.', '_', ':' or '-', starting with a letter or "
+            "digit")
+    payload_hash = _idem_payload_hash(type, slug, task, body)
+    row, reserved_by_me = _idem_reserve(
+        key, payload_hash, type, slug, task, body)
+    if not reserved_by_me and row[1] != payload_hash:
+        raise ValueError(
+            f"idempotency key conflict: key {key!r} was already used "
+            f"with a different payload (message_id {row[2]}, state "
+            f"{row[7]}); refusing to send a second message under "
+            "this key")
+    if reserved_by_me:
+        message_id, content = row[2], row[6]
+        try:
+            _publish_outbox_message(message_id, content)
+        except FileExistsError:
+            # Only reachable if a previous process reserved this key,
+            # published, and died before finalizing, and this call
+            # re-reserved nothing - the marker row above says we own
+            # the reservation, so an existing file with different
+            # bytes is a hard conflict; identical bytes reconcile.
+            if (OUTBOX_DIR / f"{message_id}.md").read_bytes() \
+                    != content.encode("utf-8"):
+                raise ValueError(
+                    f"idempotency reconciliation conflict for key "
+                    f"{key!r}: outbox message {message_id} exists but "
+                    "its content does not match the reserved payload")
+        result = _idem_finalize(key, message_id)
+        audit({"kind": "tool", "tool": "inbox_send", "id": message_id,
+               "type": type, "task": task, "key": key,
+               "idempotent_replay": False})
+        return result
+    result = _idem_reconcile(row)
+    audit({"kind": "tool", "tool": "inbox_send", "id": result["id"],
+           "type": type, "task": task, "key": key,
+           "idempotent_replay": True})
+    return result
+
+
+@mcp.tool(annotations=RO)
+def inbox_send_status(key: str) -> dict:
+    """Reconciliation readback for CR-005 idempotent sends: report
+    what the inbox_send call with this `key` actually did, verified
+    against the outbox itself. Returns found=false when the key was
+    never used. When found, reports the marker state ('reserved' =
+    a send was claimed but never finalized; 'sent' = finalized), the
+    message id and path, the payload hash, and whether the message
+    file is present in the outbox with bytes identical to the
+    reserved content ('verified' is true only when all three agree:
+    state 'sent', file present, content matching). Read-only."""
+    if not IDEMPOTENCY_KEY_RE.fullmatch(key or ""):
+        raise ValueError(
+            f"invalid idempotency key {key!r}: 8-128 chars of letters, "
+            "digits, '.', '_', ':' or '-', starting with a letter or "
+            "digit")
+    audit({"kind": "tool", "tool": "inbox_send_status", "key": key})
+    if not _idem_store_path().is_file():
+        return {"found": False, "key": key}
+    conn = _idem_connect()
+    try:
+        row = conn.execute(
+            "SELECT key, payload_hash, message_id, type, slug, task,"
+            " content, state, result_json, created, updated"
+            " FROM inbox_send_keys WHERE key = ?", (key,)).fetchone()
+    finally:
+        conn.close()
+    if row is None:
+        return {"found": False, "key": key}
+    (_k, payload_hash, message_id, type_, slug, task, content, state,
+     _result_json, created, updated) = row
+    final = OUTBOX_DIR / f"{message_id}.md"
+    file_present = final.is_file()
+    content_matches = None
+    if file_present:
+        try:
+            content_matches = (
+                final.read_bytes() == content.encode("utf-8"))
         except OSError:
-            pass
-    audit({"kind": "tool", "tool": "inbox_send", "id": message_id,
-           "type": type, "task": task})
-    return {"id": message_id, "path": str(final)}
+            content_matches = False
+    return {
+        "found": True,
+        "key": key,
+        "state": state,
+        "id": message_id,
+        "path": str(final),
+        "type": type_,
+        "slug": slug,
+        "task": task,
+        "payload_hash": payload_hash,
+        "created": created,
+        "updated": updated,
+        "file_present": file_present,
+        "content_matches": content_matches,
+        "verified": bool(state == "sent" and file_present
+                         and content_matches),
+    }
 
 
 def _writable_by_bits(path):
