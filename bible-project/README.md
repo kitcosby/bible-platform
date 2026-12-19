@@ -161,10 +161,12 @@ are folded into neighbouring KJV verses, and 4 KJV verses are
 unassigned/folded (6:1 the bare title, 6:14, 6:52, 6:59) — and 622
 `lxx_alignment` gloss-bridge rows, 48.4047% of book 73's 1,285
 Greek words aligned). The Tier 1 per-book English-rendering and
-word-alignment steps for books 67–73 are now complete; book 74
-(1 Maccabees) is grid-only so far — its English-rendering ingest and
-word alignment are the follow-on item. Full record:
-`NOTATION_LEDGER.md` §15.
+word-alignment steps for books 67–73 are now complete. Book 74
+(1 Maccabees) is no longer grid-only: its Tier 1 English-rendering
+ingest and word alignment were applied 2026-12-18 (TIER1-ENGLISH-74;
+23,118 `kjv_words` rows covering all 924 verses and 9,799
+`gloss-bridge` `lxx_alignment` rows, re-verified 2026-12-19 during
+U-12). Full record: `NOTATION_LEDGER.md` §15.
 
 **Greek gloss bridge (CR-009) — CLOSED (2026-12-14).** Every Greek
 lemma in `bible_v2.db` now carries a Strong's assignment and a
@@ -344,6 +346,29 @@ hit-rate range 51.57%–88.22%. 63,800 words remain uncovered (no
 in-verse evidence match), never guessed. YLT remains COMPUTED
 best-effort, NOT authoritative; 'computed' labels unchanged. Local DB
 only — no laptop/PostgreSQL ship, no GitHub push.
+
+**YLT alignment recall pass, round 2 (2026-12-19, U-12,
+NOTATION_LEDGER.md §10).** `build_ylt_recall_pass2.py` extended the
+U-11 pass to the 63,800 still-uncovered words with widened in-corpus
+evidence only: root-family YLT renderings from
+`lexicon_ylt_rendering`, and the gloss headwords / KJV stems of
+root-family sibling words (a stem must be attested by at least two of
+the three evidence families; content-word morph class only;
+closed-class English tokens never claimed; no claims at all for H3068
+words) — one-to-one only, position-window cap 0.20, new rows labeled
+`gloss-bridge-r2`. Gold-set gate passed on a trial copy first
+(combined anchored precision 0.8006 ≥ 0.7994, the U-11 operating
+point; H3068 drift 0); verification (`verify_u12.py`) ALL PASS on
+trial and live DB. Honest coverage, re-measured: `ylt_renderings`
+381,565 → **383,647 rows**; distinct Hebrew words hit 200,417 →
+**202,499 of 264,217 (76.6412%)**; distinct bridged YLT token
+positions 370,011 → **372,093**; per-book hit-rate range
+53.07%–88.94%. 61,718 words remain uncovered (classified in the
+ledger: 38,575 non-content morph class, 13,822 evidence but no
+unclaimed in-window token, 4,321 blank-Strong's, 2,967 H3068-guarded,
+2,033 no widened evidence), never guessed. YLT remains COMPUTED
+best-effort, NOT authoritative; 'computed' labels unchanged. Local
+DB only — no laptop/PostgreSQL ship, no GitHub push.
 
 ## Website (built 2026-09-22, Flask + SQLite)
 

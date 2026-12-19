@@ -819,3 +819,41 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   50:44→27:44, 51:38→28:38, 51:55→28:55); Jeremiah content total 56.
   The 3,795 `tier1-promotion-2026-12-06` crosswalk rows are NOT part
   of this ship (Tier 1 corpus sync is a separate item).
+
+## 2026-12-19 — U-12: YLT alignment recall pass, round 2 (EXECUTED AND CLOSED)
+
+- Second YLT recall pass over the 63,800 Hebrew words left uncovered
+  by U-11, via new `build_ylt_recall_pass2.py` (extends the U-11
+  builder): widened in-corpus evidence only — root-family YLT
+  renderings in `lexicon_ylt_rendering`, plus gloss headwords and KJV
+  stems of root-family sibling words; a stem needs attestation by at
+  least two of the three evidence families; content-word morph class
+  only; closed-class English tokens never claimed; no claims at all
+  for H3068 words; one-to-one, position-window cap 0.20, insert-only,
+  new rows labeled `gloss-bridge-r2`.
+- Backup `bible_v2.db.bak-u12-pre` md5-identical to the pre-pass live
+  DB (89916e19a4f9e5f850db170adbaee84e). Gold-set gate on a trial copy
+  first: PASS — combined anchored precision 0.8006 ≥ 0.7994 (the U-11
+  operating point), round-2 stage 4/4 true on gold, H3068 drift 0.
+  Lexicon rebuild procedure proven exact on the pre-change copy
+  (SHA-256 identical, 248,794 rows) before use.
+- Verification (`verify_u12.py`, exit 0, ALL PASS on trial and live):
+  all 381,565 pre-existing rows preserved (lost=0); new rows equal
+  independent re-derivation (2,082 = 2,082); no held position stolen;
+  every new row re-checked against its in-verse evidence (bad=0);
+  all other tables hash-identical; quick_check ok; foreign_key_check
+  on touched tables 0 (full count unchanged at 176,042 pre-existing
+  elsewhere).
+- Coverage, honestly re-measured: `ylt_renderings` 381,565 →
+  **383,647 rows**; distinct Hebrew words hit 200,417 → **202,499 of
+  264,217 = 76.6412%**; distinct bridged YLT token positions 370,011
+  → **372,093**; per-book range 53.07%–88.94%;
+  `lexicon_ylt_rendering` 248,794 → **250,048 rows** (110,076 groups).
+  Remainder 61,718 words, classified in NOTATION_LEDGER.md §10 U-12,
+  never guessed. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged. Local DB only — no PG ship, no push.
+- Documentation reconciliation: book 74 (1 Maccabees) is not
+  grid-only — TIER1-ENGLISH-74 data is live in the DB (23,118
+  `kjv_words` rows over all 924 verses; 9,799 `gloss-bridge`
+  `lxx_alignment` rows; re-verified this round). The stale grid-only
+  wording in README.md Status has been corrected.
