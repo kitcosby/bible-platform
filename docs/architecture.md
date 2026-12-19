@@ -1,6 +1,6 @@
 # Bible Platform — Architecture
 
-_Living document — maintained by the weekly diagram-maintenance run (context diagram, level-1 DFD, and ER diagram for this repository). Last full review: 2026-12-08, at HEAD `ab095eed` (PR #35 merge). Revised 2026-12-12, at HEAD `ae0413b5` (PR #48 merge): gateway v2.1.0 James mail tools (31 → 34 tools) and the CR-009 GNTS lemma→Strong's bridge with its gloss fallback chain (passes 1–8)._
+_Living document — maintained by the weekly diagram-maintenance run (context diagram, level-1 DFD, and ER diagram for this repository). Last full review: 2026-12-08, at HEAD `ab095eed` (PR #35 merge). Revised 2026-12-12, at HEAD `ae0413b5` (PR #48 merge): gateway v2.1.0 James mail tools and the CR-009 GNTS lemma→Strong's bridge with its gloss fallback chain (passes 1–8). Revised 2026-12-18 (diagram audit rebuild, ERD → DFD → context): gateway v2.1.0 at **35 tools**, the GNTS gloss bridge **CLOSED 2026-12-14** (5,461/5,461 lemmas, 137,554/137,554 tokens), the two-database boundary, the Lampy deploy topology with `deploy_gate.py`, the Meqabyan gloss layer, and Verse Rhythm live on production._
 
 ## System overview
 
@@ -15,7 +15,7 @@ _Living document — maintained by the weekly diagram-maintenance run (context d
 
 This document models the platform at platform level: how the subtrees, the Lampy deployment, and the MCP gateway fit together. Subtree-internal detail lives in each subtree's own architecture doc, all present in this tree: `bible-project/docs/architecture.md`, `BibleApp/docs/architecture.md`, `BibleApp-pwa/docs/architecture.md`, `Bible/docs/architecture.md`. Where this platform picture and a subtree doc differ, the difference is called out in the grounding notes.
 
-The runtime home is the **Lampy** node (the laptop's WSL distro): PostgreSQL holds the live corpus and application data, Supervisor runs the website, the BibleApp API, and the gateway, and Apache fronts the HTTP services. The gateway is the platform's agent-facing surface: an MCP server with its own OAuth 2.1 authorization server, through which approved external AI clients (ChatGPT apps, Muse) read — and, at the higher privilege tiers, write and administer — the Lampy estate.
+The runtime home is the **Lampy** node (the laptop's WSL distro): PostgreSQL holds the live corpus and application data, Supervisor runs the website, the BibleApp API, and the gateway, and Apache fronts the HTTP services. The gateway is the platform's agent-facing surface: an MCP server with its own OAuth 2.1 authorization server, through which approved external AI lanes (GPT, Gemini, Grok, Gwen/Dee) and Muse read — and, at the higher privilege tiers (Full / Data / Read-only), write and administer — the Lampy estate. Muse also acts as **operator** (builds/verifies corpus passes, prepares ruling batches, ships records), distinct from its gateway-client role, and scheduled lanes (the daily Bible workflow; the Meqabyan pace job every 30 min) perform bounded, pre-authorized work.
 
 ## Context diagram
 
@@ -23,36 +23,57 @@ The runtime home is the **Lampy** node (the laptop's WSL distro): PostgreSQL hol
 flowchart LR
     KIT["Kit Cosby — owner / operator"]
     READER["Bible reader / translator"]
-    GPT["ChatGPT apps — external MCP clients"]
-    CLAUDE["Muse — agent collaborator"]
-    SRC["Public-domain source corpora — OSHB, KJV, YLT, LXX and witness texts"]
+    CLAUDE_OP["Muse — operator: builds/verifies corpus passes, prepares ruling batches, ships records"]
+    AILANES["External AI lanes — GPT, Gemini, Grok, Gwen/Dee (gateway privilege tiers Full / Data / Read-only)"]
+    CLAUDE["Muse — MCP gateway client"]
+    SCHED["Scheduled lanes — daily Bible workflow; Meqabyan pace job every 30 min"]
+    SRC["Public-domain source corpora — OSHB, KJV, YLT, LXX, SBLGNT and witness texts; Beta maṣāḥǝft TEI (Meqabyan)"]
     GH["GitHub — kitcosby/bible-platform"]
     VERCEL["Vercel — PWA hosting"]
     JAMES["Apache James mail server — Lampy, tailnet-only"]
 
     subgraph PLATFORM["Bible Platform — monorepo + Lampy deployment"]
         BP["Bible corpus pipeline and translation-builder website — bible-project/"]
-        GW["MCP gateway + OAuth authorization server — bible-project/mcp-gateway/"]
+        SQLITE[("SQLite bible_v2.db — build / curation store (gitignored, never committed)")]
+        MEQ["Meqabyan gloss layer — SQLite-only, books 93–95 not in PG; book 93 held whole"]
+        GW["MCP gateway + OAuth authorization server — bible-project/mcp-gateway/ (v2.1.0, 35 tools)"]
         API["BibleApp core API — BibleApp/artifacts/api-server"]
         PWA["Offline PWA client — BibleApp-pwa/"]
         HIST["Historical database copy — Bible/"]
+        subgraph LAMPY["Lampy host — Apache + Supervisor"]
+            APP["app_v2.py instances — prod :5057 / staging :5058 / debug :5059"]
+            PG[("PostgreSQL — LIVE serving store, AHEAD of SQLite")]
+            DG["deploy_gate.py — production deploy path for app_v2.py / gateway.py"]
+        end
     end
 
     KIT -->|"build and curation decisions, corpus rulings"| BP
     KIT -->|"token minting and OAuth approval decisions — gw_admin.py"| GW
+    KIT -->|"production go / no-go"| DG
+    CLAUDE_OP -->|"builds/verifies corpus passes, prepares ruling batches"| BP
+    CLAUDE_OP -->|"prepares Meqabyan ruling batches, applies ruled changes"| MEQ
+    CLAUDE_OP -->|"production changes via the deploy gate"| DG
+    SCHED -->|"daily Bible workflow — bounded pre-authorized work"| BP
+    SCHED -->|"Meqabyan pace job every 30 min — back-of-list gloss batches"| MEQ
     SRC -->|"source texts and morphology data"| BP
+    BP -->|"curation and corpus passes"| SQLITE
+    SQLITE -->|"insert-only per-subsystem ships (SBLGNT verified row-identical in PG; LXX-REALIGN +585 rows, 24,273 → 24,858)"| PG
+    MEQ -->|"gloss layer over the build corpus — 4,884 forms / 13,796 tokens glossed at 2026-12-18"| SQLITE
+    PG -->|"live corpus and application reads"| APP
+    APP -->|"reading pages, word options, exports and Verse Rhythm (LIVE on prod, auth-gated)"| READER
+    BP -->|"served by the Lampy app_v2.py instances"| APP
+    DG -->|"gated deploy — verify, deploy, verify"| APP
     READER -->|"verse, word and rendering requests"| BP
-    BP -->|"reading pages, word options and exports"| READER
     READER -->|"reading and authoring requests"| PWA
-    PWA -->|"app shell and cached corpus responses"| READER
+    VERCEL -->|"serves the PWA app shell"| READER
     PWA -->|"corpus, auth and search API calls — /bible"| BP
     PWA -->|"authoring API calls — /api"| API
-    GPT -->|"MCP tool calls with OAuth bearer token"| GW
-    GW -->|"tool results — files, query rows, catalog records"| GPT
+    AILANES -->|"MCP tool calls with OAuth bearer token, at their privilege tier"| GW
+    GW -->|"tool results — files, query rows, catalog records"| AILANES
     CLAUDE -->|"MCP tool calls and queue messages"| GW
     GW -->|"tool results and inbox messages"| CLAUDE
-    BP -->|"commits — corpus code, data and docs"| GH
-    GH -->|"clones and deploy sources"| BP
+    BP -->|"records — scripts, TSVs, dossiers, ledger entries — via branch → PR → merge commit; the database file is NEVER committed"| GH
+    GH -->|"clones and deploy sources — December pushes via the Lampy clone; local clone under execution-risk hold"| BP
     PWA -->|"static deployment"| VERCEL
     GW -->|"mailbox reads — IMAP, caller-fenced identity"| JAMES
     JAMES -->|"mailbox messages"| GW
@@ -65,7 +86,9 @@ flowchart LR
 flowchart LR
     KIT["Kit Cosby — owner / operator"]
     READER["Bible reader / translator"]
-    CLIENT["External MCP clients — ChatGPT apps, Muse"]
+    CLIENT["External MCP clients — GPT, Gemini, Grok, Gwen/Dee, Muse (privilege tiers Full / Data / Read-only)"]
+    CLAUDE_OP["Muse — operator"]
+    SCHED["Scheduled lanes — daily Bible workflow; Meqabyan pace job every 30 min"]
     SRC["Public-domain source corpora"]
 
     P1["1.0 Build corpus database"]
@@ -75,6 +98,8 @@ flowchart LR
     P5["5.0 Serve offline PWA client"]
     P6["6.0 Operate MCP gateway"]
     P7["7.0 Administer and monitor gateway"]
+    P8["8.0 Gloss Meqabyan corpus — SQLite-only"]
+    P9["9.0 Deploy website via deploy gate"]
 
     D1[("D1 SQLite build corpus — bible_v2.db")]
     D2[("D2 PG bible — live corpus")]
@@ -87,7 +112,8 @@ flowchart LR
     D9[("D9 PWA service-worker caches — byot-v20, byot-api-v3")]
     D10[("D10 Gateway audit log and dump files")]
     D11[("D11 Lampy deployment tree — clones, /opt services")]
-    D12[("D12 GNTS bridge and gloss stores — gnts_lemma_strongs, gloss fallbacks, name meanings")]
+    D12[("D12 GNTS bridge and gloss stores — CLOSED 2026-12-14, gnts_lemma_strongs, gloss fallbacks, name meanings")]
+    D13[("D13 Meqabyan gloss layer — SQLite-only, books 93–95 not in PG")]
     JAMES["Apache James mail server — Lampy, tailnet-only"]
 
     SRC -->|"source texts"| P1
@@ -129,6 +155,20 @@ flowchart LR
     JAMES -->|"mailbox messages"| P6
     P6 -->|"mail sends as the caller's own identity — SMTP submission"| JAMES
     P6 -->|"audit events and dump files"| D10
+    CLAUDE_OP -->|"builds/verifies corpus passes, prepares ruling batches"| P1
+    CLAUDE_OP -->|"prepares Meqabyan ruling batches, applies ruled changes"| P8
+    SCHED -->|"bounded pre-authorized corpus work"| P1
+    SCHED -->|"pace job — back-of-list gloss batches every 30 min"| P8
+    KIT -->|"Meqabyan gloss rulings"| P8
+    SRC -->|"Ge'ez Meqabyan texts (Beta maṣāḥǝft TEI)"| P8
+    P8 -->|"glossed forms — 4,884 forms / 13,796 tokens at 2026-12-18"| D13
+    D13 -->|"SQLite-only layer over the build corpus"| D1
+    READER -->|"Verse Rhythm feed — like / dislike feedback (LIVE on prod)"| P3
+    P3 -->|"Verse Rhythm settings and feedback"| D3
+    CLAUDE_OP -->|"production app_v2.py changes via deploy_gate.py"| P9
+    KIT -->|"production go / no-go"| P9
+    P9 -->|"gated deploy — verify, deploy, verify, evidence log"| D11
+    P9 -->|"restart and health check — prod :5057 / staging :5058 / debug :5059"| P3
     KIT -->|"mint, approve, revoke decisions"| P7
     P7 -->|"token and grant records"| D5
     P7 -->|"health probes and restart control"| P6
@@ -139,10 +179,12 @@ flowchart LR
 
 - **1.0 Build corpus database** — `bible-project/assemble_bible.py` builds the v1 SQLite corpus from canonical/worker outputs; `migrate_v2.py` produces the normalized `bible_v2.db`; the many `build_*.py` / `apply_*.py` / `repair_*.py` scripts extend it (LXX, GNT traditions, variants, alignment, lexicon). The `.db` files themselves are gitignored — the repo carries the builders, the schema (`schema_v2.sql`, 47 tables), and reports, not the built database (OBSERVED: `.gitignore`, script headers). The CR-009 builders (2026-12-09…11) derive the GNTS lemma→Strong's bridge and its gloss fallback tables into store D12: `build_gnts_strongs_bridge.py` (routes B/C/D/E across passes 1–8), `build_strongs_gloss_fallback.py` (Dodson), `build_strongs_gloss_fallback_tbesg.py` (TBESG), `build_strongs_name_meaning.py`, and `build_gnts_strongs_ruling_dodson.py` (owner-ruled assignments) (OBSERVED: builder headers).
 - **2.0 Sync corpus to PostgreSQL** — `export_sync.py` and companions write PG COPY-format CSVs from `bible_v2.db` for loading into the PG `bible` database; `bible-project/database/` carries a split pg_dump of the PG `bible` database (4 parts, ~85 MB gzipped, dumped 2026-09-30) as the repo-side backup (OBSERVED).
-- **3.0 Serve translation-builder website** — Flask `bible-project/website/app_v2.py` (34 routes), running under Supervisor on Lampy behind Apache at `/bible`. Since 2026-10-09 it reads PostgreSQL, not SQLite: corpus from PG `bible`, accounts/translations from PG `bible_app` (OBSERVED: `app_v2.py` header). `app.py` is the v1 predecessor, kept in tree.
+- **3.0 Serve translation-builder website** — Flask `bible-project/website/app_v2.py` (34 routes), **one file, three instances on the Lampy host under Supervisor behind Apache**: **prod :5057** (Apache `/bible`), **staging :5058**, **debug :5059** (debug shares the prod file; instance differences are environment-only). Since 2026-10-09 it reads PostgreSQL, not SQLite: corpus from PG `bible`, accounts/translations from PG `bible_app` (OBSERVED: `app_v2.py` header; RECORD: SAD-BIBLE-001 §3.2). **Verse Rhythm is LIVE on production (2026-12-18)**: prod/staging `/rhythm` are auth-gated (302→login); debug returns 404 by design. `app.py` is the v1 predecessor, kept in tree.
 - **4.0 Serve BibleApp core API** — Express 5 server (`BibleApp/artifacts/api-server`), deployed on Lampy at `/opt/bible-app-api`, Supervisor program `bible-app-api`, Apache `/api/` proxy to port 8799, sandbox-token authorization (OBSERVED: deployment log, 2026-11-05). Contract (`lib/api-spec/openapi.yaml`): health check plus the Hebrew vowel-variant lexicon endpoints. Its Drizzle schema package (`lib/db`) is still an empty stub — the API works against the existing PG databases through its routes, not through a repo-defined schema (OBSERVED).
 - **5.0 Serve offline PWA client** — static `index.html` + `sw.js`; service worker caches the shell (`byot-v20`) and public corpus responses (`byot-api-v3`), bypassing cache for auth and authoring calls. `config.js` points the corpus/auth base at the Flask website (`/bible`) and the authoring base at the core API (`/api`) (OBSERVED).
-- **6.0 Operate MCP gateway** — `gateway.py` (FastMCP, Streamable HTTP, 127.0.0.1:8765, public via Tailscale Funnel at `https://lampy.taila7a335.ts.net/mcp`), version **2.1.0**, **34 tools**: 23 read-only (fs_list/read/search, git_status/log/branches/diff, pg_databases/schema/query, svc_probe, log_tail, pg_dump_status, catalog_find/show/neighbors, inbox status/read/diagnostics + legacy pair, mail_list, mail_get) and 11 write/admin (pg_write, pg_dump, pg_dump_delete, pg_restore_verify, svc_control, fs_write, fs_edit, exec_run, inbox_ack, inbox_send, mail_send) (OBSERVED: tool registrations in `gateway.py`). The mail tools (added 2026-12-09, PR #39) reach the Apache James mail server on the Lampy tailnet address (IMAPS port 1993, SMTP submission port 2587): each caller is fenced to its own mailbox by a server-side identity resolved from its token (never a tool argument), the `kit` and `Muse` identities are hard-refused, passwords are read at call time from `secrets/mail_passwords.json`, and `mail_send` delivers only within the `lampy.taila7a335.ts.net` domain (OBSERVED: mail section of `gateway.py`). PostgreSQL access runs as role `mcp_ro` (read) or `mcp_rw` (write, host-side toggle) over an explicit 32-database allowlist. `exec_run` reaches root only through a setuid launcher + root helper (`root_helper_launcher.c`, `root_helper.py`). The artifact catalog is split: metadata in SQLite `catalog.db`, embeddings in PG `artifact_catalog` (pgvector, nomic-embed-text via local Ollama) (OBSERVED).
+- **6.0 Operate MCP gateway** — `gateway.py` (FastMCP, Streamable HTTP, 127.0.0.1:8765, public via Tailscale Funnel at `https://lampy.taila7a335.ts.net/mcp`), version **2.1.0**, **35 tools**: 24 read-only (fs_list/read/search, git_status/log/branches/diff, pg_databases/schema/query, svc_probe, log_tail, pg_dump_status, catalog_find/show/neighbors, inbox status/read/diagnostics/send-status + legacy pair, mail_list, mail_get) and 11 write/admin (pg_write, pg_dump, pg_dump_delete, pg_restore_verify, svc_control, fs_write, fs_edit, exec_run, inbox_ack, inbox_send, mail_send) (OBSERVED: tool registrations in `gateway.py`). The mail tools (added 2026-12-09, PR #39) reach the Apache James mail server on the Lampy tailnet address (IMAPS port 1993, SMTP submission port 2587): each caller is fenced to its own mailbox by a server-side identity resolved from its token (never a tool argument), the `kit` and `Muse` identities are hard-refused, passwords are read at call time from `secrets/mail_passwords.json`, and `mail_send` delivers only within the `lampy.taila7a335.ts.net` domain (OBSERVED: mail section of `gateway.py`). PostgreSQL access runs as role `mcp_ro` (read) or `mcp_rw` (write, host-side toggle) over an explicit 32-database allowlist. `exec_run` reaches root only through a setuid launcher + root helper (`root_helper_launcher.c`, `root_helper.py`). The artifact catalog is split: metadata in SQLite `catalog.db`, embeddings in PG `artifact_catalog` (pgvector, nomic-embed-text via local Ollama) (OBSERVED).
+- **8.0 Gloss Meqabyan corpus** — the Ge'ez Meqabyan gloss layer (store D13) is **SQLite-only**: books 93–95 are not in PG, a deliberate divergence. Muse (operator) prepares ruling batches of five for Kit's front lane; the scheduled pace job works the back of the residue list every 30 min. State at 2026-12-18: **4,884 forms / 13,796 tokens glossed**, 4,392 forms / 8,498 tokens residue, nothing guessed; **book 93 held whole** (RECORD: SAD-BIBLE-001 §4.6, §8.2).
+- **9.0 Deploy website via deploy gate** — production changes to `app_v2.py` (and `gateway.py`) go through **`deploy_gate.py`** (rad-pipeline `tools/`, Kit-ordered 2026-12-18): verify → deploy → verify with a hash-chained evidence log; the gate writes in place and restores service-account ownership (RECORD: SAD-BIBLE-001 §4.4, §8.4).
 - **7.0 Administer and monitor gateway** — owner-side `gw_admin.py` mints/lists/revokes static tokens and approves OAuth requests at a privilege tier chosen at approval: **full** (read + write + host admin), **data** (read + data writes/dumps, no host admin), **read** (read-only) (OBSERVED: `gw_admin.py`, `oauth_as.py` scopes `read/write/data/offline_access`). `lampy_watchdog.py` probes the gateway with real MCP calls and can restart it under Supervisor — production restart authority is disabled by default in the shipped config (OBSERVED: watchdog header).
 
 ## ER diagram — platform level
@@ -168,6 +210,9 @@ erDiagram
     ARTIFACT ||--o{ ARTIFACT_EMBEDDING : "embedded as"
     QUEUE_MESSAGE ||--o| QUEUE_ACK : "acknowledged by"
     GNTS_WORD }o--o| GNTS_LEMMA_STRONGS : "lemma assigned via bridge"
+    VERSE ||--o{ LXX_CROSSWALK : "paired via crosswalk"
+    MEQABYAN_WORD }o--|| MEQABYAN_GLOSS : "form glossed by"
+    APP_USER ||--o{ VERSE_RHYTHM_FEEDBACK : "steers Verse Rhythm"
     GNTS_LEMMA_STRONGS }o--|| STRONGS : "assigns"
     STRONGS ||--o| STRONGS_GLOSS_FALLBACK : "Dodson fallback gloss"
     STRONGS ||--o| STRONGS_GLOSS_FALLBACK_TBESG : "TBESG fallback gloss"
@@ -327,6 +372,29 @@ erDiagram
         string meaning
         string source
     }
+    LXX_CROSSWALK {
+        int mt_verse_id FK
+        int lxx_verse_id FK
+        string relation
+        string basis
+    }
+    MEQABYAN_WORD {
+        int verse_id FK
+        int position PK
+        string form
+    }
+    MEQABYAN_GLOSS {
+        string form PK
+        int tokens
+        string gloss
+        string route
+        string evidence
+    }
+    VERSE_RHYTHM_FEEDBACK {
+        int user_id FK
+        int verse_id FK
+        string feedback
+    }
 ```
 
 ERD notes:
@@ -336,12 +404,14 @@ ERD notes:
 - **Gateway stores** are file/JSON stores under `/home/mcpgw/secrets/` (tokens, OAuth clients/codes/refresh tokens — SHA-256-hashed secrets, 0600 files, never committed) plus the audit JSONL and dumps directory (OBSERVED: `gateway.py`, `oauth_as.py`, `gw_admin.py`). Token attributes are OBSERVED from `gw_admin.py`; OAuth client/code/refresh record fields beyond the keys shown are UNVERIFIED (stores are deployment-side and were not read).
 - **Artifact catalog**: `artifacts` / `artifact_versions` / `coverage` live in SQLite `catalog.db` (read by `catalog_find`/`catalog_show`); `artifact_embedding_store` (artifact_id, chunk_seq, pgvector embedding) lives in PG `artifact_catalog` and backs `catalog_neighbors` (OBSERVED from the SQL in `gateway.py`).
 - **Queue messages** are files in the gpt-queue inbox/outbox with ack files; message types are `note | question | decision | handoff | blocker | urgent` and ack states are forward-only `read → acted` (OBSERVED: `gateway.py` constants). Full message JSON fields are UNVERIFIED here.
-- **GNTS bridge and gloss stores (CR-009, added 2026-12-09…11)**: SBLGNT words (`gnts_words`) carry a lemma (`lemma_source`, added by the QA-0010 fix — the true MorphGNT lemma) but no Strong's number. `gnts_lemma_strongs` assigns one Strong's per lemma by three voting routes — B (same-verse TR surface match), C (transliteration match against LXX lemmas), D (KJV alignment, adjudication only, with joint-tag splitting and the article G3588 excluded) — plus Route E lexicon-headword matching and owner-ruled assignments (`ruling_dodson`); disputed lemmas keep `strongs` NULL rather than a guess. Gloss resolution in the website is a fallback chain: the LXX-derived gloss always wins, then the Dodson fallback (`strongs_gloss_fallback`, all 5,408 Dodson entries), then the TBESG fallback (`strongs_gloss_fallback_tbesg`, 79 rows at build time); `strongs_name_meaning` appends a lexicon-stated literal meaning in parentheses for proper-name lemmas. At HEAD the chain displays a gloss for 5,338 of 5,461 lemmas (137,340 of 137,554 tokens); the 123 unassigned review lemmas stay blank (OBSERVED: builder headers `build_gnts_strongs_bridge.py`, `build_strongs_gloss_fallback.py`, `build_strongs_gloss_fallback_tbesg.py`, `build_strongs_name_meaning.py`, `build_gnts_strongs_ruling_dodson.py`; `_gnts_bridge_gloss` in `website/app_v2.py`; pass counts from the PR #40–#48 commit records). The stores live in the same SQLite build corpus and PG `bible` serving form as the rest of the corpus (OBSERVED: builders take a `bible_v2.db` path and a `--pg` mode).
+- **GNTS bridge and gloss stores (CR-009, added 2026-12-09…11)**: SBLGNT words (`gnts_words`) carry a lemma (`lemma_source`, added by the QA-0010 fix — the true MorphGNT lemma) but no Strong's number. `gnts_lemma_strongs` assigns one Strong's per lemma by three voting routes — B (same-verse TR surface match), C (transliteration match against LXX lemmas), D (KJV alignment, adjudication only, with joint-tag splitting and the article G3588 excluded) — plus Route E lexicon-headword matching and owner-ruled assignments (`ruling_dodson`); disputed lemmas keep `strongs` NULL rather than a guess. Gloss resolution in the website is a fallback chain: the LXX-derived gloss always wins, then the Dodson fallback (`strongs_gloss_fallback`, all 5,408 Dodson entries), then the TBESG fallback (`strongs_gloss_fallback_tbesg`, **82 rows**); `strongs_name_meaning` appends a lexicon-stated literal meaning in parentheses for proper-name lemmas. **The bridge CLOSED 2026-12-14: the chain displays a gloss for 5,461 of 5,461 lemmas (137,554 of 137,554 tokens); the review CSV is empty** (OBSERVED: builder headers `build_gnts_strongs_bridge.py`, `build_strongs_gloss_fallback.py`, `build_strongs_gloss_fallback_tbesg.py`, `build_strongs_name_meaning.py`, `build_gnts_strongs_ruling_dodson.py`; `_gnts_bridge_gloss` in `website/app_v2.py`; pass counts from the PR #40–#48 commit records). The stores live in the same SQLite build corpus and PG `bible` serving form as the rest of the corpus (OBSERVED: builders take a `bible_v2.db` path and a `--pg` mode). **PG is the serving schema and is AHEAD of SQLite**; the SBLGNT bridge ship was verified 2026-12-18 as already present and row-identical in PG, and the LXX-REALIGN ship inserted **585 rows insert-only** into PG `lxx_crosswalk` (24,273 → 24,858) (RECORD: SAD-BIBLE-001 §4.2, §7.2).
+- **Meqabyan gloss layer (SQLite-only)**: `meqabyan_words` (22,294 Ge'ez tokens, books 93–95) keyed by (verse_id, position) and `meqabyan_gloss` (9,276 forms) live **only in SQLite `bible_v2.db` — books 93–95 are NOT in PG**, a deliberate divergence. At SAD time (2026-12-18) **4,884 forms / 13,796 tokens are glossed** (4,392 forms / 8,498 tokens residue, nothing guessed); **book 93 is held whole** pending a complete English source (RECORD: SAD-BIBLE-001 §3.3, §4.6).
+- **Verse Rhythm (application data, PG `bible_app`)**: per-user settings and like/dislike feedback (`verse_rhythm_settings`, feedback rows) steer the verse feed; the feature is **LIVE on production since 2026-12-18** (prod/staging auth-gated 302→login, debug 404 by design) (RECORD: SAD-BIBLE-001 §4.7, §7.1).
 
 ## Grounding notes
 
 - OBSERVED (root `README.md`): the four-subtree layout and each subtree's stated role; `Bible/` marked historical, confirmed by the banner in `Bible/README.md` itself.
-- OBSERVED (`bible-project/mcp-gateway/gateway.py`): gateway version 2.0.0; 31 tools extracted from the `@mcp.tool` registrations (21 read-only, 10 write); 32-database `PG_DATABASES` allowlist; `mcp_ro`/`mcp_rw` roles; setuid root-helper path for `exec_run`; catalog split between SQLite `catalog.db` and PG `artifact_catalog`; inbox tool family over the gpt-queue directories.
+- OBSERVED (`bible-project/mcp-gateway/gateway.py`): gateway version 2.0.0 at that review; 31 tools extracted from the `@mcp.tool` registrations (21 read-only, 10 write) — **superseded: v2.1.0, 35 tools as of 2026-12-18 (see the HEAD note below)**; 32-database `PG_DATABASES` allowlist; `mcp_ro`/`mcp_rw` roles; setuid root-helper path for `exec_run`; catalog split between SQLite `catalog.db` and PG `artifact_catalog`; inbox tool family over the gpt-queue directories.
 - OBSERVED (`gw_admin.py`, `oauth_as.py`): approval-time privilege tiers full / data / read mapped onto scopes `read`, `write`, `data`, `offline_access`; tokens stored SHA-256-hashed with label/scopes/created/expires/revoked.
 - OBSERVED (`website/app_v2.py` header and code): Flask, 34 routes, PG-backed since 2026-10-09 (`bible` + `bible_app`), mount-prefix aware under Apache `/bible`.
 - OBSERVED (`BibleApp/docs/bibleapp-lampy-deployment-log.md`): API deployed 2026-11-05 to `/opt/bible-app-api` under Supervisor, Apache `/api/` → port 8799, sandbox-token auth (not production user auth).
@@ -349,6 +419,7 @@ ERD notes:
 - OBSERVED (`BibleApp-pwa/config.js`, `sw.js`): the PWA's corpus/auth base is the Flask website (`/bible` on the Lampy tailnet address), its authoring base is the core API (`/api`); caches `byot-v20` / `byot-api-v3`.
 - INFERRED: the BibleApp core API reads/writes the same PG `bible_app` database as the website (the website names `bible_app` as its application DB and the deployment log shows the API returning baseline translations; the API's own DB wiring was not read line-by-line).
 - CONTRADICTION FLAGGED: `bible-project/mcp-gateway/README.md` still describes the 2026-11-12 phase — "read-only MCP server", 11 tools, "access tokens always issued with scope read only". The code at HEAD is v2.0.0 with write/admin tools and three privilege tiers. The code governs; the gateway README is stale.
-- OBSERVED (`bible-project/mcp-gateway/gateway.py` at HEAD `ae0413b5`): gateway version 2.1.0; the v2.1.0 header comment and the mail section record the James mail tools (34 tools) — server-side identity fencing from the authenticated token, `kit`/`Muse` hard-refused, credentials only in `secrets/mail_passwords.json` / `secrets/mail_identities.json`, IMAPS 1993 and SMTP submission 2587 on `lampy.taila7a335.ts.net`, sends restricted to that domain; `mail_list`/`mail_get` carry read-only annotations, `mail_send` a write annotation and a data-write scope check.
-- OBSERVED (CR-009 builder headers and `website/app_v2.py` `_gnts_bridge_gloss` at HEAD): the bridge routes and adjudication rules, the Dodson and TBESG fallback tables with their schemas, the name-meaning table, and the app's gloss fallback order (LXX → Dodson → TBESG, name meaning appended for proper names). Displayable-lemma counts (5,338 of 5,461) are from the PR #48 commit record, not re-measured in this review.
+- OBSERVED (`bible-project/mcp-gateway/gateway.py` at HEAD `ae0413b5`): gateway version 2.1.0; the v2.1.0 header comment and the mail section record the James mail tools (34 tools at that revision) — server-side identity fencing from the authenticated token, `kit`/`Muse` hard-refused, credentials only in `secrets/mail_passwords.json` / `secrets/mail_identities.json`, IMAPS 1993 and SMTP submission 2587 on `lampy.taila7a335.ts.net`, sends restricted to that domain; `mail_list`/`mail_get` carry read-only annotations, `mail_send` a write annotation and a data-write scope check. **Current count (2026-12-18, MEMORY D2): 35 tools, v2.1.0** — the 35th is the inbox send-status tool; the 31- and 34-tool figures above are earlier revisions, not competing current counts.
+- OBSERVED (CR-009 builder headers and `website/app_v2.py` `_gnts_bridge_gloss` at HEAD): the bridge routes and adjudication rules, the Dodson and TBESG fallback tables with their schemas, the name-meaning table, and the app's gloss fallback order (LXX → Dodson → TBESG, name meaning appended for proper names). Displayable-lemma counts at that revision (5,338 of 5,461) were from the PR #48 commit record. **Superseded by closure 2026-12-14: 5,461/5,461 lemmas, 137,554/137,554 tokens displayable, review CSV empty; TBESG fallback 82 rows (SAD-BIBLE-001 §4.5, §6.4, verified-live).**
+- RECORD (SAD-BIBLE-001 §3.2, §4.4, 2026-12-18): Lampy deploy topology — Apache + Supervisor on the Lampy host, `app_v2.py` prod :5057 / staging :5058 / debug :5059 (one file, environment-only differences), production changes via `deploy_gate.py`; Verse Rhythm live on prod (302→login; debug 404 by design); PG ships resolved 2026-12-18 (SBLGNT row-identical in PG; LXX-REALIGN +585 insert-only rows into `lxx_crosswalk`, 24,273 → 24,858); Meqabyan gloss layer SQLite-only (books 93–95 not in PG; 4,884 forms / 13,796 tokens glossed; book 93 held whole).
 - UNVERIFIED: live deployment state on Lampy (Supervisor programs, Funnel status, watchdog production profile) — this review read the repository only. PG-side schemas for `bible` / `bible_app` beyond what the code and `database/README.md` state. BibleApp front-end internals beyond the presence of `src/data/corpus.ts` and the scaffold App shell.
