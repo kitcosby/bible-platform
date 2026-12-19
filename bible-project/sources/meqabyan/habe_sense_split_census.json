@@ -1,0 +1,126 @@
+{
+  "form": "ኀበ",
+  "ruling": "Kit widget ruling 2026-12-19: SPLIT BY SENSE - 'to, toward' (Dillmann n4532) for the prepositional occurrences; 'where, when' (Dillmann n4534) reserved for the locative occurrences. The gloss layer is form-keyed (no occurrence-level gloss structure exists), so the form row carries 'to, toward' and this file carries the locative census for the display layer.",
+  "source": "Batch-80 dossier census (BATCH80_PRECHECK_2026-12-19.md item 1), read in full at dossier time: ~47 prepositional / ~13 locative of 60 book-93 occurrences.",
+  "locative_named_in_dossier": [
+    {
+      "ref": "1M 4:18",
+      "verse_id": 34222,
+      "position": 8,
+      "context": "ኀበ አልቦ ሙፃዕ እስከ ለዓለም"
+    },
+    {
+      "ref": "1M 5:9",
+      "verse_id": 34251,
+      "position": 6,
+      "context": "ኀበ ብካይ ወሐቀየ ሰነን መትሕተ ታሕቲተ"
+    },
+    {
+      "ref": "1M 5:9",
+      "verse_id": 34251,
+      "position": 16,
+      "context": "ኀበ ሰልቦቱ ሙፃዕ እስከ ለዓለም"
+    },
+    {
+      "ref": "1M 6:2",
+      "verse_id": 34285,
+      "position": 4,
+      "context": "ኀበ ሀለዉ አብርሃም ይስሐቅ ወያዕቆብ ወዳዊት"
+    },
+    {
+      "ref": "1M 7:3",
+      "verse_id": 34323,
+      "position": 17,
+      "context": "ኀበ አልቦቱ ሙፃዕ እስከ ለዓለም"
+    },
+    {
+      "ref": "1M 8:9",
+      "verse_id": 34362,
+      "position": 9,
+      "context": "ኀበ ዘዚአሃ ወኮነት ጠለ"
+    },
+    {
+      "ref": "1M 8:10",
+      "verse_id": 34363,
+      "position": 2,
+      "context": "ኀበ ዘዚአሃ ወኮነት ነፋስ ወእሳትኒ ነበረት"
+    },
+    {
+      "ref": "1M 8:10",
+      "verse_id": 34363,
+      "position": 8,
+      "context": "ኀበ ዘዚአሃ ወኮነት ምውቀ ፀሐየ"
+    },
+    {
+      "ref": "1M 12:39",
+      "verse_id": 34456,
+      "position": 19,
+      "context": "ኀበ ዘተደለወ ገሃነም ኀበ አልባቲ ሙፃዕ"
+    },
+    {
+      "ref": "1M 12:39",
+      "verse_id": 34456,
+      "position": 22,
+      "context": "ኀበ አልባቲ ሙፃዕ እስከ ለዓለመ ዓለም"
+    },
+    {
+      "ref": "1M 23:7",
+      "verse_id": 34628,
+      "position": 10,
+      "context": "ኀበ አልቦቱ ሙፃዕ እስከ ለዓለም"
+    }
+  ],
+  "counts": {
+    "book93_occurrences_total": 60,
+    "locative_total": 14,
+    "prepositional_total": 46,
+    "unclassified": 0,
+    "note": "Census COMPLETE 2026-12-19: the 5 borderline occurrences left unclassified by the batch-80 dossier were ruled by Kit one at a time via widgets (6:35 x2 and 19:11 p6 -> 'where, when'; 7:7, 22:9, 36:4 -> 'to, toward'). Final split: 46 prepositional / 14 locative of 60 book-93 occurrences. The dossier census's 11 verified locative positions stand as listed; its '~13' prose estimate is superseded by this position-exact count."
+  },
+  "locative_ruled_by_kit_widget_2026_12_19": [
+    {
+      "ref": "1M 6:35",
+      "verse_id": 34318,
+      "position": 11,
+      "context": "ኀበ ይትሊዓል የሐውር",
+      "ruling": "where, when"
+    },
+    {
+      "ref": "1M 6:35",
+      "verse_id": 34318,
+      "position": 16,
+      "context": "ኀበ ይቲሐት የሐውር",
+      "ruling": "where, when"
+    },
+    {
+      "ref": "1M 19:11",
+      "verse_id": 34569,
+      "position": 6,
+      "context": "ኀበ ይቀርቦሙ እኩይ",
+      "ruling": "where, when"
+    }
+  ],
+  "prepositional_ruled_by_kit_widget_2026_12_19": [
+    {
+      "ref": "1M 7:7",
+      "verse_id": 34327,
+      "position": 17,
+      "context": "ኀበ ዘፈቀድከ",
+      "ruling": "to, toward"
+    },
+    {
+      "ref": "1M 22:9",
+      "verse_id": 34619,
+      "position": 3,
+      "context": "ኀበ እለ ይገብሩ እኩየ",
+      "ruling": "to, toward"
+    },
+    {
+      "ref": "1M 36:4",
+      "verse_id": 34829,
+      "position": 8,
+      "context": "ኀበ ዘኢኮነ ዚአከ",
+      "ruling": "to, toward"
+    }
+  ]
+}
