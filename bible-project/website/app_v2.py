@@ -1088,7 +1088,7 @@ def books():
 def book(n):
     trans = current_translation()
     chaps = bible().execute('''SELECT DISTINCT v.chapter FROM verses v
-        WHERE v.book_id=%s AND EXISTS (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
+        WHERE v.book_id=%s  AND EXISTS (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
         ORDER BY v.chapter''', (n,)).fetchall()
     items = ''.join(f'<li><a href="{u("/chapter/" + str(n) + "/" + str(c["chapter"]) + tqs(trans))}">'
                     f'Chapter {c["chapter"]}</a></li>' for c in chaps)
@@ -1101,7 +1101,7 @@ def tqs(trans):
 def chapter(n, c):
     trans = current_translation()
     verses = bible().execute('''SELECT v.verse FROM verses v
-        WHERE v.book_id=%s AND v.chapter=%s AND EXISTS (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
+        WHERE v.book_id=%s AND v.chapter=%s  AND EXISTS (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
         ORDER BY v.verse''', (n, c)).fetchall()
     items = ''.join(
         f'<li><a href="{u("/verse/" + str(n) + "/" + str(c) + "/" + str(v["verse"]) + tqs(trans))}">Verse {v["verse"]}</a></li>'
@@ -1352,7 +1352,7 @@ padding:10px 20px;text-decoration:none;color:#5a3c0a}
 
 def _chapter_verses(n, c):
     return bible().execute('''SELECT v.verse FROM verses v
-        WHERE v.book_id=%s AND v.chapter=%s AND EXISTS
+        WHERE v.book_id=%s AND v.chapter=%s  AND EXISTS
         (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
         ORDER BY v.verse''', (n, c)).fetchall()
 
@@ -1361,7 +1361,7 @@ def _chapter_bounds(n, c):
     books = [r['book_id'] for r in bible().execute(
         'SELECT book_id FROM books ORDER BY book_id').fetchall()]
     chaps = [r['chapter'] for r in bible().execute(
-        'SELECT DISTINCT chapter FROM verses WHERE book_id=%s ORDER BY chapter', (n,)).fetchall()]
+        'SELECT DISTINCT chapter FROM verses WHERE book_id=%s  ORDER BY chapter', (n,)).fetchall()]
     bi, ci = books.index(n), chaps.index(c)
     prev = (books[bi - 1], _last_chapter(books[bi - 1])) if ci == 0 and bi > 0 else \
            (n, chaps[ci - 1]) if ci > 0 else None
@@ -1378,7 +1378,7 @@ def _chapter_bounds(n, c):
     return prev, nxt
 
 def _last_chapter(n):
-    r = bible().execute('SELECT MAX(chapter) AS mc FROM verses WHERE book_id=%s', (n,)).fetchone()
+    r = bible().execute('SELECT MAX(chapter) AS mc FROM verses WHERE book_id=%s ', (n,)).fetchone()
     return r['mc'] or 1
 
 @app.route('/read')
@@ -1442,7 +1442,8 @@ def read_chapter(n, c):
               f'{opts}</select></label></div>')
     # study this chapter link
     study = (f'<p style="text-align:center"><a href="{u(f"/interlinear/{n}/{c}/1")}">'
-             f'Study this chapter in the interlinear →</a></p>')
+             f'Study this chapter in the interlinear →</a> | '
+             f'<a href="{u(f"/trilinear/{n}/{c}")}">Trilinear reader →</a></p>')
     body = (f'<style>{READ_CSS}</style>{picker}'
             f'<div class="read-head"><h2>{html.escape(book_name(n))} {c}</h2>'
             f'<div class="dim">{html.escape(trans["name"])}</div></div>'
@@ -1700,7 +1701,7 @@ def papyrus_tile():
     with open(p, 'rb') as f:
         return Response(f.read(), mimetype='image/png')
 
-_WORDS_EXIST = ('AND (EXISTS (SELECT 1 FROM words w WHERE w.verse_id=vv.verse_id)'
+_WORDS_EXIST = (' AND (EXISTS (SELECT 1 FROM words w WHERE w.verse_id=vv.verse_id)'
                 ' OR EXISTS (SELECT 1 FROM gnt_verses gv'
                 ' WHERE gv.corpus_verse_id=vv.verse_id))')
 
@@ -3405,6 +3406,374 @@ document.querySelectorAll('.tr-prev').forEach(function(sel){
     parts.append(f'<script>{js}</script>')
     return render_interlinear(f'{book_name(n)} {c}:{v} — interlinear',
                               ''.join(parts), trans)
+
+
+# ---------------------------------------------------------------- trilinear reader
+# Kit 2026-11-25: a reading page cycling English / Hebrew / Greek line
+# by line, verse by verse, with an independent version drop-down per
+# language and every word hyperlinked to its card. Hebrew words link
+# to the word card (/word/<word_id>); Greek words link to the Greek
+# card (/gword/<strongs>, or /gword/lemma:<lemma> for SBLGNT words,
+# which carry lemmas but no Strong's numbers); English words link to
+# the card of the original-language word they render wherever the
+# alignment data gives one. Unaligned KJV words are supplied words
+# and print in italics, the KJV's own convention.
+
+TRI_CSS = '''
+.tri{max-width:680px;margin:0 auto;color:#2a1f0d}
+.tri-verse{margin:0 0 18px 0}
+.tri-line{line-height:1.8;margin:2px 0}
+.tri-en{font-size:1.16em}
+.tri-he{font-size:1.32em}
+.tri-gr{font-size:1.14em}
+.tri .vnum{font-size:.68em;color:#8a6d3b;vertical-align:super;margin-right:6px}
+.tri .lang{display:inline-block;min-width:2.4em;font-size:.6em;letter-spacing:.08em;color:#8a6d3b}
+.tri a{color:inherit;text-decoration:none;border-bottom:1px dotted #c9b083}
+.tri a:hover{border-bottom:1px solid #5a3c0a;background:rgba(184,155,94,.14)}
+.tri-pickers{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.tri-pickers label{font-size:.85em;color:#5a4a2a}
+.tri-pickers select{font-size:1em;max-width:230px}
+.tri-note{text-align:center;color:#8a6d3b;font-size:.85em;margin:4px 0 14px}
+'''
+
+_TRI_GREEK_EDITIONS = {
+    'tr': ('gnt', 'Textus Receptus'),
+    'byz': ('gntb', 'Byzantine'),
+    'sbl': ('gnts', 'SBLGNT'),
+}
+
+
+def _tri_link(text, href):
+    if href:
+        return (f'<a href="{html.escape(href, quote=True)}">'
+                f'{html.escape(text)}</a>')
+    return html.escape(text)
+
+
+def _gword_href(strongs, lemma):
+    if strongs:
+        return u(f'/gword/{strongs}')
+    if lemma:
+        from urllib.parse import quote
+        return u('/gword/lemma:' + quote(lemma, safe=''))
+    return None
+
+
+def _tri_ot_lines(b, verse_id, en, heb, grk):
+    words = b.execute(
+        'SELECT word_id, pointed, unpointed FROM words '
+        'WHERE verse_id=%s ORDER BY word_pos', (verse_id,)).fetchall()
+    he_toks = []
+    for w in words:
+        surf = (w['pointed'] if heb == 'pointed'
+                else (w['unpointed'] or w['pointed'])) or ''
+        he_toks.append(_tri_link(surf, u(f"/word/{w['word_id']}")))
+    if en == 'ylt':
+        rows = b.execute(
+            'SELECT r.ylt_word, r.word_id FROM ylt_renderings r '
+            'JOIN words w ON w.word_id=r.word_id WHERE w.verse_id=%s '
+            'ORDER BY r.ylt_word_pos', (verse_id,)).fetchall()
+        en_html = ' '.join(
+            _tri_link(r['ylt_word'], u(f"/word/{r['word_id']}"))
+            for r in rows)
+    else:
+        al = {r['kjv_word_id']: r['hebrew_word_id'] for r in b.execute(
+            'SELECT kjv_word_id, hebrew_word_id FROM word_alignment '
+            'WHERE verse_id=%s AND kjv_word_id IS NOT NULL',
+            (verse_id,))}
+        toks = []
+        for k in b.execute(
+                'SELECT kjv_word_id, kjv_word FROM kjv_words '
+                'WHERE verse_id=%s ORDER BY kjv_pos', (verse_id,)):
+            hw = al.get(k['kjv_word_id'])
+            if hw:
+                toks.append(_tri_link(k['kjv_word'], u(f'/word/{hw}')))
+            else:
+                toks.append(f"<i>{html.escape(k['kjv_word'])}</i>")
+        en_html = ' '.join(toks)
+    gr_html = None
+    if grk == 'lxx':
+        rows = b.execute(
+            'SELECT x.lxx_verse_id, x.osis FROM lxx_crosswalk x '
+            'WHERE x.mt_verse_id=%s AND x.relation=%s',
+            (verse_id, 'same')).fetchall()
+        if rows:
+            prim = next((r for r in rows if r['osis'] == 'DanTh'),
+                        rows[0])
+            gws = b.execute(
+                'SELECT surface, strongs, lemma FROM lxx_words '
+                'WHERE verse_id=%s ORDER BY position',
+                (prim['lxx_verse_id'],)).fetchall()
+            gr_html = ' '.join(
+                _tri_link(gw['surface'],
+                          _gword_href(gw['strongs'], gw['lemma']))
+                for gw in gws)
+    return en_html, ' '.join(he_toks), gr_html
+
+
+def _tri_nt_lines(b, verse_id, en, grk):
+    tbl = _TRI_GREEK_EDITIONS[grk][0]
+    vr = b.execute(
+        f'SELECT gnt_verse_id FROM {tbl}_verses '
+        'WHERE corpus_verse_id=%s', (verse_id,)).fetchone()
+    gws = []
+    if vr:
+        cols = ('position, surface, NULL AS strongs, lemma_source AS lemma'
+                if tbl == 'gnts'
+                else 'position, surface, strongs, NULL AS lemma')
+        gws = b.execute(
+            f'SELECT {cols} FROM {tbl}_words '
+            'WHERE gnt_verse_id=%s ORDER BY position',
+            (vr['gnt_verse_id'],)).fetchall()
+    href_by_pos = {gw['position']: _gword_href(gw['strongs'],
+                                               gw['lemma'])
+                   for gw in gws}
+    gr_html = ' '.join(
+        _tri_link(gw['surface'], href_by_pos[gw['position']])
+        for gw in gws) or None
+    if en == 'ylt':
+        toks = []
+        if vr:
+            for r in b.execute(
+                    f'SELECT {tbl}_position AS pos, ylt_word '
+                    f'FROM {tbl}_ylt_renderings '
+                    f'WHERE {tbl}_verse_id=%s '
+                    f'ORDER BY {tbl}_position, ylt_word_pos',
+                    (vr['gnt_verse_id'],)):
+                toks.append(_tri_link(r['ylt_word'],
+                                      href_by_pos.get(r['pos'])))
+        en_html = ' '.join(toks)
+    else:
+        gal = {}
+        for r in b.execute(
+                f'SELECT kjv_pos, MIN({tbl}_position) AS pos '
+                f'FROM {tbl}_alignment WHERE corpus_verse_id=%s '
+                'GROUP BY kjv_pos', (verse_id,)):
+            gal[r['kjv_pos']] = r['pos']
+        toks = []
+        for k in b.execute(
+                'SELECT kjv_pos, kjv_word FROM kjv_words '
+                'WHERE verse_id=%s ORDER BY kjv_pos', (verse_id,)):
+            href = href_by_pos.get(gal.get(k['kjv_pos']))
+            if href:
+                toks.append(_tri_link(k['kjv_word'], href))
+            else:
+                toks.append(f"<i>{html.escape(k['kjv_word'])}</i>")
+        en_html = ' '.join(toks)
+    return en_html, gr_html
+
+
+@app.route('/trilinear')
+def trilinear_default():
+    return redirect(u('/trilinear/1/1'))
+
+
+@app.route('/trilinear/<int:n>/<int:c>')
+def trilinear(n, c):
+    b = bible()
+    if not b.execute('SELECT 1 FROM books WHERE book_id=%s',
+                     (n,)).fetchone():
+        return 'Unknown book', 404
+    en = request.args.get('en')
+    en = en if en in ('kjv', 'ylt') else 'kjv'
+    heb = request.args.get('heb')
+    heb = heb if heb in ('pointed', 'unpointed') else 'pointed'
+    valid_grk = ('lxx',) if n < 40 else tuple(_TRI_GREEK_EDITIONS)
+    grk = request.args.get('grk')
+    grk = grk if grk in valid_grk else valid_grk[0]
+    vrows = b.execute(
+        'SELECT verse_id, verse FROM verses WHERE book_id=%s '
+        'AND chapter=%s  ORDER BY verse',
+        (n, c)).fetchall()
+    if not vrows:
+        return 'Unknown chapter', 404
+    blocks = []
+    for vr in vrows:
+        v = vr['verse']
+        if n < 40:
+            en_html, he_html, gr_html = _tri_ot_lines(
+                b, vr['verse_id'], en, heb, grk)
+        else:
+            en_html, gr_html = _tri_nt_lines(b, vr['verse_id'],
+                                             en, grk)
+            he_html = None
+        lines = [f'<div class="tri-line tri-en">'
+                 f'<span class="vnum">{v}</span>'
+                 f'<span class="lang">ENG</span>{en_html}</div>']
+        if he_html:
+            lines.append(
+                f'<div class="tri-line tri-he" dir="rtl" lang="he">'
+                f'<span class="lang">HEB</span>{he_html}</div>')
+        if gr_html:
+            lines.append(
+                f'<div class="tri-line tri-gr" lang="grc">'
+                f'<span class="lang">GRK</span>{gr_html}</div>')
+        blocks.append(f'<div class="tri-verse" id="v{v}">'
+                      + ''.join(lines) + '</div>')
+    qs = f'en={en}&heb={heb}&grk={grk}'
+
+    def opts(name, pairs, cur, disabled=()):
+        out = []
+        for val, label in pairs:
+            s = ' selected' if val == cur else ''
+            d = ' disabled' if val in disabled else ''
+            out.append(f'<option value="{val}"{s}{d}>'
+                       f'{html.escape(label)}</option>')
+        return (f'<select name="{name}" onchange="this.form.submit()">'
+                + ''.join(out) + '</select>')
+
+    en_sel = opts('en', [('kjv', 'English — KJV'),
+                         ('ylt', "English — Young's Literal "
+                                 '(computed)')], en)
+    heb_sel = opts('heb', [('pointed', 'Hebrew — Masoretic (pointed)'),
+                           ('unpointed',
+                            'Hebrew — Masoretic (unpointed)')], heb,
+                   disabled=('pointed', 'unpointed') if n >= 40
+                   else ())
+    grk_sel = opts('grk',
+                   [('lxx', 'Greek — Septuagint (LXX)'),
+                    ('tr', 'Greek — Textus Receptus'),
+                    ('byz', 'Greek — Byzantine'),
+                    ('sbl', 'Greek — SBLGNT')], grk,
+                   disabled=('tr', 'byz', 'sbl') if n < 40
+                   else ('lxx',))
+    pickers = (f'<form class="tri-pickers" method="get" '
+               f'action="{u(f"/trilinear/{n}/{c}")}">'
+               f'<label>{en_sel}</label><label>{heb_sel}</label>'
+               f'<label>{grk_sel}</label></form>')
+    note = ''
+    if n >= 40:
+        note = ('<p class="tri-note">The New Testament books have no '
+                'Hebrew text in this corpus; the Greek is the '
+                'original.</p>')
+    elif en == 'ylt':
+        note = ('<p class="tri-note">Young\'s Literal lines are '
+                'computed best-effort renderings, not an authoritative '
+                'text.</p>')
+    chaps = [r['chapter'] for r in b.execute(
+        'SELECT DISTINCT chapter FROM verses WHERE book_id=%s '
+        ' ORDER BY chapter', (n,)).fetchall()]
+    books_all = [r['book_id'] for r in b.execute(
+        'SELECT book_id FROM books ORDER BY book_id').fetchall()]
+    prev = nxt = None
+    if c in chaps and chaps.index(c) > 0:
+        prev = (n, chaps[chaps.index(c) - 1])
+    elif books_all.index(n) > 0:
+        pb = books_all[books_all.index(n) - 1]
+        pch = b.execute(
+            'SELECT MAX(chapter) AS mc FROM verses WHERE book_id=%s '
+            '', (pb,)).fetchone()
+        if pch and pch['mc']:
+            prev = (pb, pch['mc'])
+    if c in chaps and chaps.index(c) < len(chaps) - 1:
+        nxt = (n, chaps[chaps.index(c) + 1])
+    elif books_all.index(n) < len(books_all) - 1:
+        nxt = (books_all[books_all.index(n) + 1], 1)
+    nav = '<div class="read-nav">'
+    nav += (f'<a href="{u(f"/trilinear/{prev[0]}/{prev[1]}?{qs}")}">'
+            f'← {html.escape(book_name(prev[0]))} {prev[1]}</a>'
+            if prev else '<span></span>')
+    nav += (f'<a href="{u(f"/trilinear/{nxt[0]}/{nxt[1]}?{qs}")}">'
+            f'{html.escape(book_name(nxt[0]))} {nxt[1]} →</a>'
+            if nxt else '<span></span>')
+    nav += '</div>'
+    body = (f'<style>{TRI_CSS}{READ_CSS}</style>'
+            f'<div class="read-head"><h2>'
+            f'{html.escape(book_name(n))} {c}</h2>'
+            f'<div class="dim">Trilinear reader</div></div>'
+            f'{pickers}{note}'
+            f'<div class="tri">{"".join(blocks)}</div>{nav}'
+            f'<p style="text-align:center">'
+            f'<a href="{u(f"/read/{n}/{c}")}">Reading view</a> | '
+            f'<a href="{u(f"/interlinear/{n}/{c}/1")}">'
+            f'Study this chapter in the interlinear →</a></p>')
+    return render(f'{book_name(n)} {c} — Trilinear', body,
+                  current_translation())
+
+
+@app.route('/gword/<path:key>')
+def gword(key):
+    """Greek word card: Strong's entry (lemma, gloss, occurrences)
+    or a lemma card for SBLGNT words, which carry no Strong's."""
+    b = bible()
+    key = key.strip()
+    occ_links = []
+
+    def occ_html(rows):
+        out = []
+        for r in rows:
+            href = u(f"/trilinear/{r['book_id']}/{r['chapter']}"
+                     f"#v{r['verse']}")
+            ref = (f"{book_name(r['book_id'])} "
+                   f"{r['chapter']}:{r['verse']}")
+            out.append(f'<li><a href="{href}">'
+                       f'{html.escape(ref)}</a></li>')
+        return ''.join(out)
+
+    if key.startswith('lemma:'):
+        lemma = key[len('lemma:'):]
+        gloss = _gnts_bridge_gloss().get(
+            lemma, _greek_lemma_gloss().get(lemma, ''))
+        rows = b.execute(
+            'SELECT gv.book_id, gv.chapter, gv.verse FROM gnts_words w '
+            'JOIN gnts_verses gv ON gv.gnt_verse_id=w.gnt_verse_id '
+            'WHERE w.lemma_source=%s ORDER BY gv.book_id, gv.chapter, '
+            'gv.verse LIMIT 200', (lemma,)).fetchall()
+        body = (f'<h2 lang="grc">{html.escape(lemma)}</h2>'
+                f'<p>Greek lemma'
+                + (f' — {html.escape(gloss)}' if gloss else '')
+                + f'</p><p>{len(rows)} occurrence(s) in the SBLGNT '
+                  f'text:</p><ul>{occ_html(rows)}</ul>')
+        return render(f'{lemma} — Greek word card', body,
+                      current_translation())
+    s = key.upper()
+    if not (s.startswith('G') and s[1:].isdigit()):
+        return 'Unknown Greek word', 404
+    s = 'G' + s[1:]
+    entry = _greek_lex().get(s)
+    if not entry:
+        return 'Unknown Greek word', 404
+    surf = b.execute(
+        'SELECT surface, COUNT(*) AS n FROM gnt_words '
+        'WHERE strongs=%s GROUP BY surface ORDER BY n DESC LIMIT 1',
+        (s,)).fetchone()
+    if not surf:
+        surf = b.execute(
+            'SELECT surface, COUNT(*) AS n FROM lxx_words '
+            'WHERE strongs=%s GROUP BY surface ORDER BY n DESC '
+            'LIMIT 1', (s,)).fetchone()
+    gnt_rows = b.execute(
+        'SELECT gv.book_id, gv.chapter, gv.verse FROM gnt_words w '
+        'JOIN gnt_verses gv ON gv.gnt_verse_id=w.gnt_verse_id '
+        'WHERE w.strongs=%s GROUP BY gv.book_id, gv.chapter, gv.verse '
+        'ORDER BY gv.book_id, gv.chapter, gv.verse LIMIT 200',
+        (s,)).fetchall()
+    lxx_rows = b.execute(
+        'SELECT vv.book_id, vv.chapter, vv.verse FROM lxx_words w '
+        'JOIN lxx_crosswalk x ON x.lxx_verse_id=w.verse_id '
+        'AND x.relation=%s JOIN verses vv ON vv.verse_id=x.mt_verse_id '
+        'WHERE w.strongs=%s GROUP BY vv.book_id, vv.chapter, vv.verse '
+        'ORDER BY vv.book_id, vv.chapter, vv.verse LIMIT 100',
+        ('same', s)).fetchall()
+    parts = [f'<h2 lang="grc">'
+             f'{html.escape(surf["surface"] if surf else "")}</h2>',
+             f'<p><b>{html.escape(s)}</b> — '
+             f'{html.escape(entry.get("lemma") or "")}'
+             + (f' — {html.escape(entry.get("gloss") or "")}'
+                if entry.get('gloss') else '') + '</p>',
+             '<p class="dim">Greek lexicon derived from LXX word '
+             'data (most frequent lemma/gloss per Strong\'s '
+             'number).</p>']
+    if gnt_rows:
+        parts.append(f'<h3>New Testament — {len(gnt_rows)} '
+                     f'verse(s)</h3><ul>{occ_html(gnt_rows)}</ul>')
+    if lxx_rows:
+        parts.append(f'<h3>Septuagint — {len(lxx_rows)} verse(s)</h3>'
+                     f'<ul>{occ_html(lxx_rows)}</ul>')
+    return render(f'{s} — Greek word card', ''.join(parts),
+                  current_translation())
+
+
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', '5057'))
