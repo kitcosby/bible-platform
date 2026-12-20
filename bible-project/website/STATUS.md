@@ -857,3 +857,22 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   `kjv_words` rows over all 924 verses; 9,799 `gloss-bridge`
   `lxx_alignment` rows; re-verified this round). The stale grid-only
   wording in README.md Status has been corrected.
+- **U-13 YLT recall pass, round 3 (2026-12-20)** —
+  `build_ylt_recall_pass3.py` is round 2 verbatim except the
+  position-window cap (tried 0.30 / 0.40 / 0.50; gold gate PASS at
+  all three, combined precision 0.8009 ≥ 0.8006, H3068 drift 0;
+  widest passing cap 0.50 applied; backup
+  `bible_v2.db.bak-u13-pre`, md5-verified). Verification
+  (`verify_u13.py`, ALL PASS on trial and live): 383,647
+  pre-existing rows preserved (lost=0); new rows = independent
+  re-derivation (864 = 864); evidence re-check bad=0; quick_check
+  ok; FK count unchanged at 176,042. Coverage, honestly
+  re-measured: `ylt_renderings` 383,647 → **384,511 rows**;
+  distinct Hebrew words hit 202,499 → **203,363 of 264,217 =
+  76.9682%**; distinct bridged YLT token positions 372,093 →
+  **372,957**; per-book range 54.30%–89.11% (verify_u13.py);
+  `lexicon_ylt_rendering` 250,048 → **250,675 rows** (110,452
+  groups). Remainder 60,854 words classified in NOTATION_LEDGER.md
+  §10 U-13, never guessed. YLT remains COMPUTED best-effort, NOT
+  authoritative; 'computed' labels unchanged. Local DB only — no
+  PG ship, no push.

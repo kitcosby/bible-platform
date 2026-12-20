@@ -370,6 +370,26 @@ unclaimed in-window token, 4,321 blank-Strong's, 2,967 H3068-guarded,
 best-effort, NOT authoritative; 'computed' labels unchanged. Local
 DB only — no laptop/PostgreSQL ship, no GitHub push.
 
+**YLT alignment recall pass, round 3 (2026-12-20, U-13,
+NOTATION_LEDGER.md §10).** `build_ylt_recall_pass3.py` is round 2
+verbatim except the relative-position window cap, widened stepwise
+(0.30 / 0.40 / 0.50) under a gold-set gate: all three caps passed
+(combined precision 0.8009 ≥ 0.8006, the U-12 operating point;
+H3068 drift 0), so the widest, 0.50, was applied; new rows labeled
+`gloss-bridge-r3`. Verification (`verify_u13.py`) ALL PASS on trial
+and live DB. Honest coverage, re-measured: `ylt_renderings`
+383,647 → **384,511 rows**; distinct Hebrew words hit 202,499 →
+**203,363 of 264,217 (76.9682%)**; distinct bridged YLT token
+positions 372,093 → **372,957**; per-book hit-rate range
+54.30%–89.11% (as re-measured by verify_u13.py);
+`lexicon_ylt_rendering` 250,048 → **250,675 rows** (110,452
+groups). 60,854 words remain uncovered (38,575 non-content morph
+class, 12,958 evidence but no unclaimed in-window token at cap
+0.50, 4,321 blank-Strong's, 2,967 H3068-guarded, 2,033 no widened
+evidence), never guessed. YLT remains COMPUTED best-effort, NOT
+authoritative; 'computed' labels unchanged. Local DB only — no
+laptop/PostgreSQL ship, no GitHub push.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.
