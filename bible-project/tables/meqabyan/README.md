@@ -20,6 +20,33 @@ The full layer ships as `meqabyan_gloss.csv` in this directory. Project records:
 `bible-project/sources/meqabyan/GLOSS_LAYER_2026-12-14.md` and
 `RULINGS_2026-12-14.md`.
 
+Notes from the 2026-12-21 glossing
+----------------------------------
+- **Typology batch.** One-edit variant chains were graded against the scribal
+  error typology of Bazezew & Assefa (2024), now cited in the project's Works
+  Cited. Five forms settled (four by letter omission, one by suffix-number
+  variation). A standing rule came out of it: a difference involving the
+  negative morpheme ኢ *blocks* a chain — a gloss is never carried across a
+  polarity reversal. An audit of every chain-settled row found no gloss that
+  had crossed one.
+- **Latin dump round.** A census found 2,142 glossed forms whose "gloss" was
+  still the raw Latin text of their Dillmann entry — paradigm notes, citation
+  strings and all — rather than a composed English gloss. 2,091 of them were
+  recomposed from the entries' Latin sense words, dressed form by dressed
+  form, and verified against every occurrence. One repair is worth naming:
+  ኢይበቍልኑ (1M 10:6) had been carrying the text of the walnut entry; its own
+  parse gives "does it not sprout".
+- **51 forks left unsettled by the owner's ruling.** The remaining 51 dump
+  forms are ones where even the entry cannot support a composed sense —
+  unused roots, senses Dillmann himself marks doubtful, competing stems.
+  They still carry their Latin entry text in the CSV, deliberately: they are
+  not in the lists below (they are not blank), but they are not finished
+  glosses either. They wait on the same witnesses as the residue.
+- **The layer is now a reader.** The word-over-gloss mapping ships as an
+  interlinear reader on the project website: every Ge'ez word over its gloss,
+  unresolved words marked as unresolved, each gloss opening to its entry and
+  evidence.
+
 PART 1 — remaining forms not grouped under a pool stem, by route/blocker
 ========================================================================
 ROUTE fold_canon  (24 form(s), 26 token(s))
