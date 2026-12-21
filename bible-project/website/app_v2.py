@@ -1088,7 +1088,7 @@ def books():
 def book(n):
     trans = current_translation()
     chaps = bible().execute('''SELECT DISTINCT v.chapter FROM verses v
-        WHERE v.book_id=%s  AND EXISTS (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
+        WHERE v.book_id=%s AND EXISTS (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
         ORDER BY v.chapter''', (n,)).fetchall()
     items = ''.join(f'<li><a href="{u("/chapter/" + str(n) + "/" + str(c["chapter"]) + tqs(trans))}">'
                     f'Chapter {c["chapter"]}</a></li>' for c in chaps)
@@ -1101,7 +1101,7 @@ def tqs(trans):
 def chapter(n, c):
     trans = current_translation()
     verses = bible().execute('''SELECT v.verse FROM verses v
-        WHERE v.book_id=%s AND v.chapter=%s  AND EXISTS (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
+        WHERE v.book_id=%s AND v.chapter=%s AND EXISTS (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
         ORDER BY v.verse''', (n, c)).fetchall()
     items = ''.join(
         f'<li><a href="{u("/verse/" + str(n) + "/" + str(c) + "/" + str(v["verse"]) + tqs(trans))}">Verse {v["verse"]}</a></li>'
@@ -1352,7 +1352,7 @@ padding:10px 20px;text-decoration:none;color:#5a3c0a}
 
 def _chapter_verses(n, c):
     return bible().execute('''SELECT v.verse FROM verses v
-        WHERE v.book_id=%s AND v.chapter=%s  AND EXISTS
+        WHERE v.book_id=%s AND v.chapter=%s AND EXISTS
         (SELECT 1 FROM words w WHERE w.verse_id=v.verse_id)
         ORDER BY v.verse''', (n, c)).fetchall()
 
@@ -1361,7 +1361,7 @@ def _chapter_bounds(n, c):
     books = [r['book_id'] for r in bible().execute(
         'SELECT book_id FROM books ORDER BY book_id').fetchall()]
     chaps = [r['chapter'] for r in bible().execute(
-        'SELECT DISTINCT chapter FROM verses WHERE book_id=%s  ORDER BY chapter', (n,)).fetchall()]
+        'SELECT DISTINCT chapter FROM verses WHERE book_id=%s ORDER BY chapter', (n,)).fetchall()]
     bi, ci = books.index(n), chaps.index(c)
     prev = (books[bi - 1], _last_chapter(books[bi - 1])) if ci == 0 and bi > 0 else \
            (n, chaps[ci - 1]) if ci > 0 else None
@@ -1378,7 +1378,7 @@ def _chapter_bounds(n, c):
     return prev, nxt
 
 def _last_chapter(n):
-    r = bible().execute('SELECT MAX(chapter) AS mc FROM verses WHERE book_id=%s ', (n,)).fetchone()
+    r = bible().execute('SELECT MAX(chapter) AS mc FROM verses WHERE book_id=%s', (n,)).fetchone()
     return r['mc'] or 1
 
 @app.route('/read')
@@ -1701,7 +1701,7 @@ def papyrus_tile():
     with open(p, 'rb') as f:
         return Response(f.read(), mimetype='image/png')
 
-_WORDS_EXIST = (' AND (EXISTS (SELECT 1 FROM words w WHERE w.verse_id=vv.verse_id)'
+_WORDS_EXIST = ('AND (EXISTS (SELECT 1 FROM words w WHERE w.verse_id=vv.verse_id)'
                 ' OR EXISTS (SELECT 1 FROM gnt_verses gv'
                 ' WHERE gv.corpus_verse_id=vv.verse_id))')
 
@@ -3047,6 +3047,9 @@ def api_search():
     q = (request.args.get('q') or '').strip()
     if not q:
         return _api_json({'error': 'q required'}, 400)
+    corpus = (request.args.get('corpus') or 'en').strip().lower()
+    if corpus not in ('en', 'he', 'el'):
+        return _api_json({'error': 'corpus must be en, he or el'}, 400)
     try:
         limit = max(1, min(25, int(request.args.get('limit', 10))))
     except ValueError:
@@ -3063,22 +3066,47 @@ def api_search():
         return _api_json(
             {'error': 'embedding service unavailable'}, 503)
     vec = '[' + ','.join(repr(float(x)) for x in emb) + ']'
-    rows = bible().execute('''SELECT s.verse_id, s.chunk,
-            1 - (s.embedding <=> %s::vector) AS score,
-            vv.book_id, vv.chapter, vv.verse, bk.name_en
-        FROM ylt_verses_embedding_store s
-        JOIN verses vv ON vv.verse_id=s.verse_id
-        JOIN books bk ON bk.book_id=vv.book_id
-        ORDER BY s.embedding <=> %s::vector LIMIT %s''',
-        (vec, vec, limit)).fetchall()
+    if corpus == 'en':
+        rows = bible().execute('''SELECT s.verse_id, s.chunk,
+                1 - (s.embedding <=> %s::vector) AS score,
+                vv.book_id, vv.chapter, vv.verse, bk.name_en
+            FROM ylt_verses_embedding_store s
+            JOIN verses vv ON vv.verse_id=s.verse_id
+            JOIN books bk ON bk.book_id=vv.book_id
+            ORDER BY s.embedding <=> %s::vector LIMIT %s''',
+            (vec, vec, limit)).fetchall()
+        return _api_json([
+            {'book_id': r['book_id'], 'chapter': r['chapter'],
+             'verse': r['verse'],
+             'ref': f"{r['name_en']} {r['chapter']}:{r['verse']}",
+             'score': round(float(r['score']), 4),
+             'snippet': r['chunk'], 'source': 'ylt-computed'}
+            for r in rows])
+    store = ('hebrew_verses_embedding_store' if corpus == 'he'
+             else 'greek_verses_embedding_store')
+    source = 'hebrew-text' if corpus == 'he' else 'greek-text'
+    rows = bible().execute(f'''SELECT t.verse_id, t.chunk, t.score,
+                vv.book_id, vv.chapter, vv.verse, bk.name_en,
+                y.chunk AS ylt_chunk
+            FROM (SELECT DISTINCT ON (s.verse_id) s.verse_id, s.chunk,
+                    1 - (s.embedding <=> %s::vector) AS score,
+                    s.embedding <=> %s::vector AS dist
+                FROM {store} s
+                ORDER BY s.verse_id, s.embedding <=> %s::vector) t
+            JOIN verses vv ON vv.verse_id = t.verse_id
+            JOIN books bk ON bk.book_id = vv.book_id
+            LEFT JOIN ylt_verses_embedding_store y
+                ON y.verse_id = t.verse_id AND y.chunk_seq = 0
+            ORDER BY t.dist LIMIT %s''',
+        (vec, vec, vec, limit)).fetchall()
     return _api_json([
         {'book_id': r['book_id'], 'chapter': r['chapter'],
          'verse': r['verse'],
          'ref': f"{r['name_en']} {r['chapter']}:{r['verse']}",
          'score': round(float(r['score']), 4),
-         'snippet': r['chunk'], 'source': 'ylt-computed'}
+         'snippet': r['chunk'], 'source': source,
+         'ylt_snippet': r['ylt_chunk']}
         for r in rows])
-
 
 @app.route('/api/search/variants')
 def api_search_variants():
@@ -3160,6 +3188,12 @@ def api_search_variants():
             data=_json.dumps({
                 'model': 'nomic-embed-text:latest',
                 'prompt': normalized_q,
+                # Keep the small embedding model resident between searches.
+                # Measured (D3, 2026-12-18): Ollama's default 5-minute
+                # unload was the dominant latency term — endpoint 6.5s
+                # with a cold model vs 0.4-1.3s warm, while the exact and
+                # IVFFlat SQL stages are ~0.05-0.1s warm.
+                'keep_alive': '30m',
             }).encode(),
             headers={'Content-Type': 'application/json'})
         with urllib.request.urlopen(req, timeout=30) as resp:
@@ -3661,7 +3695,7 @@ def trilinear(n, c):
     elif books_all.index(n) > 0:
         pb = books_all[books_all.index(n) - 1]
         pch = b.execute(
-            'SELECT MAX(chapter) AS mc FROM verses WHERE book_id=%s '
+            'SELECT MAX(chapter) AS mc FROM verses WHERE book_id=%s'
             '', (pb,)).fetchone()
         if pch and pch['mc']:
             prev = (pb, pch['mc'])
@@ -3773,6 +3807,279 @@ def gword(key):
     return render(f'{s} — Greek word card', ''.join(parts),
                   current_translation())
 
+
+
+# ---------------------------------------------------------------- verse rhythm
+# Reconciliation 2026-12-18: Verse Rhythm ships in the single unified
+# app_v2.py but is enabled per-instance by environment, because Kit
+# qualified v1 on STAGING only (CR-003 PROPOSED; production deployment
+# gated). VERSE_RHYTHM_ENABLED=1 is set in the staging env file only;
+# prod/debug leave it unset and the routes answer 404.
+RHYTHM_ENABLED = os.environ.get('VERSE_RHYTHM_ENABLED', '') == '1'
+
+
+
+# Kit 2026-12-06: a verse at the desired interval (15 minutes to a day),
+# with organic Pandora-style feedback — like / dislike leans future
+# draws toward or away from a verse's neighborhood, leaning on the
+# bibliomancy draw rather than replacing it. In-app feed first;
+# push delivery is a later step (Kit's ruling, 2026-12-06).
+# Steering: verse embeddings (hebrew/greek verse stores in the corpus
+# DB). Taste vector = mean(liked) - 0.5 * mean(disliked); steered
+# draws take the nearest verses to that vector; 1 in 5 draws stays a
+# blind bibliomancy draw regardless.
+
+RHYTHM_MIN_MINUTES = 15
+RHYTHM_MAX_MINUTES = 1440
+RHYTHM_BLIND_SHARE = 0.20
+
+
+def _rhythm_ensure_tables():
+    db = appdb()
+    db.execute('''CREATE TABLE IF NOT EXISTS verse_rhythm_settings (
+        user_id BIGINT PRIMARY KEY,
+        interval_minutes INTEGER NOT NULL DEFAULT 60,
+        next_due TIMESTAMPTZ NOT NULL DEFAULT now(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT now())''')
+    db.execute('''CREATE TABLE IF NOT EXISTS verse_feed_items (
+        feed_id BIGSERIAL PRIMARY KEY,
+        user_id BIGINT NOT NULL,
+        verse_id BIGINT NOT NULL,
+        shown_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+        feedback SMALLINT,
+        feedback_at TIMESTAMPTZ)''')
+    db.execute('''CREATE INDEX IF NOT EXISTS verse_feed_user_idx
+        ON verse_feed_items(user_id, feed_id DESC)''')
+    db.commit()
+
+
+def _rhythm_parse_vector(text):
+    return [float(x) for x in text.strip().lstrip('[').rstrip(']').split(',')]
+
+
+def _rhythm_embedding(verse_id):
+    b = bible()
+    row = b.execute(
+        'SELECT embedding::text AS emb FROM hebrew_verses_embedding_store'
+        ' WHERE verse_id=%s LIMIT 1', (verse_id,)).fetchone()
+    if not row:
+        row = b.execute(
+            'SELECT embedding::text AS emb FROM greek_verses_embedding_store'
+            ' WHERE verse_id=%s LIMIT 1', (verse_id,)).fetchone()
+    return _rhythm_parse_vector(row['emb']) if row else None
+
+
+def _rhythm_taste_vector(liked, disliked):
+    def mean_vec(ids):
+        vecs = [v for v in (_rhythm_embedding(i) for i in ids) if v]
+        if not vecs:
+            return None
+        return [sum(col) / len(vecs) for col in zip(*vecs)]
+    lv = mean_vec(liked)
+    if lv is None:
+        return None
+    dv = mean_vec(disliked)
+    if dv is None:
+        return lv
+    return [a - 0.5 * d for a, d in zip(lv, dv)]
+
+
+def _rhythm_draw(user_id):
+    import random
+    db = appdb()
+    recent = [r['verse_id'] for r in db.execute(
+        'SELECT verse_id FROM verse_feed_items WHERE user_id=%s'
+        ' ORDER BY feed_id DESC LIMIT 60', (user_id,)).fetchall()]
+    fb = db.execute(
+        'SELECT verse_id, feedback FROM verse_feed_items'
+        ' WHERE user_id=%s AND feedback IS NOT NULL', (user_id,)).fetchall()
+    liked = [r['verse_id'] for r in fb if r['feedback'] > 0]
+    disliked = [r['verse_id'] for r in fb if r['feedback'] < 0]
+    if liked and random.random() >= RHYTHM_BLIND_SHARE:
+        taste = _rhythm_taste_vector(liked, disliked)
+        if taste:
+            vec = '[' + ','.join(repr(x) for x in taste) + ']'
+            b = bible()
+            rows = b.execute(
+                'SELECT verse_id FROM ('
+                '  SELECT verse_id, embedding FROM hebrew_verses_embedding_store'
+                '  UNION ALL'
+                '  SELECT verse_id, embedding FROM greek_verses_embedding_store'
+                ') s WHERE verse_id <> ALL(%s)'
+                ' ORDER BY embedding <=> %s::vector LIMIT 8',
+                (recent or [0], vec)).fetchall()
+            if rows:
+                return random.choice(rows)['verse_id']
+    row = bible().execute(
+        'SELECT verse_id FROM verses WHERE hidden=0 AND verse_id <> ALL(%s)'
+        ' AND EXISTS (SELECT 1 FROM kjv_words k WHERE k.verse_id=verses.verse_id)'
+        ' ORDER BY random() LIMIT 1', (recent or [0],)).fetchone()
+    return row['verse_id'] if row else None
+
+
+def _rhythm_verse_text(verse_id):
+    b = bible()
+    v = b.execute(
+        'SELECT book_id, chapter, verse FROM verses WHERE verse_id=%s',
+        (verse_id,)).fetchone()
+    if not v:
+        return None, None
+    t = b.execute(
+        "SELECT string_agg(kjv_word, ' ' ORDER BY kjv_pos) AS txt"
+        ' FROM kjv_words WHERE verse_id=%s', (verse_id,)).fetchone()
+    ref = f"{book_name(v['book_id'])} {v['chapter']}:{v['verse']}"
+    link = u(f"/verse/{v['book_id']}/{v['chapter']}/{v['verse']}")
+    return (t['txt'] if t else ''), (ref, link)
+
+
+def _rhythm_feedback_form(item, token):
+    fid = item['feed_id']
+    fb = item['feedback']
+    like_on = ' font-weight:bold;' if fb == 1 else ''
+    dislike_on = ' font-weight:bold;' if fb == -1 else ''
+    return (
+        f'<form method="post" action="{u("/rhythm/feedback")}"'
+        ' style="display:inline">'
+        f'<input type="hidden" name="csrf_token" value="{token}">'
+        f'<input type="hidden" name="feed_id" value="{fid}">'
+        f'<button type="submit" name="value" value="1"'
+        f' style="cursor:pointer;{like_on}">&#128077; Like</button>'
+        f'<button type="submit" name="value" value="-1"'
+        f' style="cursor:pointer;{dislike_on}">&#128078; Dislike</button>'
+        '</form>')
+
+
+@app.route('/rhythm')
+def rhythm():
+    if not RHYTHM_ENABLED:
+        return 'Not found', 404
+    user = current_user()
+    if not user:
+        return redirect(u('/login'))
+    _rhythm_ensure_tables()
+    db = appdb()
+    uid = user['user_id']
+    token = csrf_token()
+    st = db.execute(
+        'SELECT * FROM verse_rhythm_settings WHERE user_id=%s',
+        (uid,)).fetchone()
+    presets = [15, 30, 60, 120, 240, 480, 720, 1440]
+    options = ''.join(
+        f'<option value="{m}"'
+        + (' selected' if st and st['interval_minutes'] == m else '')
+        + f'>{m // 60}h</option>' if m >= 60 else
+        f'<option value="{m}"'
+        + (' selected' if st and st['interval_minutes'] == m else '')
+        + f'>{m}m</option>' for m in presets)
+    picker = (
+        f'<form method="post" action="{u("/rhythm/interval")}">'
+        f'<input type="hidden" name="csrf_token" value="{token}">'
+        '<label>New verse every '
+        f'<select name="interval_minutes">{options}</select></label> '
+        '<button type="submit" style="cursor:pointer">Set rhythm</button>'
+        '</form>')
+    if not st:
+        body = ('<h2>Your verse rhythm</h2>'
+                '<p>A verse at your interval — drawn by bibliomancy,'
+                ' leaning toward what you love. Like or dislike each'
+                ' verse and the draws will lean with you.</p>' + picker)
+        return render('Verse Rhythm', body)
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc)
+    latest = db.execute(
+        'SELECT * FROM verse_feed_items WHERE user_id=%s'
+        ' ORDER BY feed_id DESC LIMIT 1', (uid,)).fetchone()
+    current = latest
+    if not latest or (st['next_due'] and now >= st['next_due']):
+        vid = _rhythm_draw(uid)
+        if vid:
+            cur = db.execute(
+                'INSERT INTO verse_feed_items(user_id, verse_id)'
+                ' VALUES(%s,%s) RETURNING *', (uid, vid))
+            current = cur.fetchone()
+            db.execute(
+                "UPDATE verse_rhythm_settings SET next_due = now()"
+                " + (interval_minutes || ' minutes')::interval,"
+                ' updated_at = now() WHERE user_id=%s', (uid,))
+            db.commit()
+    parts = ['<h2>Your verse rhythm</h2>']
+    if current:
+        text, rl = _rhythm_verse_text(current['verse_id'])
+        if rl:
+            ref, link = rl
+            parts.append(
+                f'<blockquote style="font-size:1.25em;line-height:1.5">'
+                f'{text}</blockquote>'
+                f'<p><a href="{link}">{ref}</a> (KJV) &nbsp; '
+                + _rhythm_feedback_form(current, token) + '</p>')
+    parts.append(picker)
+    hist = db.execute(
+        'SELECT * FROM verse_feed_items WHERE user_id=%s'
+        ' ORDER BY feed_id DESC LIMIT 21', (uid,)).fetchall()
+    hist = [h for h in hist if not current or h['feed_id'] != current['feed_id']][:20]
+    if hist:
+        parts.append('<h3>Earlier verses</h3><ul>')
+        for h in hist:
+            text, rl = _rhythm_verse_text(h['verse_id'])
+            if rl:
+                ref, link = rl
+                parts.append(
+                    f'<li><a href="{link}">{ref}</a> — {text} '
+                    + _rhythm_feedback_form(h, token) + '</li>')
+        parts.append('</ul>')
+    return render('Verse Rhythm', ''.join(parts))
+
+
+@app.route('/rhythm/interval', methods=['POST'])
+def rhythm_interval():
+    if not RHYTHM_ENABLED:
+        return 'Not found', 404
+    user = current_user()
+    if not user:
+        return redirect(u('/login'))
+    if not _csrf_valid():
+        return 'Invalid form token', 400
+    _rhythm_ensure_tables()
+    try:
+        minutes = int(request.form.get('interval_minutes', '60'))
+    except ValueError:
+        minutes = 60
+    minutes = max(RHYTHM_MIN_MINUTES, min(RHYTHM_MAX_MINUTES, minutes))
+    db = appdb()
+    db.execute(
+        'INSERT INTO verse_rhythm_settings(user_id, interval_minutes, next_due)'
+        ' VALUES(%s,%s,now())'
+        ' ON CONFLICT (user_id) DO UPDATE SET'
+        ' interval_minutes=EXCLUDED.interval_minutes, next_due=now(),'
+        ' updated_at=now()', (user['user_id'], minutes))
+    db.commit()
+    return redirect(u('/rhythm'))
+
+
+@app.route('/rhythm/feedback', methods=['POST'])
+def rhythm_feedback():
+    if not RHYTHM_ENABLED:
+        return 'Not found', 404
+    user = current_user()
+    if not user:
+        return redirect(u('/login'))
+    if not _csrf_valid():
+        return 'Invalid form token', 400
+    _rhythm_ensure_tables()
+    try:
+        fid = int(request.form.get('feed_id', ''))
+        val = int(request.form.get('value', '0'))
+    except ValueError:
+        return 'Bad feedback', 400
+    if val not in (1, -1):
+        return 'Bad feedback', 400
+    db = appdb()
+    db.execute(
+        'UPDATE verse_feed_items SET feedback=%s, feedback_at=now()'
+        ' WHERE feed_id=%s AND user_id=%s',
+        (val, fid, user['user_id']))
+    db.commit()
+    return redirect(u('/rhythm'))
 
 
 # ---------------------------------------------------------------- Meqabyan interlinear
