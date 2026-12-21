@@ -1,11 +1,11 @@
 # Meqabyan gloss layer — remaining stems
 
 The Ge'ez gloss layer for Meqabyan I–III (books 93–95) as of 2026-12-21:
-**8,813 of 9,276 forms glossed (21,801 of 22,294 tokens, 97.8%)**, every gloss
+**8,818 of 9,276 forms glossed (21,806 of 22,294 tokens, 97.8%)**, every gloss
 attested in a lexicon, derived by a proven segmentation, cascaded from a glossed
 target, or ruled by the project owner. Nothing is guessed.
 
-This file lists everything still unresolved — **463 forms / 493 tokens** — so a
+This file lists everything still unresolved — **458 forms / 488 tokens** — so a
 reader with the right witness can work from it directly:
 
 - **Part 1** lists them by blocker: chains whose target stem is itself
@@ -72,7 +72,7 @@ ROUTE dillmann_body_ambiguous  (22 form(s), 25 token(s))
   ይሴ  — 1 tok — 1M 28:19
   ገቢር  — 1 tok — 2M 4:11
 
-ROUTE canon_stem  (20 form(s), 21 token(s))
+ROUTE canon_stem  (19 form(s), 20 token(s))
   ነገድከ  — 1 tok — 3M 4:7 — target ነገድ
   ወለበዓል  — 1 tok — 1M 36:29 — target ለበዓል
   ወብዕልክሙኒ  — 2 tok — 2M 21:7; 3M 5:16 — target ብዕልክሙኒ
@@ -80,7 +80,6 @@ ROUTE canon_stem  (20 form(s), 21 token(s))
   ወትፍራህ  — 1 tok — 1M 7:2 — target ትፍራህ
   ወኃሠር  — 1 tok — 1M 8:29 — target ኃሠር
   ወአስተ  — 1 tok — 3M 1:18 — target አስተ
-  ወአባግዒክሙ  — 1 tok — 1M 34:12 — target አባግዒክሙ
   ወኢት  — 1 tok — 1M 3:5 — target ኢት
   ወኢይትመካህ  — 1 tok — 1M 13:10 — target ኢይትመካህ
   ወከለባትኒ  — 1 tok — 2M 7:5 — target ከለባትኒ
@@ -143,7 +142,7 @@ ROUTE name  (1 form(s), 1 token(s))
   ባላት  — 1 tok — 2M 10:3
 
 
-ROUTE unresolved  (195 form(s), 217 token(s))
+ROUTE unresolved  (192 form(s), 214 token(s))
   ለነሂ  — 1 tok — 1M 19:5
   ለአልክምዎሙ  — 1 tok — 3M 6:3
   ለገረግ  — 1 tok — 2M 1:1
@@ -153,7 +152,6 @@ ROUTE unresolved  (195 form(s), 217 token(s))
   ልሁያተ  — 1 tok — 1M 19:3
   ሖራ  — 1 tok — 1M 1:1
   መሐሬ  — 1 tok — 3M 8:6
-  መኒ  — 1 tok — 3M 10:10
   መናስግቲሁ  — 1 tok — 1M 27:5
   መንግሥቶ  — 1 tok — 1M 29:12
   መክፈልቶ  — 1 tok — 1M 5:5
@@ -209,7 +207,6 @@ ROUTE unresolved  (195 form(s), 217 token(s))
   አልቦቱ  — 2 tok — 1M 23:7; 1M 7:3
   አሐሰዩ  — 1 tok — 2M 15:11
   አሕሰምክሙ  — 1 tok — 2M 18:2
-  አምኮቶ  — 1 tok — 1M 15:18
   አምዓዓኒ  — 1 tok — 1M 12:32
   አረሲስ  — 1 tok — 1M 3:21
   አስሕቶ  — 1 tok — 3M 2:1
@@ -260,7 +257,6 @@ ROUTE unresolved  (195 form(s), 217 token(s))
   ወቁም  — 1 tok — 1M 22:7
   ወበበምርዉ  — 1 tok — 2M 16:7
   ወበኀበ  — 2 tok — 1M 13:19; 2M 11:24
-  ወበእተዝኪ  — 1 tok — 1M 19:4
   ወበጉዕትያ  — 1 tok — 1M 27:20
   ወተ  — 1 tok — 1M 2:19
   ወተበቀሎሙ  — 1 tok — 2M 9:6
@@ -491,9 +487,6 @@ STEM ምአግዕዎ  (1 form(s), 1 token(s))
 
 STEM ምውታምወትቀውም  (1 form(s), 1 token(s))
   እምውታምወትቀውም  — 1 tok — 1M 7:16
-
-STEM እይ  (1 form(s), 1 token(s))
-  እይዎሙ  — 1 tok — 2M 6:6
 
 STEM ክክሙ  (1 form(s), 1 token(s))
   ክክሙ  — 1 tok — 3M 9:20
@@ -841,4 +834,4 @@ STEM ፈታዕብዩ  (1 form(s), 1 token(s))
 STEM ፈየአምሩ  (1 form(s), 1 token(s))
   ፈየአምሩ  — 1 tok — 1M 15:18
 
-TOTAL: 463 forms / 493 tokens unresolved.
+TOTAL: 458 forms / 488 tokens unresolved.
