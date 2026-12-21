@@ -114,3 +114,15 @@ Full pages (1700 px): `or506_f56r.jpg`, `or506_f56v.jpg`, `or506_f57r.jpg`, `or5
 1. Apply the ወጽዒጠ HIGH gloss ("compounded unguent (mixture)") under the normal batch discipline, with the Dillmann n9527 + Or. 506 evidence recorded.
 2. Keep the አመክሮ hold; annotate the ዱኒ and ፀባዒት entries at 3M 7:2 as resting on a textually suspect base reading.
 3. When access allows, read both verses in EAP286/1/1/426 — it arbitrates the age of the አመክሮ vs አመ ርድኢ ዐባይተ split. EMML 515 remains available as a further witness once a vHMML registration exists.
+
+## 7. Addendum 2026-12-21 — EAP286 arbitration read
+
+Follow-up 3 above is discharged for 3M 7:2. IES EAP286/1/1/426 (late 15th–early 16th c., the oldest witness; 3M begins f.175r) was read at **f.185r, right column, top third**, letter by letter at high magnification in the Endangered Archives site's own browser viewer — the site refuses fetches (the IIIF 403 recorded in §1) but opens in the browser; no denial was bypassed programmatically.
+
+**3M 7:2 in EAP286 reads አመ ርድኢ ዐባይተ** ("when my Helper, the Great One") — exactly the BL Or. 506 f.83v reading. There is no አመክሮ, no ዱኒ, no ፀባዒት in the verse; from አንሰ onward it matches the printed base word for word. The base's 7:2 reading now stands against **two independent manuscripts**, the oldest of them. Consequences, as applied 2026-12-21 (evidence appends only, glosses unchanged; see GLOSS_LAYER_2026-12-14.md, "Browser night" follow-up):
+
+- አመክሮ: the arbitration this row awaited is complete. Kit's 2026-12-20 clearing of the row to unresolved is doubly confirmed — its sole occurrence sits in a verse the manuscript tradition reads differently. The አመከረ parse remains undecided; Leslau CDG s.v. አመከረ remains a named route.
+- ዱኒ (sole occurrence) and ፀባዒት (one of four): occurrence flags confirmed by a second independent witness; glosses and other occurrences unaffected.
+- The variant itself is ordinary lexicon words (አመ "when," ርድኢ "my Helper," ዐባይተ "the Great One") — nothing new to gloss, since the layer's text follows the base.
+
+Still open from §6: EMML 515 (vHMML registration is a user step) as a further witness; the 2M 4:18 locus in EAP286 was not read this night.
