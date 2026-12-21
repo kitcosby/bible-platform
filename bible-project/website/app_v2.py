@@ -245,7 +245,7 @@ def appdb():
 
 @app.teardown_appcontext
 def close_dbs(exc):
-    for k in ('bible', 'appdb', 'variant_search_db'):
+    for k in ('bible', 'appdb', 'variant_search_db', 'meqdb'):
         con = g.pop(k, None)
         if con is not None:
             con.close()
@@ -3773,6 +3773,240 @@ def gword(key):
     return render(f'{s} — Greek word card', ''.join(parts),
                   current_translation())
 
+
+
+# ---------------------------------------------------------------- Meqabyan interlinear
+# Kit 2026-12-21: an interlinear reader for the Meqabyan books (93-95) —
+# functionality, not a mockup. The Ge'ez text and its gloss layer live
+# in the SQLite corpus (bible_v2.db) only, so this reader opens that
+# file READ-ONLY (mode=ro) and never writes to it. Every word of every
+# verse is shown with its gloss beneath; a form whose gloss is NULL is
+# shown as unresolved — never silently dropped, never given an invented
+# gloss. Clicking a word opens its gloss-layer card (route, target,
+# Dillmann entry, evidence).
+import sqlite3
+from urllib.parse import quote as _urlquote
+from flask import abort
+
+MEQABYAN_DB = (os.environ.get('MEQABYAN_DB')
+               or os.path.join(BASE, '..', 'bible_v2.db'))
+MEQABYAN_BOOKS = (93, 94, 95)
+
+
+def meqdb():
+    """Read-only SQLite handle on the Meqabyan gloss corpus."""
+    if 'meqdb' not in g:
+        if not os.path.exists(MEQABYAN_DB):
+            abort(503, 'The Meqabyan corpus (bible_v2.db) is not '
+                       'available on this instance.')
+        con = sqlite3.connect(f'file:{MEQABYAN_DB}?mode=ro', uri=True)
+        con.row_factory = sqlite3.Row
+        g.meqdb = con
+    return g.meqdb
+
+
+def _mq_book_name(n):
+    r = meqdb().execute('SELECT name_en FROM books WHERE book_id=?',
+                        (n,)).fetchone()
+    return r['name_en'] if r else f'Book {n}'
+
+
+def _mq_chapters(n):
+    return [r['chapter'] for r in meqdb().execute(
+        'SELECT DISTINCT chapter FROM verses WHERE book_id=? '
+        'ORDER BY chapter', (n,)).fetchall()]
+
+
+def _mq_word_href(form):
+    return u('/meqabyan/word/' + _urlquote(form, safe=''))
+
+
+MQ_CSS = '''
+.mq{max-width:900px;margin:0 auto;color:#2a1f0d}
+.mq-verse{margin:0 0 14px 0}
+.mq-verse .vnum{font-size:.7em;color:#8a6d3b;vertical-align:super;margin-right:6px}
+.mqw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;
+margin:0 .16em .45em;padding:.22em .3em;border-radius:6px;text-decoration:none;color:inherit}
+.mqw:hover{background:rgba(184,155,94,.18)}
+.mqs{font-size:1.3em;line-height:1.35}
+.mqg{font-size:.72em;color:#5a4a2a;text-align:center;line-height:1.25;max-width:11em}
+.mq-unres .mqs{color:#7a2d1d}
+.mq-unres-g{color:#a33327;font-style:italic}
+.mq-cover{text-align:center;color:#5a4a2a;background:rgba(255,252,240,.92);
+border:1px solid #b89b5e;border-radius:8px;padding:8px 12px;margin:12px auto;max-width:640px}
+.mq-books{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.mq-books a{background:rgba(255,252,240,.92);border:1px solid #b89b5e;border-radius:8px;
+padding:6px 16px;text-decoration:none;color:#5a3c0a}
+.mq-books a.cur{border-color:#5a3c0a;font-weight:bold;background:rgba(184,155,94,.22)}
+.mq-chaps{text-align:center;font-size:.92em;line-height:2;margin:6px auto 14px;max-width:760px}
+.mq-chaps a{margin:0 .28em;text-decoration:none}
+.mq-chaps a.cur{font-weight:bold;text-decoration:underline}
+.mq-word{max-width:760px;margin:0 auto}
+.mq-ev{white-space:pre-wrap;background:rgba(255,252,240,.88);border:1px solid #b89b5e;
+border-radius:8px;padding:10px 14px;font-size:.92em;line-height:1.55}
+'''
+
+
+@app.route('/meqabyan')
+def meqabyan_default():
+    return redirect(u('/meqabyan/93/1'))
+
+
+@app.route('/meqabyan/<int:n>/<int:c>')
+def meqabyan_chapter(n, c):
+    if n not in MEQABYAN_BOOKS:
+        return 'Unknown book', 404
+    db = meqdb()
+    vrows = db.execute(
+        'SELECT verse_id, verse FROM verses WHERE book_id=? '
+        'AND chapter=? ORDER BY verse', (n, c)).fetchall()
+    if not vrows:
+        return 'Unknown chapter', 404
+    blocks = []
+    total = glossed = 0
+    for vr in vrows:
+        words = db.execute(
+            'SELECT w.surface AS surface, g.gloss AS gloss '
+            'FROM meqabyan_words w '
+            'LEFT JOIN meqabyan_gloss g ON g.form = w.surface '
+            'WHERE w.verse_id=? ORDER BY w.position',
+            (vr['verse_id'],)).fetchall()
+        cells = []
+        for w in words:
+            total += 1
+            href = _mq_word_href(w['surface'])
+            surf = html.escape(w['surface'])
+            if w['gloss']:
+                glossed += 1
+                cells.append(
+                    f'<a class="mqw" href="{href}">'
+                    f'<span class="mqs" lang="gez">{surf}</span>'
+                    f'<span class="mqg">'
+                    f'{html.escape(w["gloss"])}</span></a>')
+            else:
+                cells.append(
+                    f'<a class="mqw mq-unres" href="{href}">'
+                    f'<span class="mqs" lang="gez">{surf}</span>'
+                    f'<span class="mqg mq-unres-g">'
+                    f'— unresolved</span></a>')
+        blocks.append(f'<div class="mq-verse" id="v{vr["verse"]}">'
+                      f'<span class="vnum">{vr["verse"]}</span>'
+                      + ''.join(cells) + '</div>')
+    unres = total - glossed
+    pct = (100.0 * glossed / total) if total else 0.0
+    coverage = (f'<p class="mq-cover">{glossed} of {total} words '
+                f'glossed ({pct:.1f}%); {unres} unresolved</p>')
+    chaps = _mq_chapters(n)
+    prev = nxt = None
+    if c in chaps:
+        i = chaps.index(c)
+        if i > 0:
+            prev = (n, chaps[i - 1])
+        elif n > MEQABYAN_BOOKS[0]:
+            prev = (n - 1, _mq_chapters(n - 1)[-1])
+        if i < len(chaps) - 1:
+            nxt = (n, chaps[i + 1])
+        elif n < MEQABYAN_BOOKS[-1]:
+            nxt = (n + 1, _mq_chapters(n + 1)[0])
+    nav = '<div class="read-nav">'
+    nav += (f'<a href="{u(f"/meqabyan/{prev[0]}/{prev[1]}")}">'
+            f'← {html.escape(_mq_book_name(prev[0]))} {prev[1]}</a>'
+            if prev else '<span></span>')
+    nav += (f'<a href="{u(f"/meqabyan/{nxt[0]}/{nxt[1]}")}">'
+            f'{html.escape(_mq_book_name(nxt[0]))} {nxt[1]} →</a>'
+            if nxt else '<span></span>')
+    nav += '</div>'
+    books_nav = '<div class="mq-books">'
+    for b in MEQABYAN_BOOKS:
+        bc = c if c in _mq_chapters(b) else 1
+        cur = ' class="cur"' if b == n else ''
+        books_nav += (f'<a href="{u(f"/meqabyan/{b}/{bc}")}"{cur}>'
+                      f'{html.escape(_mq_book_name(b))}</a>')
+    books_nav += '</div>'
+    chap_links = '<div class="mq-chaps">' + ''.join(
+        f'<a href="{u(f"/meqabyan/{n}/{ch}")}"'
+        + (' class="cur"' if ch == c else '') + f'>{ch}</a>'
+        for ch in chaps) + '</div>'
+    name = _mq_book_name(n)
+    body = (f'<style>{MQ_CSS}{READ_CSS}</style>'
+            f'<div class="read-head"><h2>{html.escape(name)} {c}</h2>'
+            f'<div class="dim">Meqabyan interlinear — Ge\'ez with '
+            f'word-by-word gloss</div></div>'
+            f'{books_nav}{chap_links}{coverage}'
+            f'<div class="mq">{"".join(blocks)}</div>{nav}'
+            f'<p style="text-align:center">Words marked '
+            f'<i>— unresolved</i> have no gloss yet; the gloss layer '
+            f'never guesses. Click any word for its gloss card.</p>')
+    return render(f'{name} {c} — Meqabyan interlinear', body,
+                  current_translation())
+
+
+@app.route('/meqabyan/word/<path:form>')
+def meqabyan_word(form):
+    db = meqdb()
+    r = db.execute('SELECT * FROM meqabyan_gloss WHERE form=?',
+                   (form,)).fetchone()
+    if not r:
+        return 'Unknown word', 404
+    occ = db.execute(
+        'SELECT v.book_id AS book_id, v.chapter AS chapter, '
+        'v.verse AS verse FROM meqabyan_words w '
+        'JOIN verses v ON v.verse_id = w.verse_id WHERE w.surface=? '
+        'ORDER BY v.book_id, v.chapter, v.verse', (form,)).fetchall()
+    esc = html.escape
+    parts = [f'<div class="mq-word">',
+             f'<h2 lang="gez" style="text-align:center">'
+             f'{esc(form)}</h2>']
+    if r['gloss']:
+        parts.append(f'<p style="text-align:center;font-size:1.25em">'
+                     f'{esc(r["gloss"])}</p>')
+    else:
+        parts.append('<p style="text-align:center;font-size:1.25em" '
+                     'class="mq-unres-g">— unresolved: no gloss has '
+                     'been established for this form yet.</p>')
+    if r['gloss_brief']:
+        parts.append(f'<p><b>Brief gloss:</b> '
+                     f'{esc(r["gloss_brief"])}</p>')
+    meta = [f'<b>Route:</b> {esc(r["route"])}',
+            f'<b>Tokens in corpus:</b> {r["tokens"]}',
+            f'<b>Bucket:</b> {esc(r["bucket"])}']
+    if r['proper_name']:
+        meta.append('<b>Proper name</b>')
+    if r['gloss_lang']:
+        meta.append(f'<b>Gloss language:</b> {esc(r["gloss_lang"])}')
+    parts.append('<p>' + ' · '.join(meta) + '</p>')
+    if r['target']:
+        t = db.execute('SELECT 1 FROM meqabyan_gloss WHERE form=?',
+                       (r['target'],)).fetchone()
+        tlink = (f'<a href="{_mq_word_href(r["target"])}">'
+                 f'{esc(r["target"])}</a>' if t else esc(r['target']))
+        parts.append(f'<p><b>Glossed via target:</b> '
+                     f'<span lang="gez">{tlink}</span></p>')
+    if r['entry_n']:
+        parts.append(f'<p><b>Dillmann entry:</b> '
+                     f'{esc(str(r["entry_n"]))} '
+                     f'(<i>Lexicon Linguae Aethiopicae</i>)</p>')
+    if r['evidence']:
+        parts.append(f'<h3>Evidence</h3><div class="mq-ev">'
+                     f'{esc(r["evidence"])}</div>')
+    if occ:
+        items = []
+        for o in occ[:300]:
+            ref = (f'{_mq_book_name(o["book_id"])} '
+                   f'{o["chapter"]}:{o["verse"]}')
+            href = u(f'/meqabyan/{o["book_id"]}/{o["chapter"]}'
+                     f'#v{o["verse"]}')
+            items.append(f'<li><a href="{href}">{esc(ref)}</a></li>')
+        parts.append(f'<h3>Occurrences ({len(occ)})</h3><ul>'
+                     + ''.join(items) + '</ul>')
+        first = occ[0]
+        back = u(f'/meqabyan/{first["book_id"]}/{first["chapter"]}'
+                 f'#v{first["verse"]}')
+        parts.append(f'<p><a href="{back}">← Back to the text</a></p>')
+    parts.append('</div>')
+    body = (f'<style>{MQ_CSS}</style>' + ''.join(parts))
+    return render(f'{form} — Meqabyan word card', body,
+                  current_translation())
 
 
 if __name__ == '__main__':
