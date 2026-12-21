@@ -2,6 +2,22 @@
 
 Newest first. Each entry is the version as tagged in the repository.
 
+## v2026.12.21.1 — 2026-12-21
+
+**Embeddings update: the Ge'ez store rebuilt on bge-m3.**
+
+- The pilot was rolled out: the Meqabyan verse embedding store in the
+  Lampy PostgreSQL database was rebuilt on the multilingual model
+  bge-m3 (1024 dimensions), replacing nomic-embed-text for this store
+  only. The Hebrew, Greek, and YLT stores are unchanged.
+- Result: all 1,404 verses now carry **distinct** vectors (the previous
+  model had collapsed them to 46). Nearest-neighbour search over Ge'ez
+  verses returns graded, plausible results — 1 Meqabyan 1:1's nearest
+  neighbours sit in its own Ṣiruṣaydan narrative and in parallel
+  confession passages, against a background median cosine of 0.544.
+  The two verses the old model returned as bit-identical now measure
+  0.631.
+
 ## v2026.12.21 — 2026-12-21
 
 **Feature update: a new language — Ge'ez (Meqabyan I–III).**
