@@ -390,6 +390,31 @@ evidence), never guessed. YLT remains COMPUTED best-effort, NOT
 authoritative; 'computed' labels unchanged. Local DB only — no
 laptop/PostgreSQL ship, no GitHub push.
 
+**YLT alignment recall pass, round 4 (2026-12-21, U-14 round 4,
+NOTATION_LEDGER.md §10).** `build_ylt_recall_pass4.py` is round 3
+verbatim except the relative-position window cap, widened stepwise
+(0.60 / 0.75 / 1.00) under a gold-set gate: all three caps passed
+(combined precision 0.8009 ≥ 0.8009, the U-13 operating point;
+H3068 drift 0; round-4 stage added 0 gold predictions — disclosed,
+gate evidence at the widened window is effectively nil), so the
+widest, 1.00 (whole verse), was applied; new rows labeled
+`gloss-bridge-r4`. Verification (`verify_u14r4.py`) ALL PASS on
+trial and live DB. Honest coverage, re-measured: `ylt_renderings`
+384,511 → **384,770 rows**; distinct Hebrew words hit 203,363 →
+**203,622 of 264,217 (77.0662%)**; distinct bridged YLT token
+positions 372,957 → **373,216**; per-book hit-rate range
+54.69%–89.14% (as re-measured by verify_u14r4.py);
+`lexicon_ylt_rendering` 250,675 → **250,881 rows** (110,536
+groups). 60,595 words remain uncovered (38,575 non-content morph
+class, 12,699 evidence but no unclaimed in-window token even at
+cap 1.00, 4,321 blank-Strong's, 2,967 H3068-guarded, 2,033 no
+widened evidence), never guessed. The +259 gain is below U-13's
++864 and falling, with the window at its maximum — the U-14
+closing trigger is met on this evidence; U-14 itself is not
+closed unilaterally (Kit's call). YLT remains COMPUTED
+best-effort, NOT authoritative; 'computed' labels unchanged.
+Local DB only — no laptop/PostgreSQL ship, no GitHub push.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.

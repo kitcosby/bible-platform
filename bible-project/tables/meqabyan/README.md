@@ -8,19 +8,340 @@ target, or ruled by the project owner. Nothing is guessed.
 This file lists everything still unresolved — **463 forms / 493 tokens** — so a
 reader with the right witness can work from it directly:
 
-- **Part 1** groups the forms under the ~164 stems the lexica consulted so far
+- **Part 1** lists them by blocker: chains whose target stem is itself
+  unattested, ambiguous lexicon entries awaiting a ruling, split-form fragments
+  awaiting collation, and forms held by the owner's standing word.
+- **Part 2** groups the forms under the ~164 stems the lexica consulted so far
   (Dillmann, Leslau's *Concise Dictionary*, the TraCES additions, Kogan's 2019
   CDG corrections) do not attest. These wait on Leslau's full *Comparative
   Dictionary of Ge'ez* or a living reader of Ge'ez.
-- **Part 2** lists the rest by blocker: chains whose target stem is itself
-  unattested, ambiguous lexicon entries awaiting a ruling, split-form fragments
-  awaiting collation, and forms held by the owner's standing word.
 
 The full layer ships as `meqabyan_gloss.csv` in this directory. Project records:
 `bible-project/sources/meqabyan/GLOSS_LAYER_2026-12-14.md` and
 `RULINGS_2026-12-14.md`.
 
-PART 1 — grouped by stem (stems recorded in the Leslau unattested pool;
+PART 1 — remaining forms not grouped under a pool stem, by route/blocker
+========================================================================
+ROUTE fold_canon  (24 form(s), 26 token(s))
+  ሱርርት  — 1 tok — 3M 9:8 — target ሡርርት
+  ስቡሐኒሆሙ  — 2 tok — 2M 10:6; 2M 3:20 — target ሥቡሐኒሆሙ
+  ትክላዕ  — 1 tok — 2M 14:30 — target ትክላእ
+  አስበ  — 1 tok — 2M 10:5 — target ዐስበ
+  አቢዮሙ  — 1 tok — 2M 13:2 — target ዐቢዮሙ
+  ወመንሡተ  — 1 tok — 1M 35:4 — target ወመንሱተ
+  ወማኅረክዎሙ  — 1 tok — 1M 28:26 — target ወማህረክዎሙ
+  ወሶአ  — 1 tok — 2M 3:26 — target ወሦዐ
+  ወተአገሉ  — 1 tok — 2M 1:11 — target ወተዐገሉ
+  ወተጸርዓ  — 1 tok — 2M 10:20 — target ወተፀርዓ
+  ወአስተሥሪ  — 1 tok — 1M 6:31 — target ወአስተስሪ
+  ወአዕትቱ  — 1 tok — 1M 29:10 — target ወአእትቱ
+  ወኢትርሥኡ  — 1 tok — 1M 20:1 — target ወኢትርስዑ
+  ወኢትርሥዖ  — 1 tok — 3M 5:1 — target ወኢትርስዖ
+  ወኢያኅሥሙ  — 1 tok — 1M 3:8 — target ወኢያሕስሙ
+  ወኢያጥፍዑ  — 1 tok — 1M 28:50 — target ወኢያጥፍኡ
+  ወእበውዕ  — 1 tok — 3M 1:11 — target ወእበውእ
+  ወዕዝኑሂ  — 1 tok — 1M 22:8 — target ወእዝኑሂ
+  ወይሬዕይዎ  — 1 tok — 3M 10:25 — target ወይሬእይዎ
+  ዘሀለዩ  — 1 tok — 1M 1:14 — target ዘሐለዩ
+  ዘትሜሕሮሙ  — 1 tok — 1M 13:16 — target ዘትሜህሮሙ
+  ይምላዕ  — 2 tok — 1M 5:1; 3M 4:11 — target ይምላእ
+  ይንሥዕዎ  — 1 tok — 1M 1:26 — target ይንሥእዎ
+  ገራኀተ  — 1 tok — 2M 10:19 — target ገራሀተ
+
+ROUTE dillmann_body_ambiguous  (22 form(s), 25 token(s))
+  ለዳ  — 1 tok — 1M 29:12
+  ሐተ  — 1 tok — 2M 6:14
+  ሰሚዕ  — 1 tok — 3M 2:4
+  ሰን  — 2 tok — 1M 2:11; 2M 19:2
+  ሰፈ  — 1 tok — 1M 4:23
+  ሰፊሆሙ  — 1 tok — 1M 2:17
+  በልዓ  — 1 tok — 3M 6:10
+  ታወጽእ  — 1 tok — 1M 8:27
+  ንግ  — 1 tok — 2M 21:25
+  አልባብ  — 1 tok — 1M 4:24
+  አባይ  — 1 tok — 1M 6:14
+  አከ  — 1 tok — 1M 2:21
+  አኩ  — 1 tok — 1M 14:16
+  ወሠዊዓ  — 2 tok — 1M 1:27; 2M 6:9
+  ወቈሳቍሰ  — 1 tok — 2M 12:15
+  ወበልዓ  — 2 tok — 1M 27:18; 1M 27:19
+  ወፈ  — 1 tok — 3M 4:10
+  ዘኀለ  — 1 tok — 2M 21:7
+  ዘይሰ  — 1 tok — 3M 6:12
+  የዋሃ  — 1 tok — 2M 11:4
+  ይሴ  — 1 tok — 1M 28:19
+  ገቢር  — 1 tok — 2M 4:11
+
+ROUTE canon_stem  (20 form(s), 21 token(s))
+  ነገድከ  — 1 tok — 3M 4:7 — target ነገድ
+  ወለበዓል  — 1 tok — 1M 36:29 — target ለበዓል
+  ወብዕልክሙኒ  — 2 tok — 2M 21:7; 3M 5:16 — target ብዕልክሙኒ
+  ወተሐይከ  — 1 tok — 1M 36:11 — target ተሐይ
+  ወትፍራህ  — 1 tok — 1M 7:2 — target ትፍራህ
+  ወኃሠር  — 1 tok — 1M 8:29 — target ኃሠር
+  ወአስተ  — 1 tok — 3M 1:18 — target አስተ
+  ወአባግዒክሙ  — 1 tok — 1M 34:12 — target አባግዒክሙ
+  ወኢት  — 1 tok — 1M 3:5 — target ኢት
+  ወኢይትመካህ  — 1 tok — 1M 13:10 — target ኢይትመካህ
+  ወከለባትኒ  — 1 tok — 2M 7:5 — target ከለባትኒ
+  ወዘያሠምር  — 1 tok — 1M 12:5 — target ዘያሠምር
+  ወያነግሥዎ  — 1 tok — 1M 1:11 — target ያነግሥዎ
+  ወያውርድከ  — 1 tok — 1M 5:8 — target ወያውርድ
+  ወይቅንዮሙ  — 1 tok — 1M 21:22 — target ይቅንዮሙ
+  ወይነግርዎ  — 1 tok — 1M 1:8 — target ወይነግር
+  ዘአቀውም  — 1 tok — 1M 7:8 — target አቀውም
+  ዘኢአመንክሙ  — 1 tok — 2M 18:1 — target ኢአመንክሙ
+  ዘወጽኡ  — 1 tok — 1M 1:14 — target ወጽኡ
+  ይክልኪ  — 1 tok — 1M 10:9 — target ይክል
+
+ROUTE segmentation  (13 form(s), 13 token(s))
+  ቀዳሜሁ  — 1 tok — 1M 18:1 — target ቀዳሜ
+  በቈለት  — 1 tok — 1M 8:27 — target ቈለት
+  ተአምየ  — 1 tok — 2M 11:4 — target ተአም
+  ንሕነሰኪ  — 1 tok — 1M 5:11 — target ንሕነሰ
+  እምንቱ  — 1 tok — 2M 3:27 — target ንቱ
+  ወኢያጸምዕ  — 1 tok — 2M 17:8 — target ኢያጸምዕ
+  ወኢይማህርኩ  — 1 tok — 1M 28:50 — target ይማህርኩ
+  ወዓደዉ  — 1 tok — 1M 2:14 — target ዓደዉ
+  ወየሐንፃ  — 1 tok — 1M 12:13 — target የሐንፃ
+  ውእቶሙኒ  — 1 tok — 1M 31:6 — target ውእቶሙ
+  ዘይክለነ  — 1 tok — 1M 15:4 — target ይክለነ
+  ይሰግዱ  — 1 tok — 1M 19:7 — target ሰግዱ
+  ይበክዩነ  — 1 tok — 3M 10:27 — target ይበክዩ
+
+ROUTE artifact_split  (7 form(s), 7 token(s))
+  ስዮሙ  — 1 tok — 1M 28:19
+  ነክሙ  — 1 tok — 1M 14:19
+  ንዮሙ  — 1 tok — 1M 6:22
+  ወክ  — 1 tok — 2M 4:19
+  ዊሆሙ  — 1 tok — 3M 9:16
+  ዊክሙ  — 1 tok — 1M 14:19
+  ድዮሙ  — 1 tok — 1M 5:32
+
+ROUTE dillmann_headword_ambiguous  (6 form(s), 6 token(s))
+  ሰአለ  — 1 tok — 2M 1:7
+  ነጸረ  — 1 tok — 3M 2:11
+  አ  — 1 tok — 1M 7:9
+  አሞን  — 1 tok — 1M 19:3
+  እስኩ  — 1 tok — 1M 22:1
+  ጠሊ  — 1 tok — 2M 3:20
+
+ROUTE kit_ruling_segmentation  (3 form(s), 3 token(s))
+  ወአህደር  — 1 tok — 1M 6:4 — target ወአህደረ
+  ወይሁድ  — 1 tok — 1M 7:20 — target ይሁደ
+  ይትአኃዝ  — 1 tok — 1M 13:9 — target አኃዘ
+
+ROUTE dillmann_body  (2 form(s), 2 token(s))
+  ትየ  — 1 tok — 2M 2:6
+  አመክሮ  — 1 tok — 3M 7:2
+
+ROUTE fold_ambiguous  (2 form(s), 2 token(s))
+  ይትመላህ  — 1 tok — 1M 8:36
+  ይፅብዕዎሙ  — 1 tok — 1M 15:1
+
+ROUTE name  (1 form(s), 1 token(s))
+  ባላት  — 1 tok — 2M 10:3
+
+
+ROUTE unresolved  (195 form(s), 217 token(s))
+  ለነሂ  — 1 tok — 1M 19:5
+  ለአልክምዎሙ  — 1 tok — 3M 6:3
+  ለገረግ  — 1 tok — 2M 1:1
+  ሉብኦ  — 1 tok — 2M 14:23
+  ላ  — 2 tok — 1M 25:1; 1M 2:28
+  ላህየ  — 1 tok — 2M 19:9
+  ልሁያተ  — 1 tok — 1M 19:3
+  ሖራ  — 1 tok — 1M 1:1
+  መሐሬ  — 1 tok — 3M 8:6
+  መኒ  — 1 tok — 3M 10:10
+  መናስግቲሁ  — 1 tok — 1M 27:5
+  መንግሥቶ  — 1 tok — 1M 29:12
+  መክፈልቶ  — 1 tok — 1M 5:5
+  መጽያሕቶ  — 1 tok — 1M 9:9
+  ሙኮኑ  — 1 tok — 1M 21:9
+  ማኅደሩ  — 1 tok — 2M 10:8
+  ማዕዘንተ  — 1 tok — 1M 28:35
+  ምስሐ  — 1 tok — 1M 28:47
+  ምግባሪነ  — 1 tok — 2M 20:1
+  ሞተት  — 1 tok — 2M 17:1
+  ሞታ  — 1 tok — 1M 12:13
+  ሞጣሕተ  — 1 tok — 3M 9:15
+  ሢጥ  — 1 tok — 2M 21:2
+  ሮሙ  — 1 tok — 1M 36:28
+  ሰማዕተ  — 1 tok — 1M 3:2
+  ሰቁኢለ  — 1 tok — 1M 7:18
+  ሰንዳሊ  — 1 tok — 1M 1:23
+  ሳራ  — 1 tok — 1M 36:43
+  ስለ  — 1 tok — 1M 14:4
+  ስዕዎ  — 1 tok — 1M 36:34
+  ስፍሕት  — 2 tok — 2M 17:10; 2M 9:23
+  ቆምነ  — 1 tok — 1M 3:29
+  በህይብ  — 1 tok — 3M 9:30
+  በሊዓ  — 2 tok — 1M 12:9; 2M 13:8
+  በረዓድ  — 1 tok — 2M 7:6
+  በትሑት  — 1 tok — 3M 4:19
+  በውቲትኪ  — 1 tok — 2M 19:7
+  በጎድ  — 1 tok — 2M 8:8
+  ባረካ  — 1 tok — 2M 17:5
+  ብሩ  — 1 tok — 2M 4:11
+  ብርህት  — 1 tok — 1M 6:2
+  ብእሲቱ  — 1 tok — 1M 36:43
+  ብእሲቶ  — 1 tok — 1M 15:6
+  ብእንተ  — 1 tok — 3M 1:15
+  ብዝኁ  — 1 tok — 1M 28:18
+  ተሊዎቶ  — 1 tok — 1M 4:30
+  ተላቢ  — 1 tok — 1M 8:32
+  ተዓምነ  — 1 tok — 1M 19:5
+  ቲሆሙ  — 2 tok — 1M 4:27; 2M 1:1
+  ትመጽእ  — 1 tok — 1M 36:10
+  ትቀሥሮ  — 1 tok — 1M 7:4
+  ትዌውዕ  — 1 tok — 1M 12:21
+  ትው  — 1 tok — 2M 21:24
+  ትዕቢቶ  — 1 tok — 3M 4:32
+  ኃበ  — 1 tok — 2M 12:2
+  ኃው  — 1 tok — 2M 14:33
+  ነምረ  — 1 tok — 1M 3:22
+  ነገራ  — 1 tok — 1M 28:43
+  ነጽር  — 2 tok — 1M 36:41; 1M 36:42
+  ናሕሰ  — 1 tok — 1M 3:31
+  ንትፈደይ  — 1 tok — 2M 18:8
+  ንግር  — 1 tok — 1M 6:25
+  አልቦቱ  — 2 tok — 1M 23:7; 1M 7:3
+  አሐሰዩ  — 1 tok — 2M 15:11
+  አሕሰምክሙ  — 1 tok — 2M 18:2
+  አምኮቶ  — 1 tok — 1M 15:18
+  አምዓዓኒ  — 1 tok — 1M 12:32
+  አረሲስ  — 1 tok — 1M 3:21
+  አስሕቶ  — 1 tok — 3M 2:1
+  አስተዳሎከ  — 1 tok — 1M 4:17
+  አኃዊነ  — 1 tok — 1M 20:1
+  አኃዜ  — 1 tok — 1M 25:11
+  አኅሠሮሙ  — 1 tok — 1M 19:8
+  አነብር  — 1 tok — 1M 13:13
+  አውራኂሆሙ  — 1 tok — 1M 25:18
+  አዕሩግ  — 1 tok — 2M 10:22
+  አድባሪከ  — 1 tok — 2M 2:7
+  አገብር  — 1 tok — 1M 28:26
+  አገብእ  — 1 tok — 2M 21:5
+  ኢለምኒ  — 1 tok — 1M 9:2
+  ኢበላህኮ  — 1 tok — 3M 10:17
+  ኢትትሐከዩ  — 1 tok — 1M 36:15
+  ኢአንተ  — 1 tok — 3M 4:18
+  ኢያድኅኖሙ  — 1 tok — 1M 21:3
+  ኢይብልዑ  — 1 tok — 1M 14:4
+  ኢይገብር  — 1 tok — 1M 26:2
+  እምሰሲትከ  — 1 tok — 1M 8:24
+  እምከ  — 1 tok — 2M 14:12
+  እምክሙ  — 1 tok — 1M 24:3
+  እምዕዓተኒ  — 1 tok — 2M 3:4
+  እራሱ  — 1 tok — 1M 4:4
+  እሰ  — 1 tok — 2M 1:2
+  እሰመ  — 1 tok — 1M 5:26
+  እብል  — 3 tok — 1M 3:33; 3M 1:17; 3M 1:18
+  እንሰ  — 1 tok — 1M 12:34
+  እንትጎ  — 1 tok — 3M 2:11
+  እከ  — 2 tok — 1M 27:10; 1M 5:24
+  እኩ  — 1 tok — 3M 6:9
+  እኵየ  — 1 tok — 2M 19:12
+  ከርሣ  — 1 tok — 1M 7:24
+  ከዕወተ  — 1 tok — 2M 9:22
+  ካልዑ  — 1 tok — 1M 31:5
+  ኮና  — 1 tok — 1M 19:3
+  ወለብአሰ  — 1 tok — 1M 21:21
+  ወለታሕይ  — 1 tok — 1M 27:4
+  ወለአበሪ  — 1 tok — 1M 25:5
+  ወለእንጐታትኒ  — 1 tok — 1M 30:14
+  ወሊቱኒ  — 1 tok — 2M 20:9
+  ወመገብት  — 2 tok — 1M 3:16; 1M 4:37
+  ወርዱ  — 1 tok — 2M 20:13
+  ወሰትይ  — 1 tok — 3M 6:11
+  ወሶር  — 1 tok — 2M 1:2
+  ወሶበሂ  — 1 tok — 3M 6:3
+  ወቁም  — 1 tok — 1M 22:7
+  ወበበምርዉ  — 1 tok — 2M 16:7
+  ወበኀበ  — 2 tok — 1M 13:19; 2M 11:24
+  ወበእተዝኪ  — 1 tok — 1M 19:4
+  ወበጉዕትያ  — 1 tok — 1M 27:20
+  ወተ  — 1 tok — 1M 2:19
+  ወተበቀሎሙ  — 1 tok — 2M 9:6
+  ወተይ  — 1 tok — 2M 15:20
+  ወተፌሲ  — 1 tok — 2M 6:23
+  ወኆፃደተ  — 1 tok — 2M 11:13
+  ወንዒዎሙኒ  — 1 tok — 1M 2:10
+  ወአልዓሉ  — 1 tok — 1M 21:5
+  ወአልዓሎ  — 1 tok — 1M 27:3
+  ወአሜሃሰ  — 1 tok — 2M 14:19
+  ወአነፂ  — 1 tok — 2M 3:5
+  ወአክኮኪ  — 1 tok — 2M 2:4
+  ወአዕኰቱ  — 1 tok — 1M 3:3
+  ወአፍላጢስ  — 1 tok — 1M 3:35
+  ወኢ  — 1 tok — 2M 14:29
+  ወኢትረክብ  — 1 tok — 2M 2:5
+  ወኢትቅትል  — 1 tok — 1M 14:9
+  ወኢይምሰልከ  — 1 tok — 3M 10:9
+  ወኢይሠምር  — 1 tok — 3M 4:21
+  ወኢይብልዋ  — 1 tok — 2M 14:3
+  ወኤምሕርከ  — 1 tok — 2M 19:11
+  ወእም  — 2 tok — 2M 15:8; 2M 16:2
+  ወውዋዒሆሙ  — 1 tok — 1M 36:30
+  ወየአኪ  — 1 tok — 2M 13:4
+  ወይቤሊ  — 1 tok — 2M 13:4
+  ወይትዌ  — 1 tok — 2M 21:27
+  ወይዜንዉ  — 1 tok — 3M 1:14
+  ወዲማሶ  — 1 tok — 1M 9:3
+  ወጠልማ  — 1 tok — 1M 6:3
+  ወጽድቅ  — 2 tok — 1M 13:12; 1M 26:5
+  ወጾሙ  — 1 tok — 1M 28:45
+  ወፂአ  — 1 tok — 2M 16:1
+  ወፍቅር  — 1 tok — 1M 34:5
+  ወ፭  — 1 tok — 1M 3:26
+  ዓሠኒ  — 2 tok — 1M 29:7; 2M 10:15
+  ዓራተ  — 2 tok — 1M 5:2; 2M 6:14
+  ዓባኡ  — 1 tok — 1M 12:32
+  ዓተ  — 1 tok — 1M 23:2
+  ዕሩፋነ  — 1 tok — 3M 6:16
+  ዕራቃ  — 1 tok — 3M 9:33
+  ዕውር  — 1 tok — 2M 14:10
+  ዘአደሞ  — 1 tok — 2M 8:18
+  ዘወሀበነ  — 1 tok — 1M 19:10
+  ዘውኀጥዎ  — 1 tok — 1M 24:12
+  ዘየአኪ  — 1 tok — 2M 2:4
+  ዘይትመ  — 1 tok — 2M 21:16
+  ዘገ  — 1 tok — 1M 4:16
+  ዝኪ  — 2 tok — 1M 18:9; 2M 21:6
+  ያርትዕ  — 1 tok — 2M 10:29
+  ያተ  — 1 tok — 1M 21:12
+  ያገብኡ  — 1 tok — 2M 21:18
+  ይሃረኒ  — 1 tok — 1M 6:31
+  ይሤኒ  — 1 tok — 2M 9:10
+  ይሥርዎሙ  — 1 tok — 1M 28:42
+  ይሴፎ  — 1 tok — 2M 10:5
+  ይባዑ  — 1 tok — 1M 33:10
+  ይብልዋ  — 1 tok — 1M 12:17
+  ይትመጠዉ  — 1 tok — 2M 20:10
+  ይትሜ  — 1 tok — 2M 4:13
+  ይትሜጠውዎሙ  — 2 tok — 3M 6:5; 3M 6:6
+  ይትበቀሉ  — 1 tok — 2M 1:5
+  ይትከዓው  — 1 tok — 1M 22:7
+  ይትካፈሉ  — 1 tok — 1M 12:41
+  ይኰንና  — 2 tok — 1M 13:6; 1M 36:4
+  ይዝቲ  — 1 tok — 1M 8:21
+  ይዴግኑከ  — 1 tok — 2M 2:3
+  ይጣዕጣዕ  — 1 tok — 3M 4:15
+  ይፈድዮ  — 1 tok — 2M 8:19
+  ይፍርሁከ  — 1 tok — 1M 7:5
+  ደይ  — 1 tok — 1M 7:7
+  ድደ  — 1 tok — 3M 6:12
+  ገልቡ  — 1 tok — 1M 8:28
+  ግብተ  — 2 tok — 1M 34:6; 1M 7:21
+  ጸናፌ  — 3 tok — 1M 5:9; 1M 6:14; 2M 16:12
+  ጽንሐሐ  — 1 tok — 2M 11:24
+  ፈቀዶ  — 2 tok — 2M 12:11; 2M 12:9
+  ፍናወ  — 1 tok — 1M 33:2
+  ግ  — 1 tok — 1M 17:3
+
+
+PART 2 — grouped by stem (stems recorded in the Leslau unattested pool;
 only forms still unresolved are listed under each stem)
 ========================================================================
 
@@ -519,326 +840,5 @@ STEM ፈታዕብዩ  (1 form(s), 1 token(s))
 
 STEM ፈየአምሩ  (1 form(s), 1 token(s))
   ፈየአምሩ  — 1 tok — 1M 15:18
-
-
-PART 2 — remaining forms not grouped under a pool stem, by route/blocker
-========================================================================
-
-ROUTE unresolved  (195 form(s), 217 token(s))
-  ለነሂ  — 1 tok — 1M 19:5
-  ለአልክምዎሙ  — 1 tok — 3M 6:3
-  ለገረግ  — 1 tok — 2M 1:1
-  ሉብኦ  — 1 tok — 2M 14:23
-  ላ  — 2 tok — 1M 25:1; 1M 2:28
-  ላህየ  — 1 tok — 2M 19:9
-  ልሁያተ  — 1 tok — 1M 19:3
-  ሖራ  — 1 tok — 1M 1:1
-  መሐሬ  — 1 tok — 3M 8:6
-  መኒ  — 1 tok — 3M 10:10
-  መናስግቲሁ  — 1 tok — 1M 27:5
-  መንግሥቶ  — 1 tok — 1M 29:12
-  መክፈልቶ  — 1 tok — 1M 5:5
-  መጽያሕቶ  — 1 tok — 1M 9:9
-  ሙኮኑ  — 1 tok — 1M 21:9
-  ማኅደሩ  — 1 tok — 2M 10:8
-  ማዕዘንተ  — 1 tok — 1M 28:35
-  ምስሐ  — 1 tok — 1M 28:47
-  ምግባሪነ  — 1 tok — 2M 20:1
-  ሞተት  — 1 tok — 2M 17:1
-  ሞታ  — 1 tok — 1M 12:13
-  ሞጣሕተ  — 1 tok — 3M 9:15
-  ሢጥ  — 1 tok — 2M 21:2
-  ሮሙ  — 1 tok — 1M 36:28
-  ሰማዕተ  — 1 tok — 1M 3:2
-  ሰቁኢለ  — 1 tok — 1M 7:18
-  ሰንዳሊ  — 1 tok — 1M 1:23
-  ሳራ  — 1 tok — 1M 36:43
-  ስለ  — 1 tok — 1M 14:4
-  ስዕዎ  — 1 tok — 1M 36:34
-  ስፍሕት  — 2 tok — 2M 17:10; 2M 9:23
-  ቆምነ  — 1 tok — 1M 3:29
-  በህይብ  — 1 tok — 3M 9:30
-  በሊዓ  — 2 tok — 1M 12:9; 2M 13:8
-  በረዓድ  — 1 tok — 2M 7:6
-  በትሑት  — 1 tok — 3M 4:19
-  በውቲትኪ  — 1 tok — 2M 19:7
-  በጎድ  — 1 tok — 2M 8:8
-  ባረካ  — 1 tok — 2M 17:5
-  ብሩ  — 1 tok — 2M 4:11
-  ብርህት  — 1 tok — 1M 6:2
-  ብእሲቱ  — 1 tok — 1M 36:43
-  ብእሲቶ  — 1 tok — 1M 15:6
-  ብእንተ  — 1 tok — 3M 1:15
-  ብዝኁ  — 1 tok — 1M 28:18
-  ተሊዎቶ  — 1 tok — 1M 4:30
-  ተላቢ  — 1 tok — 1M 8:32
-  ተዓምነ  — 1 tok — 1M 19:5
-  ቲሆሙ  — 2 tok — 1M 4:27; 2M 1:1
-  ትመጽእ  — 1 tok — 1M 36:10
-  ትቀሥሮ  — 1 tok — 1M 7:4
-  ትዌውዕ  — 1 tok — 1M 12:21
-  ትው  — 1 tok — 2M 21:24
-  ትዕቢቶ  — 1 tok — 3M 4:32
-  ኃበ  — 1 tok — 2M 12:2
-  ኃው  — 1 tok — 2M 14:33
-  ነምረ  — 1 tok — 1M 3:22
-  ነገራ  — 1 tok — 1M 28:43
-  ነጽር  — 2 tok — 1M 36:41; 1M 36:42
-  ናሕሰ  — 1 tok — 1M 3:31
-  ንትፈደይ  — 1 tok — 2M 18:8
-  ንግር  — 1 tok — 1M 6:25
-  አልቦቱ  — 2 tok — 1M 23:7; 1M 7:3
-  አሐሰዩ  — 1 tok — 2M 15:11
-  አሕሰምክሙ  — 1 tok — 2M 18:2
-  አምኮቶ  — 1 tok — 1M 15:18
-  አምዓዓኒ  — 1 tok — 1M 12:32
-  አረሲስ  — 1 tok — 1M 3:21
-  አስሕቶ  — 1 tok — 3M 2:1
-  አስተዳሎከ  — 1 tok — 1M 4:17
-  አኃዊነ  — 1 tok — 1M 20:1
-  አኃዜ  — 1 tok — 1M 25:11
-  አኅሠሮሙ  — 1 tok — 1M 19:8
-  አነብር  — 1 tok — 1M 13:13
-  አውራኂሆሙ  — 1 tok — 1M 25:18
-  አዕሩግ  — 1 tok — 2M 10:22
-  አድባሪከ  — 1 tok — 2M 2:7
-  አገብር  — 1 tok — 1M 28:26
-  አገብእ  — 1 tok — 2M 21:5
-  ኢለምኒ  — 1 tok — 1M 9:2
-  ኢበላህኮ  — 1 tok — 3M 10:17
-  ኢትትሐከዩ  — 1 tok — 1M 36:15
-  ኢአንተ  — 1 tok — 3M 4:18
-  ኢያድኅኖሙ  — 1 tok — 1M 21:3
-  ኢይብልዑ  — 1 tok — 1M 14:4
-  ኢይገብር  — 1 tok — 1M 26:2
-  እምሰሲትከ  — 1 tok — 1M 8:24
-  እምከ  — 1 tok — 2M 14:12
-  እምክሙ  — 1 tok — 1M 24:3
-  እምዕዓተኒ  — 1 tok — 2M 3:4
-  እራሱ  — 1 tok — 1M 4:4
-  እሰ  — 1 tok — 2M 1:2
-  እሰመ  — 1 tok — 1M 5:26
-  እብል  — 3 tok — 1M 3:33; 3M 1:17; 3M 1:18
-  እንሰ  — 1 tok — 1M 12:34
-  እንትጎ  — 1 tok — 3M 2:11
-  እከ  — 2 tok — 1M 27:10; 1M 5:24
-  እኩ  — 1 tok — 3M 6:9
-  እኵየ  — 1 tok — 2M 19:12
-  ከርሣ  — 1 tok — 1M 7:24
-  ከዕወተ  — 1 tok — 2M 9:22
-  ካልዑ  — 1 tok — 1M 31:5
-  ኮና  — 1 tok — 1M 19:3
-  ወለብአሰ  — 1 tok — 1M 21:21
-  ወለታሕይ  — 1 tok — 1M 27:4
-  ወለአበሪ  — 1 tok — 1M 25:5
-  ወለእንጐታትኒ  — 1 tok — 1M 30:14
-  ወሊቱኒ  — 1 tok — 2M 20:9
-  ወመገብት  — 2 tok — 1M 3:16; 1M 4:37
-  ወርዱ  — 1 tok — 2M 20:13
-  ወሰትይ  — 1 tok — 3M 6:11
-  ወሶር  — 1 tok — 2M 1:2
-  ወሶበሂ  — 1 tok — 3M 6:3
-  ወቁም  — 1 tok — 1M 22:7
-  ወበበምርዉ  — 1 tok — 2M 16:7
-  ወበኀበ  — 2 tok — 1M 13:19; 2M 11:24
-  ወበእተዝኪ  — 1 tok — 1M 19:4
-  ወበጉዕትያ  — 1 tok — 1M 27:20
-  ወተ  — 1 tok — 1M 2:19
-  ወተበቀሎሙ  — 1 tok — 2M 9:6
-  ወተይ  — 1 tok — 2M 15:20
-  ወተፌሲ  — 1 tok — 2M 6:23
-  ወኆፃደተ  — 1 tok — 2M 11:13
-  ወንዒዎሙኒ  — 1 tok — 1M 2:10
-  ወአልዓሉ  — 1 tok — 1M 21:5
-  ወአልዓሎ  — 1 tok — 1M 27:3
-  ወአሜሃሰ  — 1 tok — 2M 14:19
-  ወአነፂ  — 1 tok — 2M 3:5
-  ወአክኮኪ  — 1 tok — 2M 2:4
-  ወአዕኰቱ  — 1 tok — 1M 3:3
-  ወአፍላጢስ  — 1 tok — 1M 3:35
-  ወኢ  — 1 tok — 2M 14:29
-  ወኢትረክብ  — 1 tok — 2M 2:5
-  ወኢትቅትል  — 1 tok — 1M 14:9
-  ወኢይምሰልከ  — 1 tok — 3M 10:9
-  ወኢይሠምር  — 1 tok — 3M 4:21
-  ወኢይብልዋ  — 1 tok — 2M 14:3
-  ወኤምሕርከ  — 1 tok — 2M 19:11
-  ወእም  — 2 tok — 2M 15:8; 2M 16:2
-  ወውዋዒሆሙ  — 1 tok — 1M 36:30
-  ወየአኪ  — 1 tok — 2M 13:4
-  ወይቤሊ  — 1 tok — 2M 13:4
-  ወይትዌ  — 1 tok — 2M 21:27
-  ወይዜንዉ  — 1 tok — 3M 1:14
-  ወዲማሶ  — 1 tok — 1M 9:3
-  ወጠልማ  — 1 tok — 1M 6:3
-  ወጽድቅ  — 2 tok — 1M 13:12; 1M 26:5
-  ወጾሙ  — 1 tok — 1M 28:45
-  ወፂአ  — 1 tok — 2M 16:1
-  ወፍቅር  — 1 tok — 1M 34:5
-  ወ፭  — 1 tok — 1M 3:26
-  ዓሠኒ  — 2 tok — 1M 29:7; 2M 10:15
-  ዓራተ  — 2 tok — 1M 5:2; 2M 6:14
-  ዓባኡ  — 1 tok — 1M 12:32
-  ዓተ  — 1 tok — 1M 23:2
-  ዕሩፋነ  — 1 tok — 3M 6:16
-  ዕራቃ  — 1 tok — 3M 9:33
-  ዕውር  — 1 tok — 2M 14:10
-  ዘአደሞ  — 1 tok — 2M 8:18
-  ዘወሀበነ  — 1 tok — 1M 19:10
-  ዘውኀጥዎ  — 1 tok — 1M 24:12
-  ዘየአኪ  — 1 tok — 2M 2:4
-  ዘይትመ  — 1 tok — 2M 21:16
-  ዘገ  — 1 tok — 1M 4:16
-  ዝኪ  — 2 tok — 1M 18:9; 2M 21:6
-  ያርትዕ  — 1 tok — 2M 10:29
-  ያተ  — 1 tok — 1M 21:12
-  ያገብኡ  — 1 tok — 2M 21:18
-  ይሃረኒ  — 1 tok — 1M 6:31
-  ይሤኒ  — 1 tok — 2M 9:10
-  ይሥርዎሙ  — 1 tok — 1M 28:42
-  ይሴፎ  — 1 tok — 2M 10:5
-  ይባዑ  — 1 tok — 1M 33:10
-  ይብልዋ  — 1 tok — 1M 12:17
-  ይትመጠዉ  — 1 tok — 2M 20:10
-  ይትሜ  — 1 tok — 2M 4:13
-  ይትሜጠውዎሙ  — 2 tok — 3M 6:5; 3M 6:6
-  ይትበቀሉ  — 1 tok — 2M 1:5
-  ይትከዓው  — 1 tok — 1M 22:7
-  ይትካፈሉ  — 1 tok — 1M 12:41
-  ይኰንና  — 2 tok — 1M 13:6; 1M 36:4
-  ይዝቲ  — 1 tok — 1M 8:21
-  ይዴግኑከ  — 1 tok — 2M 2:3
-  ይጣዕጣዕ  — 1 tok — 3M 4:15
-  ይፈድዮ  — 1 tok — 2M 8:19
-  ይፍርሁከ  — 1 tok — 1M 7:5
-  ደይ  — 1 tok — 1M 7:7
-  ድደ  — 1 tok — 3M 6:12
-  ገልቡ  — 1 tok — 1M 8:28
-  ግብተ  — 2 tok — 1M 34:6; 1M 7:21
-  ጸናፌ  — 3 tok — 1M 5:9; 1M 6:14; 2M 16:12
-  ጽንሐሐ  — 1 tok — 2M 11:24
-  ፈቀዶ  — 2 tok — 2M 12:11; 2M 12:9
-  ፍናወ  — 1 tok — 1M 33:2
-  ግ  — 1 tok — 1M 17:3
-
-ROUTE fold_canon  (24 form(s), 26 token(s))
-  ሱርርት  — 1 tok — 3M 9:8 — target ሡርርት
-  ስቡሐኒሆሙ  — 2 tok — 2M 10:6; 2M 3:20 — target ሥቡሐኒሆሙ
-  ትክላዕ  — 1 tok — 2M 14:30 — target ትክላእ
-  አስበ  — 1 tok — 2M 10:5 — target ዐስበ
-  አቢዮሙ  — 1 tok — 2M 13:2 — target ዐቢዮሙ
-  ወመንሡተ  — 1 tok — 1M 35:4 — target ወመንሱተ
-  ወማኅረክዎሙ  — 1 tok — 1M 28:26 — target ወማህረክዎሙ
-  ወሶአ  — 1 tok — 2M 3:26 — target ወሦዐ
-  ወተአገሉ  — 1 tok — 2M 1:11 — target ወተዐገሉ
-  ወተጸርዓ  — 1 tok — 2M 10:20 — target ወተፀርዓ
-  ወአስተሥሪ  — 1 tok — 1M 6:31 — target ወአስተስሪ
-  ወአዕትቱ  — 1 tok — 1M 29:10 — target ወአእትቱ
-  ወኢትርሥኡ  — 1 tok — 1M 20:1 — target ወኢትርስዑ
-  ወኢትርሥዖ  — 1 tok — 3M 5:1 — target ወኢትርስዖ
-  ወኢያኅሥሙ  — 1 tok — 1M 3:8 — target ወኢያሕስሙ
-  ወኢያጥፍዑ  — 1 tok — 1M 28:50 — target ወኢያጥፍኡ
-  ወእበውዕ  — 1 tok — 3M 1:11 — target ወእበውእ
-  ወዕዝኑሂ  — 1 tok — 1M 22:8 — target ወእዝኑሂ
-  ወይሬዕይዎ  — 1 tok — 3M 10:25 — target ወይሬእይዎ
-  ዘሀለዩ  — 1 tok — 1M 1:14 — target ዘሐለዩ
-  ዘትሜሕሮሙ  — 1 tok — 1M 13:16 — target ዘትሜህሮሙ
-  ይምላዕ  — 2 tok — 1M 5:1; 3M 4:11 — target ይምላእ
-  ይንሥዕዎ  — 1 tok — 1M 1:26 — target ይንሥእዎ
-  ገራኀተ  — 1 tok — 2M 10:19 — target ገራሀተ
-
-ROUTE dillmann_body_ambiguous  (22 form(s), 25 token(s))
-  ለዳ  — 1 tok — 1M 29:12
-  ሐተ  — 1 tok — 2M 6:14
-  ሰሚዕ  — 1 tok — 3M 2:4
-  ሰን  — 2 tok — 1M 2:11; 2M 19:2
-  ሰፈ  — 1 tok — 1M 4:23
-  ሰፊሆሙ  — 1 tok — 1M 2:17
-  በልዓ  — 1 tok — 3M 6:10
-  ታወጽእ  — 1 tok — 1M 8:27
-  ንግ  — 1 tok — 2M 21:25
-  አልባብ  — 1 tok — 1M 4:24
-  አባይ  — 1 tok — 1M 6:14
-  አከ  — 1 tok — 1M 2:21
-  አኩ  — 1 tok — 1M 14:16
-  ወሠዊዓ  — 2 tok — 1M 1:27; 2M 6:9
-  ወቈሳቍሰ  — 1 tok — 2M 12:15
-  ወበልዓ  — 2 tok — 1M 27:18; 1M 27:19
-  ወፈ  — 1 tok — 3M 4:10
-  ዘኀለ  — 1 tok — 2M 21:7
-  ዘይሰ  — 1 tok — 3M 6:12
-  የዋሃ  — 1 tok — 2M 11:4
-  ይሴ  — 1 tok — 1M 28:19
-  ገቢር  — 1 tok — 2M 4:11
-
-ROUTE canon_stem  (20 form(s), 21 token(s))
-  ነገድከ  — 1 tok — 3M 4:7 — target ነገድ
-  ወለበዓል  — 1 tok — 1M 36:29 — target ለበዓል
-  ወብዕልክሙኒ  — 2 tok — 2M 21:7; 3M 5:16 — target ብዕልክሙኒ
-  ወተሐይከ  — 1 tok — 1M 36:11 — target ተሐይ
-  ወትፍራህ  — 1 tok — 1M 7:2 — target ትፍራህ
-  ወኃሠር  — 1 tok — 1M 8:29 — target ኃሠር
-  ወአስተ  — 1 tok — 3M 1:18 — target አስተ
-  ወአባግዒክሙ  — 1 tok — 1M 34:12 — target አባግዒክሙ
-  ወኢት  — 1 tok — 1M 3:5 — target ኢት
-  ወኢይትመካህ  — 1 tok — 1M 13:10 — target ኢይትመካህ
-  ወከለባትኒ  — 1 tok — 2M 7:5 — target ከለባትኒ
-  ወዘያሠምር  — 1 tok — 1M 12:5 — target ዘያሠምር
-  ወያነግሥዎ  — 1 tok — 1M 1:11 — target ያነግሥዎ
-  ወያውርድከ  — 1 tok — 1M 5:8 — target ወያውርድ
-  ወይቅንዮሙ  — 1 tok — 1M 21:22 — target ይቅንዮሙ
-  ወይነግርዎ  — 1 tok — 1M 1:8 — target ወይነግር
-  ዘአቀውም  — 1 tok — 1M 7:8 — target አቀውም
-  ዘኢአመንክሙ  — 1 tok — 2M 18:1 — target ኢአመንክሙ
-  ዘወጽኡ  — 1 tok — 1M 1:14 — target ወጽኡ
-  ይክልኪ  — 1 tok — 1M 10:9 — target ይክል
-
-ROUTE segmentation  (13 form(s), 13 token(s))
-  ቀዳሜሁ  — 1 tok — 1M 18:1 — target ቀዳሜ
-  በቈለት  — 1 tok — 1M 8:27 — target ቈለት
-  ተአምየ  — 1 tok — 2M 11:4 — target ተአም
-  ንሕነሰኪ  — 1 tok — 1M 5:11 — target ንሕነሰ
-  እምንቱ  — 1 tok — 2M 3:27 — target ንቱ
-  ወኢያጸምዕ  — 1 tok — 2M 17:8 — target ኢያጸምዕ
-  ወኢይማህርኩ  — 1 tok — 1M 28:50 — target ይማህርኩ
-  ወዓደዉ  — 1 tok — 1M 2:14 — target ዓደዉ
-  ወየሐንፃ  — 1 tok — 1M 12:13 — target የሐንፃ
-  ውእቶሙኒ  — 1 tok — 1M 31:6 — target ውእቶሙ
-  ዘይክለነ  — 1 tok — 1M 15:4 — target ይክለነ
-  ይሰግዱ  — 1 tok — 1M 19:7 — target ሰግዱ
-  ይበክዩነ  — 1 tok — 3M 10:27 — target ይበክዩ
-
-ROUTE artifact_split  (7 form(s), 7 token(s))
-  ስዮሙ  — 1 tok — 1M 28:19
-  ነክሙ  — 1 tok — 1M 14:19
-  ንዮሙ  — 1 tok — 1M 6:22
-  ወክ  — 1 tok — 2M 4:19
-  ዊሆሙ  — 1 tok — 3M 9:16
-  ዊክሙ  — 1 tok — 1M 14:19
-  ድዮሙ  — 1 tok — 1M 5:32
-
-ROUTE dillmann_headword_ambiguous  (6 form(s), 6 token(s))
-  ሰአለ  — 1 tok — 2M 1:7
-  ነጸረ  — 1 tok — 3M 2:11
-  አ  — 1 tok — 1M 7:9
-  አሞን  — 1 tok — 1M 19:3
-  እስኩ  — 1 tok — 1M 22:1
-  ጠሊ  — 1 tok — 2M 3:20
-
-ROUTE kit_ruling_segmentation  (3 form(s), 3 token(s))
-  ወአህደር  — 1 tok — 1M 6:4 — target ወአህደረ
-  ወይሁድ  — 1 tok — 1M 7:20 — target ይሁደ
-  ይትአኃዝ  — 1 tok — 1M 13:9 — target አኃዘ
-
-ROUTE dillmann_body  (2 form(s), 2 token(s))
-  ትየ  — 1 tok — 2M 2:6
-  አመክሮ  — 1 tok — 3M 7:2
-
-ROUTE fold_ambiguous  (2 form(s), 2 token(s))
-  ይትመላህ  — 1 tok — 1M 8:36
-  ይፅብዕዎሙ  — 1 tok — 1M 15:1
-
-ROUTE name  (1 form(s), 1 token(s))
-  ባላት  — 1 tok — 2M 10:3
 
 TOTAL: 463 forms / 493 tokens unresolved.

@@ -876,3 +876,26 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   §10 U-13, never guessed. YLT remains COMPUTED best-effort, NOT
   authoritative; 'computed' labels unchanged. Local DB only — no
   PG ship, no push.
+
+- **U-14 YLT recall pass, round 4 (2026-12-21)** —
+  `build_ylt_recall_pass4.py` is round 3 verbatim except the
+  position-window cap (tried 0.60 / 0.75 / 1.00; gold gate PASS at
+  all three, combined precision 0.8009 ≥ 0.8009, H3068 drift 0;
+  round-4 stage added 0 gold predictions — disclosed; widest
+  passing cap 1.00 applied; backup `bible_v2.db.bak-u14r4-pre`,
+  md5-verified). Verification (`verify_u14r4.py`, ALL PASS on
+  trial and live): 384,511 pre-existing rows preserved (lost=0);
+  new rows = independent re-derivation (259 = 259); evidence
+  re-check bad=0; quick_check ok; FK count unchanged at 176,042.
+  Coverage, honestly re-measured: `ylt_renderings` 384,511 →
+  **384,770 rows**; distinct Hebrew words hit 203,363 →
+  **203,622 of 264,217 = 77.0662%**; distinct bridged YLT token
+  positions 372,957 → **373,216**; per-book range 54.69%–89.14%
+  (verify_u14r4.py); `lexicon_ylt_rendering` 250,675 →
+  **250,881 rows** (110,536 groups). Remainder 60,595 words
+  classified in NOTATION_LEDGER.md §10 U-14 round 4, never
+  guessed. Gain +259 is below U-13's +864 and falling with the
+  window at its maximum — the U-14 closing trigger is met;
+  U-14 not closed unilaterally (Kit's call). YLT remains
+  COMPUTED best-effort, NOT authoritative; 'computed' labels
+  unchanged. Local DB only — no PG ship, no push.
