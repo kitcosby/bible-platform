@@ -2,6 +2,33 @@
 
 Newest first. Each entry is the version as tagged in the repository.
 
+## v2026.12.22 — 2026-12-22
+
+**Embeddings complete: all four languages on bge-m3, plus the meta-embedding.**
+
+- The Hebrew, Greek, and YLT verse stores in the Lampy PostgreSQL
+  database finished their rebuild on bge-m3 (1024 dimensions), joining
+  the Ge'ez store in one shared embedding space. Final verified counts
+  (rows / distinct verses / distinct vectors): Hebrew 23,213 / 23,213 /
+  22,893; Greek 29,084 / 29,084 / 28,786; YLT 31,102 / 31,102 / 30,863;
+  Ge'ez unchanged at 1,404 / 1,404 / 1,404. The previous nomic-embed
+  stores are preserved intact alongside as `*_nomic768` tables.
+- **Meta-embedding (new).** A per-verse combined vector for every verse
+  that has text in any of the four languages — 32,710 verses (20,960
+  with three languages) — built as the normalized mean of the
+  per-language vectors, so a query in one language retrieves the verse
+  and its parallels across the others.
+- **Interlinear embeddings (new).** Every aligned word unit — surface
+  form with its gloss or YLT rendering — embedded in the same space:
+  329,735 units (Hebrew 170,615, Greek 137,315, Ge'ez 21,805), so a
+  query can move between a verse, its parallels, and its individual
+  words. Known limit, stated in the build dossier: Greek word glosses
+  inherit a measured position-bridge drift between editions (76.6%
+  surface-agreement lower bound); a true alignment-based repair is
+  scoped as future work.
+- Detail: `OTHER_LANGUAGES_EMBEDDING_2026-12-21.md` and
+  `META_EMBEDDING_2026-12-21.md` in the project work records.
+
 ## v2026.12.21.1 — 2026-12-21
 
 **Embeddings update: the Ge'ez store rebuilt on bge-m3.**
