@@ -3886,21 +3886,29 @@ def _rhythm_ensure_tables():
         feedback_at TIMESTAMPTZ)''')
     db.execute('''CREATE INDEX IF NOT EXISTS verse_feed_user_idx
         ON verse_feed_items(user_id, feed_id DESC)''')
+    # Commit creates before the ALTERs. Those ALTERs are expected to
+    # fail once the migration has already added the columns, and a
+    # bare rollback undoes this whole transaction — including a
+    # verse_rhythm_settings that was just created. First /rhythm visit
+    # on a migrated database then dies with "relation
+    # verse_rhythm_settings does not exist".
+    db.commit()
     # Item 1: meta rows for books 93-95 have no PG verses id, so
     # verse_id must be nullable; existing tables keep NOT NULL until
     # this runs (DROP NOT NULL is a no-op once nullable).
     try:
         db.execute('ALTER TABLE verse_feed_items'
                    ' ALTER COLUMN verse_id DROP NOT NULL')
+        db.commit()
     except psycopg2.Error:
         db.rollback()  # already nullable / pre-PG fixture
     for col, typ in _RHYTHM_META_COLUMNS:
         try:
             db.execute('ALTER TABLE verse_feed_items'
-                       f' ADD COLUMN {col} {typ}')
+                       f' ADD COLUMN IF NOT EXISTS {col} {typ}')
+            db.commit()
         except psycopg2.Error:
-            db.rollback()  # column already present
-    db.commit()
+            db.rollback()  # column already present / pre-PG fixture
 
 
 def _rhythm_parse_vector(text):
