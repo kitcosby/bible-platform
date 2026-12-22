@@ -4583,8 +4583,9 @@ def _kindred_entry_html(row, with_trail_link=False):
     entry = (f'<li><a href="{link}">{ref}</a>'
              f' <span class="dim">[{badges}]</span> — {text}')
     if with_trail_link:
-        entry += (f' <a href="{u(f"/kindred/{row["book_id"]}/{row["chapter"]}/{row["verse"]}")}">'
-                  'its kindred verses</a>')
+        trail = u(f'/kindred/{row["book_id"]}/{row["chapter"]}'
+                  f'/{row["verse"]}')
+        entry += f' <a href="{trail}">its kindred verses</a>'
     return entry + '</li>'
 
 
@@ -4744,9 +4745,10 @@ def meqabyan_chapter(n, c):
                     f'<span class="mqs" lang="gez">{surf}</span>'
                     f'<span class="mqg mq-unres-g">'
                     f'— unresolved</span></a>')
-        kindred_link = (
-            f' <a href="{u(f"/kindred/{n}/{c}/{vr["verse"]}")}">'
-            'kindred verses</a>' if KINDRED_ENABLED else '')
+        kindred_link = ''
+        if KINDRED_ENABLED:
+            kurl = u(f'/kindred/{n}/{c}/{vr["verse"]}')
+            kindred_link = (f' <a href="{kurl}">kindred verses</a>')
         blocks.append(f'<div class="mq-verse" id="v{vr["verse"]}">'
                       f'<span class="vnum">{vr["verse"]}</span>'
                       + ''.join(cells) + kindred_link + '</div>')
