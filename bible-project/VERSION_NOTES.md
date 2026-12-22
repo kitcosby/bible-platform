@@ -2,6 +2,42 @@
 
 Newest first. Each entry is the version as tagged in the repository.
 
+## v2026.12.22.1 — 2026-12-22
+
+**Greek interlinear bridge repair (Phase 1) complete.**
+
+- The v2026.12.22 entry below described the Greek word-gloss drift as
+  "scoped as future work." That repair has now been done. A full-census
+  re-derivation (the corrected gnts↔gnt token mapping composed from the
+  two KJV-position alignment tables) found **24,764 of 136,610 Greek
+  interlinear units (18.1%) carrying the wrong gloss**, across 38.4% of
+  New Testament verses.
+- Applied: **24,204 gloss corrections** with byte-exact assertions
+  against the old glosses, **705 previously unresolvable tokens**
+  resolved and embedded, and the corrected set re-embedded (24,909
+  units, zero failures). Greek interlinear now stands at **137,315
+  units**; the interlinear total is unchanged at 329,735 (Hebrew
+  170,615, Greek 137,315, Ge'ez 21,805), all embedded, none pending.
+  All five verification gates pass; the demonstration case (1 Thess
+  3:2) reproduces correctly from the repaired data.
+- The held "different word" batch (562 units) was dispositioned in two
+  classes on the owner's ruling: **294 form variants** (same word,
+  different form) took the aligned gloss; **268 tradition variants** —
+  a variant from another textual tradition, where the SBLGNT surface
+  is genuinely a different word — were split out, and **220** of them
+  now carry their own word's gloss (own lemma → Dodson). **48 units
+  remain unresolved** (no determinate local route; nothing guessed).
+- Stated limits: one word in the demonstration verse (⸀ὑπὲρ, 1 Thess
+  3:2) has no alignment row and still carries its drifted gloss; a
+  residue of ~5,600 unaligned or ambiguous units inside otherwise
+  repaired verses awaits a Phase 2 sequence-alignment pass, not yet
+  scheduled. Rollback snapshots of the pre-repair Greek stage and
+  embeddings are kept in the database.
+- Detail: `sources/embeddings/GREEK_BRIDGE_REPAIR_SCOPE_2026-12-22.md`
+  and `sources/embeddings/GREEK_BRIDGE_REPAIR_PHASE1_2026-12-22.md`.
+  The two build dossiers referenced by the entry below are now also in
+  the repository at `sources/embeddings/`.
+
 ## v2026.12.22 — 2026-12-22
 
 **Embeddings complete: all four languages on bge-m3, plus the meta-embedding.**
