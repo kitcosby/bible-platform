@@ -1154,7 +1154,9 @@ def verse(n, c, v):
     if trans:
         nav = (f'<p><a href="{u("/reading/" + str(trans["translation_id"]) + "/" + str(n) + "/" + str(c) + "/" + str(v))}">reading view</a> | '
                f'<a href="{u("/export/" + str(trans["translation_id"]))}">export translation</a></p>')
-    return render(f'{book_name(n)} {c}:{v}', nav + ''.join(parts), trans)
+    return render(f'{book_name(n)} {c}:{v}',
+                  nav + ''.join(parts) + _kindred_section_html(n, c, v),
+                  trans)
 
 @app.route('/choice', methods=['POST'])
 def choice():
@@ -3642,6 +3644,11 @@ def trilinear(n, c):
             lines.append(
                 f'<div class="tri-line tri-gr" lang="grc">'
                 f'<span class="lang">GRK</span>{gr_html}</div>')
+        if KINDRED_ENABLED:
+            lines.append(
+                f'<div class="tri-line tri-kindred">'
+                f'<a href="{u(f"/kindred/{n}/{c}/{v}")}">'
+                'kindred verses</a></div>')
         blocks.append(f'<div class="tri-verse" id="v{v}">'
                       + ''.join(lines) + '</div>')
     qs = f'en={en}&heb={heb}&grk={grk}'
@@ -3833,6 +3840,35 @@ RHYTHM_MIN_MINUTES = 15
 RHYTHM_MAX_MINUTES = 1440
 RHYTHM_BLIND_SHARE = 0.20
 
+# Item 1 (design 2026-12-21): meta re-base cutover. With
+# VERSE_RHYTHM_META_ENABLED=1, steering reads ONE named store —
+# meta_verse_embeddings in the corpus DB (per-verse L2-normalized
+# mean of the per-language bge-m3 verse vectors, keyed by canonical
+# ref) — instead of the hebrew/greek store pair, whose contents were
+# swapped from nomic-768 to bge-m3 on 2026-12-21 with no code change.
+# A rebuild of meta_verse_embeddings under a different model requires
+# a Rhythm re-qualification (nearest-neighbour spot checks) before
+# this flag is set on an instance. Flag off = the exact v1 behaviour.
+RHYTHM_META_ENABLED = os.environ.get('VERSE_RHYTHM_META_ENABLED', '') == '1'
+RHYTHM_EMBEDDING_MODEL = 'bge-m3'  # the space meta_verse_embeddings holds
+
+# Canonical-ref identity + draw bookkeeping added to verse_feed_items
+# by item 1's migration (the audited backfill lives in
+# website/migrations/migrate_rhythm_meta.py; these idempotent ALTERs
+# keep fresh/staging instances whole). draw_kind is 'steered',
+# 'blind' or 'theme'; rows predating the migration keep NULL (their
+# kind was never recorded). because_* is item 3's frozen explanation.
+_RHYTHM_META_COLUMNS = (
+    ('book_id', 'INT'),
+    ('chapter', 'INT'),
+    ('verse', 'INT'),
+    ('draw_kind', 'TEXT'),
+    ('because_book_id', 'INT'),
+    ('because_chapter', 'INT'),
+    ('because_verse', 'INT'),
+    ('theme_text', 'TEXT'),
+)
+
 
 def _rhythm_ensure_tables():
     db = appdb()
@@ -3844,12 +3880,26 @@ def _rhythm_ensure_tables():
     db.execute('''CREATE TABLE IF NOT EXISTS verse_feed_items (
         feed_id BIGSERIAL PRIMARY KEY,
         user_id BIGINT NOT NULL,
-        verse_id BIGINT NOT NULL,
+        verse_id BIGINT,
         shown_at TIMESTAMPTZ NOT NULL DEFAULT now(),
         feedback SMALLINT,
         feedback_at TIMESTAMPTZ)''')
     db.execute('''CREATE INDEX IF NOT EXISTS verse_feed_user_idx
         ON verse_feed_items(user_id, feed_id DESC)''')
+    # Item 1: meta rows for books 93-95 have no PG verses id, so
+    # verse_id must be nullable; existing tables keep NOT NULL until
+    # this runs (DROP NOT NULL is a no-op once nullable).
+    try:
+        db.execute('ALTER TABLE verse_feed_items'
+                   ' ALTER COLUMN verse_id DROP NOT NULL')
+    except psycopg2.Error:
+        db.rollback()  # already nullable / pre-PG fixture
+    for col, typ in _RHYTHM_META_COLUMNS:
+        try:
+            db.execute('ALTER TABLE verse_feed_items'
+                       f' ADD COLUMN {col} {typ}')
+        except psycopg2.Error:
+            db.rollback()  # column already present
     db.commit()
 
 
@@ -3882,6 +3932,310 @@ def _rhythm_taste_vector(liked, disliked):
     if dv is None:
         return lv
     return [a - 0.5 * d for a, d in zip(lv, dv)]
+
+
+# ------------------------------------------------------- item 1: meta path
+def _rhythm_meta_vector(book_id, chapter, verse):
+    row = bible().execute(
+        'SELECT embedding::text AS emb FROM meta_verse_embeddings'
+        ' WHERE book_id=%s AND chapter=%s AND verse=%s',
+        (book_id, chapter, verse)).fetchone()
+    return _rhythm_parse_vector(row['emb']) if row else None
+
+
+def _rhythm_taste_vector_meta(liked_refs, disliked_refs):
+    """Same taste shape as v1 — mean(liked) - 0.5 * mean(disliked) —
+    over meta vectors keyed by canonical ref."""
+    def mean_vec(refs):
+        vecs = [v for v in (_rhythm_meta_vector(*r) for r in refs) if v]
+        if not vecs:
+            return None
+        return [sum(col) / len(vecs) for col in zip(*vecs)]
+    lv = mean_vec(liked_refs)
+    if lv is None:
+        return None
+    dv = mean_vec(disliked_refs)
+    if dv is None:
+        return lv
+    return [a - 0.5 * d for a, d in zip(lv, dv)]
+
+
+def _rhythm_cosine(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    na = sum(x * x for x in a) ** 0.5
+    nb = sum(y * y for y in b) ** 0.5
+    if not na or not nb:
+        return 0.0
+    return dot / (na * nb)
+
+
+def _rhythm_because_ref(drawn_ref, liked_refs):
+    """Item 3: the liked verse whose meta vector lies nearest the
+    drawn verse. Computed once, at draw time, and frozen on the feed
+    row — later feedback never rewrites an old draw's explanation.
+    Returns a (book_id, chapter, verse) ref or None."""
+    dv = _rhythm_meta_vector(*drawn_ref)
+    if dv is None:
+        return None
+    best = best_cos = None
+    for ref in liked_refs:
+        lv = _rhythm_meta_vector(*ref)
+        if lv is None:
+            continue
+        c = _rhythm_cosine(dv, lv)
+        if best_cos is None or c > best_cos:
+            best, best_cos = ref, c
+    return best
+
+
+def _rhythm_blind_draw_meta(recent_ids, recent_refs):
+    """Blind bibliomancy over the widened pool: (verses with KJV
+    words) UNION (meta rows carrying Ge'ez), chosen uniformly —
+    Meqabyan is 1,404 of ~32,700 refs, about 4% of blind draws."""
+    import random
+    b = bible()
+    c1 = b.execute(
+        'SELECT COUNT(*) AS n FROM verses WHERE hidden=0'
+        ' AND EXISTS (SELECT 1 FROM kjv_words k'
+        ' WHERE k.verse_id=verses.verse_id)').fetchone()['n']
+    c2 = b.execute(
+        'SELECT COUNT(*) AS n FROM meta_verse_embeddings'
+        ' WHERE has_geez').fetchone()['n']
+    if random.random() * (c1 + c2) < c2:
+        rows = b.execute(
+            'SELECT book_id, chapter, verse FROM meta_verse_embeddings'
+            ' WHERE has_geez').fetchall()
+        pool = [r for r in rows
+                if (r['book_id'], r['chapter'], r['verse'])
+                not in recent_refs]
+        if pool:
+            r = random.choice(pool)
+            return {'book_id': r['book_id'], 'chapter': r['chapter'],
+                    'verse': r['verse'], 'verse_id': None,
+                    'draw_kind': 'blind', 'because': None}
+    row = b.execute(
+        'SELECT verse_id, book_id, chapter, verse FROM verses'
+        ' WHERE hidden=0 AND verse_id <> ALL(%s)'
+        ' AND EXISTS (SELECT 1 FROM kjv_words k'
+        ' WHERE k.verse_id=verses.verse_id)'
+        ' ORDER BY random() LIMIT 1', (recent_ids or [0],)).fetchone()
+    if not row:
+        return None
+    return {'book_id': row['book_id'], 'chapter': row['chapter'],
+            'verse': row['verse'], 'verse_id': row['verse_id'],
+            'draw_kind': 'blind', 'because': None}
+
+
+def _rhythm_draw_meta(user_id):
+    """Meta-mode draw: returns {book_id, chapter, verse, verse_id,
+    draw_kind, because} or None. verse_id is the PG verses id for
+    books 1-66 and None for Meqabyan (93-95), which has no PG verses
+    row. The 20% blind share and the exclude-last-60 rule are v1's,
+    unchanged; the recent-60 exclusion is keyed by canonical ref."""
+    import random
+    db = appdb()
+    rows = db.execute(
+        'SELECT book_id, chapter, verse, verse_id, feedback'
+        ' FROM verse_feed_items WHERE user_id=%s'
+        ' ORDER BY feed_id DESC', (user_id,)).fetchall()
+    recent_refs = {(r['book_id'], r['chapter'], r['verse'])
+                   for r in rows[:60] if r['book_id'] is not None}
+    recent_ids = [r['verse_id'] for r in rows[:60]
+                  if r['verse_id'] is not None]
+    fb = [r for r in rows
+          if r['feedback'] is not None and r['book_id'] is not None]
+    liked = [(r['book_id'], r['chapter'], r['verse'])
+             for r in fb if r['feedback'] > 0]
+    disliked = [(r['book_id'], r['chapter'], r['verse'])
+                for r in fb if r['feedback'] < 0]
+    if liked and random.random() >= RHYTHM_BLIND_SHARE:
+        taste = _rhythm_taste_vector_meta(liked, disliked)
+        if taste:
+            vec = '[' + ','.join(repr(x) for x in taste) + ']'
+            cand = bible().execute(
+                'SELECT book_id, chapter, verse'
+                ' FROM meta_verse_embeddings'
+                ' ORDER BY embedding <=> %s::vector LIMIT 68',
+                (vec,)).fetchall()
+            cand = [r for r in cand
+                    if (r['book_id'], r['chapter'], r['verse'])
+                    not in recent_refs][:8]
+            if cand:
+                pick = random.choice(cand)
+                ref = (pick['book_id'], pick['chapter'], pick['verse'])
+                vid = None
+                if ref[0] not in MEQABYAN_BOOKS:
+                    v = bible().execute(
+                        'SELECT verse_id FROM verses WHERE book_id=%s'
+                        ' AND chapter=%s AND verse=%s', ref).fetchone()
+                    vid = v['verse_id'] if v else None
+                return {'book_id': ref[0], 'chapter': ref[1],
+                        'verse': ref[2], 'verse_id': vid,
+                        'draw_kind': 'steered',
+                        'because': _rhythm_because_ref(ref, liked)}
+    return _rhythm_blind_draw_meta(recent_ids, recent_refs)
+
+
+# ------------------------------------------- Meqabyan feed rendering (PG +
+# the SQLite gloss layer reached through meqdb(), as the reader does)
+# The project's established Ge'ez transliteration is the scholarly
+# (Dillmann/Leslau) convention embodied in the gloss layer's own name
+# glosses — gloss_lang='translit' rows such as ዮፍታሔ -> "Yoftāhe
+# Nǝguśe": macrons for the long orders (ā ē ī ō ū), ə for the sixth
+# order, ʾ/ʿ for አ/ዐ, ḥ ś ṣ ṭ for the emphatics and sibilants, ʷ for
+# labialized forms. No code table existed for it; this one implements
+# that convention so an unresolved token can stand in the composed
+# English line as its transliteration (Kit's ruling 2026-12-21).
+_GEEZ_SERIES = {
+    0x1200: 'h', 0x1208: 'l', 0x1210: 'ḥ', 0x1218: 'm', 0x1220: 'ś',
+    0x1228: 'r', 0x1230: 's', 0x1238: 'š', 0x1240: 'q', 0x1260: 'b',
+    0x1268: 'v', 0x1270: 't', 0x1278: 'č', 0x1280: 'ḥ', 0x1290: 'n',
+    0x1298: 'ñ', 0x12A0: 'ʾ', 0x12A8: 'k', 0x12B8: 'ḵ', 0x12C8: 'w',
+    0x12D0: 'ʿ', 0x12D8: 'z', 0x12E0: 'ž', 0x12E8: 'y', 0x12F0: 'd',
+    0x1300: 'ǧ', 0x1308: 'g', 0x1320: 'ṭ', 0x1328: 'č̣', 0x1330: 'p̣',
+    0x1338: 'ṣ', 0x1340: 'ṣ', 0x1348: 'f', 0x1350: 'p',
+}
+_GEEZ_VOWELS = ('a', 'u', 'i', 'ā', 'e', 'ə', 'o')
+_GEEZ_LABIALIZED = {
+    0x120F: 'lʷa', 0x121F: 'mʷa', 0x122F: 'rʷa', 0x1237: 'sʷa',
+    0x123F: 'šʷa', 0x124B: 'qʷa', 0x124D: 'qʷə', 0x1267: 'bʷa',
+    0x127F: 'čʷa', 0x128B: 'ḥʷa', 0x1297: 'nʷa', 0x12A7: 'ʾa',
+    0x12BB: 'ḵʷa', 0x12CF: 'ʿʷa', 0x12DF: 'zʷa', 0x12EF: 'yʷa',
+    0x12F7: 'dʷa', 0x1307: 'ǧʷa', 0x130F: 'gʷa', 0x1327: 'ṭʷa',
+    0x133F: 'ṣʷa', 0x134F: 'fʷa',
+}
+_GEEZ_NUMERALS = {
+    0x1369: '1', 0x136A: '2', 0x136B: '3', 0x136C: '4', 0x136D: '5',
+    0x136E: '6', 0x136F: '7', 0x1370: '8', 0x1371: '9', 0x1372: '10',
+    0x1373: '20', 0x1374: '30', 0x1375: '40', 0x1376: '50',
+    0x1377: '60', 0x1378: '70', 0x1379: '80', 0x137A: '90',
+    0x137B: '100', 0x137C: '10000',
+}
+_GEEZ_PUNCT = {0x1361: ' ', 0x1362: '.', 0x1363: ',', 0x1364: ';',
+               0x1365: ':', 0x1366: ':'}
+
+
+def _geez_transliterate(text):
+    out = []
+    for ch in text or '':
+        cp = ord(ch)
+        if cp in _GEEZ_LABIALIZED:
+            out.append(_GEEZ_LABIALIZED[cp])
+        elif cp in _GEEZ_NUMERALS:
+            out.append(_GEEZ_NUMERALS[cp])
+        elif cp in _GEEZ_PUNCT:
+            out.append(_GEEZ_PUNCT[cp])
+        else:
+            for base, cons in _GEEZ_SERIES.items():
+                if base <= cp <= base + 6:
+                    out.append(cons + _GEEZ_VOWELS[cp - base])
+                    break
+            else:
+                out.append(ch)
+    return ''.join(out)
+
+
+def _meqabyan_composed_english(geez_verse_id):
+    """Word-by-word English for a Meqabyan verse, composed from the
+    gloss layer (Kit's ruling 2026-12-21, superseding design ruling
+    4's no-English display): each glossed token contributes its
+    gloss; each unresolved token contributes its transliteration —
+    never blank, never a dash. A token counts as glossed when the
+    layer carries an English or transliteration gloss for it
+    (gloss_lang 'en'/'translit'); the remaining 'la' rows are the
+    unsettled Latin remainder Kit left carried-but-unfinished, so
+    those tokens transliterate rather than put raw Latin in an
+    English line. Returns None when the verse has no tokens here."""
+    if geez_verse_id is None or not os.path.exists(MEQABYAN_DB):
+        return None
+    rows = meqdb().execute(
+        'SELECT w.surface AS surface, g.gloss AS gloss,'
+        ' g.gloss_lang AS gloss_lang FROM meqabyan_words w'
+        ' LEFT JOIN meqabyan_gloss g ON g.form = w.surface'
+        ' WHERE w.verse_id=? ORDER BY w.position',
+        (geez_verse_id,)).fetchall()
+    if not rows:
+        return None
+    parts = []
+    for r in rows:
+        if r['gloss'] and r['gloss_lang'] in ('en', 'translit'):
+            parts.append(r['gloss'])
+        else:
+            parts.append(_geez_transliterate(r['surface']))
+    line = ' '.join(parts)
+    return line[:1].upper() + line[1:] if line else None
+
+
+def _rhythm_ref_label(book_id, chapter, verse):
+    if book_id in MEQABYAN_BOOKS:
+        m = bible().execute(
+            'SELECT book_name FROM meta_verse_embeddings'
+            ' WHERE book_id=%s AND chapter=%s AND verse=%s',
+            (book_id, chapter, verse)).fetchone()
+        name = m['book_name'] if m else f'Book {book_id}'
+    else:
+        name = book_name(book_id)
+    return f'{name} {chapter}:{verse}'
+
+
+def _rhythm_verse_text_ref(book_id, chapter, verse):
+    """Feed rendering by canonical ref (meta mode). Returns
+    (text, (ref, link), label, english, gloss_link). Books 1-66
+    render KJV from kjv_words exactly as v1; Meqabyan renders the
+    Ge'ez text (PG geez_verses) with the composed word-by-word
+    English line and the interlinear gloss link, and no KJV label."""
+    b = bible()
+    if book_id in MEQABYAN_BOOKS:
+        m = b.execute(
+            'SELECT book_name, geez_verse_id FROM meta_verse_embeddings'
+            ' WHERE book_id=%s AND chapter=%s AND verse=%s',
+            (book_id, chapter, verse)).fetchone()
+        g = b.execute(
+            'SELECT text FROM geez_verses WHERE book_id=%s'
+            ' AND chapter=%s AND verse=%s',
+            (book_id, chapter, verse)).fetchone()
+        if not g:
+            return None, None, None, None, None
+        name = m['book_name'] if m else f'Book {book_id}'
+        ref = f'{name} {chapter}:{verse}'
+        link = u(f'/meqabyan/{book_id}/{chapter}#v{verse}')
+        english = _meqabyan_composed_english(
+            m['geez_verse_id'] if m else None)
+        return g['text'], (ref, link), None, english, link
+    v = b.execute(
+        'SELECT verse_id FROM verses WHERE book_id=%s'
+        ' AND chapter=%s AND verse=%s',
+        (book_id, chapter, verse)).fetchone()
+    if not v:
+        return None, None, None, None, None
+    text, rl = _rhythm_verse_text(v['verse_id'])
+    return text, rl, 'KJV', None, None
+
+
+def _rhythm_feed_display(item):
+    """Display dict for one feed row: {text, ref, link, label,
+    english, gloss_link, because} or None when unrenderable. Legacy
+    rows (canonical ref NULL — everything written before item 1)
+    render exactly as v1 did. The because line (item 3) is read from
+    the row's frozen columns, never recomputed at render."""
+    if item['book_id'] is None:
+        text, rl = _rhythm_verse_text(item['verse_id'])
+        if not rl:
+            return None
+        return {'text': text, 'ref': rl[0], 'link': rl[1],
+                'label': 'KJV', 'english': None, 'gloss_link': None,
+                'because': None}
+    text, rl, label, english, gloss_link = _rhythm_verse_text_ref(
+        item['book_id'], item['chapter'], item['verse'])
+    if not rl:
+        return None
+    because = None
+    if item['because_book_id'] is not None:
+        because = (f"Drawn near {_rhythm_ref_label(item['because_book_id'], item['because_chapter'], item['because_verse'])},"
+                   ' which you liked.')
+    return {'text': text, 'ref': rl[0], 'link': rl[1], 'label': label,
+            'english': english, 'gloss_link': gloss_link,
+            'because': because}
 
 
 def _rhythm_draw(user_id):
@@ -3991,27 +4345,59 @@ def rhythm():
         ' ORDER BY feed_id DESC LIMIT 1', (uid,)).fetchone()
     current = latest
     if not latest or (st['next_due'] and now >= st['next_due']):
-        vid = _rhythm_draw(uid)
-        if vid:
-            cur = db.execute(
-                'INSERT INTO verse_feed_items(user_id, verse_id)'
-                ' VALUES(%s,%s) RETURNING *', (uid, vid))
-            current = cur.fetchone()
-            db.execute(
-                "UPDATE verse_rhythm_settings SET next_due = now()"
-                " + (interval_minutes || ' minutes')::interval,"
-                ' updated_at = now() WHERE user_id=%s', (uid,))
-            db.commit()
+        if RHYTHM_META_ENABLED:
+            drawn = _rhythm_draw_meta(uid)
+            if drawn:
+                because = drawn['because'] or (None, None, None)
+                cur = db.execute(
+                    'INSERT INTO verse_feed_items(user_id, verse_id,'
+                    ' book_id, chapter, verse, draw_kind,'
+                    ' because_book_id, because_chapter, because_verse)'
+                    ' VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *',
+                    (uid, drawn['verse_id'], drawn['book_id'],
+                     drawn['chapter'], drawn['verse'],
+                     drawn['draw_kind'], because[0], because[1],
+                     because[2]))
+                current = cur.fetchone()
+                db.execute(
+                    "UPDATE verse_rhythm_settings SET next_due = now()"
+                    " + (interval_minutes || ' minutes')::interval,"
+                    ' updated_at = now() WHERE user_id=%s', (uid,))
+                db.commit()
+        else:
+            vid = _rhythm_draw(uid)
+            if vid:
+                cur = db.execute(
+                    'INSERT INTO verse_feed_items(user_id, verse_id)'
+                    ' VALUES(%s,%s) RETURNING *', (uid, vid))
+                current = cur.fetchone()
+                db.execute(
+                    "UPDATE verse_rhythm_settings SET next_due = now()"
+                    " + (interval_minutes || ' minutes')::interval,"
+                    ' updated_at = now() WHERE user_id=%s', (uid,))
+                db.commit()
     parts = ['<h2>Your verse rhythm</h2>']
     if current:
-        text, rl = _rhythm_verse_text(current['verse_id'])
-        if rl:
-            ref, link = rl
+        d = _rhythm_feed_display(current)
+        if d:
             parts.append(
                 f'<blockquote style="font-size:1.25em;line-height:1.5">'
-                f'{text}</blockquote>'
-                f'<p><a href="{link}">{ref}</a> (KJV) &nbsp; '
-                + _rhythm_feedback_form(current, token) + '</p>')
+                f'{d["text"]}</blockquote>')
+            if d['english']:
+                parts.append(
+                    f'<p><i>Word-by-word:</i> {d["english"]}</p>')
+            line = f'<p><a href="{d["link"]}">{d["ref"]}</a>'
+            if d['label']:
+                line += f' ({d["label"]})'
+            if d['gloss_link']:
+                line += (f' &nbsp; <a href="{d["gloss_link"]}">'
+                         'read with glosses</a>')
+            line += ' &nbsp; ' + _rhythm_feedback_form(current, token)
+            line += '</p>'
+            parts.append(line)
+            if d['because']:
+                parts.append(
+                    f'<p style="color:#555">{d["because"]}</p>')
     parts.append(picker)
     hist = db.execute(
         'SELECT * FROM verse_feed_items WHERE user_id=%s'
@@ -4020,12 +4406,22 @@ def rhythm():
     if hist:
         parts.append('<h3>Earlier verses</h3><ul>')
         for h in hist:
-            text, rl = _rhythm_verse_text(h['verse_id'])
-            if rl:
-                ref, link = rl
-                parts.append(
-                    f'<li><a href="{link}">{ref}</a> — {text} '
-                    + _rhythm_feedback_form(h, token) + '</li>')
+            d = _rhythm_feed_display(h)
+            if d:
+                entry = (f'<li><a href="{d["link"]}">{d["ref"]}</a>'
+                         f' — {d["text"]} ')
+                if d['english']:
+                    entry += (f'<br><i>Word-by-word:</i> '
+                              f'{d["english"]} ')
+                if d['gloss_link']:
+                    entry += (f'<a href="{d["gloss_link"]}">'
+                              'read with glosses</a> ')
+                entry += _rhythm_feedback_form(h, token)
+                if d['because']:
+                    entry += (f'<br><span style="color:#555">'
+                              f'{d["because"]}</span>')
+                entry += '</li>'
+                parts.append(entry)
         parts.append('</ul>')
     return render('Verse Rhythm', ''.join(parts))
 
@@ -4080,6 +4476,145 @@ def rhythm_feedback():
         (val, fid, user['user_id']))
     db.commit()
     return redirect(u('/rhythm'))
+
+
+# ---------------------------------------------------------------- kindred trail
+# Item 5 (design 2026-12-21): every verse page gains a "Kindred
+# verses" section — the verses whose combined text lies nearest this
+# one in the meta store, across all four languages. Pure read over
+# meta_verse_embeddings; no writes, no login (public corpus data,
+# like the verse pages themselves). Kit's ruling 2 (2026-12-21):
+# the list is RANKED and shows NO similarity numbers — a cosine
+# invites a percentage reading the math does not support.
+# The trail excludes the verse itself and its immediate textual
+# neighbours (same chapter, verse +/- 1): adjacent verses are
+# legitimately near, but a trail of next-verses is a reading order,
+# not a discovery.
+KINDRED_ENABLED = os.environ.get('KINDRED_TRAIL_ENABLED', '') == '1'
+KINDRED_INLINE_COUNT = 5
+KINDRED_FULL_COUNT = 12
+
+
+def _kindred_neighbours(book_id, chapter, verse, limit):
+    """(source_meta_row, [neighbour_meta_rows]) or None when the
+    verse has no meta row."""
+    b = bible()
+    src = b.execute(
+        'SELECT book_id, chapter, verse, book_name, has_hebrew,'
+        ' has_greek, has_ylt, has_geez, embedding::text AS emb'
+        ' FROM meta_verse_embeddings WHERE book_id=%s'
+        ' AND chapter=%s AND verse=%s',
+        (book_id, chapter, verse)).fetchone()
+    if not src:
+        return None
+    rows = b.execute(
+        'SELECT book_id, chapter, verse, book_name, has_hebrew,'
+        ' has_greek, has_ylt, has_geez FROM meta_verse_embeddings'
+        ' WHERE NOT (book_id=%s AND chapter=%s AND verse=%s)'
+        ' AND NOT (book_id=%s AND chapter=%s AND verse BETWEEN %s AND %s)'
+        ' ORDER BY embedding <=> %s::vector LIMIT %s',
+        (book_id, chapter, verse, book_id, chapter, verse - 1,
+         verse + 1, src['emb'], limit)).fetchall()
+    return src, rows
+
+
+def _kindred_badges(row):
+    out = []
+    if row['has_hebrew']:
+        out.append('H')
+    if row['has_greek']:
+        out.append('G')
+    if row['has_ylt']:
+        out.append('Y')
+    if row['has_geez']:
+        out.append('Gz')
+    return ' '.join(out)
+
+
+def _kindred_verse_link(book_id, chapter, verse):
+    if book_id in MEQABYAN_BOOKS:
+        return u(f'/meqabyan/{book_id}/{chapter}#v{verse}')
+    return u(f'/verse/{book_id}/{chapter}/{verse}')
+
+
+def _kindred_verse_text(book_id, chapter, verse):
+    """Readable text for a trail entry: KJV (from kjv_words) for
+    books 1-66, the Ge'ez text for Meqabyan — the design's default
+    of KJV for consistency with the feed."""
+    b = bible()
+    if book_id in MEQABYAN_BOOKS:
+        r = b.execute(
+            'SELECT text FROM geez_verses WHERE book_id=%s'
+            ' AND chapter=%s AND verse=%s',
+            (book_id, chapter, verse)).fetchone()
+        return r['text'] if r else ''
+    v = b.execute(
+        'SELECT verse_id FROM verses WHERE book_id=%s'
+        ' AND chapter=%s AND verse=%s',
+        (book_id, chapter, verse)).fetchone()
+    if not v:
+        return ''
+    t = b.execute(
+        "SELECT string_agg(kjv_word, ' ' ORDER BY kjv_pos) AS txt"
+        ' FROM kjv_words WHERE verse_id=%s',
+        (v['verse_id'],)).fetchone()
+    return t['txt'] if t and t['txt'] else ''
+
+
+def _kindred_entry_html(row, with_trail_link=False):
+    ref = f"{row['book_name']} {row['chapter']}:{row['verse']}"
+    link = _kindred_verse_link(row['book_id'], row['chapter'],
+                               row['verse'])
+    badges = _kindred_badges(row)
+    text = _kindred_verse_text(row['book_id'], row['chapter'],
+                               row['verse'])
+    entry = (f'<li><a href="{link}">{ref}</a>'
+             f' <span class="dim">[{badges}]</span> — {text}')
+    if with_trail_link:
+        entry += (f' <a href="{u(f"/kindred/{row["book_id"]}/{row["chapter"]}/{row["verse"]}")}">'
+                  'its kindred verses</a>')
+    return entry + '</li>'
+
+
+def _kindred_section_html(n, c, v):
+    """Compact top-5 trail for the verse page; '' when the flag is
+    off or the verse has no meta row."""
+    if not KINDRED_ENABLED:
+        return ''
+    got = _kindred_neighbours(n, c, v, KINDRED_INLINE_COUNT)
+    if not got:
+        return ''
+    _src, rows = got
+    if not rows:
+        return ''
+    items = ''.join(_kindred_entry_html(r) for r in rows)
+    return (f'<h3>Kindred verses</h3><ul>{items}</ul>'
+            f'<p><a href="{u(f"/kindred/{n}/{c}/{v}")}">'
+            'All kindred verses</a></p>')
+
+
+@app.route('/kindred/<int:n>/<int:c>/<int:v>')
+def kindred(n, c, v):
+    if not KINDRED_ENABLED:
+        return 'Not found', 404
+    got = _kindred_neighbours(n, c, v, KINDRED_FULL_COUNT)
+    if not got:
+        return 'Verse not found', 404
+    src, rows = got
+    ref = f"{src['book_name']} {c}:{v}"
+    parts = [f'<h2>Kindred verses — {ref}</h2>']
+    if n in MEQABYAN_BOOKS:
+        parts.append('<p>Meqabyan verses carry Ge\'ez only, so this'
+                     ' trail stays within Meqabyan.</p>')
+    parts.append('<p>The verses whose combined text lies nearest'
+                 ' this one, nearest first.</p><ul>')
+    parts.extend(_kindred_entry_html(r, with_trail_link=True)
+                 for r in rows)
+    parts.append('</ul>')
+    parts.append(f'<p><a href="{_kindred_verse_link(n, c, v)}">'
+                 f'Back to {ref}</a></p>')
+    return render(f'Kindred verses — {ref}', ''.join(parts),
+                  current_translation())
 
 
 # ---------------------------------------------------------------- Meqabyan interlinear
@@ -4196,9 +4731,12 @@ def meqabyan_chapter(n, c):
                     f'<span class="mqs" lang="gez">{surf}</span>'
                     f'<span class="mqg mq-unres-g">'
                     f'— unresolved</span></a>')
+        kindred_link = (
+            f' <a href="{u(f"/kindred/{n}/{c}/{vr["verse"]}")}">'
+            'kindred verses</a>' if KINDRED_ENABLED else '')
         blocks.append(f'<div class="mq-verse" id="v{vr["verse"]}">'
                       f'<span class="vnum">{vr["verse"]}</span>'
-                      + ''.join(cells) + '</div>')
+                      + ''.join(cells) + kindred_link + '</div>')
     unres = total - glossed
     pct = (100.0 * glossed / total) if total else 0.0
     coverage = (f'<p class="mq-cover">{glossed} of {total} words '
