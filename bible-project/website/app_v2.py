@@ -4098,12 +4098,15 @@ _GEEZ_SERIES = {
 _GEEZ_VOWELS = ('a', 'u', 'i', 'ā', 'e', 'ə', 'o')
 _GEEZ_LABIALIZED = {
     0x120F: 'lʷa', 0x121F: 'mʷa', 0x122F: 'rʷa', 0x1237: 'sʷa',
-    0x123F: 'šʷa', 0x124B: 'qʷa', 0x124D: 'qʷə', 0x1267: 'bʷa',
+    0x123F: 'šʷa', 0x1267: 'bʷa',
     0x127F: 'čʷa', 0x128B: 'ḥʷa', 0x1297: 'nʷa', 0x12A7: 'ʾa',
     0x12BB: 'ḵʷa', 0x12CF: 'ʿʷa', 0x12DF: 'zʷa', 0x12EF: 'yʷa',
-    0x12F7: 'dʷa', 0x1307: 'ǧʷa', 0x130F: 'gʷa', 0x1327: 'ṭʷa',
+    0x12F7: 'dʷa', 0x1307: 'ǧʷa', 0x1327: 'ṭʷa',
     0x133F: 'ṣʷa', 0x134F: 'fʷa',
 }
+# Full labialized paradigms (ቀ and ገ carry all seven orders labialized,
+# plus an eighth -a form): base -> consonant + ʷ, vowels as _GEEZ_VOWELS.
+_GEEZ_LABIAL_SERIES = {0x1248: 'qʷ', 0x1310: 'gʷ'}
 _GEEZ_NUMERALS = {
     0x1369: '1', 0x136A: '2', 0x136B: '3', 0x136C: '4', 0x136D: '5',
     0x136E: '6', 0x136F: '7', 0x1370: '8', 0x1371: '9', 0x1372: '10',
@@ -4126,6 +4129,15 @@ def _geez_transliterate(text):
         elif cp in _GEEZ_PUNCT:
             out.append(_GEEZ_PUNCT[cp])
         else:
+            done = False
+            for base, cons in _GEEZ_LABIAL_SERIES.items():
+                if base <= cp <= base + 7:
+                    out.append(cons + ('a' if cp == base + 7
+                                       else _GEEZ_VOWELS[cp - base]))
+                    done = True
+                    break
+            if done:
+                continue
             for base, cons in _GEEZ_SERIES.items():
                 if base <= cp <= base + 6:
                     out.append(cons + _GEEZ_VOWELS[cp - base])
