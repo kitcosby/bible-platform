@@ -48,6 +48,9 @@ COMMON = [U("he", 1, 1, i, 1, "COMMON", "and", vec(1, 0, 0))
           for i in range(1, 61)]
 
 WORDS_POINTED = {(2, 1, 1, 1): "BR"}        # fallback surface lookup
+UNPOINTED_AT = {(1, 1, 1, 2): "LHYM"}       # words.unpointed at coord
+DRESSES = {}                                # unpointed -> [pointed]
+KEYMAP = {}                                 # pointed -> unpointed
 WORD_IDS = {(1, 1, 3, 1): 9001}             # he neighbour card link
 BRIDGE_STRONGS = {(43, 1, 1, 3): "G2316"}   # gr neighbour -> strongs
 GNTS_LEMMA = {(40, 1, 1, 1): "λόγος"}        # gr neighbour -> lemma
@@ -81,10 +84,16 @@ class Cursor:
 
 
 class FakeCorpus:
-    def __init__(self, units=None):
+    def __init__(self, units=None, unpointed_at=None, dresses=None,
+                 keymap=None):
         self.units = UNITS if units is None else units
+        self.unpointed_at = UNPOINTED_AT if unpointed_at is None \
+            else unpointed_at
+        self.dresses = DRESSES if dresses is None else dresses
+        self.keymap = KEYMAP if keymap is None else keymap
         self.last_anchor_limit = None
         self.last_anchor_rows = None
+        self.last_anchor_surfaces = None
 
     def execute(self, sql, params=()):
         q = " ".join(sql.lower().split())
@@ -110,15 +119,39 @@ class FakeCorpus:
                     return Cursor([{"surface": un["surface"]}])
             return Cursor([])
         if "as emb from interlinear_embeddings" in q:
-            lang, surface, limit = params[0], params[1], int(params[2])
+            lang, dresses, limit = (params[0], list(params[1]),
+                                    int(params[2]))
             rows = [un for un in self.units
-                    if un["lang"] == lang and un["surface"] == surface]
+                    if un["lang"] == lang
+                    and un["surface"] in dresses]
             rows.sort(key=lambda un: (un["book_id"], un["chapter"],
                                       un["verse"], un["position"]))
             self.last_anchor_limit = limit
             self.last_anchor_rows = len(rows[:limit])
+            self.last_anchor_surfaces = dresses
             return Cursor([{"emb": un["emb"]} for un in rows[:limit]])
-        # ---- anchor surface fallbacks
+        if "select distinct surface from interlinear_embeddings" in q:
+            seen = []
+            for un in self.units:
+                if un["lang"] == params[0] \
+                        and un["surface"] not in seen:
+                    seen.append(un["surface"])
+            return Cursor([{"surface": s} for s in seen])
+        # ---- anchor surface fallbacks + stem tables
+        if "select w.unpointed as unpointed from words w" in q:
+            s = self.unpointed_at.get(tuple(params))
+            return Cursor([{"unpointed": s}] if s else [])
+        if "select distinct pointed as surface, unpointed" in q:
+            return Cursor([{"surface": s,
+                            "unpointed": self.keymap.get(s, s)}
+                           for s in params[0]])
+        if "select distinct pointed as surface from words" in q:
+            ds = self.dresses.get(params[0])
+            if ds is None:
+                ds = [params[0]] if any(
+                    un["surface"] == params[0] for un in self.units) \
+                    else []
+            return Cursor([{"surface": s} for s in ds])
         if "select w.pointed as surface from words w" in q:
             s = WORDS_POINTED.get(tuple(params))
             return Cursor([{"surface": s}] if s else [])
@@ -202,20 +235,20 @@ class WordConstellationTests(unittest.TestCase):
     def test_grouping_best_distance_and_top_cap(self):
         rows = []
         for i in range(15):  # 15 distinct groups, distances shuffled
-            rows.append(dict(lang="gr", surface=f"f{i}", gloss="g",
-                             book_id=40, chapter=1, verse=1, position=1,
-                             dist=(15 - i) / 100.0))
+            rows.append(dict(lang="gr", surface="form" + chr(97 + i),
+                             gloss="g", book_id=40, chapter=1, verse=1,
+                             position=1, dist=(15 - i) / 100.0))
         # a duplicate group with a worse distance must not displace
         # the better unit already recorded for it
-        rows.append(dict(lang="gr", surface="f14", gloss="g",
+        rows.append(dict(lang="gr", surface="formo", gloss="g",
                          book_id=41, chapter=9, verse=9, position=9,
                          dist=0.99))
         groups = mod._constellation_group(rows, "he", "LHYM")
         self.assertEqual(len(groups), mod.CONSTELLATION_TOP)
         dists = [g["dist"] for g in groups]
         self.assertEqual(dists, sorted(dists))
-        best_f14 = next(g for g in groups if g["surface"] == "f14")
-        self.assertEqual(best_f14["book_id"], 40)  # the nearer unit
+        best_formo = next(g for g in groups if g["surface"] == "formo")
+        self.assertEqual(best_formo["book_id"], 40)  # the nearer unit
 
     def test_grouping_excludes_anchor_form_any_gloss(self):
         rows = [dict(lang="he", surface="LHYM", gloss="God",
@@ -282,7 +315,7 @@ class WordConstellationTests(unittest.TestCase):
         self.assertIn("Words that mean alike", html_out)
         self.assertIn("neighbours by usage, not translation equivalents",
                       html_out)
-        self.assertIn("θεός", html_out)
+        self.assertIn("θεοσ", html_out)  # stem form, not the dress
         self.assertIn("አምላክ", html_out)
         self.assertNotIn("LHYM", html_out)       # anchor form excluded
         self.assertNotIn("cosine", html_out.lower())
@@ -308,6 +341,106 @@ class WordConstellationTests(unittest.TestCase):
         self.assertEqual(gr_link, "/gword/G2316")
         self.assertTrue(gr_lemma_link.startswith("/gword/lemma:"))
         self.assertTrue(gz_link.startswith("/meqabyan/word/"))
+
+    # ------------------------------------------------ stem grouping
+    def test_hebrew_pointed_variants_collapse_modal_gloss(self):
+        rows = [
+            # the anchor stem אלהיכ is excluded by key
+            dict(lang="he", surface="אֱלֹהֶיךָ", gloss="your God",
+                 book_id=1, chapter=1, verse=1, position=2, dist=0.0),
+            # one stem, three dresses; the best unit's gloss is the
+            # minority one — the modal gloss must win
+            dict(lang="he", surface="אֱלֹהִים", gloss="gods",
+                 book_id=1, chapter=1, verse=1, position=3, dist=0.10),
+            dict(lang="he", surface="אֱלֹהֵים", gloss="God",
+                 book_id=1, chapter=1, verse=3, position=1, dist=0.20),
+            dict(lang="he", surface="אֱלֹהִים׃", gloss="God",
+                 book_id=1, chapter=1, verse=4, position=1, dist=0.30),
+            # a second stem, nearer
+            dict(lang="he", surface="מֶלֶךְ", gloss="king",
+                 book_id=1, chapter=1, verse=5, position=1, dist=0.05),
+        ]
+        groups = mod._constellation_group(rows, "he", "אלהיכ")
+        self.assertEqual([g["form"] for g in groups],
+                         ["מלכ", "אלהימ"])
+        elohim = groups[1]
+        self.assertEqual(elohim["gloss"], "God")       # modal, 2 of 3
+        self.assertEqual(elohim["surface"], "אֱלֹהִים")  # best unit
+        self.assertEqual(elohim["dist"], 0.10)
+
+    def test_greek_punctuation_variants_collapse(self):
+        rows = [
+            dict(lang="gr", surface="λόγος,", gloss="word",
+                 book_id=43, chapter=1, verse=1, position=1, dist=0.40),
+            dict(lang="gr", surface="λόγος.", gloss="word",
+                 book_id=43, chapter=1, verse=2, position=1, dist=0.30),
+            dict(lang="gr", surface="λόγος·", gloss="word",
+                 book_id=43, chapter=1, verse=3, position=1, dist=0.20),
+            dict(lang="gr", surface="Λόγος", gloss="speech",
+                 book_id=43, chapter=1, verse=4, position=1, dist=0.10),
+            # the anchor stem θεοσ is excluded by key
+            dict(lang="gr", surface="θεός", gloss="God",
+                 book_id=43, chapter=1, verse=1, position=3, dist=0.01),
+        ]
+        groups = mod._constellation_group(rows, "gr", "θεοσ")
+        self.assertEqual(len(groups), 1)
+        # casefold folds final sigma to σ, as in the bridge repair
+        self.assertEqual(groups[0]["form"], "λογοσ")
+        self.assertEqual(groups[0]["gloss"], "word")  # modal, 3 of 4
+
+    def test_geez_paradigm_sorts_and_punctuation_collapses(self):
+        rows = [
+            dict(lang="gz", surface="ሀለወከ", gloss="you are",
+                 book_id=93, chapter=5, verse=8, position=8, dist=0.02),
+            dict(lang="gz", surface="ሀለወከ፡", gloss="you are",
+                 book_id=93, chapter=5, verse=9, position=1, dist=0.03),
+            dict(lang="gz", surface="ሀለወክሙ", gloss="you (pl.) are",
+                 book_id=93, chapter=5, verse=10, position=1, dist=0.05),
+            dict(lang="gz", surface="ሀለወ", gloss="is",
+                 book_id=93, chapter=6, verse=1, position=1, dist=0.09),
+        ]
+        groups = mod._constellation_group(rows, "gz", "ሀሎከ")
+        self.assertEqual([g["form"] for g in groups],
+                         ["ሀለወከ", "ሀለወክሙ", "ሀለወ"])
+        self.assertEqual(groups[0]["gloss"], "you are")
+
+    def test_anchor_gathers_every_dress_of_the_stem(self):
+        units = [
+            U("he", 1, 1, 1, 2, "אֱלֹהֶיךָ", "your God", vec(1, 0, 0)),
+            U("he", 1, 1, 2, 1, "אֱלֹהֵיךָ", "your God", vec(0, 1, 0)),
+            U("he", 1, 1, 3, 1, "אלהיך", "your God", vec(0, 0, 1)),
+            U("he", 1, 1, 4, 1, "מֶלֶךְ", "king", vec(0, 0, 1)),
+        ]
+        corpus = FakeCorpus(
+            units,
+            unpointed_at={(1, 1, 1, 2): "אלהיכ"},
+            dresses={"אלהיכ": ["אֱלֹהֶיךָ", "אֱלֹהֵיךָ", "אלהיך"]})
+        with self.ctx(), patch.object(mod, "bible", return_value=corpus):
+            got = mod._constellation_anchor("he", 1, 1, 1, 2)
+        self.assertIsNotNone(got)
+        surface, key, mean = got
+        self.assertEqual(surface, "אֱלֹהֶיךָ")
+        self.assertEqual(key, "אלהיכ")
+        self.assertEqual(set(corpus.last_anchor_surfaces),
+                         {"אֱלֹהֶיךָ", "אֱלֹהֵיךָ", "אלהיך"})
+        self.assertEqual(corpus.last_anchor_rows, 3)
+        for x in mean:  # centroid of all three dresses, not one
+            self.assertAlmostEqual(x, 1 / 3, places=6)
+
+    def test_geez_helper_anchor_and_grouping(self):
+        units = [
+            U("gz", 93, 5, 8, 7, "ሀሎከ", "you are", vec(1, 0, 0)),
+            U("gz", 93, 5, 8, 8, "ሀለወከ", "you are", vec(0.98, 0.02, 0)),
+            U("gz", 93, 5, 9, 1, "ሀለወከ፡", "you are", vec(0.97, 0.03, 0)),
+            U("gz", 93, 5, 10, 1, "ሀለወክሙ", "you (pl.) are",
+              vec(0.9, 0.1, 0)),
+            U("gz", 93, 6, 1, 1, "ሀለወ", "is", vec(0.8, 0.2, 0)),
+        ]
+        corpus = FakeCorpus(units)
+        with self.ctx(), patch.object(mod, "bible", return_value=corpus):
+            groups = mod.constellation("gz", 93, 5, 8, 7)
+        self.assertEqual([g["form"] for g in groups],
+                         ["ሀለወከ", "ሀለወክሙ", "ሀለወ"])
 
     # ------------------------------------------------ card integration
     def test_hebrew_card_flag_off_unchanged(self):
