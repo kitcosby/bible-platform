@@ -415,6 +415,25 @@ closed unilaterally (Kit's call). YLT remains COMPUTED
 best-effort, NOT authoritative; 'computed' labels unchanged.
 Local DB only — no laptop/PostgreSQL ship, no GitHub push.
 
+**YLT alignment recall pass, round 5 (2026-12-22, U-14 round 5,
+NOTATION_LEDGER.md §10) — GATE FAILED, NO LIVE CHANGE.**
+`build_ylt_recall_pass5.py` targeted the 38,575 uncovered
+non-content morph-class words (outside {A,D,N,V}) with exact-token
+evidence attested by ≥2 of 3 families (own gloss headwords, own KJV
+tokens, root-family `lexicon_ylt_rendering` tokens), caps
+0.20/0.30/0.50. Gold-set gate (trial copy, staged anchored → U-11 →
+U-12 → U-13 → round 4 → round 5): combined precision 0.8006 /
+0.7991 / 0.7967 at the three caps, all below the required 0.8009
+operating point (H3068 drift 0), so the pass was NOT applied — the
+live DB is md5-identical to its pre-pass backup
+`bible_v2.db.bak-u14r5-pre`. Coverage unchanged: `ylt_renderings`
+**384,770 rows**; distinct Hebrew words hit **203,622 of 264,217
+(77.0662%)**. The non-content class is recorded as exhausted at
+this evidence standard; the 60,595-word remainder stays classified
+in NOTATION_LEDGER.md §10 U-14 round 5, never guessed. YLT remains
+COMPUTED best-effort, NOT authoritative; 'computed' labels
+unchanged. Local DB only — no laptop/PostgreSQL ship, no GitHub push.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.

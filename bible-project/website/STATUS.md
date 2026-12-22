@@ -899,3 +899,19 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   U-14 not closed unilaterally (Kit's call). YLT remains
   COMPUTED best-effort, NOT authoritative; 'computed' labels
   unchanged. Local DB only — no PG ship, no push.
+
+- **U-14 YLT recall pass, round 5 (2026-12-22) — GATE FAILED, NO
+  LIVE CHANGE** — `build_ylt_recall_pass5.py` targeted the 38,575
+  uncovered non-content morph-class words (outside {A,D,N,V}) with
+  exact-token ≥2-of-3-family evidence, caps 0.20/0.30/0.50. Gold
+  gate on a trial copy: combined precision 0.8006 / 0.7991 /
+  0.7967, all below the required 0.8009 operating point (H3068
+  drift 0), so nothing was applied; live DB md5-identical to
+  backup `bible_v2.db.bak-u14r5-pre`. Coverage unchanged:
+  `ylt_renderings` **384,770 rows**; distinct Hebrew words hit
+  **203,622 of 264,217 = 77.0662%**; `lexicon_ylt_rendering`
+  250,881 rows (110,536 groups). Non-content class recorded as
+  exhausted at this evidence standard; remainder 60,595 words
+  classified in NOTATION_LEDGER.md §10 U-14 round 5, never
+  guessed. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged. Local DB only — no PG ship, no push.
