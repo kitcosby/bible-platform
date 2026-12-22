@@ -4616,8 +4616,9 @@ def kindred(n, c, v):
     ref = f"{src['book_name']} {c}:{v}"
     parts = [f'<h2>Kindred verses — {ref}</h2>']
     if n in MEQABYAN_BOOKS:
-        parts.append('<p>Meqabyan verses carry Ge\'ez only, so this'
-                     ' trail stays within Meqabyan.</p>')
+        parts.append('<p>Meqabyan verses carry Ge\'ez only, so their'
+                     ' kindred are drawn from that single-language'
+                     ' space.</p>')
     parts.append('<p>The verses whose combined text lies nearest'
                  ' this one, nearest first.</p><ul>')
     parts.extend(_kindred_entry_html(r, with_trail_link=True)
