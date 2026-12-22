@@ -2,6 +2,36 @@
 
 Newest first. Each entry is the version as tagged in the repository.
 
+## v2026.12.22.2 — 2026-12-22
+
+**Greek interlinear bridge repair (Phase 2) complete — the repair is finished.**
+
+- Phase 2 took the residue Phase 1 could not reach: 5,578 suspect
+  units inside repaired verses (tokens with no alignment row, whose
+  glosses were positional inheritances) plus the 239 never-resolved
+  tokens. Method: within-verse sequence alignment anchored on the
+  Phase 1-certain assignments, with the own-word route (own lemma →
+  project rulings → Dodson) where no counterpart exists.
+- The aligner was validated before it was trusted: on fully-known
+  verses with assignments masked, it recovered **99.4%** of glosses;
+  the own-word route agreed with known truth on **98.1%** of 51,463
+  determinate tokens.
+- Applied: **3,575 gloss corrections + 230 newly staged units**, all
+  with byte-exact assertions, zero skips, re-embedded with zero
+  failures. A further 1,856 residue units proved already correct and
+  were left unwritten. Greek interlinear final state: **137,545
+  units, all embedded, none pending** (interlinear total 329,965).
+- The demonstration verse is closed: at 1 Thess 3:2, ⸀ὑπὲρ now reads
+  "in behalf of, above" (its own gloss) and συνεργὸν "a fellow
+  worker."
+- Stated limits: **156 units remain held** — 147 keep their inherited
+  glosses byte-identical (no defensible placement or route) and 9
+  tokens remain unstaged. The Greek interlinear is now as repaired
+  as the evidence in hand allows; anything further needs new
+  evidence, not more method. Rollback snapshots of every phase are
+  kept in the database.
+- Detail: `sources/embeddings/GREEK_BRIDGE_REPAIR_PHASE2_2026-12-22.md`.
+
 ## v2026.12.22.1 — 2026-12-22
 
 **Greek interlinear bridge repair (Phase 1) complete.**
