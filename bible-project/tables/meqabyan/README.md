@@ -42,6 +42,14 @@ Notes from the 2026-12-21 glossing
   They still carry their Latin entry text in the CSV, deliberately: they are
   not in the lists below (they are not blank), but they are not finished
   glosses either. They wait on the same witnesses as the residue.
+  *(Superseded in part, 2026-12-21: the owner then directed that the Latin
+  itself be translated. The 51 forks remain **unsettled** — no sense was
+  chosen, and where an entry lists several candidate senses the English
+  keeps them all — but their text in the CSV is now English, not Latin.
+  The same pass corrected the language label on the 25 composed-exception
+  rows whose text was already English. One row, ምራት, still carries its
+  original text: it is a Ge'ez cross-reference fragment with no Latin
+  sentence to translate.)*
 - **The layer is now a reader.** The word-over-gloss mapping ships as an
   interlinear reader on the project website: every Ge'ez word over its gloss,
   unresolved words marked as unresolved, each gloss opening to its entry and
