@@ -1555,6 +1555,11 @@ def word_detail(wid):
              f'<p>{bib_cnt} verse(s) use <span class="heb">{html.escape(unp or "")}</span>'
              + (' (showing first 200)' if bib_cnt > 200 else '') + '</p>'
              f'<ul>{bib_items}</ul>')
+    # item 6: machine neighbours below the attested verse list;
+    # '' unless WORD_CONSTELLATION_ENABLED=1 (flag-off cards are
+    # byte-identical to before).
+    body += _constellation_section_html(
+        'he', w['book_id'], w['chapter'], w['verse'], w['word_pos'])
     body += f'<p><a href="{u("/verse/" + str(w["book_id"]) + "/" + str(w["chapter"]) + "/" + str(w["verse"]) + tqs(trans))}">back to verse</a></p>'
     return render(f'Word {wid} — {w["pointed"] or w["unpointed"]}', body, trans)
 
@@ -3772,6 +3777,12 @@ def gword(key):
                 + (f' — {html.escape(gloss)}' if gloss else '')
                 + f'</p><p>{len(rows)} occurrence(s) in the SBLGNT '
                   f'text:</p><ul>{occ_html(rows)}</ul>')
+        if CONSTELLATION_ENABLED:
+            anchor = _gword_lemma_anchor(lemma)
+            if anchor:
+                body += _constellation_section_html(
+                    'gr', anchor['book_id'], anchor['chapter'],
+                    anchor['verse'], anchor['position'])
         return render(f'{lemma} — Greek word card', body,
                       current_translation())
     s = key.upper()
@@ -3818,6 +3829,12 @@ def gword(key):
     if lxx_rows:
         parts.append(f'<h3>Septuagint — {len(lxx_rows)} verse(s)</h3>'
                      f'<ul>{occ_html(lxx_rows)}</ul>')
+    if CONSTELLATION_ENABLED:
+        anchor = _gword_strongs_anchor(s)
+        if anchor:
+            parts.append(_constellation_section_html(
+                'gr', anchor['book_id'], anchor['chapter'],
+                anchor['verse'], anchor['position']))
     return render(f'{s} — Greek word card', ''.join(parts),
                   current_translation())
 
@@ -4644,6 +4661,411 @@ def kindred(n, c, v):
                  f'Back to {ref}</a></p>')
     return render(f'Kindred verses — {ref}', ''.join(parts),
                   current_translation())
+
+
+# ---------------------------------------------------------------- word constellation
+# Item 6 (design 2026-12-21): "Words that mean alike" — word forms
+# whose glossed occurrences lie nearest this word's occurrences in
+# interlinear_embeddings (bge-m3; one shared space for Hebrew, Greek
+# and Ge'ez word units). Appended BELOW the bibliomancy verse list on
+# the Hebrew and Greek word cards; the attested verse list stays
+# first and primary. The list is ranked and shows NO similarity
+# numbers (Kit's ruling for machine-neighbour lists, 2026-12-21),
+# and it is labelled as neighbours by usage, not translation
+# equivalents. Behind WORD_CONSTELLATION_ENABLED=1 (the env-flag
+# pattern of the other items); no new routes, no writes.
+# Words with no embedded units (Ge'ez unresolved forms were never
+# embedded — nothing was embedded with an invented gloss) get no
+# section at all: it omits itself silently rather than show an
+# empty promise.
+# Anchor: the unit at (lang, book, chapter, verse, position) names
+# the word; the anchor vector is the mean of its stem's own
+# occurrence units, capped at the first 50 occurrences so very
+# common words do not anchor on thousands of units (the design's
+# frequency-skew rule). Position semantics were verified against
+# the app's own word tables before build (dependency D-3): Hebrew
+# position == words.word_pos and Ge'ez position == meqabyan_words
+# .position, exact on the checked sample; Greek position ==
+# gnts_words.position, exact — but Greek GLOSSES arrived via the
+# gnts->gnt position bridge, which drifts where the two Greek
+# editions tokenize differently, so Greek neighbours are labelled
+# approximate in the section itself.
+# Stem grouping (Kit's ruling, 2026-12-22): constellations group
+# and anchor by STEM, not by dressed surface — "the word stems are
+# closely related despite the vowels being different," and the
+# punctuation marks do not belong. Hebrew key = the consonantal
+# stem, taken from the app tables' own key (words.unpointed, the
+# same key the Hebrew card's bibliomancy already uses); the anchor
+# gathers EVERY pointed dress of the stem (303 units under
+# אלהיכ "your God", where the surface-grouped version anchored on
+# one dress's handful). Greek key = the bridge repair's normalized
+# form (NFD accent-strip, case-fold, punctuation/apparatus strip).
+# Ge'ez key = the surface minus punctuation. A neighbour group
+# displays its stem form and ONE representative gloss — the most
+# frequent gloss among the group's candidate units (ties: the
+# best-distance unit's gloss). D-3-style gate, run before build:
+# naive mark-stripping agrees with words.unpointed on only 59% of
+# Hebrew units (the table also maps final letters to regular forms
+# and keeps maqaf as '-'), so Hebrew keys are table-derived
+# wherever the tables reach; the code strip — with those two table
+# rules folded in — agrees on 99.97% and serves only as fallback
+# for surfaces the tables do not cover.
+CONSTELLATION_ENABLED = os.environ.get(
+    'WORD_CONSTELLATION_ENABLED', '') == '1'
+CONSTELLATION_ANCHOR_CAP = 50
+CONSTELLATION_CANDIDATES = 200
+CONSTELLATION_TOP = 10
+
+import unicodedata
+
+_HEB_FINALS = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'}
+_GR_APPARATUS = '⸀⸂⸃⸄⸅⸁'
+
+
+def _constellation_key(lang, surface):
+    """The stem key a surface groups under, in code. Hebrew:
+    consonantal skeleton — cantillation/niqqud (U+0591–U+05C7)
+    stripped, maqaf kept as '-' (as words.unpointed keeps it),
+    final letters folded to regular forms, other punctuation and
+    format characters dropped. Greek: the bridge repair's
+    norm_surface, verbatim — apparatus marks stripped, NFD
+    accent-strip, case-fold, letters and the elision mark kept.
+    Ge'ez: punctuation and separators stripped."""
+    s = surface or ''
+    if lang == 'he':
+        out = []
+        for c in s:
+            if c == '־':  # maqaf: words.unpointed keeps it as '-'
+                out.append('-')
+                continue
+            if 0x0591 <= ord(c) <= 0x05C7:
+                continue
+            cat = unicodedata.category(c)
+            if cat[0] in 'PZ' or cat == 'Cf':
+                continue
+            out.append(_HEB_FINALS.get(c, c))
+        return ''.join(out)
+    if lang == 'gr':
+        for ch in _GR_APPARATUS:
+            s = s.replace(ch, '')
+        s = unicodedata.normalize('NFD', s)
+        s = ''.join(c for c in s
+                    if unicodedata.category(c) != 'Mn')
+        s = s.casefold()
+        return ''.join(c for c in s if c.isalpha() or c == '’')
+    if lang == 'gz':
+        return ''.join(
+            c for c in s
+            if unicodedata.category(c)[0] not in 'PZ'
+            and unicodedata.category(c) != 'Cf')
+    return s
+
+
+def _constellation_surface_at(lang, book_id, chapter, verse, position):
+    """The surface the app's own tables show at this coordinate, or
+    None. Fallback for an anchor occurrence that has no embedded
+    unit of its own (e.g. a Hebrew word with no YLT alignment
+    rendering): the form may still be embedded at other occurrences.
+    The tables read here are the very tables the units were staged
+    from, so the surface found is the staged surface."""
+    b = bible()
+    if lang == 'he':
+        r = b.execute(
+            'SELECT w.pointed AS surface FROM words w'
+            ' JOIN verses v ON v.verse_id=w.verse_id'
+            ' WHERE v.book_id=%s AND v.chapter=%s AND v.verse=%s'
+            ' AND w.word_pos=%s',
+            (book_id, chapter, verse, position)).fetchone()
+        return r['surface'] if r else None
+    if lang == 'gr':
+        r = b.execute(
+            'SELECT w.surface AS surface FROM gnts_words w'
+            ' JOIN gnts_verses gv ON gv.gnt_verse_id=w.gnt_verse_id'
+            ' WHERE gv.book_id=%s AND gv.chapter=%s AND gv.verse=%s'
+            ' AND w.position=%s',
+            (book_id, chapter, verse, position)).fetchone()
+        return r['surface'] if r else None
+    if lang == 'gz':
+        r = meqdb().execute(
+            'SELECT w.surface AS surface FROM meqabyan_words w'
+            ' JOIN verses vv ON vv.verse_id=w.verse_id'
+            ' WHERE vv.book_id=? AND vv.chapter=? AND vv.verse=?'
+            ' AND w.position=?',
+            (book_id, chapter, verse, position)).fetchone()
+        return r['surface'] if r else None
+    return None
+
+
+def _constellation_unpointed_at(book_id, chapter, verse, position):
+    """The words table's own stem key (unpointed) at this Hebrew
+    coordinate, or None."""
+    r = bible().execute(
+        'SELECT w.unpointed AS unpointed FROM words w'
+        ' JOIN verses v ON v.verse_id=w.verse_id'
+        ' WHERE v.book_id=%s AND v.chapter=%s AND v.verse=%s'
+        ' AND w.word_pos=%s',
+        (book_id, chapter, verse, position)).fetchone()
+    return r['unpointed'] if r else None
+
+
+def _constellation_stem(lang, surface, book_id, chapter, verse,
+                        position):
+    """(stem key, [dressed surfaces]) for the anchor form. Hebrew
+    keys come from the words table: the unpointed at the anchor
+    coordinate names the stem, and every pointed dress of that
+    stem in the table is gathered. Other languages (and Hebrew
+    coordinates the table does not reach) fall back to the code
+    key over the language's distinct unit surfaces."""
+    b = bible()
+    if lang == 'he':
+        unp = _constellation_unpointed_at(book_id, chapter, verse,
+                                          position)
+        if unp:
+            rows = b.execute(
+                'SELECT DISTINCT pointed AS surface FROM words'
+                ' WHERE unpointed=%s', (unp,)).fetchall()
+            dresses = [r['surface'] for r in rows]
+            if surface not in dresses:
+                dresses.append(surface)
+            return unp, dresses
+    key = _constellation_key(lang, surface)
+    rows = b.execute(
+        'SELECT DISTINCT surface FROM interlinear_embeddings'
+        ' WHERE lang=%s', (lang,)).fetchall()
+    dresses = [r['surface'] for r in rows
+               if _constellation_key(lang, r['surface']) == key]
+    if surface not in dresses:
+        dresses.append(surface)
+    return key, dresses
+
+
+def _constellation_anchor(lang, book_id, chapter, verse, position):
+    """(surface, stem_key, mean_vector) for the anchor word at
+    this coordinate, or None when its stem has no embedded units.
+    The anchor vector is the mean of the stem's own occurrence
+    units — every dressed variant of the stem, capped at the
+    first CONSTELLATION_ANCHOR_CAP occurrences."""
+    b = bible()
+    unit = b.execute(
+        'SELECT surface FROM interlinear_embeddings WHERE lang=%s'
+        ' AND book_id=%s AND chapter=%s AND verse=%s AND position=%s',
+        (lang, book_id, chapter, verse, position)).fetchone()
+    surface = unit['surface'] if unit else None
+    if surface is None:
+        surface = _constellation_surface_at(lang, book_id, chapter,
+                                            verse, position)
+    if surface is None:
+        return None
+    key, dresses = _constellation_stem(lang, surface, book_id,
+                                       chapter, verse, position)
+    if not dresses:
+        return None
+    rows = b.execute(
+        'SELECT embedding::text AS emb FROM interlinear_embeddings'
+        ' WHERE lang=%s AND surface = ANY(%s)'
+        ' ORDER BY book_id, chapter, verse, position LIMIT %s',
+        (lang, dresses, CONSTELLATION_ANCHOR_CAP)).fetchall()
+    if not rows:
+        return None
+    vecs = [_rhythm_parse_vector(r['emb']) for r in rows]
+    mean = [sum(col) / len(vecs) for col in zip(*vecs)]
+    return surface, key, mean
+
+
+def _constellation_group(rows, anchor_lang, anchor_key):
+    """Group nearest-unit rows by (lang, stem key). A group
+    displays its stem form ('form') and ONE representative gloss:
+    the most frequent gloss among the group's units, ties broken
+    by the best-distance unit's gloss. The group's link target is
+    its best (nearest) unit, whose surface and coordinates the
+    group row carries. Returns the top CONSTELLATION_TOP groups
+    by best distance, excluding the anchor stem itself. Rows may
+    carry a precomputed 'key' (Hebrew keys resolved from the
+    words table by the caller); otherwise the code key is used.
+    Pure function of the rows."""
+    groups = {}
+    for r in rows:
+        key = r.get('key') or _constellation_key(r['lang'],
+                                                 r['surface'])
+        if r['lang'] == anchor_lang and key == anchor_key:
+            continue
+        gk = (r['lang'], key)
+        g = groups.get(gk)
+        if g is None:
+            g = groups[gk] = {
+                'lang': r['lang'], 'form': key,
+                'surface': r['surface'], 'gloss': r['gloss'],
+                'book_id': r['book_id'], 'chapter': r['chapter'],
+                'verse': r['verse'], 'position': r['position'],
+                'dist': r['dist'], '_counts': {}, '_gloss_dist': {}}
+        g['_counts'][r['gloss']] = g['_counts'].get(r['gloss'],
+                                                   0) + 1
+        gd = g['_gloss_dist']
+        if r['gloss'] not in gd or r['dist'] < gd[r['gloss']]:
+            gd[r['gloss']] = r['dist']
+        if r['dist'] < g['dist']:
+            g.update(surface=r['surface'], gloss=r['gloss'],
+                     book_id=r['book_id'], chapter=r['chapter'],
+                     verse=r['verse'], position=r['position'],
+                     dist=r['dist'])
+    out = []
+    for g in groups.values():
+        counts = g.pop('_counts')
+        gd = g.pop('_gloss_dist')
+        top = max(counts.values())
+        modal = [gl for gl, n in counts.items() if n == top]
+        if g['gloss'] not in modal:
+            # g['gloss'] still holds the best unit's gloss; when it
+            # is itself modal it wins (the tie rule) — here it is
+            # not, so take the modal gloss whose own best unit
+            # lies nearest.
+            g['gloss'] = min(modal, key=lambda gl: gd[gl])
+        out.append(g)
+    out.sort(key=lambda g: g['dist'])
+    return out[:CONSTELLATION_TOP]
+
+
+def constellation(lang, book_id, chapter, verse, position):
+    """Grouped nearest stems to the anchor word at this
+    coordinate, or None when the anchor stem has no embedded
+    units."""
+    got = _constellation_anchor(lang, book_id, chapter, verse,
+                                position)
+    if not got:
+        return None
+    surface, key, mean = got
+    emb = '[' + ','.join(repr(x) for x in mean) + ']'
+    rows = [dict(r) for r in bible().execute(
+        'SELECT lang, surface, gloss, book_id, chapter, verse,'
+        ' position, embedding <=> %s::vector AS dist'
+        ' FROM interlinear_embeddings'
+        ' ORDER BY embedding <=> %s::vector LIMIT %s',
+        (emb, emb, CONSTELLATION_CANDIDATES)).fetchall()]
+    # Hebrew neighbour keys from the words table itself (the
+    # ground truth the D-3 gate vouched for), one batched lookup
+    # over just the candidate surfaces; the code key covers any
+    # surface the table does not.
+    he_surfaces = {r['surface'] for r in rows if r['lang'] == 'he'}
+    if he_surfaces:
+        m = bible().execute(
+            'SELECT DISTINCT pointed AS surface, unpointed'
+            ' FROM words WHERE pointed = ANY(%s)',
+            (list(he_surfaces),)).fetchall()
+        keymap = {r['surface']: r['unpointed'] for r in m}
+        for r in rows:
+            if r['lang'] == 'he' and r['surface'] in keymap:
+                r['key'] = keymap[r['surface']]
+    return _constellation_group(rows, lang, key)
+
+
+def _constellation_card_link(row):
+    """Link a neighbour group to its own word card, resolved from
+    the group's best (nearest) unit coordinate. Greek resolves via
+    the same gnts->gnt position bridge that produced the unit's
+    gloss (approximate where the editions drift), falling back to
+    the SBLGNT lemma card, which is exact for the token itself."""
+    lang, surface = row['lang'], row['surface']
+    if lang == 'gz':
+        return _mq_word_href(surface)
+    b = bible()
+    ref = (row['book_id'], row['chapter'], row['verse'],
+           row['position'])
+    if lang == 'he':
+        w = b.execute(
+            'SELECT w.word_id FROM words w JOIN verses v'
+            ' ON v.verse_id=w.verse_id WHERE v.book_id=%s'
+            ' AND v.chapter=%s AND v.verse=%s AND w.word_pos=%s',
+            ref).fetchone()
+        return u(f"/word/{w['word_id']}") if w else None
+    if lang == 'gr':
+        s = b.execute(
+            'SELECT rw.strongs AS strongs FROM gnts_words gw'
+            ' JOIN gnts_verses gs ON gs.gnt_verse_id=gw.gnt_verse_id'
+            ' JOIN gnt_verses gv ON gv.book_id=gs.book_id'
+            ' AND gv.chapter=gs.chapter AND gv.verse=gs.verse'
+            ' JOIN gnt_words rw ON rw.gnt_verse_id=gv.gnt_verse_id'
+            ' AND rw.position=gw.position'
+            ' WHERE gs.book_id=%s AND gs.chapter=%s AND gs.verse=%s'
+            ' AND gw.position=%s', ref).fetchone()
+        if s and s['strongs']:
+            return u(f"/gword/{s['strongs']}")
+        lem = b.execute(
+            'SELECT gw.lemma_source AS lemma FROM gnts_words gw'
+            ' JOIN gnts_verses gs ON gs.gnt_verse_id=gw.gnt_verse_id'
+            ' WHERE gs.book_id=%s AND gs.chapter=%s AND gs.verse=%s'
+            ' AND gw.position=%s', ref).fetchone()
+        if lem and lem['lemma']:
+            return u('/gword/lemma:'
+                     + _urlquote(lem['lemma'], safe=''))
+    return None
+
+
+def _constellation_section_html(lang, book_id, chapter, verse,
+                                position):
+    """The 'Words that mean alike' section for a word card; '' when
+    the flag is off, the anchor has no units, or nothing neighbours
+    it — the section omits itself silently."""
+    if not CONSTELLATION_ENABLED:
+        return ''
+    groups = constellation(lang, book_id, chapter, verse, position)
+    if not groups:
+        return ''
+    items = []
+    greek_involved = lang == 'gr'
+    for r in groups:
+        link = _constellation_card_link(r)
+        form = html.escape(r.get('form') or r['surface'] or '')
+        if r['lang'] == 'he':
+            form = f'<span class="heb">{form}</span>'
+        elif r['lang'] == 'gr':
+            form = f'<span lang="grc">{form}</span>'
+            greek_involved = True
+        name = (f'<a href="{link}">{form}</a>' if link else form)
+        items.append(f'<li>{name} — '
+                     f'{html.escape(r["gloss"] or "")}</li>')
+    out = ('<h2>Words that mean alike</h2>'
+           '<p>Word stems whose glossed occurrences the machine'
+           ' finds nearest this word\'s — neighbours by usage, not'
+           ' translation equivalents.</p>'
+           f'<ul>{"".join(items)}</ul>')
+    if greek_involved:
+        out += ('<p class="dim">Greek neighbours are approximate:'
+                ' word positions drift between Greek editions, so a'
+                ' Greek form may sit near the word it names rather'
+                ' than on it.</p>')
+    return out
+
+
+def _gword_lemma_anchor(lemma):
+    """First SBLGNT occurrence coordinate of a lemma — the anchor
+    for a /gword/lemma: card's constellation."""
+    return bible().execute(
+        'SELECT gv.book_id AS book_id, gv.chapter AS chapter,'
+        ' gv.verse AS verse, w.position AS position'
+        ' FROM gnts_words w JOIN gnts_verses gv'
+        ' ON gv.gnt_verse_id=w.gnt_verse_id'
+        ' WHERE w.lemma_source=%s'
+        ' ORDER BY gv.book_id, gv.chapter, gv.verse, w.position'
+        ' LIMIT 1', (lemma,)).fetchone()
+
+
+def _gword_strongs_anchor(strongs):
+    """First SBLGNT coordinate whose position-bridged Strong's is
+    this card's — the anchor for a /gword/<strongs> card's
+    constellation. None when the word has no bridged SBLGNT
+    occurrence (e.g. Septuagint-only words): no anchor, no section."""
+    return bible().execute(
+        'SELECT gs.book_id AS book_id, gs.chapter AS chapter,'
+        ' gs.verse AS verse, gw.position AS position'
+        ' FROM gnts_words gw JOIN gnts_verses gs'
+        ' ON gs.gnt_verse_id=gw.gnt_verse_id'
+        ' JOIN gnt_verses gv ON gv.book_id=gs.book_id'
+        ' AND gv.chapter=gs.chapter AND gv.verse=gs.verse'
+        ' JOIN gnt_words rw ON rw.gnt_verse_id=gv.gnt_verse_id'
+        ' AND rw.position=gw.position'
+        ' WHERE rw.strongs=%s'
+        ' ORDER BY gs.book_id, gs.chapter, gs.verse, gw.position'
+        ' LIMIT 1', (strongs,)).fetchone()
 
 
 # ---------------------------------------------------------------- Meqabyan interlinear
