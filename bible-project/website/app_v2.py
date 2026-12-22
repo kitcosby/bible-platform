@@ -3059,11 +3059,18 @@ def api_search():
     try:
         req = urllib.request.Request(
             'http://127.0.0.1:11434/api/embeddings',
-            data=_json.dumps({'model': 'nomic-embed-text',
+            data=_json.dumps({'model': 'bge-m3',
                               'prompt': q}).encode(),
             headers={'Content-Type': 'application/json'})
         with urllib.request.urlopen(req, timeout=20) as resp:
             emb = _json.loads(resp.read())['embedding']
+        # The verse stores queried below were rebuilt with bge-m3
+        # (1024-dim) on 2026-12-21; the nomic-embed-text vectors
+        # (768-dim) survive only in the *_nomic768 archive tables.
+        # Embedding this query with nomic made pgvector raise
+        # "different vector dimensions 1024 and 768" -> HTTP 500.
+        if len(emb) != 1024:
+            raise ValueError('unexpected embedding dimensions')
     except Exception:
         return _api_json(
             {'error': 'embedding service unavailable'}, 503)
