@@ -5293,8 +5293,8 @@ def meqabyan_chapter(n, c):
 
 
 # ---------------------------------------------------------------- Enoch & Jubilees interlinear
-# Parallel to the Meqabyan reader above, for 1 Enoch (91) and
-# Jubilees (92), admitted 2026-12-22. Same SQLite corpus, same
+# Parallel to the Meqabyan reader above, for 1 Enoch (91),
+# Jubilees (92) and 4 Baruch (101), admitted 2026-12-22. Same SQLite corpus, same
 # meqabyan_words token table and the same shared gloss layer
 # (meqabyan_gloss) — so this section reuses meqdb(), _mq_book_name(),
 # _mq_chapters(), _mq_word_href() and MQ_CSS, and word cards stay on
@@ -5303,7 +5303,9 @@ def meqabyan_chapter(n, c):
 # Charles's public-domain translation, held in kjv_words for these
 # books) is rendered as one line when tokens exist for that verse;
 # verses with no English tokens render no English line at all.
-ETHIOPIC_BOOKS = (91, 92)
+# 4 Baruch (101) has no English at all (no public-domain translation
+# exists), so its pages carry no Charles line and no Charles note.
+ETHIOPIC_BOOKS = (91, 92, 101)
 
 ETH_CSS = '''
 .mq-eng{font-size:.95em;line-height:1.5;color:#3a2c12;margin:2px 0 0 4px}
@@ -5331,6 +5333,10 @@ def ethiopic_chapter(n, c):
         'AND chapter=? ORDER BY verse', (n, c)).fetchall()
     if not vrows:
         return 'Unknown chapter', 404
+    has_eng = db.execute(
+        'SELECT 1 FROM kjv_words k JOIN verses v '
+        'ON v.verse_id = k.verse_id WHERE v.book_id=? LIMIT 1',
+        (n,)).fetchone() is not None
     blocks = []
     total = glossed = 0
     for vr in vrows:
@@ -5416,18 +5422,154 @@ def ethiopic_chapter(n, c):
         + (' class="cur"' if ch == c else '') + f'>{ch}</a>'
         for ch in chaps) + '</div>'
     name = _mq_book_name(n)
+    eng_note = ', with the Charles English' if has_eng else ''
+    foot_eng = (' The English line, where present, is R. H. '
+                'Charles\'s translation.' if has_eng else '')
     body = (f'<style>{MQ_CSS}{ETH_CSS}{READ_CSS}</style>'
             f'<div class="read-head"><h2>{html.escape(name)} {c}</h2>'
-            f'<div class="dim">Ge\'ez with word-by-word gloss, '
-            f'with the Charles English</div></div>'
+            f'<div class="dim">Ge\'ez with word-by-word gloss'
+            f'{eng_note}</div></div>'
             f'{books_nav}{chap_links}{coverage}'
             f'<div class="mq">{"".join(blocks)}</div>{nav}'
             f'<p style="text-align:center">Words marked '
             f'<i>— unresolved</i> have no gloss yet; the gloss layer '
-            f'never guesses. Click any word for its gloss card. '
-            f'The English line, where present, is R. H. '
-            f'Charles\'s translation.</p>')
-    return render(f'{name} {c} — Enoch & Jubilees interlinear', body,
+            f'never guesses. Click any word for its gloss card.'
+            f'{foot_eng}</p>')
+    return render(f'{name} {c} — Ethiopic interlinear', body,
+                  current_translation())
+
+
+# ---------------------------------------------------------------- Apocrypha & extra books
+# The deuterocanon (67-74) and the Queue 2 books (75-79, 85, 86, 97,
+# 98) live only in the SQLite corpus — the Postgres corpus stops at
+# book 66, so no main-reader section has ever served them. This
+# section follows the Ethiopic reader's pattern on the same read-only
+# corpus: the English text (kjv_words) is the primary line, and where
+# the book has a Greek witness the LXX verse text (via lxx_crosswalk)
+# rides beneath it. English sources per book are recorded in
+# APOCRYPHA_ENG (the KJVA module text for the Tier-1 books and the
+# Queue 2 Greek books; Brenton for 76, 77, 85; Charles 1900 for the
+# Ascension of Isaiah; James 1924 for the Apocalypse of Peter).
+# Book 79 is the 4 Ezra FRAME ONLY (KJVA chs. 1-2 and 15-16); the Box
+# core (chs. 3-14) is outstanding — see APOCRYPHA_NOTES.
+APOCRYPHA_BOOKS = (67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78,
+                   79, 85, 86, 97, 98)
+APOCRYPHA_ENG = {67: 'KJVA', 68: 'KJVA', 69: 'KJVA', 70: 'KJVA',
+                 71: 'KJVA', 72: 'KJVA', 73: 'KJVA', 74: 'KJVA',
+                 75: 'KJVA', 76: 'Brenton', 77: 'Brenton',
+                 78: 'KJVA', 79: 'KJVA', 85: 'Brenton', 86: 'KJVA',
+                 97: 'Charles 1900', 98: 'James 1924'}
+APOCRYPHA_NOTES = {
+    79: 'Frame only: chapters 1–2 and 15–16. The core (chs. 3–14, '
+        'the Box text) is not yet in the corpus.',
+}
+
+APO_CSS = '''
+.mq-apo p{font-size:1.02em;line-height:1.6;margin:0}
+.mq-grk{font-size:.95em;line-height:1.5;color:#4a3a20;margin:2px 0 0 4px}
+'''
+
+
+@app.route('/apocrypha')
+def apocrypha_default():
+    return redirect(u('/apocrypha/67/1'))
+
+
+@app.route('/apocrypha/<int:n>/<int:c>')
+def apocrypha_chapter(n, c):
+    if n not in APOCRYPHA_BOOKS:
+        return 'Unknown book', 404
+    db = meqdb()
+    vrows = db.execute(
+        'SELECT verse_id, verse FROM verses WHERE book_id=? '
+        'AND chapter=? ORDER BY verse', (n, c)).fetchall()
+    if not vrows:
+        return 'Unknown chapter', 404
+    has_grk = db.execute(
+        'SELECT 1 FROM lxx_crosswalk x JOIN verses v '
+        'ON v.verse_id = x.mt_verse_id WHERE v.book_id=? LIMIT 1',
+        (n,)).fetchone() is not None
+    blocks = []
+    for vr in vrows:
+        eng_rows = db.execute(
+            'SELECT kjv_word FROM kjv_words WHERE verse_id=? '
+            'ORDER BY kjv_pos', (vr['verse_id'],)).fetchall()
+        eng_text = html.escape(
+            ' '.join(r['kjv_word'] for r in eng_rows))
+        grk_line = ''
+        if has_grk:
+            grows = db.execute(
+                'SELECT lv.text AS text FROM lxx_crosswalk x '
+                'JOIN lxx_verses lv ON lv.verse_id = x.lxx_verse_id '
+                'WHERE x.mt_verse_id=? ORDER BY x.lxx_verse_id',
+                (vr['verse_id'],)).fetchall()
+            gtexts = []
+            for gr in grows:
+                if gr['text'] and (not gtexts
+                                   or gtexts[-1] != gr['text']):
+                    gtexts.append(gr['text'])
+            if gtexts:
+                grk_line = (f'<div class="mq-grk" lang="grc">'
+                            f'<span class="mq-eng-tag">'
+                            f'Greek (LXX)</span>'
+                            f'{html.escape(" ".join(gtexts))}</div>')
+        blocks.append(f'<div class="mq-verse" id="v{vr["verse"]}">'
+                      f'<p><span class="vnum">{vr["verse"]}</span>'
+                      f'{eng_text}</p>{grk_line}</div>')
+    chaps = _mq_chapters(n)
+    prev = nxt = None
+    if c in chaps:
+        i = chaps.index(c)
+        if i > 0:
+            prev = (n, chaps[i - 1])
+        elif n > APOCRYPHA_BOOKS[0]:
+            prev = (APOCRYPHA_BOOKS[APOCRYPHA_BOOKS.index(n) - 1],
+                    _mq_chapters(APOCRYPHA_BOOKS[
+                        APOCRYPHA_BOOKS.index(n) - 1])[-1])
+        if i < len(chaps) - 1:
+            nxt = (n, chaps[i + 1])
+        elif n < APOCRYPHA_BOOKS[-1]:
+            nxt = (APOCRYPHA_BOOKS[APOCRYPHA_BOOKS.index(n) + 1],
+                   _mq_chapters(APOCRYPHA_BOOKS[
+                       APOCRYPHA_BOOKS.index(n) + 1])[0])
+    nav = '<div class="read-nav">'
+    nav += (f'<a href="{u(f"/apocrypha/{prev[0]}/{prev[1]}")}">'
+            f'← {html.escape(_mq_book_name(prev[0]))} {prev[1]}</a>'
+            if prev else '<span></span>')
+    nav += (f'<a href="{u(f"/apocrypha/{nxt[0]}/{nxt[1]}")}">'
+            f'{html.escape(_mq_book_name(nxt[0]))} {nxt[1]} →</a>'
+            if nxt else '<span></span>')
+    nav += '</div>'
+    books_nav = '<div class="mq-books">'
+    for b in APOCRYPHA_BOOKS:
+        bchaps = _mq_chapters(b)
+        bc = c if c in bchaps else bchaps[0]
+        cur = ' class="cur"' if b == n else ''
+        books_nav += (f'<a href="{u(f"/apocrypha/{b}/{bc}")}"{cur}>'
+                      f'{html.escape(_mq_book_name(b))}</a>')
+    books_nav += '</div>'
+    chap_links = '<div class="mq-chaps">' + ''.join(
+        f'<a href="{u(f"/apocrypha/{n}/{ch}")}"'
+        + (' class="cur"' if ch == c else '') + f'>{ch}</a>'
+        for ch in chaps) + '</div>'
+    name = _mq_book_name(n)
+    src = APOCRYPHA_ENG[n]
+    grk_note = ', with the Greek (LXX) line' if has_grk else ''
+    note = ''
+    if n in APOCRYPHA_NOTES:
+        note = (f'<p class="mq-cover">'
+                f'{html.escape(APOCRYPHA_NOTES[n])}</p>')
+    foot_grk = (' The Greek line is the Septuagint (LXX) text as '
+                'held in this corpus.' if has_grk else '')
+    body = (f'<style>{MQ_CSS}{ETH_CSS}{APO_CSS}{READ_CSS}</style>'
+            f'<div class="read-head"><h2>{html.escape(name)} {c}</h2>'
+            f'<div class="dim">English ({html.escape(src)})'
+            f'{grk_note}</div></div>'
+            f'{books_nav}{chap_links}{note}'
+            f'<div class="mq mq-apo">{"".join(blocks)}</div>{nav}'
+            f'<p style="text-align:center">The English text is '
+            f'{html.escape(src)}.{foot_grk}</p>')
+    return render(f'{name} {c} — Apocrypha & extra books', body,
                   current_translation())
 
 
