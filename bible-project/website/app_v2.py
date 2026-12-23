@@ -5450,8 +5450,9 @@ def ethiopic_chapter(n, c):
 # APOCRYPHA_ENG (the KJVA module text for the Tier-1 books and the
 # Queue 2 Greek books; Brenton for 76, 77, 85; Charles 1900 for the
 # Ascension of Isaiah; James 1924 for the Apocalypse of Peter).
-# Book 79 is the 4 Ezra FRAME ONLY (KJVA chs. 1-2 and 15-16); the Box
-# core (chs. 3-14) is outstanding — see APOCRYPHA_NOTES.
+# Book 79 (4 Ezra) is complete: KJVA frame (chs. 1-2 and 15-16)
+# plus the Box 1917 core (chs. 3-14) — see APOCRYPHA_NOTES and
+# the chapter-aware tag in _apo_eng_src.
 APOCRYPHA_BOOKS = (67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78,
                    79, 85, 86, 97, 98)
 APOCRYPHA_ENG = {67: 'KJVA', 68: 'KJVA', 69: 'KJVA', 70: 'KJVA',
@@ -5460,9 +5461,20 @@ APOCRYPHA_ENG = {67: 'KJVA', 68: 'KJVA', 69: 'KJVA', 70: 'KJVA',
                  78: 'KJVA', 79: 'KJVA', 85: 'Brenton', 86: 'KJVA',
                  97: 'Charles 1900', 98: 'James 1924'}
 APOCRYPHA_NOTES = {
-    79: 'Frame only: chapters 1–2 and 15–16. The core (chs. 3–14, '
-        'the Box text) is not yet in the corpus.',
+    79: 'Complete: chapters 1–2 and 15–16 from the KJVA; chapters '
+        '3–14 from Box (1917), translated from the Syriac. Six '
+        'verses absent in that tradition (7:9; 9:11; 11:41; 14:2; '
+        '14:11–12) stand empty.',
 }
+
+
+def _apo_eng_src(n, c):
+    # Book 79's English is chapter-split: KJVA frame (chs. 1-2 and
+    # 15-16), Box 1917 core (chs. 3-14). All other books take the
+    # single per-book tag from APOCRYPHA_ENG.
+    if n == 79:
+        return 'Box (1917)' if 3 <= c <= 14 else 'KJVA'
+    return APOCRYPHA_ENG[n]
 
 APO_CSS = '''
 .mq-apo p{font-size:1.02em;line-height:1.6;margin:0}
@@ -5553,7 +5565,7 @@ def apocrypha_chapter(n, c):
         + (' class="cur"' if ch == c else '') + f'>{ch}</a>'
         for ch in chaps) + '</div>'
     name = _mq_book_name(n)
-    src = APOCRYPHA_ENG[n]
+    src = _apo_eng_src(n, c)
     grk_note = ', with the Greek (LXX) line' if has_grk else ''
     note = ''
     if n in APOCRYPHA_NOTES:
