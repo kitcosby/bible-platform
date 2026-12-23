@@ -1,0 +1,131 @@
+form,gloss,grade,proper_name,occ_91_92,events,example_refs,action
+ለመልአከ,angel,MEDIUM-multievent,0,4,3,91 40:8; 91 54:4; 91 56:2,insert
+ለራሔል,rachel,MEDIUM-multievent,1,5,2,92 28:12; 92 44:27,insert
+ለርስቱ,inheritance,MEDIUM-multievent,0,3,2,92 22:10; 92 22:15,insert
+ለርብቃ,rebecca,MEDIUM-multievent,1,11,2,92 19:26; 92 31:30,insert
+ለኃጥኣን,sinners,MEDIUM-multievent,0,11,2,91 97:4; 91 108:7,insert
+ለኖኅ,noah,MEDIUM-multievent,1,11,4,92 6:15; 92 7:8; 92 8:9,insert
+ለአባግዕ,sheep,MEDIUM-multievent,0,32,2,91 89:17; 91 90:33,insert
+ለአዛዝኤል,azazel,MEDIUM-multievent,1,4,2,91 10:4; 91 13:1,insert
+ለኲላ,whole,MEDIUM-multievent,0,3,2,91 34:1; 91 83:8,insert
+ለወልዱ,son,MEDIUM-multievent,0,9,2,91 108:1; 92 7:10,insert
+ለዓመት,year,MEDIUM-multievent,0,6,3,92 6:17; 92 34:19; 92 49:7,insert
+ሕይወትከ,life,MEDIUM-multievent,0,2,2,92 49:7,insert
+ሕይወትየ,life,MEDIUM-multievent,0,6,2,92 21:2; 92 25:9,insert
+መስቀር,vessel,MEDIUM-multievent,0,4,3,91 89:1; 91 89:6; 91 89:9,insert
+መዓምቅቲሃ,depths,MEDIUM-multievent,0,3,2,92 5:10; 92 48:14,insert
+ምሥዋዕ,altar,MEDIUM-multievent,0,19,3,92 16:22; 92 21:7,insert
+ምሳሌ,parable,MEDIUM-multievent,0,5,2,91 57:3; 91 58:1,insert
+ምዕረ,once,MEDIUM-multievent,0,5,3,92 6:17; 92 34:19; 92 49:7,insert
+ምግባራቲሃ,deeds,MEDIUM-multievent,0,3,2,91 93:9,insert
+ሰላመ,peace,MEDIUM-multievent,0,14,2,92 22:7; 92 37:5,insert
+ሰረገላተ,chariots,MEDIUM-multievent,0,4,2,91 75:8; 92 43:21,insert
+ሰይጣነ,satan,MEDIUM-multievent,1,4,2,92 46:2; 92 50:5,insert
+ሳምንት,eighth,MEDIUM-multievent,0,2,2,92 15:12; 92 15:14,insert
+ስቡሕ,glorious,MEDIUM-multievent,0,5,2,91 106:5; 92 36:7,insert
+በሎሙ,say,MEDIUM-multievent,0,2,2,91 15:2; 91 16:4,insert
+በሣልስ,third,MEDIUM-multievent,0,9,3,92 4:13; 92 28:2; 92 28:20,insert
+በራብዕ,fourth,MEDIUM-multievent,0,5,2,92 14:1; 92 47:1,insert
+በራእይ,vision,MEDIUM-multievent,0,13,2,91 86:3; 91 87:2,insert
+በስሙ,name,MEDIUM-multievent,0,18,5,91 48:7; 91 61:13; 91 63:7,insert
+በአጽናፈ,ends,MEDIUM-multievent,0,6,4,91 34:1; 91 36:1; 91 60:20,insert
+በኤኑር,ur,MEDIUM-multievent,1,2,2,92 12:14,insert
+በደሙ,blood,MEDIUM-multievent,0,2,2,92 6:2; 92 34:12,insert
+በገጸ,face,MEDIUM-multievent,0,3,2,91 72:5; 91 75:3,insert
+ባቱኤል,bethuel,MEDIUM-multievent,1,2,2,92 19:10; 92 27:12,insert
+ብርሃናተ,luminaries,MEDIUM-multievent,0,5,2,91 72:1; 91 77:2,insert
+ተሠርዐ,ordained,MEDIUM-multievent,0,9,2,92 6:17; 92 34:18,insert
+ተስእልክዎ,asked,MEDIUM-multievent,0,3,3,91 22:6; 91 40:8; 91 65:9,insert
+ተአዘዘ,commanded,MEDIUM-multievent,0,4,2,92 16:9; 92 49:15,insert
+ተክለ,plant,MEDIUM-multievent,0,10,3,91 93:2; 92 7:35; 92 36:6,insert
+ታአምር,knowest,MEDIUM-multievent,0,3,2,92 10:5; 92 35:10,insert
+ትሰምዑ,hear,MEDIUM-multievent,0,2,2,91 96:3; 91 97:3,insert
+ትዝምደ,generations,MEDIUM-multievent,0,4,2,92 12:24; 92 39:2,insert
+ኀጢአቶሙ,sins,MEDIUM-multievent,0,5,3,91 63:1; 91 100:6; 92 5:17,insert
+ኅቡኣተ,secrets,MEDIUM-multievent,0,16,2,91 49:2; 91 69:8,insert
+ኆኅት,portal,MEDIUM-multievent,0,57,4,91 72:3; 91 72:7; 91 72:23,insert
+ናኮር,nahor,MEDIUM-multievent,1,2,2,92 19:10,insert
+ንባበ,words,MEDIUM-multievent,0,3,2,92 23:16; 92 39:7,insert
+አልህምት,oxen,MEDIUM-multievent,0,11,4,91 86:1; 91 89:6; 92 11:23,insert
+አራም,aram,MEDIUM-multievent,1,3,2,92 37:9; 92 41:1,insert
+አሴር,asher,MEDIUM-multievent,1,2,2,92 28:21; 92 44:21,insert
+አበዊሁ,fathers,MEDIUM-multievent,0,7,4,92 31:31; 92 45:15; 92 45:16,insert
+አናብስት,lions,MEDIUM-multievent,0,5,2,91 89:56; 91 89:65,insert
+አአምር,know,MEDIUM-multievent,0,13,4,91 91:5; 91 106:19; 92 1:7,insert
+አዕይንቲሃ,eyes,MEDIUM-multievent,0,4,3,92 17:12; 92 19:26; 92 28:5,insert
+አዝዝ,command,MEDIUM-multievent,0,3,2,92 15:28; 92 28:7,insert
+አዝዞሙ,command,MEDIUM-multievent,0,8,8,92 6:13; 92 6:20; 92 6:32,insert
+ኡር,ur,MEDIUM-multievent,1,9,2,92 11:7; 92 12:21,insert
+ኢትፍራህ,fear,MEDIUM-multievent,0,7,3,92 22:23; 92 24:22; 92 44:6,insert
+እምአድባር,mountains,MEDIUM-multievent,0,2,2,92 5:28; 92 18:2,insert
+እትናገር,speak,MEDIUM-multievent,0,4,2,91 13:10; 92 12:26,insert
+እኅወ,brother,MEDIUM-multievent,0,6,2,92 19:10,insert
+ክበበ,circumference,MEDIUM-multievent,0,4,2,91 72:4; 91 73:2,insert
+ክድነተ,uncovered,MEDIUM-multievent,0,4,2,92 33:8; 92 33:10,insert
+ኲላ,whole,MEDIUM-multievent,0,11,3,91 9:9; 91 105:1; 91 106:2,insert
+ወለኅሩያን,elect,MEDIUM-multievent,0,4,2,91 50:1; 91 61:13,insert
+ወሌሊት,night,MEDIUM-multievent,0,5,2,91 104:8; 92 6:4,insert
+ወሌዊ,levi,MEDIUM-multievent,1,3,2,92 34:3; 92 38:6,insert
+ወሐነጸ,built,MEDIUM-multievent,0,11,4,91 89:36; 92 7:14; 92 7:16,insert
+ወመናፍስተ,spirits,MEDIUM-multievent,0,2,2,91 15:10,insert
+ወመጻሕፍተ,books,MEDIUM-multievent,0,4,2,91 39:2; 92 45:16,insert
+ወምሉእ,full,MEDIUM-multievent,0,4,2,91 90:24,insert
+ወርትዐ,uprightness,MEDIUM-multievent,0,4,2,92 30:23; 92 36:3,insert
+ወሰትየ,drank,MEDIUM-multievent,0,3,2,92 7:6; 92 26:20,insert
+ወሰነ,limit,MEDIUM-multievent,0,4,3,92 13:26; 92 16:30; 92 49:8,insert
+ወበመንፈሰ,spirit,MEDIUM-multievent,0,5,2,91 61:11,insert
+ወበሠርቀ,new,MEDIUM-multievent,0,9,3,92 6:23; 92 6:26; 92 6:27,insert
+ወበቀለ,vengeance,MEDIUM-multievent,0,2,2,92 30:23; 92 48:3,insert
+ወበጽሑ,came,MEDIUM-multievent,0,5,4,92 31:30; 92 42:9; 92 42:20,insert
+ወባረኩ,blessed,MEDIUM-multievent,0,3,2,91 69:26; 91 81:3,insert
+ወባረክዎ,blessed,MEDIUM-multievent,0,5,2,91 84:1; 91 90:40,insert
+ወባረኮ,blessed,MEDIUM-multievent,0,17,12,91 106:11; 92 7:11; 92 8:20,insert
+ወተስእልክዎ,asked,MEDIUM-multievent,0,9,5,91 53:4; 91 54:4; 91 56:2,insert
+ወተናገሮ,spake,MEDIUM-multievent,0,3,2,91 89:17; 91 89:46,insert
+ወተጽሕፈ,written,MEDIUM-multievent,0,6,2,92 6:17; 92 30:23,insert
+ወኀያል,mighty,MEDIUM-multievent,0,4,2,91 84:2; 92 36:7,insert
+ወኅቡአተ,secrets,MEDIUM-multievent,0,2,2,91 41:3,insert
+ወነቃሕኩ,awoke,MEDIUM-multievent,0,2,2,91 90:39; 91 90:40,insert
+ወነጸርኩ,looked,MEDIUM-multievent,0,3,2,91 14:18; 91 54:1,insert
+ወናሁ,behold,MEDIUM-multievent,0,28,9,91 90:23; 92 6:6; 92 7:35,insert
+ወአኀዙ,began,MEDIUM-multievent,0,19,6,91 89:11; 91 89:28; 91 89:72,insert
+ወአኀዝኩ,began,MEDIUM-multievent,0,2,2,91 58:1; 92 12:26,insert
+ወአንበረ,placed,MEDIUM-multievent,0,5,2,92 7:5; 92 23:1,insert
+ወእቤሎ,said,MEDIUM-multievent,0,7,2,91 22:6; 92 18:11,insert
+ወእግዚኦሙ,lord,MEDIUM-multievent,0,8,2,91 89:20; 91 90:33,insert
+ወክበቡ,circumference,MEDIUM-multievent,0,3,2,91 72:4; 91 73:2,insert
+ወውሉደ,sons,MEDIUM-multievent,0,9,5,92 34:12; 92 44:21; 92 44:23,insert
+ወዘርእከ,seed,MEDIUM-multievent,0,5,2,92 15:11; 92 25:20,insert
+ወዘበምድር,earth,MEDIUM-multievent,0,3,2,92 2:16; 92 5:14,insert
+ወይብሉ,say,MEDIUM-multievent,0,5,2,91 39:13; 91 63:2,insert
+ወደመና,clouds,MEDIUM-multievent,0,5,2,91 2:3; 92 11:19,insert
+ወደገመ,again,MEDIUM-multievent,0,6,3,92 28:13; 92 28:14; 92 38:3,insert
+ወገብርኤል,gabriel,MEDIUM-multievent,1,5,2,91 71:9; 91 71:13,insert
+ወጠል,dew,MEDIUM-multievent,0,11,3,91 2:3; 91 34:2; 91 100:12,insert
+ወጸለየ,prayed,MEDIUM-multievent,0,4,2,92 10:3; 92 12:19,insert
+ወጸውዐቶ,called,MEDIUM-multievent,0,2,2,92 35:18; 92 35:25,insert
+ወጸውዖ,called,MEDIUM-multievent,0,7,3,92 1:3; 92 19:26; 92 22:10,insert
+ወፈነዉ,sent,MEDIUM-multievent,0,2,2,92 34:12; 92 37:9,insert
+ወፈነዎ,sent,MEDIUM-multievent,0,4,2,92 42:20; 92 42:22,insert
+ወፋኑኤል,phanuel,MEDIUM-multievent,1,4,2,91 71:9; 91 71:13,insert
+ውሉዶ,sons,MEDIUM-multievent,0,10,4,92 30:26; 92 31:9; 92 31:23,insert
+ዕርበተ,setting,MEDIUM-multievent,0,3,2,91 17:4; 92 49:1,insert
+ዘበሰማይ,heavens,MEDIUM-multievent,0,3,2,92 2:16; 92 5:14,insert
+ዘብእሲተ,wife,MEDIUM-multievent,0,2,2,92 19:10; 92 44:23,insert
+ዘከለዳዊያን,chaldees,MEDIUM-multievent,1,6,2,92 11:9; 92 12:21,insert
+ዘከላዴዎን,chaldees,MEDIUM-multievent,1,3,3,92 11:7; 92 12:14,insert
+ዘወድቀ,fallen,MEDIUM-multievent,0,3,2,91 88:1; 91 89:72,insert
+ዘይበልዕ,eateth,MEDIUM-multievent,0,4,2,92 7:29; 92 7:31,insert
+ዘይትከዐው,shed,MEDIUM-multievent,0,3,3,91 9:1; 92 7:30; 92 21:19,insert
+ዘይጽሕፍ,wrote,MEDIUM-multievent,0,4,2,91 89:76; 91 90:17,insert
+ይስማዔል,ishmael,MEDIUM-multievent,1,5,2,92 22:4; 92 29:18,insert
+ይስማዔልሃ,ishmael,MEDIUM-multievent,1,3,2,92 15:23; 92 15:30,insert
+ይባርክዎ,bless,MEDIUM-multievent,0,7,2,91 61:12; 91 108:9,insert
+ይትረኀዉ,opened,MEDIUM-multievent,0,4,2,91 75:4; 91 104:2,insert
+ይትባረክ,blessed,MEDIUM-multievent,0,6,2,92 7:11; 92 25:12,insert
+ዲናሃ,dinah,MEDIUM-multievent,1,3,2,92 4:15; 92 30:24,insert
+ግዝአ,feast,MEDIUM-multievent,0,4,2,92 22:4; 92 29:7,insert
+ጠየቁ,observe,MEDIUM-multievent,0,4,2,91 4:1; 91 5:1,insert
+ጸዋዕክዎ,called,MEDIUM-multievent,0,2,2,92 17:14; 92 18:10,insert
+ፈቀድክሙ,desires,MEDIUM-multievent,0,2,2,91 95:3; 91 96:1,insert
+፩እምነ,one,MEDIUM-multievent,0,13,6,91 20:2; 91 20:3; 91 20:4,insert

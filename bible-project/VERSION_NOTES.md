@@ -2,6 +2,51 @@
 
 Newest first. Each entry is the version as tagged in the repository.
 
+## v2026.12.22.3 — 2026-12-22
+
+**1 Enoch and Jubilees admitted; the Ethiopic gloss campaign for the
+two books opens with 1,195 forms applied in one day.**
+
+- **Admission (queue Q1 + Q2, `ETHIOPIC_PARSE_QUEUE_2026-12-22.md`):**
+  the corpus is now **79 books / 38,874 verses**. **1 Enoch (91):**
+  1,058 verses — Dillmann's 1851 critical text (17,785 tokens)
+  scaffolded on the EOTC edition's verse lines, per Kit's edition
+  ruling; Charles 1917 English on 1,039 verses. **Jubilees (92):**
+  1,306 verses — the Ran HaCohen transcription (19,751 tokens);
+  Charles English on 1,305 verses. Admission gates: FK baseline
+  unchanged (176,042), quick_check ok, read-back verified. The
+  Jubilees prologue (34 tokens, both languages) stays held
+  ungridded; reader wiring and embeddings for books 91/92 have not
+  started.
+- **Charles-alignment route adopted** (within-verse alignment against
+  Charles's English, anchored on already-glossed tokens; unique
+  remainders grade high as widened attestation, contested segments
+  medium): **143 applied** — 11 Meqabyan-residue forms, 2
+  unique-remainder HIGHs, 130 multi-event MEDIUMs; 10 candidates
+  pulled out on audit and held.
+- **Research round: 387 applied.** The 2,095 single-event candidates
+  were re-examined by lexicon, all-occurrence fit, parallel-text and
+  paradigm routes (360 corroborated, 27 refined, 327 contradicted
+  and killed as candidates, 1,381 left as leads). A verse-by-verse
+  audit of the ruled-in set pulled 33 out; Kit ruled them in at the
+  audit's corrected glosses.
+- **Lookup sweep + Tier 1 audit: 665 applied.** A lexicon/paradigm
+  sweep drafted 3,472 of the 8,772 unglossed Enoch/Jubilees forms
+  (3,678 forms are beyond lookup's reach — mostly hapax). Tier 1 +
+  Tier 1b (666 forms) were verse-audited: 635 clean (310 with wording
+  fixes), 31 pull-outs of which 30 corrected and applied.
+- **Gloss layer: 9,276 → 10,460 forms** (10,013 glossed); Meqabyan
+  residue unchanged at **447 forms**. **ኤዶም is held for Kit's
+  ruling** — one spelling carrying Eden in 17 occurrences and Edom
+  in 4. **ዑቃቤ** was applied as "ordinance, observance" with the
+  audit's recorded hesitation preserved in its evidence.
+- Detail: `sources/meqabyan/ENOCH_PARSE_2026-12-22.md`,
+  `JUBILEES_PARSE_2026-12-22.md`,
+  `CHARLES_ALIGNMENT_PASS_2026-12-22.md`,
+  `REMAINING_MEDIUMS_RESEARCH_2026-12-22.md`,
+  `LOOKUP_SWEEP_2026-12-22.md`, `TIER1_AUDIT_2026-12-22.md`, with
+  the candidate/apply CSVs alongside them.
+
 ## v2026.12.22.2 — 2026-12-22
 
 **Greek interlinear bridge repair (Phase 2) complete — the repair is finished.**

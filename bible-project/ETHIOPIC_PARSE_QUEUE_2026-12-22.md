@@ -97,3 +97,38 @@ queue is complete about its own boundary, not as proposed work:
   Peter survive complete in Ethiopic, but they sit in Tier 4 of the
   expansion plan with PD English sources already in hand — they are
   not part of this Ethiopic queue.
+
+## Outcome — Q1 and Q2 complete, admitted 2026-12-22
+
+Both parses ran the same day the queue was written, and the combined
+admission was applied 2026-12-22 (Kit's approval) after the two
+staging copies were remapped onto one ID sequence:
+
+- **1 Enoch (91)** — 108 chapters / **1,058 verses** on the EOTC grid,
+  **17,785 tokens** of the Dillmann 1851 text (the edition ruling
+  above, executed: Dillmann's tokens, EOTC boundaries only). Charles
+  English on 1,039/1,058 verses. Dossier:
+  `sources/meqabyan/ENOCH_PARSE_2026-12-22.md`.
+- **Jubilees (92)** — 50 chapters / **1,306 verses**, **19,751
+  tokens** of the Ran HaCohen transcription, Charles 1917 SPCK
+  English on 1,305/1,306 verses. Dossier:
+  `sources/meqabyan/JUBILEES_PARSE_2026-12-22.md`.
+- **Corpus after admission: 79 books / 38,874 verses.** Gates at
+  admission: foreign_key_check unchanged at the 176,042 baseline,
+  quick_check ok, independent read-back verified (Enoch 1:1 opens
+  with Dillmann's ዘከመ, not the EOTC reading).
+- **Gloss pass (queue step 5), first tranches applied 2026-12-22:**
+  the Charles-alignment route (within-verse alignment against
+  Charles's English, anchored on already-glossed tokens) — **143
+  applied**; a research round over the 2,095 single-event candidates
+  — **387 applied**, 33 of them at verse-audit-corrected glosses; a
+  lexicon/paradigm lookup sweep over all 8,772 then-unglossed forms,
+  Tier 1 + Tier 1b verse-audited (666) — **665 applied**, ኤዶም held.
+  Gloss layer: **9,276 → 10,460 forms**; Meqabyan residue unchanged
+  at 447 forms. Records: `sources/meqabyan/` (CHARLES_ALIGNMENT_PASS,
+  REMAINING_MEDIUMS_RESEARCH, LOOKUP_SWEEP, TIER1_AUDIT dossiers and
+  CSVs; regenerated `tables/meqabyan/meqabyan_gloss.csv`).
+- **Still open:** the Jubilees prologue (34 tokens, both languages)
+  remains **held ungridded**, awaiting an admission decision; queue
+  step 6 (reader wiring + embeddings for books 91/92) has not
+  started — the interlinear reader does not yet serve these books.
