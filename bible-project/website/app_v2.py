@@ -3880,7 +3880,8 @@ RHYTHM_EMBEDDING_MODEL = 'bge-m3'  # the space meta_verse_embeddings holds
 # by item 1's migration (the audited backfill lives in
 # website/migrations/migrate_rhythm_meta.py; these idempotent ALTERs
 # keep fresh/staging instances whole). draw_kind is 'steered',
-# 'blind' or 'theme'; rows predating the migration keep NULL (their
+# 'blind', 'theme' or 'suggested' (the on-demand like-profile draw,
+# 2026-12-22); rows predating the migration keep NULL (their
 # kind was never recorded). because_* is item 3's frozen explanation.
 _RHYTHM_META_COLUMNS = (
     ('book_id', 'INT'),
@@ -4442,6 +4443,13 @@ def rhythm():
             if d['because']:
                 parts.append(
                     f'<p style="color:#555">{d["because"]}</p>')
+    parts.append(
+        f'<form method="post" action="{u("/rhythm/suggest")}">'
+        f'<input type="hidden" name="csrf_token" value="{token}">'
+        '<button type="submit" style="cursor:pointer">'
+        'Suggest a scripture</button>'
+        ' <span style="color:#555">Drawn now from your like'
+        ' profile — near the verses you have liked.</span></form>')
     parts.append(picker)
     hist = db.execute(
         'SELECT * FROM verse_feed_items WHERE user_id=%s'
@@ -4519,6 +4527,52 @@ def rhythm_feedback():
         ' WHERE feed_id=%s AND user_id=%s',
         (val, fid, user['user_id']))
     db.commit()
+    return redirect(u('/rhythm'))
+
+
+# Suggest a scripture (Kit, 2026-12-22): an on-demand draw from the
+# user's like profile, outside the interval schedule — the same
+# steered/blind machinery as a scheduled draw, recorded with
+# draw_kind 'suggested' so the feed can tell it apart. The schedule
+# is untouched (next_due does not move); the suggestion becomes the
+# latest feed item, so it shows as the current verse on the redirect
+# back to /rhythm, where it takes like/dislike feedback like any
+# other item and so sharpens the profile it was drawn from. A user
+# with no likes yet gets the blind draw, same as a first scheduled
+# draw.
+@app.route('/rhythm/suggest', methods=['POST'])
+def rhythm_suggest():
+    if not RHYTHM_ENABLED:
+        return 'Not found', 404
+    user = current_user()
+    if not user:
+        return redirect(u('/login'))
+    if not _csrf_valid():
+        return 'Invalid form token', 400
+    _rhythm_ensure_tables()
+    db = appdb()
+    uid = user['user_id']
+    if RHYTHM_META_ENABLED:
+        drawn = _rhythm_draw_meta(uid)
+        if drawn:
+            because = drawn['because'] or (None, None, None)
+            db.execute(
+                'INSERT INTO verse_feed_items(user_id, verse_id,'
+                ' book_id, chapter, verse, draw_kind,'
+                ' because_book_id, because_chapter, because_verse)'
+                ' VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+                (uid, drawn['verse_id'], drawn['book_id'],
+                 drawn['chapter'], drawn['verse'], 'suggested',
+                 because[0], because[1], because[2]))
+            db.commit()
+    else:
+        vid = _rhythm_draw(uid)
+        if vid:
+            db.execute(
+                'INSERT INTO verse_feed_items(user_id, verse_id,'
+                ' draw_kind) VALUES(%s,%s,%s)',
+                (uid, vid, 'suggested'))
+            db.commit()
     return redirect(u('/rhythm'))
 
 

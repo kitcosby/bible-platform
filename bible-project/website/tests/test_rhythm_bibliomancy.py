@@ -156,8 +156,6 @@ class FakeCorpus:
         if "greek_verses_embedding_store" in q:
             e = OLD_STORES["greek"].get(params[0])
             return Cursor([{"emb": e}] if e else [])
-        if "from kjv_words" in q:
-            return Cursor([{"txt": KJV[params[0]]}])
         if "from verses" in q and "order by random()" in q:
             recent = params[0]
             for vid, ref in VERSES.items():
@@ -165,6 +163,11 @@ class FakeCorpus:
                     return Cursor([{"verse_id": vid, "book_id": ref[0],
                                     "chapter": ref[1], "verse": ref[2]}])
             return Cursor([])
+        if "from kjv_words" in q:
+            # After the random-draw branch above: the blind verses
+            # query names kjv_words in its EXISTS subquery and must
+            # not land here (its first param is the recent-id list).
+            return Cursor([{"txt": KJV[params[0]]}])
         if "from verses" in q and "verse_id=%s" in q:
             ref = VERSES.get(params[0])
             return Cursor([{"book_id": ref[0], "chapter": ref[1],
