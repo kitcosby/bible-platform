@@ -132,3 +132,95 @@ staging copies were remapped onto one ID sequence:
   remains **held ungridded**, awaiting an admission decision; queue
   step 6 (reader wiring + embeddings for books 91/92) has not
   started — the interlinear reader does not yet serve these books.
+
+---
+
+## Annex — Queue 2 (added 2026-12-22 evening, Kit: "Perfect let's bring them in")
+
+> This annex is appended to a **copy** of the queue doc in the gloss-work
+> directory; the tracked repo doc is unchanged (records ship later).
+> Full audit: `~/workspace/meqabyan-gloss-work/CORPUS_EXPANSION_QUEUE2_2026-12-22.md`.
+
+The "Named but NOT queued" boundary above is superseded by Kit's
+2026-12-22 order to bring the remainder in. Source audit results:
+
+| # | Book | Slot | Source state |
+|---|---|---|---|
+| Q2-1 | 4 Baruch | 101 (proposed) | Ge'ez FULL TEXT in hand — `LIT2167Parali.xml`, 9 ch, ≈2,750 tok, no verse lines; English ruling owed (Harris 1889 vs held) |
+| Q2-2 | 2 Maccabees | 75 (settled) | Rahlfs in DB (555 vv); KJVA in hand |
+| Q2-3 | 1 Esdras | 78 (settled) | Rahlfs in DB (434 vv); KJVA in hand |
+| Q2-4 | Psalm 151 | 85 (settled) | Rahlfs in DB (7 vv, extraction); Brenton English to acquire |
+| Q2-5 | Prayer of Manasseh | 86 (settled) | Rahlfs in DB (Ode 12, 16 vv, extraction); KJVA in hand |
+| Q2-6 | 3 Maccabees | 76 (settled) | Rahlfs in DB (228 vv); English ruling owed (Brenton vs APOT I) |
+| Q2-7 | 4 Maccabees | 77 (settled) | Rahlfs in DB (479 vv); English ruling owed (APOT II vs Brenton) |
+| Q2-8 | 4 Ezra (2 Esdras) | 79 (settled) | English-text book; Box 1913 + KJVA both in hand; text-layer ruling owed |
+| Q2-9 | Ascension of Isaiah | 97 (settled) | Ge'ez Martyrdom only in hand (`LIT1671Isaiah.xml`, chs. 1–5); Charles 1900 complete English in hand; shape ruling owed |
+| Q2-10 | Apocalypse of Peter | 98 (settled) | Ge'ez NOT in hand (record only; text lives in Qälēmenṭos II); James 1924 English (both forms) in hand; shape ruling owed |
+| — | Sinodos | 102 (proposed) | BLOCKED — catalogue record only (`LIT2317Senodo.xml`); no machine-readable text located |
+| — | Mäṣḥafä Kidan | 103 (proposed) | BLOCKED — records only (`LIT1938Mashaf.xml` + parts); no machine-readable text located |
+| — | Ethiopic Didascalia | 104 (proposed) | BLOCKED (Ge'ez) — chapter-list record only (`LIT1309Didesq.xml`); Harden 1920 English acquirable |
+| — | Qälēmenṭos | 105 (proposed) | BLOCKED — incipits only (`LIT1957Mashaf.xml`, ≈569 tok); its acquisition also unblocks Q2-10's Ge'ez |
+
+Nine rulings are owed (slots 101–105; 4 Baruch English; Ascension
+shape; Apocalypse of Peter shape; KJVA confirmations; 3+4 Maccabees
+English; Psalm 151 English; 4 Ezra text layer; the Didascalia
+exception if wanted) — the exact list is §"Rulings Kit needs to make"
+of the Queue 2 audit.
+
+---
+
+## Outcome — Queue 2 complete, admitted 2026-12-22
+
+Kit ruled on the nine questions the same evening ("I can take the loss
+of those four books. I don't care that we're past 100 that was a rough
+target. This makes a good canon." — slots past 100 approved, the
+recommended rulings taken; Apocalypse of Peter ruled in from James;
+Ascension ruled English-pattern like Peter). The parses, promotions
+and ingests were staged, audited and then admitted on Kit's word
+("Please admit all books and push and merge the update"):
+
+- **2 Maccabees (75)** — 555 verses promoted from the Rahlfs witness,
+  KJVA English. **3 Maccabees (76)** — 228 verses, Brenton English.
+  **4 Maccabees (77)** — 479 verses, Brenton English. **1 Esdras
+  (78)** — 434 verses, KJVA English. **Psalm 151 (85)** — 7 verses,
+  extraction, Brenton English. **Prayer of Manasseh (86)** — 16
+  verses, extraction, KJVA English.
+- **4 Ezra (79)** — admitted **FRAME ONLY** (chs. 1–2 + 15–16, 229
+  verses, KJVA 2 Esdras). The ruled core source, Box 1913 in APOT II,
+  proved unsegmentable at verse grade from the OCR in hand (and APOT
+  II prints no frame translation at all — the audit's complete-
+  coverage claim was wrong). **The Box core (chs. 3–14) is
+  outstanding**: cleaner OCR, hand segmentation, or a re-ruling of
+  the core source. No Box verse was staged rather than stage a
+  contaminated core.
+- **Ascension of Isaiah (97)** — English-pattern, Charles 1900
+  complete text: 296 verses / 11 chapters. The Martyrdom's Ge'ez
+  (chs. 1–5) is recorded in the dossier as a possible future
+  supplement; the Vision's Ge'ez is print-only.
+- **Apocalypse of Peter (98)** — English-pattern, James 1924
+  Ethiopic-form text: 52 verses (James's paragraphs; he prints no
+  divisions — the Buchholz 17-chapter grid was not imposed
+  ungrounded). Its first staging carried a tokenizer defect (an
+  escape error shaving edge t's: "the"→"he", "Christ"→"Chris");
+  the Ascension read-back caught it, the staging was rebuilt and
+  re-verified 52/52, and every other staging build was audited
+  clean — the live books 91/92 were proven clean by exact
+  reproduction. Record: `sources/meqabyan/TOKENIZER_DEFECT_AUDIT_2026-12-22.md`.
+- **4 Baruch (101)** — Ge'ez only: 198 verses, 2,730 tokens of the
+  Dillmann *Chrestomathia Aethiopica* (1866) text, grid derived the
+  Enoch way. Harris 1889, ruled in as the English layer, contains no
+  translation (introduction + Greek text + apparatus only) and no
+  other public-domain English exists — the book stands Ge'ez-only,
+  Meqabyan-style, per the ruling's own fallback.
+- **Accepted as lost:** Sinodos (102), Mäṣḥafä Kidan (103), Ethiopic
+  Didascalia (104), Qälēmenṭos (105) — no open machine-readable
+  edition located; Kit accepted the loss rather than order an
+  acquisition/transcription pass. The slots stay reserved in this
+  record only; no books rows exist for them.
+- **Corpus after admission: 89 books / 41,368 verses.** Admission
+  gates: foreign_key_check unchanged at the 176,042 baseline,
+  quick_check ok, read-backs verified. The Ethiopic reader section
+  for books 91/92 was deployed to production with the 79-book corpus
+  DB earlier the same evening; **the production corpus update for
+  these ten books is a separate later step** — production still
+  serves 79 books. Records shipped as v2026.12.22.4.
