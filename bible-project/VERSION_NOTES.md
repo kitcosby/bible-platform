@@ -2,6 +2,55 @@
 
 Newest first. Each entry is the version as tagged in the repository.
 
+## v2026.12.22.4 — 2026-12-22
+
+**Queue 2 complete — ten more books admitted; the corpus is 89 books /
+41,368 verses. The Ethiopic reader section is live in production.**
+
+- **Admission (Queue 2, `ETHIOPIC_PARSE_QUEUE_2026-12-22.md` annex +
+  outcome):** **2 Maccabees (75,** 555 vv, Rahlfs promoted, KJVA
+  English), **3 Maccabees (76,** 228 vv, Brenton), **4 Maccabees (77,**
+  479 vv, Brenton), **1 Esdras (78,** 434 vv, KJVA), **Psalm 151 (85,**
+  7 vv, extraction, Brenton), **Prayer of Manasseh (86,** 16 vv,
+  extraction, KJVA) — the Greek remainder, mostly promoted from the
+  LXX witness already in the database. **4 Ezra (79)** admitted
+  **FRAME ONLY** (chs. 1–2 + 15–16, 229 vv, KJVA 2 Esdras): the ruled
+  Box 1913 core (chs. 3–14) proved unsegmentable at verse grade from
+  the OCR in hand, and no Box verse was staged rather than stage a
+  contaminated core — **the Box core is outstanding** (cleaner OCR,
+  hand segmentation, or a re-ruling of the core source). **Ascension
+  of Isaiah (97)** — English-pattern, Charles 1900 complete text, 296
+  verses; the Martyrdom's Ge'ez stands recorded as a possible future
+  supplement. **Apocalypse of Peter (98)** — English-pattern, James
+  1924 Ethiopic-form text, 52 verses. **4 Baruch (101)** — Ge'ez
+  only, 198 verses / 2,730 tokens (Dillmann, *Chrestomathia
+  Aethiopica* 1866): Harris 1889, ruled in as its English layer,
+  contains no translation, and no other public-domain English exists,
+  so the book stands Ge'ez-only per the ruling's fallback. The four
+  church-order books (Sinodos, Mäṣḥafä Kidan, Didascalia, Qälēmenṭos)
+  were accepted as lost — no open machine-readable edition exists.
+  Admission gates: FK baseline unchanged (176,042), quick_check ok,
+  read-backs verified.
+- **Tokenizer defect, caught and repaired before any admission:** the
+  first Apocalypse of Peter staging shaved edge t's off tokens (an
+  escape error in the strip set: "the"→"he", "Christ"→"Chris"). The
+  Ascension build's independent read-back caught it; Peter's staging
+  was rebuilt and re-verified 52/52, and every other staging build
+  was audited — the live books 91/92 proven clean by exact
+  reproduction, no live-database defect. The full audit ships with
+  these records (`TOKENIZER_DEFECT_AUDIT_2026-12-22.md`).
+- **Reader deployed:** the /ethiopic section for books 91/92 (merged
+  in v2026.12.22.3's successor commit 43c2be43) was deployed to
+  production with the 79-book corpus DB — live checks pass (Enoch 1
+  renders with glosses + Charles lines; Meqabyan and canon pages
+  unchanged). **The production corpus update for the ten Queue 2
+  books is a separate later step**; production still serves 79 books.
+- **ዑቃቤ revisit closed HIGH:** the single-form hesitation from the
+  research round is resolved — Dillmann's entry for the form itself
+  cites its one verse (Jub 21:23) under "that which is to be
+  observed: law, rite"; the gloss "ordinance, observance" stands,
+  graded HIGH, attestation recorded in the row.
+
 ## v2026.12.22.3 — 2026-12-22
 
 **1 Enoch and Jubilees admitted; the Ethiopic gloss campaign for the
