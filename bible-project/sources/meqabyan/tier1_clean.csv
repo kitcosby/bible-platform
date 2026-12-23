@@ -1,0 +1,636 @@
+form,gloss_to_apply,tier,occ_91_92,example_refs,wording_fix
+ለሌሊት,night,Tier 1,1,92 49:10,
+ለሕፃን,child,Tier 1,3,92 17:11; 92 43:13,
+ለመልአክ,"messenger, angel",Tier 1,5,91 32:2; 91 43:3; 91 52:3 (+2 more),
+ለመሥዋዕት,sacrifice,Tier 1,1,92 31:26,
+ለመስዕ,north,Tier 1,2,91 32:1; 91 76:11,
+ለመንፈስ,spirit,Tier 1,2,91 67:9; 91 68:2,
+ለመካን,place,Tier 1,1,92 19:6,
+ለመኰንን,"judge, ruler",Tier 1,1,92 10:32,
+ለመዓልት,day,Tier 1,2,91 72:26; 91 75:3,"FIX: draft 'by day' -> 'day'. 91 72:26 night 'amounts to the double of the day'; 91 75:3 'leaders for the day and the night' — noun day; 'by' is the ለ- prefix, not glossed"
+ለምሥራቅ,east,Tier 1,1,91 56:5,
+ለሩፋኤል,Raphael,Tier 1,5,91 10:4; 91 22:6; 91 68:2 (+2 more),
+ለርስት,inheritance,Tier 1,1,92 9:7,
+ለሰይጣን,Satan,Tier 1,2,91 53:3; 91 54:6,
+ለሲሲት,food,Tier 1,2,92 6:6; 92 45:12,"FIX: draft 'for food' -> 'food'. 92 6:6 'all things for food'; 92 45:12 'four parts for them for food' — 'for' is the ለ- prefix, not glossed"
+ለሴም,Shem,Tier 1,8,92 7:11; 92 8:10; 92 8:12 (+4 more),"FIX: draft 'and Shem' -> 'Shem'. 92 7:11 'he blessed Shem'; 92 8:10 'three parts for Shem' — 'and' imported from bridge ወሴም, not in this form"
+ለበሐኵ,ram,Tier 1,1,92 18:12,FIX: draft 'and to the rams' -> 'ram'. 92 18:12 'behold a single ram caught by his horns... took the ram' — draft plural 'rams' and 'and to' both imported; the animal is one ram
+ለባዕል,rich man,Tier 1,1,91 63:2,
+ለብርሃን,light,Tier 1,3,91 58:4; 91 73:1; 92 49:10,
+ለብእሲት,woman,Tier 1,3,91 98:4; 91 98:5; 92 3:19,
+ለተባዕት,male,Tier 1,2,92 3:13,
+ለትእምርት,sign,Tier 1,4,91 75:3; 92 2:9; 92 4:24 (+1 more),
+ለትውልድ,generation,Tier 1,7,92 6:14; 92 6:24; 92 8:12 (+4 more),
+ለነጐድጓድ,thunder,Tier 1,2,91 60:14; 91 69:23,
+ለነፍስ,soul,Tier 1,1,92 7:32,
+ለአበሳ,sin,Tier 1,1,92 33:18,
+ለአንስት,women,Tier 1,1,91 16:3,
+ለአዜብ,south wind,Tier 1,1,91 76:5,
+ለአጋእዝት,lords,Tier 1,1,91 9:4,"FIX: draft 'my lords' -> 'lords'. 91 9:4 'Lord of lords, God of gods' — plural lords; 'my' is the -የ of the bridge form አጋእዝትየ, absent here"
+ለእሊአሁ,own,Tier 1,1,92 37:25,"FIX: draft 'and not his own' -> 'own'. 92 37:25 'he spake to his own and to his servants' — verse is positive; the 'and not' comes from bridge ወኢእሊአሁ; suffix unglossed, lexical content 'own (people)'"
+ለእብን,stone,Tier 1,2,91 99:7; 91 99:9,
+ለክህነት,priesthood,Tier 1,2,92 30:18; 92 32:1,
+ለዕለት,day,Tier 1,7,91 72:33; 92 16:31; 92 21:10 (+2 more),
+ለዮሴፍ,Joseph,Tier 1,16,92 34:12; 92 34:13; 92 34:17 (+13 more),FIX: draft 'and Joseph' -> 'Joseph'. 92 34:12 'coat of Joseph'; 92 40:10 'called Joseph's name' — 'and' imported from bridge ወዮሴፍ
+ለደመና,cloud,Tier 1,1,92 11:20,
+ለጊዜ,time,Tier 1,1,91 69:18,
+ለግብጽ,Egypt,Tier 1,8,92 46:7; 92 48:9; 92 48:12 (+4 more),"FIX: draft 'to Egypt' -> 'Egypt'. 92 46:7 'king of Egypt'; 92 48:12-18 the Egyptians (ግብጽ as land/people collective) — 'to' is the ለ- prefix, not glossed"
+ለጽልመት,darkness,Tier 1,1,92 2:2,
+ለፍሥሓ,joy,Tier 1,1,91 104:12,FIX: draft 'and joy' -> 'joy'. 91 104:12 books given 'to become a cause of joy' — 'and' imported from bridge ወፍሥሐ
+ላህብ,flame,Tier 1,1,91 72:7,"FIX: draft 'your flame' -> 'flame'. 91 72:7 'from which proceed a flame when they are opened' — 'your' is the -ከ of bridge ላህብከ, absent here"
+ላሕይ,beautiful,Tier 1,1,92 28:5,
+ልብኪ,heart,Tier 1,1,92 19:21,
+ሐሊብ,milk,Tier 1,2,91 51:4; 92 29:15,"FIX: draft 'milk of' -> 'milk'. 91 51:4 lambs 'satisfied with milk'; 92 29:15 list 'drink and milk and butter' — 'of' belongs to the following construct (dates of the valley, ቈላ), not to ሐሊብ"
+ሐራውያ,wild swine,Tier 1,3,91 89:12; 92 37:20,
+ሐዘንኪ,"sorrow, grief",Tier 1,1,92 3:24,
+ሐዲስ,new,Tier 1,6,91 3:1; 91 72:1; 91 90:29 (+3 more),
+ሕልም,dream,Tier 1,2,91 13:8; 92 40:1,FIX: draft 'and a dream' -> 'dream'. 91 13:8 'behold a dream came to me'; 92 40:1 interpreters of dreams (ሕልም token) — 'and' imported from bridge ወሕልም
+ሕማምየ,suffering,Tier 1,1,92 32:33,
+ሕዝብየ,people,Tier 1,2,92 1:17; 92 2:19,
+ሕያው,alive,Tier 1,10,91 70:1; 91 71:5; 91 71:6 (+7 more),
+ሕይወትኪ,life,Tier 1,1,92 35:8,
+ሖረት,she went,Tier 1,1,92 41:13,"FIX: draft 'he went' -> 'she went'. 92 41:13 'Judah went unto his sheep and she went to her father's house' — subject is Tamar (feminine); ሖረ+ት is the feminine cell, draft's 'he' is the wrong paradigm cell"
+መልአ,full (of),Tier 1,1,92 40:13,
+መሓሪ,merciful,Tier 1,1,91 60:5,
+መርገም,curse,Tier 1,3,91 5:5; 91 102:5; 92 30:15,"FIX: draft 'with cursing' -> 'curse'. 91 5:5 'multiplied in eternal execration'; 91 102:5 'day of cursing'; 92 30:15 'curse upon curse' — noun curse/cursing; 'with' is the በ- of bridge በመርገም, absent in this form"
+መስፈርት,measure,Tier 1,3,91 10:19; 91 60:22; 92 40:12,
+መቅደስየ,sanctuary,Tier 1,2,92 1:17; 92 1:27,
+መንግሥትነ,kingdom,Tier 1,1,91 63:7,
+መንፈስነ,spirit,Tier 1,1,91 103:9,
+መንፈስክሙ,spirit,Tier 1,3,91 92:1; 91 103:3; 91 103:8,
+መዐት,wrath,Tier 1,3,91 60:5; 91 69:18; 91 90:18,FIX: draft 'his wrath' -> 'wrath'. 91 69:18 'time of its anger'; 91 90:18 'staff of his wrath' (context) — form itself is bare መዐት; 'his' imported from bridge መዓቱ
+መዐትከ,wrath,Tier 1,1,91 84:4,FIX: draft 'his wrath' -> 'wrath'. 91 84:4 'abideth Thy wrath' in context — suffix -ከ not glossed per convention; lexical content wrath
+መዓልት,day,Tier 1,3,91 72:16; 91 72:20; 91 72:32,FIX: draft 'by day' -> 'day'. 91 72:16 'the day decreases by one part... day to eleven parts'; 91 72:20 'day to nine parts' — noun day in the sun/moon formulas; 'by' belongs to prefixed bridge forms
+መጽአኒ,he came,Tier 1,1,91 13:8,
+ማእከለ,in the midst of,Tier 1,35,91 13:9; 91 18:3; 91 26:1 (+31 more),
+ምሉእ,full of,Tier 1,2,91 28:1; 91 72:4,
+ምሕረትከ,"mercy, compassion",Tier 1,2,92 1:20; 92 10:3,
+ምሕረቶ,mercy,Tier 1,3,92 20:9; 92 31:25; 92 45:3,FIX: draft 'and they will not have mercy on them' -> 'mercy'. 92 20:9 'grant you His mercy'; 92 31:25 'had not withdrawn His mercy'; 92 45:3 'hath not withheld His mercy' — draft is the negated plural bridge clause ወኢይምሕርዎሙ; form's own content is mercy (suffix -ቶ unglossed)
+ምእመን,the faithful one,Tier 1,2,92 17:18; 92 27:17,
+ሞትኪ,death,Tier 1,2,92 35:8; 92 35:21,
+ሞትየ,death,Tier 1,2,92 21:1; 92 26:1,
+ሣህልከ,"mercy, clemency",Tier 1,2,92 10:3; 92 22:28,
+ሣልስተ,third,Tier 1,2,92 19:11; 92 49:12,
+ሣልስታ,third,Tier 1,1,92 49:10,
+ሣልስት,third,Tier 1,3,91 72:23; 92 9:11; 92 21:10,
+ረስዐ,he forgot,Tier 1,1,92 39:18,FIX: draft 'they forgot him' -> 'he forgot'. 92 39:18 'the chief butler forgot Joseph... for he forgot' — singular subject; draft's 'they... him' imported from bridge ረሥዕዎ
+ረድኤት,help,Tier 1,1,91 99:7,FIX: draft 'their help / their helper' -> 'help'. 91 99:7 idol-worshippers 'shall get no manner of help from them' — 'their' imported from bridge ረድኤቶሙ; lexical noun help
+ርኁብ,hungry,Tier 1,1,92 24:3,FIX: draft 'to the hungry' -> 'hungry'. 92 24:3 'Esau came from the field hungry' — adjective predicated of Esau; 'to the' imported from bridge ለርኁብ
+ርእስ,head,Tier 1,2,91 103:11; 92 49:13,FIX: draft 'your head' -> 'head'. 91 103:11 'we hoped to be the head'; 92 49:13 'its head with the inwards' — 'your' imported from bridge ርእሰከ
+ርእየከ,he saw,Tier 1,1,92 48:3,
+ርኵስ,"impurity, abomination",Tier 1,7,92 7:21; 92 11:16; 92 21:21 (+4 more),"FIX: draft 'and impurity, abomination' -> 'impurity, abomination'. 92 7:21 'beginning of uncleanness'; 92 21:21 deeds 'uncleanness and an abomination'; 92 41:26 'no uncleanness amongst them' — 'and' (initial) imported from bridge ወርኵስ"
+ሰዶምሃ,Sodom,Tier 1,2,92 13:23; 92 36:10,
+ቀዳሚሁ,first,Tier 1,1,92 11:8,
+ቈላ,valley,Tier 1,11,91 26:3; 91 26:6; 91 53:1 (+7 more),FIX: draft 'valleys of' -> 'valley'. 91 26:3 'a deep and narrow ravine/valley'; 91 53:1 'a deep valley'; 92 29:15 'dates of the valley' — singular valley in every verse; draft plural 'valleys of' is bridge ቈላተ
+ቍልዔየ,servant,Tier 1,1,92 24:22,FIX: draft 'my servant' -> 'servant'. 92 24:22 'for the sake of Abraham my servant' in context — suffix -የ not glossed per convention; lexical content servant
+በሐኵ,ram,Tier 1,1,92 18:12,FIX: draft 'and to the rams' -> 'ram'. 92 18:12 'behold a single ram caught by his horns' — same verse as #16; plural 'rams' and 'and to' imported from bridge ወለአባሕኵ
+በሕልም,dream,Tier 1,5,92 14:1; 92 27:1; 92 29:3 (+2 more),FIX: draft 'and a dream' -> 'dream'. 92 14:1 'word of the Lord came to Abram in a dream'; 92 27:1 'told to Rebecca in a dream' — በ- ('in') unglossed; 'and' imported from bridge ወሕልም
+በሕይወት,life,Tier 1,1,92 35:6,
+በመርገም,curse,Tier 1,1,92 10:32,FIX: draft 'with cursing' -> 'curse'. 92 10:32 'by the curse by which we bound ourselves' — noun curse; በ- unglossed per convention (cf. በመካን 'place')
+በመካን,place,Tier 1,2,92 32:10; 92 32:11,
+በመክፈልት,"portion, share",Tier 1,1,92 8:24,
+በመዋዕል,days,Tier 1,4,91 78:15; 91 82:6; 92 16:13 (+1 more),
+በመዐት,wrath,Tier 1,3,91 90:15; 91 91:7; 91 91:9,FIX: draft 'his wrath' -> 'wrath'. 91 91:7 'the holy Lord will come forth with wrath'; 91 91:9 'perish in wrath' — 'his' imported from bridge; በ- unglossed
+በመጽሐፍ,"book, writing",Tier 1,5,91 68:1; 91 89:68; 92 8:12 (+1 more),
+በማእከለ,in the midst of,Tier 1,13,91 70:3; 91 90:26; 92 1:3 (+9 more),
+በማዕምቅ,depth,Tier 1,1,91 60:11,FIX: draft 'depth of' -> 'depth'. 91 60:11 'beneath the earth in the depth and at the ends of the heaven' — no construct 'of' follows in the verse; 'of' imported from bridge ማዕምቅተ
+በምሕረት,"mercy, compassion",Tier 1,2,91 27:4; 92 36:8,
+በምሥራቅ,east,Tier 1,3,91 35:1; 91 72:25; 91 74:3,
+በምዕራብ,the west,Tier 1,10,91 22:1; 91 72:17; 91 72:19 (+5 more),
+በረከት,blessing,Tier 1,9,91 1:1; 91 11:1; 91 76:4 (+6 more),FIX: draft 'your blessing' -> 'blessing'. 91 1:1 'words of the blessing of Enoch'; 91 11:1 'store chambers of blessing'; 92 19:23 'all the blessings wherewith the Lord hath blessed me' — 'your' imported from bridge በርክሙ; this form has no suffix
+በረከትከ,blessing,Tier 1,1,92 26:32,"FIX: draft 'your blessing' -> 'blessing'. 92 26:32 'Hast thou but one blessing, O father? Bless me' — suffix -ከ not glossed per convention"
+በረድ,hail,Tier 1,10,91 14:9; 91 14:10; 91 14:13 (+6 more),"FIX: draft 'and hail' -> 'hail'. 91 41:4 'chamber of the hail'; 91 60:17 'spirit of the hail'; 92 48:5 'by hail-stones' — 'and' imported from bridge ወበረድ; crystal/snow uses (91 14:9-20, 71:1) are the same lexeme in simile"
+በሰላም,peace,Tier 1,22,91 5:9; 91 10:17; 91 45:6 (+18 more),
+በሲኦል,Sheol,Tier 1,1,91 99:11,
+በቀዳሚ,first,Tier 1,10,91 104:2; 92 1:1; 92 7:1 (+7 more),
+በቃል,"voice, word",Tier 1,3,91 65:2; 91 71:11; 92 26:29,
+በቅብእ,oil,Tier 1,2,92 7:5; 92 21:7,FIX: draft 'with olive oil' -> 'oil'. 92 7:5; 21:7 'mingled with oil' — draft adds በ- 'with' and 'olive' not in form
+በቅዱስ,holy,Tier 1,1,91 98:6,
+በቈለ,it sprouted,Tier 1,1,91 90:9,
+በበረከት,blessing,Tier 1,1,91 39:9,"FIX: draft 'your blessing' -> 'blessing'. 91 39:9 'destined me for blessing' — draft 'your' is a neighbour pronoun, no suffix in form"
+በቤት,house,Tier 1,2,92 32:14; 92 39:9,
+በብሩህ,"bright, shining",Tier 1,1,91 108:12,
+በብርሃን,light,Tier 1,1,91 92:4,
+በትውልድ,generation,Tier 1,1,92 23:14,
+በኂሩት,goodness,Tier 1,2,91 91:17; 91 92:4,
+በነገር,"word, speech",Tier 1,2,91 61:7; 91 103:10,
+በአበሳ,sin,Tier 1,1,92 22:21,
+በአፍ,mouth,Tier 1,1,91 5:4,
+በኤዶም,Edom,Tier 1,2,92 38:15; 92 38:16,FIX: draft 'and Edom' -> 'Edom'. 92 38:15-16 'reigned in Edom' — draft 'and' not in form (በ- prefix unglossed)
+በካልእ,"other, second",Tier 1,12,91 72:23; 91 72:25; 92 4:1 (+9 more),"FIX: draft 'to another' -> 'other, second'. Dating verses read 'second' (92 4:1 second jubilee; 19:13, 22:1 second year) and portal 'second' (91 72:23-25); draft 'to another' imports ለ-"
+በዕለት,day,Tier 1,7,91 19:1; 91 99:4; 91 102:5 (+4 more),
+በያዕቆብ,Jacob,Tier 1,1,92 19:16,
+በይስሐቅ,Isaac,Tier 1,1,92 17:6,
+በዳግም,second,Tier 1,1,92 46:9,
+በገቦ,side,Tier 1,1,91 77:7,FIX: draft 'his side' -> 'side'. 91 77:7 'on the side of the north' — suffix -ሁ unglossed per convention
+በግብጽ,Egypt,Tier 1,8,92 32:23; 92 42:4; 92 44:24 (+4 more),"FIX: draft 'to Egypt' -> 'Egypt'. 92 32:23 'in Egypt thou wilt die'; 42:4 'food in Egypt' — በ- is 'in', not 'to', and prefixes are unglossed"
+በጥሪት,"possessions, goods",Tier 1,1,92 13:14,
+በጻማ,toil,Tier 1,1,91 99:13,FIX: draft 'and toil' -> 'toil'. 91 99:13 'through the grievous toil of others' — no ወ- in form
+በጽባሕ,morning,Tier 1,4,91 72:21; 92 3:27; 92 16:31 (+1 more),
+በፍሥሓ,joy,Tier 1,10,91 10:16; 91 25:6; 92 7:6 (+7 more),FIX: draft 'and joy' -> 'joy'. 91 10:16; 25:6; 92 7:6 etc 'with/in joy' — no ወ- in form
+በፍኖት,"way, path",Tier 1,4,91 36:3; 91 94:3; 92 31:27 (+1 more),
+በፍጥረት,creation,Tier 1,1,92 4:26,
+ባሕቲትየ,alone,Tier 1,2,91 6:3; 91 19:3,FIX: draft 'you alone' -> 'alone'. 91 6:3 'I alone shall have to pay'; 19:3 'I Enoch alone saw' — draft person 'you' is wrong; suffix unglossed
+ባረከኒ,he blessed,Tier 1,2,92 19:23; 92 22:13,
+ቤተክሙ,house of,Tier 1,1,92 43:6,
+ቤትከ,house,Tier 1,1,92 15:13,
+ብሔሞት,Behemoth,Tier 1,1,91 60:8,FIX: draft 'and to the behemoth also' -> 'Behemoth'. 91 60:8 'the male is named Behemoth' — draft 'and to...also' is all neighbour wording
+ብርስን,lentil,Tier 1,2,92 24:3; 92 37:3,
+ብዕል,"wealth, riches",Tier 1,2,91 97:10; 92 23:21,"FIX: draft 'his wealth' -> 'wealth, riches'. 91 97:10 'your riches shall not abide'; 92 23:21 'exalt themselves to... wealth' — suffix -ሁ in draft unglossed"
+ተመስወ,"dissolved, melted away",Tier 1,2,91 60:3; 91 71:11,"FIX: draft 'and dissolved, melted away' -> 'dissolved, melted away'. 91 60:3 'dissolved were my reins'; 71:11 'my whole body became relaxed' — no ወ- in form"
+ተረክበ,was found,Tier 1,1,92 17:18,FIX: draft 'it / he will not be found' -> 'was found'. 92 17:18 'he was found faithful' — verse is positive and this form carries no ኢ-; draft negation migrated from ኢይትረከብ
+ተሰምየ,"was called, named",Tier 1,1,92 24:6,"FIX: draft 'which is called, named' -> 'was called, named'. 92 24:6 'for this reason was Esau's name called Edom' — draft relative 'which is' wording off"
+ተሰምየት,"is called, named",Tier 1,2,92 10:25; 92 10:34,"FIX: draft 'which is called, named' -> 'is called, named'. 92 10:25 'land of Shinar is called Babel'; 10:34 'that land is named Canaan'"
+ተስፋክሙ,hope,Tier 1,1,91 104:4,
+ተናገረ,he spoke,Tier 1,4,91 10:1; 92 19:4; 92 25:4 (+1 more),"FIX: draft 'and they speak / converse' -> 'he spoke'. 91 10:1 'the Great One spake'; 92 19:4 'he conversed'; 25:4 'spake Jacob'; 42:9 'had spoken' — 3ms throughout, draft 'and they speak' wrong person/number"
+ተናገረኒ,he spoke,Tier 1,1,92 19:27,"FIX: draft 'and they speak / converse' -> 'he spoke'. 92 19:27 'all the things of which He told me' — 3ms, object suffix unglossed"
+ተናገረከ,he spoke,Tier 1,1,92 6:11,"FIX: draft 'and they speak / converse' -> 'he spoke'. 92 6:11 'He spake to thee' — 3ms, object suffix unglossed"
+ተከለ,"he planted, pitched",Tier 1,2,92 7:1; 92 13:15,"FIX: draft 'they did not plant' -> 'he planted, pitched'. 92 7:1 'Noah planted vines'; 13:15 'where he had pitched his tent' — both positive; draft negation migrated from ኢተከሉ"
+ተክልክሙ,plant,Tier 1,1,92 7:37,
+ተውህበት,was given,Tier 1,3,91 46:5; 92 22:24,"FIX: draft 'you (pl.) are given' -> 'was given'. 91 46:5 'whence the kingdom was bestowed upon them'; 92 22:24 'it is given to thee' — 3fs passive, draft 'you (pl.)' wrong"
+ተውህበቶ,was given,Tier 1,1,92 28:10,FIX: draft 'you (pl.) are given' -> 'was given'. 92 28:10 'Leah had been given to him' — 3fs passive
+ተዘከረ,he remembered,Tier 1,1,92 37:13,"FIX: draft 'remember' -> 'he remembered'. 92 37:13 'he remembered all the evil' — finite 3ms, draft is bare infinitive wording"
+ተደለወት,prepared,Tier 1,1,91 99:6,
+ተግባር,work,Tier 1,1,91 97:6,FIX: draft 'in his work' -> 'work'. 91 97:6 'He will reject every work' — draft 'in his' imports በ- and suffix
+ተጽሕፈ,is written,Tier 1,7,91 108:15; 92 3:10; 92 4:5 (+4 more),FIX: draft 'that is not written' -> 'is written'. 92 3:10; 4:5; 5:17-18; 24:33; 49:17 all 'it is written and ordained' — positive in every verse; draft negation from ዘኢትጽሕፈ
+ተፄወወ,was taken captive,Tier 1,2,92 13:19; 92 13:24,FIX: draft 'were taken captive' -> 'was taken captive'. 92 13:19 'Lot was taken captive'; 13:24 'his brother's son had been taken captive' — singular subject in both verses
+ተፈልጠ,"was separated, parted",Tier 1,6,91 22:8; 91 22:9; 91 22:12 (+3 more),"FIX: draft 'you separated yourself' -> 'was separated, parted'. 91 22:8-12 'one separated from the other / division has been made'; 92 13:17 'Lot parted from him' — draft 2nd person 'you separated yourself' fits none"
+ተፈትሐ,they were opened,Tier 1,1,91 89:44,
+ተፈጥረ,"was created, was made",Tier 1,3,91 22:10; 91 22:12; 92 3:9,"FIX: draft 'they were created' -> 'was created, was made'. 91 22:10,12 'such has been made for sinners'; 92 3:9 'the land where he had been created' — draft plural 'they' fits none"
+ትምህርት,"teaching, instruction",Tier 1,4,91 49:3; 91 93:10; 91 98:3 (+1 more),"FIX: draft 'your teaching' -> 'teaching, instruction'. 91 49:3 'spirit of understanding'; 93:10 'sevenfold instruction'; 98:3 'wanting in doctrine'; 92 8:3 'the teaching of the Watchers' — no 'your' suffix sense in verses"
+ኀሠሠቶ,she sought,Tier 1,1,91 85:6,"FIX: draft 'they seek (me)' -> 'she sought'. 91 85:6 'went... to seek that red one... and sought him' — subject is the cow (fs), draft plural 'they seek' wrong"
+ኀይልየ,strength,Tier 1,2,91 89:57; 92 35:8,
+ኂሩትክሙ,goodness,Tier 1,1,91 102:5,
+ኃምስተ,five,Tier 1,2,92 5:27; 92 6:18,FIX: draft 'for the five' -> 'five'. 92 5:27 'five months'; 6:18 'five weeks of years' — construct numeral; draft 'for the' imports ለ-
+ኅሊና,thought,Tier 1,4,92 12:20; 92 42:25; 92 46:12,
+ኅቡእ,hidden,Tier 1,2,91 63:2; 91 69:14,
+ነሥአኒ,he took up,Tier 1,1,91 60:3,
+ነግህ,morning,Tier 1,4,92 6:14; 92 12:16; 92 12:18 (+1 more),FIX: draft 'from the morning' -> 'morning'. 92 6:14 'time of morning and evening'; 12:16 'from evening to morning'; 20:9 'rain morning and evening' — እም- prefix unglossed
+ንስሓ,repentance,Tier 1,1,91 40:9,FIX: draft 'in repentance' -> 'repentance'. 91 40:9 'set over the repentance unto hope' — በ- prefix unglossed
+ኖመ,he slept,Tier 1,1,92 31:3,FIX: draft 'and we slept' -> 'he slept'. 92 31:3 'the place where he had slept' — singular; draft 'and we slept' from ወኖምነ neighbour
+አልባሲክሙ,"garments, clothing",Tier 1,2,92 21:17; 92 31:1,"FIX: draft 'his garment, his clothing' -> 'garments, clothing'. 92 21:17 'nor upon your clothes'; 31:1 'change your garments' — suffix is -ክሙ 'your', draft 'his' wrong; suffix unglossed in final"
+አርአየ,he showed,Tier 1,3,91 69:6; 91 69:8; 91 69:12,"FIX: draft 'I show' -> 'he showed'. 91 69:6,8,12 'he showed the children of men...' — 3ms subject throughout, draft 1st person 'I show' wrong"
+አርአየኒ,he showed,Tier 1,15,91 33:3; 91 33:4; 91 40:2 (+10 more),"FIX: draft 'I show' -> 'he showed'. 91 33:3 etc 'Uriel... showed me' — 3ms, object suffix unglossed; draft 'I show' reverses the persons"
+አርአየከ,he showed,Tier 1,1,91 43:4,FIX: draft 'I show' -> 'he showed'. 91 43:4 'the Lord of Spirits hath showed thee' — 3ms
+አብነ,father,Tier 1,1,91 106:7,
+አብአከ,he brought in,Tier 1,1,92 47:9,
+አብክሙ,father,Tier 1,1,91 91:3,
+አኀዘኒ,"he took hold, seized",Tier 1,4,91 14:13; 91 60:3; 91 65:9 (+1 more),"FIX: draft 'she seizes' -> 'he took hold, seized'. 91 14:13 'trembling gat hold upon me'; 60:3 'fear took hold of me'; 65:9 'Enoch took hold of me'; 71:3 'Michael seized me' — draft 'she seizes' wrong gender/form"
+አንበረ,"he set, laid down",Tier 1,2,91 69:18; 91 89:77,"FIX: draft 'and he set you' -> 'he set, laid down'. 91 69:18 'He set for it the sand'; 89:77 'he took the book and laid it down beside Him' — draft object 'you' not in form"
+አእመረ,"he knew, knows",Tier 1,3,91 65:11; 92 16:26; 92 46:6,"FIX: draft 'you know' -> 'he knew, knows'. 91 65:11 'the Lord of Spirits knows'; 92 16:26 'He knew and perceived'; 46:6 'he knew' — 3ms, draft 'you know' wrong person"
+አውሥአ,he answered,Tier 1,1,92 37:18,FIX: draft 'and he answered' -> 'he answered'. 92 37:18 'Esau answered and said' — no ወ- in form
+አውዐየ,he burnt,Tier 1,1,92 36:10,"FIX: draft 'we will burn (set on fire)' -> 'he burnt'. 92 36:10 'as He burnt Sodom, so will He burn his land' — 3ms past in verse; draft 'we will burn' from ናውዕያ neighbour"
+አዕረፈት,it rested,Tier 1,1,92 7:1,"FIX: draft 'he rested' -> 'it rested'. 92 7:1 'the mountain on which the ark had rested' — feminine subject (ታቦት), draft 'he' wrong"
+አዘዘኒ,he commanded,Tier 1,2,92 7:38; 92 25:5,"FIX: draft 'to command' -> 'he commanded'. 92 7:38 'Lamech commanded me'; 25:5 'Abraham... commanded me' — finite 3ms, draft infinitive 'to command' wrong"
+ኢተረክበ,it / he will not be found,Tier 1,1,91 102:10,
+ኤርሞን,Hermon,Tier 1,1,92 29:10,FIX: draft 'of Hermon' -> 'Hermon'. 92 29:10 'to Mount Hermon' — draft 'of' imports ዘ-
+እመልዕልተ,above,Tier 1,4,91 106:13; 92 5:31; 92 15:22 (+1 more),
+እመዋዕል,days,Tier 1,1,92 23:27,
+እሙስና,"corruption, destruction",Tier 1,1,91 106:18,
+እማእከለ,in the midst of,Tier 1,9,92 1:15; 92 2:19; 92 4:23 (+5 more),
+እምላህብ,flame,Tier 1,1,91 1:6,FIX: draft 'your flame' -> 'flame'. 91 1:6 'melt like wax before the flame' — draft 'your' imports suffix -ከ not in this form
+እምሐቅል,field,Tier 1,1,92 24:3,
+እምሣልስተ,third,Tier 1,1,92 49:12,
+እምበድው,"desert, wilderness",Tier 1,1,91 61:5,
+እምአቤል,Abel,Tier 1,1,91 22:7,
+እምአንስት,women,Tier 1,1,91 98:2,
+እምእንስሳ,"beast, cattle",Tier 1,1,92 49:4,
+እምእክል,food,Tier 1,1,92 45:12,
+እምካራን,Haran,Tier 1,3,92 12:28; 92 13:1; 92 44:1,FIX: draft 'and Haran' -> 'Haran'. 92 12:28 'he would leave Haran'; 13:1 'Abram journeyed from Haran'; 44:1 'Israel took his journey from Haran' — no ወ- in form
+እምኮከብ,star,Tier 1,1,91 90:21,
+እምወርኅ,"moon, month",Tier 1,1,91 78:4,"FIX: draft 'and the moon' -> 'moon, month'. 91 78:4 'seven portions of light... more than to the moon' — initial ወ is radical (ወርኅ), not a conjunction"
+እምዕፅ,"tree, wood",Tier 1,1,91 26:1,
+እምዘርእ,seed,Tier 1,1,92 13:26,"FIX: draft 'from the seed of' -> 'seed'. 92 13:26 'the tenth of everything, of the seed and of the wine...' — እም- prefix unglossed, draft glosses the prefix"
+እምያዕቆብ,Jacob,Tier 1,1,92 19:31,
+እምይስሐቅ,Isaac,Tier 1,2,92 20:11; 92 26:25,
+እምድንግል,virgin,Tier 1,1,91 98:2,FIX: draft 'and virgins' -> 'virgin'. 91 98:2 'coloured garments more than a virgin' — singular; draft 'and virgins' from ወደናግለ neighbour
+እምግብጽ,Egypt,Tier 1,2,92 48:19; 92 49:23,"FIX: draft 'to Egypt' -> 'Egypt'. 92 48:19 'did not lead forth the children of Israel from Egypt'; 49:23 'when ye went forth from Egypt' — prefix unglossed, draft 'to' also reverses እም- 'from'"
+እሱር,"bound, imprisoned",Tier 1,1,92 48:15,"FIX: draft 'bound ones / prisoners' -> 'bound, imprisoned'. 92 48:15 'the prince of the Mastema was bound and imprisoned' — singular passive participle, draft plural noun wrong"
+እስራኤልሃ,Israel,Tier 1,2,92 2:31; 92 32:17,
+እስከነ,until,Tier 1,3,91 89:5; 91 89:8; 91 89:75,
+እንስሳክሙ,"beast, cattle",Tier 1,1,92 50:7,
+እግዚእከ,lord,Tier 1,1,92 43:4,
+ከደነ,he covered,Tier 1,1,92 3:27,FIX: draft 'and he covered' -> 'he covered'. 92 3:27 'from the day when he covered his shame' — no ወ- in form
+ከደነኒ,he covered,Tier 1,1,91 14:13,"FIX: draft 'and he covered' -> 'he covered'. 91 14:13 'fear covered me' — object suffix unglossed, no ወ- in form"
+ካልእ,"other, second",Tier 1,29,91 14:15; 91 26:4; 91 29:1 (+26 more),"FIX: draft 'to another' -> 'other, second'. 91 14:15 'a second house'; 46:1 'another being'; 108:1 'another book'; 92 dating uses 'second week/year' — draft 'to another' imports ለ- and misses the ordinal sense"
+ካልእት,"other, second",Tier 1,8,91 72:25; 91 72:31; 91 91:12 (+4 more),"FIX: draft 'to another' -> 'other, second'. 91 72:25,31 'second portal'; 91:12 'another (eighth) week'; 92 3:8 'second week'; 32:16 'following night' — feminine form, draft 'to another' imports ለ-"
+ካራንሃ,Haran,Tier 1,1,92 27:19,FIX: draft 'and Haran' -> 'Haran'. 92 27:19 'Jacob went... to go to Haran' — no ወ- in form
+ካዕበተ,"again, twice",Tier 1,3,91 72:10; 91 72:14; 91 91:6,
+ክልኤሆሙ,"both, the two",Tier 1,16,91 60:14; 91 89:18; 92 16:19 (+13 more),"FIX: draft 'to both of you' -> 'both, the two'. 91 60:14 'they both go together'; 92 19:30 'they both went forth'; 31:7 'his two sons'; 39:16 'they both dreamed' — draft 'to both of you' imports ለ- and wrong suffix person (-ሆሙ = them)"
+ክሡት,revealed,Tier 1,2,91 9:5; 91 98:6,"FIX: draft 'and revealed' -> 'revealed'. 91 9:5 all things naked/open before Him; 91 98:6 evil deeds revealed in heavens — adjective 'revealed/open', draft's 'and' is bridge wording"
+ክቡር,"honoured, glorious",Tier 1,3,91 18:6; 91 24:2; 92 13:14,"FIX: draft 'honoured / glorious ones, nobles' -> 'honoured, glorious'. 91 18:6/24:2 magnificent (glorious) stones/mountains; 92 13:14 Abram great in possessions — singular adjective, draft's plural 'ones, nobles' is the derived plural form"
+ክብርክሙ,"glory, honour",Tier 1,1,92 7:34,
+ክብርየ,"glory, honour",Tier 1,1,92 43:20,
+ኵነኔሃ,judgment,Tier 1,2,92 2:29; 92 16:6,
+ኵነኔሆሙ,judgment,Tier 1,5,92 7:21; 92 10:6; 92 16:5 (+2 more),
+ወሀበነ,he gave,Tier 1,1,91 63:5,
+ወሀበኒ,he gave,Tier 1,2,91 68:1; 92 43:20,
+ወለደት,she bore,Tier 1,12,91 85:8; 92 3:10; 92 4:11 (+8 more),FIX: draft 'he begot me' -> 'she bore'. All 12 verses feminine subject: 91 85:8 she bore another white bull; 92 4:11/4:28/8:7/19:13 she bare him a son — draft's 'he begot me' imports wrong gender/person and object from neighbour forms
+ወላሕይ,beautiful,Tier 1,1,92 39:5,
+ወልህቀ,he grew up,Tier 1,9,91 89:13; 92 8:2; 92 8:6 (+6 more),
+ወልታ,shield,Tier 1,1,92 37:15,"FIX: draft 'and a shield' -> 'shield'. 92 37:15 they carry shields and weapons — draft's 'and a' is prefix/article wording, not the token"
+ወሐይወ,he lived,Tier 1,1,92 45:13,
+ወሕይወት,life,Tier 1,3,91 14:13; 91 76:8; 91 76:11,
+ወሕግ,law,Tier 1,1,92 33:16,
+ወመሓሪ,merciful,Tier 1,1,92 37:15,
+ወመነነ,"he despised, rejected",Tier 1,1,92 24:6,
+ወመንክር,"wonder, miracle",Tier 1,2,92 36:7; 92 48:12,
+ወመንግሥት,kingdom,Tier 1,2,91 41:1; 91 93:7,
+ወመጠወ,he delivered,Tier 1,1,91 89:60,FIX: draft 'and we will give up' -> 'he delivered'. 91 89:60 'He gave over unto them those sheep' — 3ms past delivery; draft's 'and we will give up' is the 1pl future bridge form ወንመጡ
+ወመጽሐፍ,"book, writing",Tier 1,1,91 89:71,
+ወሚካኤል,Michael,Tier 1,2,91 71:3; 91 71:8,
+ወምሕረተ,mercy,Tier 1,2,92 40:5; 92 40:9,FIX: draft 'and they will not have mercy on them' -> 'mercy'. 92 40:5/40:9 the Lord gave Joseph favour and mercy before Pharaoh — draft's negative clause 'they will not have mercy on them' is a different bridge form's wording
+ወምስኪን,"poor, beggar",Tier 1,1,92 23:19,"FIX: draft 'to the poor' -> 'poor, beggar'. 92 23:19 the poor with the rich... and the beggar with the prince — nominative noun; draft's 'to the' is the bridge preposition ለ-"
+ወምእመን,the faithful one,Tier 1,1,92 21:4,
+ወሞት,death,Tier 1,3,91 69:11; 91 94:2; 92 23:13,
+ወሣልስ,third,Tier 1,5,91 40:9; 91 69:2; 91 69:6 (+2 more),
+ወሣልስተ,third,Tier 1,1,92 10:21,
+ወሥልጣን,"authority, power",Tier 1,3,91 41:9; 91 82:8; 91 96:1,
+ወረደ,he descended,Tier 1,7,91 89:16; 91 90:14; 92 16:18 (+4 more),FIX: draft 'you (pl.) go down' -> 'he descended'. All verses 3ms: 91 89:16 Lord of the sheep descended; 92 25:14/31:12 spirit descended into her/his mouth; 38:13 Jacob went down into Egypt; 24:31 descend into Sheol — draft's 'you (pl.)' is bridge ትወርዱ
+ወሩፋኤል,Raphael,Tier 1,1,91 71:8,
+ወራብዕ,fourth,Tier 1,6,91 40:9; 91 69:2; 91 69:8 (+3 more),
+ወርእየ,he saw,Tier 1,20,91 74:2; 91 89:44; 91 90:10 (+17 more),
+ወሮጸ,he ran,Tier 1,2,92 23:4; 92 43:3,FIX: draft 'they run' -> 'he ran'. 92 23:4 he arose and ran and told Rebecca; 92 43:3 he ran after them — 3ms; draft's 'they run' is bridge ይረውጻ
+ወሰመየ,he called,Tier 1,4,92 3:33; 92 10:36; 92 11:3 (+1 more),FIX: draft 'they called them' -> 'he called'. 92 3:33 Adam called his wife's name Eve; 10:36/11:3/27:26 he called the place/name — 3ms; draft's 'they called them' imports plural + object from bridge ሰመዮሙ
+ወሰማይ,heaven,Tier 1,5,91 69:16; 91 80:2; 91 91:15 (+1 more),
+ወሰብዓ,seventy,Tier 1,4,92 4:30; 92 21:2; 92 22:7 (+1 more),
+ወሰይፍ,sword,Tier 1,1,91 63:11,
+ወሲኦል,Sheol,Tier 1,1,91 51:1,
+ወቀርበ,he drew near,Tier 1,3,92 22:11; 92 26:17; 92 42:19,
+ወቀተለ,he killed,Tier 1,1,91 89:49,
+ወቀዳማዊ,first,Tier 1,1,91 90:38,
+ወቅብእ,oil,Tier 1,1,92 26:23,FIX: draft 'with olive oil' -> 'oil'. 92 26:23 plenty of corn and oil — token is the noun 'oil'; draft's 'with olive' is the bridge phrase በዘይት wording
+ወቅዱስ,holy,Tier 1,3,91 10:1; 91 97:6; 92 21:4,
+ወቆመ,he stood,Tier 1,4,91 65:5; 91 89:4; 91 89:24,
+ወበል,say!,Tier 1,1,92 35:18,
+ወበረከት,blessing,Tier 1,1,91 76:13,"FIX: draft 'your blessing' -> 'blessing'. 91 76:13 dew and rain, prosperity and blessing from the middle portal — draft's 'your' is the bridge suffix form በርክሙ"
+ወበዝኀ,"increased, multiplied",Tier 1,4,91 89:4; 91 89:11; 92 28:29 (+1 more),"FIX: draft 'and it increases' -> 'increased, multiplied'. Past in all verses: 91 89:4 water increased; 89:11 wild asses multiplied; 92 28:29 Jacob's possessions multiplied; 42:23 Benjamin's portion was larger — draft's present 'increases' is bridge ይበዝኅ"
+ወበግዕ,sheep,Tier 1,2,91 89:16; 91 89:48,
+ወቡሩክ,blessed,Tier 1,4,91 9:4; 91 39:13; 92 8:21 (+1 more),
+ወባረከ,he blessed,Tier 1,4,92 2:31; 92 16:27; 92 29:4 (+1 more),
+ወብርሃናተ,lights,Tier 1,1,91 59:1,FIX: draft 'her light' -> 'lights'. 91 59:1 secrets of the lightnings and of the lights — plural ብርሃናተ; draft's 'her light' is the singular possessive bridge form ብርሃና
+ወብርሃን,light,Tier 1,6,91 45:4; 91 58:6; 91 63:6 (+2 more),
+ወብካይ,weeping,Tier 1,1,91 108:5,
+ወተመይጠ,"he turned, returned",Tier 1,5,92 18:18; 92 31:11; 92 31:13 (+2 more),"FIX: draft 'and to the one who turns back' -> 'he turned, returned'. Verb in all verses: 92 18:18 he went and returned in peace; 31:11/31:13/31:21 he turned (and kissed/blessed); 34:9 he returned in peace — draft is the dative bridge phrase ወለዘተመይጠ"
+ወተቈጥዐ,he was indignant,Tier 1,1,92 47:12,"FIX: draft 'and he was indignant' -> 'he was indignant'. 92 47:12 he was angry and indignant — draft's leading 'and' is the prefix, not glossed"
+ወተኀፍረ,he was put to shame,Tier 1,1,92 18:12,FIX: draft 'we were not put to shame' -> 'he was put to shame'. 92 18:12 the prince of the Mastema was put to shame — form has no ኢ- negation and subject is 3ms; draft's 'we were not' is bridge ኢተኀፈርነ (negated 1pl)
+ወተናገረ,"he spoke, conversed",Tier 1,5,91 106:3; 92 12:28; 92 27:22 (+2 more),"FIX: draft 'and they speak / converse' -> 'he spoke, conversed'. All 3ms past: 91 106:3 he opened his mouth and conversed with the Lord; 92 12:28 he spoke to his father; 27:22 He spake to Jacob; 30:25 he reproached/spoke to them; 43:15 he conversed with them — draft's 'they speak' is bridge ወይትናገሩ"
+ወተከድነ,was covered,Tier 1,1,91 89:1,FIX: draft 'who is covered' -> 'was covered'. 91 89:1 three bulls dwelt in that vessel and they were covered in (it was covered over them) — draft's relative 'who is covered' is bridge ዘይትከደን
+ወተወለጠ,was changed,Tier 1,1,91 39:14,"FIX: draft 'he is not changed' -> 'was changed'. 91 39:14 'my face was changed, for I could no longer behold' — positive change; form has no ኢ-; draft's negation is bridge ኢይትዌለጥ 'he is not changed'"
+ወተወልደ,he was born,Tier 1,1,91 89:10,
+ወተዘከረ,he remembered,Tier 1,4,92 17:3; 92 31:31; 92 39:7 (+1 more),FIX: draft 'remember' -> 'he remembered'. All verses past 3ms: 92 17:3 he remembered the words; 31:31 Jacob remembered the prayer; 39:7 Joseph remembered these words; 44:2 Jacob remembered the dream — draft's bare 'remember' is the imperative/infinitive bridge wording
+ወተፈሥሐ,he rejoiced,Tier 1,14,91 89:58; 92 6:27; 92 7:6 (+11 more),FIX: draft 'rejoicing' -> 'he rejoiced'. Verb in the verses: 92 6:27 Noah was glad; 7:6/8:18/14:21/15:17 he rejoiced; 16:27 he blessed and rejoiced — draft's gerund 'rejoicing' is bridge ተፈሥሖ
+ወተፈትሐ,they were opened,Tier 1,3,91 32:6; 91 60:3; 91 90:10,
+ወትእዛዝ,commandment,Tier 1,1,91 65:6,FIX: draft 'in his commandment' -> 'commandment'. 91 65:6 'a command has gone forth from the presence of the Lord' — bare noun; draft's 'in his' is bridge በትእዛዙ
+ወኀለየ,"he thought, devised",Tier 1,2,92 42:25; 92 46:12,"FIX: draft 'and they think' -> 'he thought, devised'. 92 42:25 Joseph devised a plan / thought; 46:12 he devised an evil device against Israel — 3ms; draft's 'they think' is bridge ወይሔልዩ"
+ወኀሠሠ,he sought,Tier 1,1,92 41:28,FIX: draft 'they seek (me)' -> 'he sought'. 92 41:28 Judah had sought punishment / to burn her with fire — 3ms; draft's 'they seek (me)' is bridge plural + object
+ወኃጥእ,sinner,Tier 1,2,91 81:8; 91 100:2,
+ወነግሠ,he reigned,Tier 1,7,92 38:16; 92 38:17; 92 38:18 (+4 more),FIX: draft 'they reigned (ruled)' -> 'he reigned'. Every verse 3ms: 92 38:16 Balaq reigned in Edom; 38:17 Jobab reigned in his stead; 38:18-23 Asam/Adath/Salman/Ba'elunan/Adath reigned — draft's 'they' is bridge ነገሡ
+ወነጸረ,he looked,Tier 1,1,92 14:5,FIX: draft 'and you look' -> 'he looked'. 92 14:5 he looked toward heaven and beheld the stars — 3ms past; draft's 'you look' is bridge ወትኔጽር
+ወንጉሥ,king,Tier 1,3,91 84:5; 92 1:28; 92 34:4,
+ወኖመ,he slept,Tier 1,10,92 3:5; 92 7:7; 92 10:15 (+6 more),FIX: draft 'and we slept' -> 'he slept'. All verses 3ms: 92 3:5 he slept (Adam); 7:7 he lay down and slept; 10:15 Noah slept with his fathers; 22:26/27:19/27:25 Jacob slept/awoke from sleep; 23:1/36:18 slept the eternal sleep — draft's 'we' is bridge ወኖምነ
+ወአሐቲ,one (f.),Tier 1,3,91 10:19; 91 75:7; 92 44:18,
+ወአርባዕቱ,four,Tier 1,8,92 10:21; 92 10:27; 92 19:7 (+4 more),
+ወአስሐትያ,frost,Tier 1,5,91 34:2; 91 69:23; 91 76:11 (+2 more),"FIX: draft 'and frost' -> 'frost'. 91 34:2 cold, hail, frost, snow; 69:23 chambers of the hoar-frost; 76:11/76:12 hoar-frost in the portal lists; 92 23:13 snow and frost and ice — draft's 'and' is the prefix"
+ወአቅረበ,he brought near,Tier 1,1,92 26:20,FIX: draft 'I brought near' -> 'he brought near'. 92 26:20 he brought (it) near to him and he did eat — 3ms; draft's 'I' is bridge አቅረብኩ
+ወአበሳ,sin,Tier 1,3,91 91:6; 91 91:7; 91 107:1,
+ወአብአ,he brought in,Tier 1,1,92 26:26,
+ወኢየሩሳሌም,Jerusalem,Tier 1,1,92 1:28,
+ወእከይ,wickedness,Tier 1,1,92 21:21,
+ወእኩት,praised,Tier 1,1,92 35:17,
+ወእደው,hands,Tier 1,1,92 26:18,
+ወእፎ,how,Tier 1,9,91 41:5; 91 60:12; 91 65:7 (+4 more),
+ወከሠተ,he opened,Tier 1,2,91 106:10; 92 42:3,FIX: draft 'and she uncovers' -> 'he opened'. 91 106:10 he opened his eyes and lighted up the house; 92 42:3 he opened the storehouses — 3ms past; draft's 'she uncovers' is bridge ወትከሥት (fem. present)
+ወከዐወ,he poured out,Tier 1,2,92 14:11; 92 27:26,FIX: draft 'and he poured out' -> 'he poured out'. 92 14:11 he poured their blood upon the altar; 27:26 he poured oil upon the top of it — draft's leading 'and' is the prefix
+ወካልእ,another,Tier 1,7,91 40:9; 91 61:10; 91 69:5 (+4 more),FIX: draft 'to another' -> 'another'. Token is 'second/another' in all verses: 91 40:9 the second Raphael; 69:5 the second Asbeel; 77:3 the second part; 78:2 second name Ebla; 82:17 another leader; 89:18 another sheep — draft's 'to' is bridge ለ-
+ወወሀበ,he gave,Tier 1,4,91 14:3; 92 2:9; 92 10:14 (+1 more),
+ወወርቅ,gold,Tier 1,1,91 98:2,
+ወወይን,wine,Tier 1,2,91 10:19; 92 32:12,
+ወወድቀ,he fell,Tier 1,7,92 1:19; 92 4:31; 92 15:5 (+4 more),
+ወዐረር,tin,Tier 1,1,91 52:8,FIX: draft 'and that of tin' -> 'tin'. 91 52:8 'tin shall be of no service and shall not be esteemed' — bare noun; draft's 'and that of' is the bridge relative phrase ወዘአረር
+ወዐርገ,"he went up, ascended",Tier 1,13,91 9:10; 91 83:11; 91 89:29 (+10 more),"FIX: draft 'they ascend' -> 'he went up, ascended'. 91 89:29/89:32 sheep ascended (sg); 92 1:2 Moses went up; 92 15:22 God went up — 3ms perfect, not 'they ascend'"
+ወዓሥር,tenth,Tier 1,1,91 69:2,FIX: draft 'and the tenth' -> 'tenth'. 91 69:2 'the tenth Azazel' — ordinal only; ወ- prefix not glossed
+ወዘርእ,seed,Tier 1,2,92 17:6; 92 19:16,FIX: draft 'from the seed of' -> 'seed'. 92 17:6/19:16 'thy name and seed be called' — bare noun seed; 'from...of' imported
+ወዝናም,rain,Tier 1,11,91 2:3; 91 34:2; 91 36:1 (+8 more),
+ወዝየ,here,Tier 1,1,91 27:2,"FIX: draft 'in this place, here' -> 'here'. 91 27:2 'here shall they be gathered... here shall be their place' — adverb here; 'in this place' is the በ- neighbour phrase"
+ወዳግም,second,Tier 1,1,92 41:1,
+ወጌሰ,"he rose early, set out early",Tier 1,2,92 26:4; 92 32:2,"FIX: draft 'and they set out early' -> 'he rose early, set out early'. 92 26:4 Esau (sg) went forth early; 92 32:2 Jacob (sg) rose early — not plural 'they'"
+ወግልፎ,"carved image, idol",Tier 1,1,92 1:11,
+ወጥሪት,"possessions, goods",Tier 1,1,92 24:14,
+ወጸርሐ,he cried out,Tier 1,4,91 89:52; 91 90:10; 91 90:13 (+1 more),
+ወጻድቅ,righteous,Tier 1,2,91 50:4; 92 21:4,
+ወጻድቅተ,righteous,Tier 1,1,92 5:12,
+ወጽሑፍ,written,Tier 1,3,92 16:3; 92 18:19; 92 32:28,
+ወፈርሀ,"he feared, was afraid",Tier 1,3,91 106:4; 92 27:25; 92 44:2,"FIX: draft 'you fear' -> 'he feared, was afraid'. 91 106:4 Lamech was afraid; 92 27:25 Jacob was afraid; 44:2 he feared — 3ms past, not 'you fear'"
+ወፈውስ,"healing, remedy",Tier 1,2,91 95:4; 92 23:29,
+ወፈጸመ,he completed,Tier 1,6,91 72:27; 92 2:16; 92 23:8 (+3 more),
+ወፍሥሓ,joy,Tier 1,2,91 5:7; 91 103:3,FIX: draft 'and joy' -> 'joy'. 91 103:3 'goodness and joy and glory prepared' — ወ- prefix not glossed
+ወፍጹም,"complete, perfect",Tier 1,1,92 27:17,
+ውሉድከ,"children, sons",Tier 1,7,91 81:5; 91 81:6; 92 6:38 (+2 more),"FIX: draft 'son, one born' -> 'children, sons'. 91 81:5/6 'show to all thy children'; 92 31:18 sons — ውሉድከ is plural/collective here, suffix -ከ not glossed"
+ዐርገ,"he ascended, went up",Tier 1,7,91 67:1; 92 10:21; 92 24:31 (+4 more),"FIX: draft 'they ascend' -> 'he ascended, went up'. 91 67:1 lot has come up; 92 30:1 he went up to Salem; 32:20 He went up; 41:8 Judah went up — 3ms, not 'they ascend'"
+ዐርገት,ascended,Tier 1,1,91 47:1,"FIX: draft 'they ascend' -> 'ascended'. 91 47:1 'shall have ascended the prayer of the righteous' — ዐርገት 3fs perfect, not 'they ascend'"
+ዐጸድ,"enclosure, court",Tier 1,4,91 89:3; 91 89:4; 91 89:5 (+1 more),"FIX: draft 'in the courts (of paradise)' -> 'enclosure, court'. 91 89:4/5 enclosure the water rose over (cattle enclosure); 92 47:10 royal court — '(of paradise)' is not in any verse"
+ዓሥራት,tithes of,Tier 1,2,92 32:10; 92 32:11,
+ዓሥር,tenth,Tier 1,6,92 4:27; 92 5:30; 92 6:23 (+3 more),"FIX: draft 'and the tenth' -> 'tenth'. 92 5:30/6:23/6:27/33:1 tenth month; 19:8 tenth trial — ordinal only, no 'and' in form gloss"
+ዓሥርት,tenth,Tier 1,1,91 91:15,FIX: draft 'and the tenth' -> 'tenth'. 91 91:15 'in the tenth week' — ordinal only
+ዕድ,men,Tier 1,1,92 34:6,FIX: draft 'to our men' -> 'men'. 92 34:6 'six thousand men who carried swords' — bare collective; 'to our' imported from ለዕደዊነ
+ዘሕግ,law,Tier 1,1,92 1:1,
+ዘመድ,kind,Tier 1,3,92 2:15; 92 3:3; 92 6:21,FIX: draft 'after his kind' -> 'kind'. 92 2:15 'two and twenty kinds'; 3:3 'according to every kind'; 6:21 two kinds/double nature — phrase 'after his kind' is በበዘመዱ neighbour
+ዘሙስና,"corruption, destruction",Tier 1,1,91 69:28,
+ዘምድር,"earth, land",Tier 1,1,92 19:9,
+ዘረከበ,he found,Tier 1,2,92 3:3; 92 10:28,
+ዘርእ,seed,Tier 1,11,91 10:19; 91 28:2; 91 84:6 (+8 more),"FIX: draft 'from the seed of' -> 'seed'. 91 10:19 seed sown; 92 11:18-23 seed time/seed; 41:5 seed would not be his — bare noun, no 'from'"
+ዘሰብእ,"man, mankind",Tier 1,1,92 16:9,
+ዘቀዳሚ,first,Tier 1,9,91 60:11; 91 104:11; 92 1:26 (+6 more),
+ዘቆመ,he stood,Tier 1,1,91 89:30,
+ዘቈላ,valley of,Tier 1,1,91 56:3,"FIX: draft 'valleys of' -> 'valley of'. 91 56:3 'chasm of the abyss of the valley' — singular valley in verse, not plural 'valleys'"
+ዘባረከ,he blessed,Tier 1,1,92 35:12,
+ዘብእሲ,man,Tier 1,1,92 35:11,
+ዘቦአ,he entered,Tier 1,2,92 7:26; 92 44:33,
+ዘተርፈ,"remaining, what is left over",Tier 1,1,91 78:8,"FIX: draft 'he remained, was left over' -> 'remaining, what is left over'. 91 78:8 'all her remaining light disappears' — refers to the moon's light, not 'he remained'"
+ዘተናገረ,he spoke,Tier 1,2,92 29:3; 92 48:2,"FIX: draft 'and they speak / converse' -> 'he spoke'. 92 29:3 'all that He had spoken unto him'; 48:2 'what He spake unto thee' — singular divine speaker, not 'they speak'"
+ዘተከሥተ,revealed,Tier 1,1,91 69:26,FIX: draft 'and it is revealed' -> 'revealed'. 91 69:26 'the name of that Son of Man had been revealed unto them' — no 'and'; past in verse
+ዘኀበ,where,Tier 1,1,92 7:4,"FIX: draft 'to where' -> 'where'. 92 7:4 altar 'where he made the burnt sacrifice' — relative where, not directional 'to where'"
+ዘኅቡእ,hidden,Tier 1,12,91 40:8; 91 41:7; 91 43:3 (+9 more),
+ዘነሥአ,he took up,Tier 1,1,92 25:1,
+ዘነገረ,he told,Tier 1,1,91 108:6,
+ዘአምሠጠ,who escapes,Tier 1,1,92 38:5,
+ዘአርአየ,he showed,Tier 1,2,91 69:6; 91 69:13,"FIX: draft 'I show' -> 'he showed'. 91 69:6 Gadreel 'who showed the children of men'; 69:13 Kasbeel 'which he showed to the holy ones' — 3ms, not 'I show'"
+ዘአርኰሰ,he defiled,Tier 1,1,92 30:10,"FIX: draft 'and they defile' -> 'he defiled'. 92 30:10 'the man who hath defiled his daughter' — singular, no 'and/they'"
+ዘአስሐተ,he led astray,Tier 1,1,91 69:4,
+ዘአንበረ,"he put, set",Tier 1,1,92 27:26,"FIX: draft 'and he set you' -> 'he put, set'. 92 27:26 stone 'which he had put under his head' — object is the stone; 'you' imported from አንበርክ neighbour"
+ዘአውፅአ,"he brought forth, brought out",Tier 1,1,92 48:14,"FIX: draft 'she brings forth' -> 'he brought forth, brought out'. 92 48:14 peoples 'whom he brought to pursue after Israel' — 3ms, not 'she brings forth' (ታወጽኦ neighbour)"
+ዘከረየ,he dug,Tier 1,1,92 45:15,
+ዘከተማ,summit,Tier 1,1,91 17:2,
+ዘወሀበ,he gave,Tier 1,2,91 14:2; 92 49:3,
+ዘወርኅ,moon,Tier 1,1,91 41:7,FIX: draft 'and the moon' -> 'moon'. 91 41:7 'the hidden and visible path of the moon' — ዘ- prefix not glossed (cf. ወእምወርኅ→'moon')
+ዘዓሥር,tenth,Tier 1,1,92 4:15,FIX: draft 'and the tenth' -> 'tenth'. 92 4:15 'the tenth jubilee' — ordinal only
+ዘያዕቆብ,Jacob,Tier 1,1,92 44:33,
+ዘዳግም,second,Tier 1,2,92 8:22; 92 41:21,
+ዘግብጽ,Egypt,Tier 1,1,92 13:12,FIX: draft 'to Egypt' -> 'Egypt'. 92 13:12 'Tanais in Egypt' — bare place name; 'to' imported from ለግብጽ
+ዘጽሉል,"blinded, blind",Tier 1,1,91 89:33,"FIX: draft 'and the blind' -> 'blinded, blind'. 91 89:33 'found the greatest part of them blinded' — no 'and'; participle blinded"
+ዘጽድቅ,righteousness,Tier 1,1,91 39:6,
+ያዕቆብሃ,Jacob,Tier 1,13,92 19:13; 92 19:15; 92 19:17 (+10 more),
+ይሁዳሃ,Judah,Tier 1,1,92 44:9,
+ይስሐቅኒ,Isaac,Tier 1,1,92 24:25,
+ይቀትል,"he slays, kills",Tier 1,2,91 62:2; 91 89:69,"FIX: draft 'slaughter, killing' -> 'he slays, kills'. 91 62:2 'the word of his mouth slays all the sinners'; 89:69 'each one slew' — ይቀትል is the verb, not the noun ቀትል 'slaughter'"
+ይፈውስ,he heals,Tier 1,1,92 10:12,"FIX: draft 'healing, remedy' -> 'he heals'. 92 10:12 'how he might heal them with herbs' — ይፈውስ is the verb, not the noun 'healing'"
+ዮሴፍ,Joseph,Tier 1,36,92 28:25; 92 34:15; 92 34:20 (+29 more),FIX: draft 'and Joseph' -> 'Joseph'. 36 occ. Joseph throughout — no ወ- prefix in the form as listed; prefix not glossed
+ዮሴፍሃ,Joseph,Tier 1,3,92 29:1; 92 34:10; 92 34:18,"FIX: draft 'and Joseph' -> 'Joseph'. 92 29:1 Rachel had borne Joseph; 34:10 he sent Joseph — suffix -ሃ not glossed, no 'and'"
+ደምክሙ,blood,Tier 1,2,92 6:7; 92 7:32,
+ደሴት,islands of,Tier 1,1,92 9:10,
+ደቂቅየ,children,Tier 1,8,91 91:3; 91 91:4; 91 91:18 (+5 more),FIX: draft 'to the children' -> 'children'. 91 91:3-94:1; 92 7:26; 36:1 'my sons' addressed — lexical content is children; 'to' and suffix -የ not glossed (cf. ውሉድየ→'children')
+ገብአት,she/it returned,Tier 1,2,91 42:2; 91 60:4,"FIX: draft 'he returned' -> 'she/it returned'. 91 42:2 Wisdom returned to her place; 60:4 'my spirit returned' — ገብአት is 3fs, not 'he'"
+ገደፈቶ,"she cast, threw",Tier 1,1,92 17:10,"FIX: draft 'he cast, he threw' -> 'she cast, threw'. 92 17:10 his mother took him and cast him under an olive tree — subject is the mother; suffix object not glossed"
+ግርማ,"terror, dread",Tier 1,2,92 14:13; 92 30:26,"FIX: draft 'in their terror' -> 'terror, dread'. 92 14:13 'an horror of great darkness fell upon him'; 30:26 'the dread of the Lord... terror had fallen' — bare noun; 'in their' imported from በግርማሆሙ"
+ግብርየ,"work, deed",Tier 1,1,92 4:28,
+ግብጽ,Egypt,Tier 1,60,92 1:1; 92 1:21; 92 9:4 (+54 more),"FIX: draft 'to Egypt' -> 'Egypt'. 60 occ.: out of/in/to Egypt all from surrounding prepositions (እምነ, ውስተ); bare ግብጽ is the place name Egypt (cf. 92 42:3 the Egyptians came — subject use)"
+ጥሪትክሙ,"possessions, goods",Tier 1,1,92 43:18,
+ጻማ,"toil, labour",Tier 1,2,91 53:7; 91 103:9,"FIX: draft 'and toil' -> 'toil, labour'. 91 103:9 'we have toiled laboriously' — their toil/labour; no 'and' in form"
+ጻማነ,toil,Tier 1,1,91 103:11,FIX: draft 'and toil' -> 'toil'. 91 103:11 'had no satisfaction in our toil' — suffix -ነ not glossed; no 'and'
+ጻድቅት,righteous,Tier 1,1,92 5:19,
+ጽምእት,thirsty,Tier 1,1,91 42:3,FIX: draft 'to the thirsty' -> 'thirsty'. 91 42:3 'dew on a thirsty land' — adjective modifying land; 'to the' imported from ለጽሙዓን
+ጽዋዕ,cup,Tier 1,1,92 43:10,"FIX: draft 'your cup also' -> 'cup'. 92 43:10 'a man delighteth in his cup, as with this cup' — bare noun; 'your...also' imported"
+ጽድቅከ,righteousness,Tier 1,1,92 31:20,
+ፈርሀ,he feared,Tier 1,2,92 30:25; 92 42:12,"FIX: draft 'you fear' -> 'he feared'. 92 30:25 'for he feared those who dwelt in the land'; 42:12 'he feared to send him' — 3ms past, not 'you fear'"
+ፈርዖንሃ,Pharaoh,Tier 1,1,92 13:13,
+ፈነወት,she sent,Tier 1,1,92 41:18,"FIX: draft 'he sent' -> 'she sent'. 92 41:18 Tamar 'sent to her father-in-law the ring...' — ፈነወት is 3fs, not 'he sent'"
+ፍሥሓ,joy,Tier 1,4,91 104:4; 92 16:27; 92 17:4 (+1 more),FIX: draft 'and joy' -> 'joy'. 91 104:4 'ye shall have great joy'; 92 45:5 rejoiced with great joy — no ወ- in form
+ፍሥሓሆሙ,joy,Tier 1,1,91 5:9,FIX: draft 'and joy' -> 'joy'. 91 5:9 'the years of their joy shall be multiplied' — suffix -ሆሙ not glossed; no 'and'
+ፍቁር,beloved,Tier 1,1,92 19:27,FIX: draft 'to the beloved' -> 'beloved'. 92 19:27 'Jacob my beloved son' — adjective; 'to the' imported from ለፍቁር
+ፍቅር,love,Tier 1,1,91 67:1,FIX: draft 'in the love of' -> 'love'. 91 67:1 'a lot of love and uprightness' — bare noun; 'in...of' imported from በፍቅረ
+ፍትሕየ,judgment,Tier 1,1,92 1:14,
+ፍኖትከ,"way, path",Tier 1,1,91 71:16,
+ፍግዓ,delight,Tier 1,1,91 14:13,FIX: draft 'to delight' -> 'delight'. 91 14:13 'there were no delights of life therein' — noun; 'to' imported from ለፍግዓ
+ለሐዊረ,"going, course (of)",Tier 1b,2,92 12:28; 92 27:13,
+ለሔዋ,Eve,Tier 1b,1,92 4:10,FIX: draft 'to Eve' -> 'Eve'. prefix ለ- 'to' not glossed; 92 4:10 Adam knew Eve
+ለሕይወቶሙ,life,Tier 1b,2,91 48:7; 92 23:9,FIX: draft 'their life' -> 'life'. suffix pronoun -ሆሙ not glossed; verses show 'their life' i.e. lexical 'life'
+ለአሕዛበ,"peoples of, nations of",Tier 1b,2,92 42:3; 92 48:12,
+ለአቡሃ,father,Tier 1b,1,92 41:17,FIX: draft 'to our father' -> 'father'. draft 'to our father' imports ለ- and wrong pronoun; 92 41:17 'her father' — lexical 'father'
+ለአቡሆሙ,father,Tier 1b,3,92 37:11; 92 42:9; 92 43:23,FIX: draft 'to our father' -> 'father'. draft 'to our father' imports ለ- and wrong pronoun; all verses 'their father'
+ለአቡከ,father,Tier 1b,3,91 82:1; 92 26:6,FIX: draft 'your father' -> 'father'. suffix pronoun -ከ not glossed; verses 'thy father'
+ለአቡየ,father,Tier 1b,5,92 27:11; 92 35:21; 92 43:16 (+2 more),FIX: draft 'to our father' -> 'father'. draft 'to our father' wrong pronoun; all verses 'my father'
+ለአብሕርተ,seas,Tier 1b,1,91 77:3,FIX: draft 'and the seas' -> 'seas'. draft imports ወ- 'and'; 91 77:3 'seas of water'
+ለአኃዊሁ,brothers,Tier 1b,1,92 7:10,FIX: draft 'his brothers' -> 'brothers'. suffix pronoun not glossed; 92 7:10 'unto his brethren'
+ለአዕዋፍ,birds,Tier 1b,1,92 11:13,FIX: draft 'and to birds' -> 'birds'. draft imports ወ- and ለ-; 92 11:13 'owing to the birds'
+ለአግዚአ,lord of,Tier 1b,1,91 52:9,
+ለእሳተ,fire,Tier 1b,1,91 18:11,
+ለእኁሆሙ,brother,Tier 1b,1,92 43:2,FIX: draft 'to his brother' -> 'brother'. draft pronoun 'his' wrong; 92 43:2 'their youngest brother' — lexical 'brother'
+ለእኁየ,brother,Tier 1b,1,92 43:16,FIX: draft 'my brother' -> 'brother'. suffix pronoun not glossed; 92 43:16 'my brother Benjamin'
+ለኪዳን,covenant,Tier 1b,1,92 15:29,FIX: draft 'my covenant of' -> 'covenant'. draft imports suffix pronoun 'my'; 92 15:29 'ordained for a covenant'
+ለውሉዶሙ,children,Tier 1b,3,91 10:7; 91 71:1; 91 82:2,FIX: draft 'their sons / children' -> 'children'. suffix pronoun not glossed; verses 'their sons/children'
+ለዐማፅያን,violent ones,Tier 1b,1,91 7:6,FIX: draft 'to the violent ones' -> 'violent ones'. prefix ለ- 'to' not glossed; 91 7:6 accusation against the lawless/violent ones
+ለዘየሐውር,goes,Tier 1b,1,91 82:4,FIX: draft 'that goes' -> 'goes'. draft imports ለዘ- relative wording; 91 82:4 'the sun traverses/goes'
+ለደመ,blood of,Tier 1b,1,92 6:7,
+ለጸሐይ,the sun,Tier 1b,4,91 74:10; 91 74:11; 91 75:4 (+1 more),
+ለጻድቃንሰ,as for the righteous,Tier 1b,1,91 1:8,
+ለጻድቃንየ,to the righteous,Tier 1b,1,91 45:6,
+ለፀሐይ,the sun,Tier 1b,4,91 41:8; 91 72:35; 91 78:1 (+1 more),
+ሔዋ,Eve,Tier 1b,1,92 3:33,FIX: draft 'to Eve' -> 'Eve'. form has no ለ-; draft 'to' imported from ለሔዋን relative; 92 3:33 'called his wife Eve'
+ሕፃና,child,Tier 1b,1,92 17:12,FIX: draft 'children' -> 'child'. 92 17:12 singular in verse: 'she gave her child to drink' (Ishmael); draft plural imported from ሕፃናት
+ሖር,go,Tier 1b,7,92 12:29; 92 21:25; 92 24:17 (+4 more),"FIX: draft 'and you (m.) go' -> 'go'. form is the imperative, as in every verse ('Go in peace', 'Go to thy flock'); draft 'and you (m.) go' imports ወ- and a descriptive person"
+ሖርነ,we go,Tier 1b,1,92 43:12,FIX: draft 'and you (m.) go' -> 'we go'. 92 43:12 'when we go to thy servant our father'; draft person 'you (m.)' imported from ሖርከ relatives
+መላእክቲሆሙ,angels,Tier 1b,1,91 69:3,FIX: draft 'his angels' -> 'angels'. suffix pronoun wrong in draft; 91 69:3 'chiefs of their angels'
+መታክፍቲክሙ,shoulders,Tier 1b,1,92 12:5,FIX: draft 'their shoulders' -> 'shoulders'. suffix pronoun wrong in draft; 92 12:5 'on your shoulders'
+መኳንንቲሁ,rulers,Tier 1b,1,92 40:8,"FIX: draft 'and their rulers also' -> 'rulers'. draft imports ወ-, wrong pronoun and 'also'; 92 40:8 'all the princes of Pharaoh'"
+መጻሕፍቲሆሙ,books of,Tier 1b,1,91 82:1,
+መጻሕፍታት,books of,Tier 1b,1,91 104:12,
+ምሉዓነ,full of,Tier 1b,1,91 32:1,
+ሥረዊሃ,roots,Tier 1b,1,91 91:8,FIX: draft 'to its roots' -> 'roots'. draft imports ለ- 'to' from the ለሥረዊሃ relative and suffix pronoun; 91 91:8 'cut off from its roots'
+ሥርዓታ,"ordinance, order",Tier 1b,1,92 5:3,"FIX: draft 'his ordinance, his order' -> 'ordinance, order'. suffix pronoun not glossed; 92 5:3 'corrupted its orders'"
+ራትዕ,"righteous, upright",Tier 1b,1,92 27:17,"FIX: draft 'and righteous/upright' -> 'righteous, upright'. draft imports ወ- 'and'; 92 27:17 'he is on the upright path / a perfect man'"
+ሰማያቲከ,heavens,Tier 1b,1,91 84:4,FIX: draft 'the heavens' -> 'heavens'. suffix pronoun not glossed; 91 84:4 'angels of Thy heavens'
+ቀሥተከ,bow of,Tier 1b,1,92 38:1,
+ቀሥቶ,bow of,Tier 1b,1,92 38:2,
+ቀስቶ,bow of,Tier 1b,1,92 6:16,
+ቀደምተ,the first / former ones,Tier 1b,1,91 70:4,
+ቃለነ,"voice of, word of",Tier 1b,1,91 103:14,
+ቃለኪ,"voice of, word of",Tier 1b,1,92 17:11,
+ቅትል,kill,Tier 1b,1,92 42:18,FIX: draft 'and kill' -> 'kill'. draft imports ወ- 'and'; 92 42:18 imperative 'slay my two sons'
+ቅዱሳኒሁ,holy ones,Tier 1b,1,92 33:12,FIX: draft 'and his holy ones' -> 'holy ones'. draft imports ወ- and suffix pronoun; 92 33:12 'all the holy ones of the Lord'
+በመጻሕፍት,books,Tier 1b,1,91 108:10,
+በረከታቲሁ,blessings,Tier 1b,1,92 27:11,FIX: draft 'blessing of' -> 'blessings'. form is plural በረከታት + suffix; 92 27:11 'give thee the blessings of my father Abraham' — draft singular 'blessing of'
+በረከታቲከ,blessings,Tier 1b,2,92 22:30; 92 26:30,"FIX: draft 'blessing of' -> 'blessings'. form is plural; 92 22:30 'with all Thy blessings', 92 26:30 'hath taken away thy blessing' (pl. form in both uses)"
+በሲበት,grey hair,Tier 1b,1,92 23:25,"FIX: draft 'of the grey-haired (one)' -> 'grey hair'. 92 23:25 'heads will be white with grey hair' — token is the grey hair itself, not a 'grey-haired (one)' person"
+በቤቱ,house,Tier 1b,1,92 50:12,FIX: draft 'his house' -> 'house'. suffix pronoun not glossed; 92 50:12 'in his house'
+በአህጉሪሆሙ,cities,Tier 1b,1,92 49:21,FIX: draft 'their cities' -> 'cities'. suffix pronoun not glossed; 92 49:21 'in their cities'
+በአባግዕ,sheep,Tier 1b,1,92 13:14,
+በአዋልደ,daughters,Tier 1b,2,91 69:4; 91 69:5,FIX: draft 'daughters (of Cain)' -> 'daughters'. 91 69:4-5 'daughters of men' — not 'of Cain'; the Cain qualifier is imported and wrong
+በአፉሁ,mouth,Tier 1b,1,91 14:24,FIX: draft 'his mouth' -> 'mouth'. suffix pronoun not glossed; 91 14:24 'called me with His own mouth'
+በእዴሆሙ,hands,Tier 1b,1,91 98:12,FIX: draft 'his hand' -> 'hands'. draft pronoun 'his' wrong; 91 98:12 'delivered into the hands of the righteous'
+በእዴኪ,hand,Tier 1b,1,92 17:11,FIX: draft 'his hand' -> 'hand'. draft pronoun 'his' wrong; 92 17:11 'hold him in thine hand'
+በእዴየ,hand,Tier 1b,2,91 87:3; 91 90:31,"FIX: draft 'my hands' -> 'hand'. suffix pronoun not glossed, and verse is singular 'by my hand' (91 87:3; 90:31), not draft plural"
+በኪዳን,covenant,Tier 1b,1,92 20:3,FIX: draft 'my covenant of' -> 'covenant'. draft imports suffix pronoun 'my' and 'of'; 92 20:3 'according to the covenant'
+በዘይትኴነኑ,they are judged,Tier 1b,1,91 19:1,
+በደመ,blood of,Tier 1b,4,92 3:11; 92 7:33; 92 21:19 (+1 more),
+በጽድቁ,righteousness,Tier 1b,1,92 10:17,FIX: draft 'his righteousness' -> 'righteousness'. suffix pronoun not glossed; 92 10:17 'the righteousness wherein he was perfect'
+ባርከኒ,bless me,Tier 1b,3,92 10:4; 92 26:29; 92 26:32,"FIX: draft 'who blesses you (m.)' -> 'bless me'. form is imperative + object -ኒ 'me' (92 10:4 'bless me and my sons'; 92 26:29,32 'Bless me, even me also, father'); draft subject/object imported from ዘይባርከከ"
+ተአምሩ,you know,Tier 1b,1,91 98:8,FIX: draft 'do not know' -> 'you know'. form has no ኢ- negation and the verse is positive: 91 98:8 'ye know that all your oppression…'; draft negation imported from ኢተአምሩ
+ተዘከርዎ,remember,Tier 1b,1,92 36:6,"FIX: draft 'and they remembered him' -> 'remember'. 92 36:6 is the imperative 'Remember ye my sons the Lord'; draft 'and they remembered him' imports past tense, person and object from a relative"
+ትሁበኒ,you give me,Tier 1b,1,92 14:2,"FIX: draft 'I will give you, I give you' -> 'you give me'. 92 14:2 'what wilt thou give me' — subject 'you' and object 'me' are the form's own; draft reverses both from እሁበከ"
+ትበክዩ,you weep,Tier 1b,1,91 14:7,FIX: draft 'they weep' -> 'you weep'. 91 14:7 'even though you weep and pray' (2pl address); draft 'they' imported
+ትባርከ,she blesses you,Tier 1b,2,92 25:19; 92 26:19,FIX: draft 'who blesses you (m.)' -> 'she blesses you'. 92 25:19 'the womb of her that bare thee blesseth thee' and 92 26:19 'that my soul may bless thee' — feminine subject (womb/soul) with object 'you'; draft 'who blesses you' lacks the form's subject
+ትቤለኒ,you said to me,Tier 1b,1,92 26:13,"FIX: draft 'and he said to me' -> 'you said to me'. 92 26:13 'I have done according as thou badest me' — subject 'you', object 'me'; draft 'and he said to me' imports wrong person and ወ-"
+ትትረከብ,will be found,Tier 1b,1,92 31:19,FIX: draft 'it / he will not be found' -> 'will be found'. form has no ኢ- negation and 92 31:19 is positive: 'in thee be found the salvation of Israel'; draft negation imported from ኢይትረከብ relatives
+ትትናገሩ,you speak,Tier 1b,1,91 101:3,FIX: draft 'they speak' -> 'you speak'. 91 101:3 'ye spake proud and insolent words' (2pl); draft 'they' imported
+ትትከሠት,it is revealed,Tier 1b,1,91 91:14,
+ትንሣእ,you will take,Tier 1b,1,92 25:3,FIX: draft 'and do not take' -> 'you will take'. form has no ኢ-/ወ- and 92 25:3 is positive: 'Thou wilt take thee a wife'; draft 'and do not take' imports negation and conjunction from ወኢትንሣእ
+ኀፂን,iron,Tier 1b,2,91 54:3; 91 56:1,
+ኃጥአነ,sinners,Tier 1b,1,91 62:2,
+ኄራት,good,Tier 1b,1,91 91:4,"FIX: draft 'good men, the good' -> 'good'. 91 91:4 'it shall guide you on good paths' — token is the adjective 'good' modifying paths, not 'good men'"
+አሐ,one (f.),Tier 1b,1,91 85:3,
+አሕዛብየ,"peoples, nations",Tier 1b,1,92 2:19,
+አስማ,and their names,Tier 1b,1,91 20:1,
+አስማተ,and their names,Tier 1b,2,92 44:20; 92 44:28,
+አስማቲክሙ,and their names,Tier 1b,1,91 104:1,
+አበዊከ,fathers of,Tier 1b,3,91 25:6; 92 14:15; 92 32:23,
+አበዊየ,fathers of,Tier 1b,3,92 19:24; 92 36:1,
+አቡኪ,father,Tier 1b,1,92 41:6,FIX: draft 'his father' -> 'father'. draft pronoun 'his' wrong; 92 41:6 'thy father's house'
+አባግዒሆሙ,sheep,Tier 1b,1,92 30:24,FIX: draft 'his sheep' -> 'sheep'. draft pronoun 'his' wrong; 92 30:24 'their sheep'
+አባግዕየ,sheep,Tier 1b,1,92 28:8,
+አብሕርተ,seas,Tier 1b,1,92 2:7,FIX: draft 'and the seas' -> 'seas'. draft imports ወ- 'and'; 92 2:7 'created all the seas'
+አብያቲነ,houses,Tier 1b,1,91 97:9,FIX: draft 'their houses' -> 'houses'. draft pronoun 'their' wrong; 91 97:9 'in our houses'
+አኃዊሃ,brothers,Tier 1b,1,92 30:3,FIX: draft 'his brothers' -> 'brothers'. draft pronoun 'his' wrong; 92 30:3 'her brothers'
+አንሥአት,she lifted up,Tier 1b,1,92 25:11,FIX: draft 'he lifted up' -> 'she lifted up'. 92 25:11 subject is Rebecca: 'she lifted up her face to heaven'; draft 'he' imported
+አዘዝከኒ,you commanded me,Tier 1b,1,92 26:27,FIX: draft 'you (m.) commanded us' -> 'you commanded me'. object suffix is -ኒ 'me': 92 26:27 'I have done as thou hast commanded me'; draft 'us' imported from -ነ relatives
+አዘዝክኒ,you commanded me,Tier 1b,1,92 35:2,FIX: draft 'you (m.) commanded us' -> 'you commanded me'. object suffix is -ኒ 'me': 92 35:2 'as thou hast commanded me'; draft 'us' imported
+አፉክሙ,mouth,Tier 1b,1,91 100:9,FIX: draft 'his mouth' -> 'mouth'. draft pronoun 'his' wrong; 91 100:9 'the words of your mouth'
+ኢይመውት,he will not die,Tier 1b,1,92 16:16,FIX: draft 'who do not die' -> 'he will not die'. form is singular: 92 16:16 'that he should not die till he should beget six sons'; draft 'who do not die' imports plural/relative wording
+እመላእክተ,"messengers of, angels of",Tier 1b,2,91 63:1; 91 106:12,
+እመላእክት,"messengers, angels",Tier 1b,3,91 14:21; 91 100:5; 91 106:6,
+እመጻሕፍት,books,Tier 1b,1,91 93:3,
+እምልቡ,heart,Tier 1b,1,92 37:24,FIX: draft 'his heart' -> 'heart'. suffix pronoun not glossed; 92 37:24 'evilly disposed with his heart'
+እምሥረዊሃ,roots,Tier 1b,1,91 91:5,FIX: draft 'to its roots' -> 'roots'. draft 'to' is the ለ- relative's prefix; form has እም- 'from': 91 91:5 'cut off from its roots'; suffix pronoun not glossed
+እምኃጥአን,sinners,Tier 1b,1,91 95:3,
+እምአልህምት,cattle,Tier 1b,1,92 32:4,
+እምአዋልደ,daughters,Tier 1b,5,92 17:13; 92 25:3; 92 27:10 (+2 more),"FIX: draft 'daughters (of Cain)' -> 'daughters'. five verses give daughters of Egypt (92 17:13), of this land (25:3), of Canaan/Laban (27:10), of the Gentiles (30:11), of Canaan (41:2) — never 'of Cain'; qualifier imported and wrong"
+እምእዴሃ,hand,Tier 1b,1,91 106:3,FIX: draft 'from his hand' -> 'hand'. draft pronoun 'his' wrong; 91 106:3 'he arose in the hands of the midwife'
+እምእዴከ,hand,Tier 1b,1,92 48:3,"FIX: draft 'your (m.) hand' -> 'hand'. prefix እም- 'from' not glossed in final; 92 48:3 'deliver the Egyptians out of thy hand' — draft already lacks 'from' but carries the pronoun, stripped here"
+እምከዋክብት,stars,Tier 1b,2,91 44:1; 91 90:24,
+እምኵሎን,all of them (f.),Tier 1b,1,92 20:3,
+እምደመ,blood of,Tier 1b,2,91 100:1; 92 21:19,
+እምጸሐይ,sun,Tier 1b,1,91 74:6,FIX: draft 'than the sun' -> 'sun'. prefix እም- comparative 'than/from' not glossed (cf. ወእምወርኅ→'moon/month'); 91 74:6 'she recedes from the sun'
+እኁሃ,brother,Tier 1b,2,92 27:10; 92 27:12,
+እኁነ,brother,Tier 1b,1,92 42:16,
+እኁኪ,brother,Tier 1b,1,92 25:6,
+እኁክሙ,brother,Tier 1b,1,92 42:21,
+እወርድ,I will go down,Tier 1b,1,92 44:6,"FIX: draft 'you will descend, go down' -> 'I will go down'. 92 44:6 'I shall go down with thee' — 1st-person form; draft 'you' imported from ትወርድ"
+እዜከር,I remember,Tier 1b,2,92 25:5; 92 32:25,"FIX: draft 'you remember' -> 'I remember'. both verses 1st person: 92 25:5 'I remember the words of Abraham', 92 32:25 'how can I remember'; draft 'you' imported"
+እደዊኪ,hands,Tier 1b,1,92 19:21,FIX: draft 'his hands' -> 'hands'. draft pronoun 'his' wrong; 92 19:21 'Let thy hands be strong'
+እዴሃ,hand,Tier 1b,2,91 106:11; 92 33:5,FIX: draft 'his hand' -> 'hand'. draft pronoun 'his' wrong; 92 33:5 'she released her hand from him' (and 91 106:11 midwife's hands)
+እፈርህ,I fear,Tier 1b,3,91 6:3; 92 26:7; 92 43:10,"FIX: draft 'you fear' -> 'I fear'. all three verses 1st person: 91 6:3 'I fear ye will not…', 92 26:7 'only I fear', 92 43:10 'I too fear the Lord'; draft 'you' imported"
+ካልኣነ,another,Tier 1b,1,92 28:8,
+ክሡታት,uncovered of,Tier 1b,1,91 1:2,
+ወለኃጥኣን,sinners,Tier 1b,2,91 41:8; 91 60:6,"FIX: draft 'to sinners, for sinners' -> 'sinners'. prefixes ወ-/ለ- not glossed; both verses 'to/for the sinners' i.e. lexical 'sinners'"
+ወለነገሥት,kings,Tier 1b,1,91 63:12,FIX: draft 'for the kings' -> 'kings'. prefixes ወ-/ለ- not glossed; 91 63:12 'the mighty and the kings'
+ወለአራዊተ,wild beasts,Tier 1b,1,92 37:18,FIX: draft 'to the wild beasts of' -> 'wild beasts'. prefixes ወ-/ለ- and construct 'of' dropped; 92 37:18 'the beasts of the earth'
+ወለእኁሁ,brother,Tier 1b,1,91 56:7,FIX: draft 'to his brother' -> 'brother'. prefixes and suffix pronoun not glossed; 91 56:7 'a man shall not know his brother'
+ወለእኁከ,brother,Tier 1b,1,92 26:34,FIX: draft 'to your brother' -> 'brother'. prefixes and suffix pronoun not glossed; 92 26:34 'thou wilt serve thy brother'
+ወለከዋክብት,stars,Tier 1b,1,91 74:11,
+ወለውሉዶሙ,children,Tier 1b,2,91 10:15; 92 9:15,"FIX: draft 'their sons / children' -> 'children'. prefixes and suffix pronoun not glossed; 91 10:15 'the children of the Watchers', 92 9:15 'for themselves and their sons'"
+ወለጻድቃን,righteous,Tier 1b,2,91 48:7; 91 70:3,FIX: draft 'to the righteous' -> 'righteous'. prefixes ወ-/ለ- not glossed; both verses 'the holy and righteous / the elect and righteous'
+ወልቡ,heart,Tier 1b,1,92 22:26,FIX: draft 'his heart' -> 'heart'. prefix and suffix pronoun not glossed; 92 22:26 'his affection and his heart rejoiced'
+ወልብክሙ,heart,Tier 1b,1,91 96:4,FIX: draft 'your (pl.) heart' -> 'heart'. prefix and suffix pronoun not glossed; 91 96:4 'your hearts convict you'
+ወልብየ,heart,Tier 1b,1,92 25:2,FIX: draft 'my heart' -> 'heart'. prefix and suffix pronoun not glossed; 92 25:2 'my heart and my affection bless thee'
+ወሐፂን,iron,Tier 1b,1,91 67:4,
+ወሕሊናሆሙ,thoughts,Tier 1b,1,91 80:7,FIX: draft 'their thought' -> 'thoughts'. suffix pronoun not glossed and verse is plural: 91 80:7 'the thoughts of those on the earth shall err'
+ወመላእክት,"messengers, angels",Tier 1b,4,91 60:1; 91 60:2; 91 60:22 (+1 more),
+ወመሳፍንተ,princes,Tier 1b,1,92 31:15,
+ወመኳንንተ,"rulers, judges",Tier 1b,1,92 31:15,"FIX: draft 'to the rulers, to the judges' -> 'rulers, judges'. prefixes ወ-/ለ- not glossed; 92 31:15 'they will be princes and judges and chiefs' — token is the judges/rulers member of the pair"
+ወመዋዕለ,days,Tier 1b,1,92 4:18,
+ወራትዐ,"righteous, upright",Tier 1b,1,92 35:12,"FIX: draft 'and righteous/upright' -> 'righteous, upright'. draft imports ወ- 'and'; 92 35:12 'thy perfect and upright son'"
+ወራትዕ,"righteous, upright",Tier 1b,1,92 19:13,"FIX: draft 'and righteous/upright' -> 'righteous, upright'. draft imports ወ- 'and'; 92 19:13 'Jacob was a smooth and upright man' — token carries 'upright'"
+ወቀስተከ,bow of,Tier 1b,1,92 26:2,
+ወበመዋዕሊሆሙ,days,Tier 1b,1,91 25:6,FIX: draft 'your (pl.) days' -> 'days'. draft pronoun 'your (pl.)' wrong; 91 25:6 'in their days shall no sorrow…'
+ወበትእዛዙ,commandment,Tier 1b,1,91 79:2,FIX: draft 'in his commandment' -> 'commandment'. prefixes and suffix pronoun not glossed; 91 79:2 'the order prescribed to it'
+ወበደመ,blood of,Tier 1b,2,91 15:4,
+ወቤቶ,house,Tier 1b,1,92 13:13,FIX: draft 'his house' -> 'house'. prefix and suffix pronoun not glossed; 92 13:13 'plagued Pharaoh and his house'
+ወትመውቱ,you die,Tier 1b,1,91 98:10,
+ወትሰመይ,is named,Tier 1b,1,92 22:24,
+ወትሰትዩ,you drink,Tier 1b,2,91 96:5; 91 98:11,"FIX: draft 'and they drank' -> 'you drink'. 91 96:5 and 98:11 are 2pl woe-addresses: 'you devour… and drink wine', 'to eat and to drink and to be filled'; draft 'and they drank' imports past tense, person and ወ-"
+ወትባርክ,she blesses,Tier 1b,1,91 61:12,"FIX: draft 'and he blesses' -> 'she blesses'. 91 61:12 subject is 'all flesh' (ሥጋ, f.): 'all flesh shall… bless Thy name'; draft 'and he blesses' imports person/gender and ወ-"
+ወትትፈሣሕ,she rejoices,Tier 1b,1,92 19:21,FIX: draft 'you will rejoice' -> 'she rejoices'. 92 19:21 subject is ልብኪ 'thy heart' (f.): 'let thy heart rejoice'; draft 'you will rejoice' imports the addressee as subject
+ወትእዛዛቲሆሙ,commandments,Tier 1b,1,91 33:4,FIX: draft 'and his commandments' -> 'commandments'. prefix and suffix pronoun not glossed; 91 33:4 'their names… and their laws'
+ወትፈርህ,she fears,Tier 1b,1,91 101:7,FIX: draft 'you fear' -> 'she fears'. 91 101:7 subject is the sea (f.): 'at His reproof it is afraid and dries up'; draft 'you fear' imports the addressee
+ወኃጥኣን,sinners,Tier 1b,1,91 91:11,
+ወኄራት,good,Tier 1b,1,91 96:8,"FIX: draft 'and good men, the good' -> 'good'. 91 96:8 'many and good days shall come to the righteous' — adjective modifying days, not 'good men'"
+ወኅቡአ,hidden,Tier 1b,1,91 48:6,
+ወነሢኦሙ,taking them,Tier 1b,1,91 90:22,"FIX: draft 'taking him, carrying him' -> 'taking them'. object suffix is -ኦሙ 'them': 91 90:22 'who taking them… slew more than I commanded'; draft 'him' imported"
+ወነገሥት,kings,Tier 1b,2,91 38:5; 92 32:18,
+ወአልህምት,cattle,Tier 1b,1,91 86:3,FIX: draft 'and cattle' -> 'cattle'. draft imports ወ- 'and'; 91 86:3 'they became bulls amongst those cattle'
+ወአማልክተ,gods,Tier 1b,1,92 20:8,
+ወአንብዕየ,tears,Tier 1b,1,91 90:41,FIX: draft 'with tears' -> 'tears'. form is the noun + suffix (ወአንብዕየ 'and my tears'): 91 90:41 'my tears stayed not till I could no longer endure'; draft 'with tears' is the በአንብዕ relative's prepositional gloss
+ወአዕይንቲሁኒ,eyes,Tier 1b,1,92 43:16,FIX: draft 'his eyes' -> 'eyes'. prefix and suffix pronoun not glossed; 92 43:16 'the eyes of my brother Benjamin see'
+ወአዘዝኩከ,I commanded you,Tier 1b,1,92 30:21,
+ወአፈ,mouth,Tier 1b,1,91 84:1,FIX: draft 'by / in the mouth of' -> 'mouth'. 91 84:1 'He gave them breath and a tongue and a mouth'; draft 'by/in the mouth of' is the በአፈ relative's gloss
+ወአፉሃ,mouth,Tier 1b,1,91 17:8,FIX: draft 'his mouth' -> 'mouth'. prefix and suffix pronoun not glossed; 91 17:8 'the mouth of the deep'
+ወአፉሆሙ,mouth,Tier 1b,1,91 39:7,FIX: draft 'their mouth' -> 'mouth'. prefix and suffix pronoun not glossed; 91 39:7 'their mouth shall be full of blessing'
+ወአፉየ,mouth,Tier 1b,1,92 25:19,FIX: draft 'my mouth' -> 'mouth'. prefix and suffix pronoun not glossed; 92 25:19 'my mouth and my tongue praise thee'
+ወኢበመዓት,wrath,Tier 1b,1,91 5:9,"FIX: draft 'in my wrath' -> 'wrath'. draft imports suffix pronoun 'my' from በመዓትየ relatives; 91 5:9 'nor shall they die of the divine anger or wrath' — lexical 'wrath' (the ኢ- negation is clausal, carried by the preceding verb)"
+ወኢበትዕቢት,pride,Tier 1b,1,91 5:8,FIX: draft 'in pride' -> 'pride'. prefix በ- 'in' not glossed; 91 5:8 'never again sin either through ungodliness or through pride'
+ወኢትትረአይ,it is not seen,Tier 1b,1,91 92:5,
+ወኢአዕዋፍ,birds,Tier 1b,1,91 18:12,
+ወኢየአምኑ,they do not believe,Tier 1b,2,91 67:8; 91 67:13,"FIX: draft 'who do not believe' -> 'they do not believe'. draft imports relative 'who'; both verses 'yet believe not in His name' / 'will not believe' — 3pl negative, as the form carries"
+ወኢይመውቱ,they do not die,Tier 1b,1,91 5:9,
+ወእሁበኪ,"I will give you, I give you",Tier 1b,1,92 41:6,
+ወእምቃለ,"voice of, word of",Tier 1b,1,91 93:2,
+ወእምቃሉ,"voice, word",Tier 1b,1,92 15:34,"FIX: draft 'his voice, his word' -> 'voice, word'. prefixes and suffix pronoun not glossed; 92 15:34 'turned aside from His word'"
+ወእምአራዊት,wild beasts,Tier 1b,2,91 61:5; 92 3:16,
+ወእባርከከ,I will bless you,Tier 1b,4,92 12:23; 92 24:9; 92 24:22 (+1 more),FIX: draft 'and he blesses' -> 'I will bless you'. all four verses are 1st-person with object -ከ: 'I shall bless thee' (92 12:23; 24:9; 24:22; 26:5); draft 'and he blesses' imports person and drops the object
+ወእኁሆሙ,brother,Tier 1b,1,92 42:8,
+ወእኁክሙ,brother,Tier 1b,1,92 43:10,
+ወእዘርኦሙ,seed,Tier 1b,1,91 67:3,FIX: draft 'their seed (offspring)' -> 'seed'. prefix and suffix pronoun not glossed; 91 67:3 'I will make fast thy seed'
+ወእዴሁ,hand,Tier 1b,1,91 90:31,FIX: draft 'his hand' -> 'hand'. prefix and suffix pronoun not glossed; 91 90:31 'the hand of that ram'
+ወእዴከ,hand,Tier 1b,1,92 48:6,FIX: draft 'your (m.) hand' -> 'hand'. prefix and suffix pronoun not glossed; 92 48:6 'everything was sent through thy hand'
+ወእፈርህ,I fear,Tier 1b,1,91 106:6,FIX: draft 'you fear' -> 'I fear'. 91 106:6 'I fear that in his days a wonder may be wrought'; draft 'you' imported from ትፈርህ
+ወከናፍሪሆሙ,lips,Tier 1b,1,91 39:7,FIX: draft 'her lips' -> 'lips'. draft pronoun 'her' wrong; 91 39:7 'their lips shall extol the name'
+ወኪዳነ,covenant of,Tier 1b,1,92 23:19,
+ወኵሎን,all of them (f.),Tier 1b,4,92 19:23; 92 22:7; 92 23:29 (+1 more),
+ወዘበኵሉ,in all,Tier 1b,1,92 2:2,
+ወዘአዕዋፍ,birds,Tier 1b,1,92 3:28,
+ወዘአጋንንት,demons,Tier 1b,1,91 69:12,
+ወየአምኑ,they believe,Tier 1b,2,91 43:4; 91 104:13,
+ወየዐቅቡ,they keep,Tier 1b,1,91 71:7,FIX: draft 'and they keep' -> 'they keep'. draft imports ወ- 'and'; 91 71:7 'these are they who sleep not and guard the throne'
+ወይመልክ,"he rules, possesses",Tier 1b,1,91 82:15,
+ወይባርከከ,he will bless you,Tier 1b,3,92 21:24; 92 25:3; 92 25:23,FIX: draft 'who blesses you (m.)' -> 'he will bless you'. object suffix -ከ is the form's own and all verses read 'He will bless thee' (92 21:24; 25:3; 25:23); draft 'who blesses you' imports the relative frame and drops the subject
+ወይቤሉኒ,they say to me,Tier 1b,4,91 12:3; 91 81:5; 91 87:4 (+1 more),"FIX: draft 'and they say' -> 'they say to me'. object suffix -ኒ 'to me' is in the form and in every verse ('called me… and said to me', 'said to me: Declare…', 'they said unto me'); draft drops it — fragment gloss"
+ወይትረአይ,"it is seen, it appears",Tier 1b,1,91 78:13,
+ወይንብብ,he speaks,Tier 1b,1,92 12:25,FIX: draft 'speak!' -> 'he speaks'. 92 12:25 'that he may hear and speak with his mouth' — 3ms subjunctive; draft 'speak!' is the imperative of the ንብብ relative
+ወይዘብሑ,"they slaughter, sacrifice",Tier 1b,1,92 1:11,
+ወይጸውሩ,they carry,Tier 1b,1,92 37:15,FIX: draft 'and they carry' -> 'they carry'. draft imports ወ- 'and'; 92 37:15 'they carry shields and weapons'
+ወጽርፈተ,"blasphemy, reviling",Tier 1b,2,91 96:7; 91 108:10,
+ወፀሐይ,the sun,Tier 1b,1,92 14:17,
+ወፍርሁ,fear him,Tier 1b,1,91 101:1,FIX: draft 'and fear' -> 'fear him'. 91 101:1 imperative plural + object -ሁ: 'fear ye Him and work no evil in His presence'; draft 'and fear' is the noun gloss of the ፍርሃት relatives
+ወፍናዊሁ,ways,Tier 1b,1,91 48:7,FIX: draft 'his ways' -> 'ways'. prefix and suffix pronoun not glossed; 91 48:7 'hated all its works and ways'
+ወፍናዊሆሙ,ways,Tier 1b,1,91 69:25,FIX: draft 'his ways' -> 'ways'. prefix and suffix pronoun not glossed; 91 69:25 'their paths are preserved'
+ዐፀው,trees,Tier 1b,1,91 3:1,FIX: draft 'to the trees' -> 'trees'. form has no ለ-; draft 'to' imported from ለዕፀው relative; 91 3:1 'all the trees seem as though they had withered'
+ዘትመውቱ,you die,Tier 1b,1,92 3:19,
+ዘኆፃ,sand,Tier 1b,1,91 60:15,
+ዘአዘዝኩከ,I commanded you,Tier 1b,1,92 3:25,"FIX: draft 'which I commanded you (f.)' -> 'I commanded you'. relative prefix ዘ- not glossed and object gender wrong in draft: 92 3:25 'the tree of which I commanded thee (Adam)' — object is m., draft '(f.)' comes from the -ኪ relative"
+ዘአዘዝክኒ,you commanded me,Tier 1b,1,92 35:4,"FIX: draft 'which you (m.) commanded us' -> 'you commanded me'. object is -ኒ 'me', not 'us': 92 35:4 'this thing which thou hast commanded me'; relative prefix ዘ- not glossed"
+ዘእቤሎሙ,he said to them,Tier 1b,1,92 10:8,
+ዘእኁሁ,brother,Tier 1b,1,92 41:5,FIX: draft 'his brother' -> 'brother'. relative prefix and suffix pronoun not glossed; 92 41:5 'the seed would not be his but his brother's'
+ዘይትነሣእ,shall rise,Tier 1b,1,92 23:11,
+ዘይፀውሩ,they carry,Tier 1b,1,91 18:5,
+ዘይፌኑ,he sends,Tier 1b,1,92 29:20,
+ዘጸሐይ,the sun,Tier 1b,1,91 75:4,
+የአምርዋ,they know it,Tier 1b,1,91 32:3,FIX: draft 'and they do not know it (f.)' -> 'they know it'. form has no ኢ-/ወ- and the verse is positive: 91 32:3 the tree 'whereof they eat and know great wisdom' — draft negation and conjunction imported from ወኢየአምርዋ
+የዐቅቡ,"they keep, they guard",Tier 1b,2,91 41:5; 91 43:2,
+የዐቢ,is greater,Tier 1b,1,92 36:7,FIX: draft 'he is great' -> 'is greater'. 92 36:7 'there is no oath which is greater than it' — የዐቢ is predicated of the oath in a comparative frame; draft 'he is great' imports a personal subject
+ያምልኩ,they worship,Tier 1b,1,91 10:21,FIX: draft 'they do not worship' -> 'they worship'. form has no ኢ- and 91 10:21 is positive: 'all nations shall offer adoration… all shall worship Me'; draft negation imported from ኢያምልኩ
+ያውዕያ,he burns her,Tier 1b,1,92 41:28,FIX: draft 'that burns it' -> 'he burns her'. 92 41:28 'Judah had sought to burn her with fire' — object is -ያ 'her'; draft 'that burns it' imports relative frame and wrong object
+ያገብኣ,he brings back,Tier 1b,1,91 60:16,
+ይሕንጽ,he builds,Tier 1b,1,92 32:16,FIX: draft 'you build' -> 'he builds'. 92 32:16 'Jacob resolved to build that place' — 3ms; draft 'you' imported from ትሕንጽ
+ይቅትል,he slays,Tier 1b,1,92 35:16,FIX: draft 'and kill' -> 'he slays'. form has no ወ- and is 3ms: 92 35:16 'if he desireth to slay Jacob his brother'; draft 'and kill' imports conjunction and drops the subject
+ይቅትልከ,he will kill you,Tier 1b,2,92 27:2; 92 48:3,"FIX: draft 'and kill' -> 'he will kill you'. object suffix -ከ is the form's own: 92 27:2 'Esau… will take vengeance so as to kill thee', 92 48:3 'seek to slay thee'; draft drops subject and object"
+ይባርከ,he blesses,Tier 1b,4,92 19:27; 92 22:19; 92 27:11 (+1 more),"FIX: draft 'who blesses you (m.)' -> 'he blesses'. all four verses are 'may God/the Lord bless thee' with the object expressed separately (ለከ etc.), not suffixed to this form; draft object 'you' and relative 'who' imported from ዘይባርከከ"
+ይባርከከ,he blesses you,Tier 1b,1,92 25:2,FIX: draft 'who blesses you (m.)' -> 'he blesses you'. 92 25:2 'my heart and my affection bless thee' — object -ከ is the form's own; draft relative 'who' imported from ዘይባርከከ
+ይብዝኃ,become many,Tier 1b,1,92 23:27,"FIX: draft 'much, many' -> 'become many'. 92 23:27 'the days will begin to grow many and increase' — ይብዝኃ is the verb predicated of the days; draft is the noun/adjective gloss of ብዝኃ"
+ይትዐደዉ,they transgress,Tier 1b,1,92 21:4,
+ይውኅዝ,that flows,Tier 1b,2,91 97:10; 91 100:1,
+ገጸከ,face of,Tier 1b,2,91 84:6; 92 45:4,
+ጽልመቶ,darkness of,Tier 1b,1,91 74:3,
+ፃማሆሙ,"toil, labour",Tier 1b,1,91 11:1,
+ፍርሃትክሙ,fear,Tier 1b,1,92 6:5,
+ፍናዊነ,ways,Tier 1b,1,92 37:4,FIX: draft 'his ways' -> 'ways'. suffix pronoun wrong in draft; 92 37:4 'not make our ways corrupt'
+ፍኖታ,way,Tier 1b,1,92 5:2,
