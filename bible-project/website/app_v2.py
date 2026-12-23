@@ -5238,6 +5238,145 @@ def meqabyan_chapter(n, c):
                   current_translation())
 
 
+# ---------------------------------------------------------------- Enoch & Jubilees interlinear
+# Parallel to the Meqabyan reader above, for 1 Enoch (91) and
+# Jubilees (92), admitted 2026-12-22. Same SQLite corpus, same
+# meqabyan_words token table and the same shared gloss layer
+# (meqabyan_gloss) — so this section reuses meqdb(), _mq_book_name(),
+# _mq_chapters(), _mq_word_href() and MQ_CSS, and word cards stay on
+# the shared /meqabyan/word route. The one difference from Meqabyan:
+# under each verse's word cells, the verse's Charles English (R. H.
+# Charles's public-domain translation, held in kjv_words for these
+# books) is rendered as one line when tokens exist for that verse;
+# verses with no English tokens render no English line at all.
+ETHIOPIC_BOOKS = (91, 92)
+
+ETH_CSS = '''
+.mq-eng{font-size:.95em;line-height:1.5;color:#3a2c12;margin:2px 0 0 4px}
+.mq-eng-tag{font-size:.72em;font-weight:bold;letter-spacing:.04em;
+color:#8a6d3b;text-transform:uppercase;margin-right:6px}
+'''
+
+
+def _eth_text_prefix(book_id):
+    return 'ethiopic' if book_id in ETHIOPIC_BOOKS else 'meqabyan'
+
+
+@app.route('/ethiopic')
+def ethiopic_default():
+    return redirect(u('/ethiopic/91/1'))
+
+
+@app.route('/ethiopic/<int:n>/<int:c>')
+def ethiopic_chapter(n, c):
+    if n not in ETHIOPIC_BOOKS:
+        return 'Unknown book', 404
+    db = meqdb()
+    vrows = db.execute(
+        'SELECT verse_id, verse FROM verses WHERE book_id=? '
+        'AND chapter=? ORDER BY verse', (n, c)).fetchall()
+    if not vrows:
+        return 'Unknown chapter', 404
+    blocks = []
+    total = glossed = 0
+    for vr in vrows:
+        words = db.execute(
+            'SELECT w.surface AS surface, g.gloss AS gloss '
+            'FROM meqabyan_words w '
+            'LEFT JOIN meqabyan_gloss g ON g.form = w.surface '
+            'WHERE w.verse_id=? ORDER BY w.position',
+            (vr['verse_id'],)).fetchall()
+        cells = []
+        for w in words:
+            total += 1
+            href = _mq_word_href(w['surface'])
+            surf = html.escape(w['surface'])
+            if w['gloss']:
+                glossed += 1
+                cells.append(
+                    f'<a class="mqw" href="{href}">'
+                    f'<span class="mqs" lang="gez">{surf}</span>'
+                    f'<span class="mqg">'
+                    f'{html.escape(w["gloss"])}</span></a>')
+            else:
+                cells.append(
+                    f'<a class="mqw mq-unres" href="{href}">'
+                    f'<span class="mqs" lang="gez">{surf}</span>'
+                    f'<span class="mqg mq-unres-g">'
+                    f'— unresolved</span></a>')
+        eng_rows = db.execute(
+            'SELECT kjv_word FROM kjv_words WHERE verse_id=? '
+            'ORDER BY kjv_pos', (vr['verse_id'],)).fetchall()
+        eng_line = ''
+        if eng_rows:
+            eng_text = html.escape(
+                ' '.join(r['kjv_word'] for r in eng_rows))
+            eng_line = (f'<div class="mq-eng">'
+                        f'<span class="mq-eng-tag">Charles</span>'
+                        f'{eng_text}</div>')
+        kindred_link = ''
+        if KINDRED_ENABLED:
+            kurl = u(f'/kindred/{n}/{c}/{vr["verse"]}')
+            kindred_link = (f' <a href="{kurl}">kindred verses</a>')
+        blocks.append(f'<div class="mq-verse" id="v{vr["verse"]}">'
+                      f'<span class="vnum">{vr["verse"]}</span>'
+                      + ''.join(cells) + eng_line + kindred_link
+                      + '</div>')
+    unres = total - glossed
+    pct = (100.0 * glossed / total) if total else 0.0
+    coverage = (f'<p class="mq-cover">{glossed} of {total} words '
+                f'glossed ({pct:.1f}%); {unres} unresolved</p>')
+    chaps = _mq_chapters(n)
+    prev = nxt = None
+    if c in chaps:
+        i = chaps.index(c)
+        if i > 0:
+            prev = (n, chaps[i - 1])
+        elif n > ETHIOPIC_BOOKS[0]:
+            prev = (ETHIOPIC_BOOKS[ETHIOPIC_BOOKS.index(n) - 1],
+                    _mq_chapters(ETHIOPIC_BOOKS[
+                        ETHIOPIC_BOOKS.index(n) - 1])[-1])
+        if i < len(chaps) - 1:
+            nxt = (n, chaps[i + 1])
+        elif n < ETHIOPIC_BOOKS[-1]:
+            nxt = (ETHIOPIC_BOOKS[ETHIOPIC_BOOKS.index(n) + 1],
+                   _mq_chapters(ETHIOPIC_BOOKS[
+                       ETHIOPIC_BOOKS.index(n) + 1])[0])
+    nav = '<div class="read-nav">'
+    nav += (f'<a href="{u(f"/ethiopic/{prev[0]}/{prev[1]}")}">'
+            f'← {html.escape(_mq_book_name(prev[0]))} {prev[1]}</a>'
+            if prev else '<span></span>')
+    nav += (f'<a href="{u(f"/ethiopic/{nxt[0]}/{nxt[1]}")}">'
+            f'{html.escape(_mq_book_name(nxt[0]))} {nxt[1]} →</a>'
+            if nxt else '<span></span>')
+    nav += '</div>'
+    books_nav = '<div class="mq-books">'
+    for b in ETHIOPIC_BOOKS:
+        bc = c if c in _mq_chapters(b) else 1
+        cur = ' class="cur"' if b == n else ''
+        books_nav += (f'<a href="{u(f"/ethiopic/{b}/{bc}")}"{cur}>'
+                      f'{html.escape(_mq_book_name(b))}</a>')
+    books_nav += '</div>'
+    chap_links = '<div class="mq-chaps">' + ''.join(
+        f'<a href="{u(f"/ethiopic/{n}/{ch}")}"'
+        + (' class="cur"' if ch == c else '') + f'>{ch}</a>'
+        for ch in chaps) + '</div>'
+    name = _mq_book_name(n)
+    body = (f'<style>{MQ_CSS}{ETH_CSS}{READ_CSS}</style>'
+            f'<div class="read-head"><h2>{html.escape(name)} {c}</h2>'
+            f'<div class="dim">Ge\'ez with word-by-word gloss, '
+            f'with the Charles English</div></div>'
+            f'{books_nav}{chap_links}{coverage}'
+            f'<div class="mq">{"".join(blocks)}</div>{nav}'
+            f'<p style="text-align:center">Words marked '
+            f'<i>— unresolved</i> have no gloss yet; the gloss layer '
+            f'never guesses. Click any word for its gloss card. '
+            f'The English line, where present, is R. H. '
+            f'Charles\'s translation.</p>')
+    return render(f'{name} {c} — Enoch & Jubilees interlinear', body,
+                  current_translation())
+
+
 @app.route('/meqabyan/word/<path:form>')
 def meqabyan_word(form):
     db = meqdb()
@@ -5291,13 +5430,15 @@ def meqabyan_word(form):
         for o in occ[:300]:
             ref = (f'{_mq_book_name(o["book_id"])} '
                    f'{o["chapter"]}:{o["verse"]}')
-            href = u(f'/meqabyan/{o["book_id"]}/{o["chapter"]}'
+            prefix = _eth_text_prefix(o["book_id"])
+            href = u(f'/{prefix}/{o["book_id"]}/{o["chapter"]}'
                      f'#v{o["verse"]}')
             items.append(f'<li><a href="{href}">{esc(ref)}</a></li>')
         parts.append(f'<h3>Occurrences ({len(occ)})</h3><ul>'
                      + ''.join(items) + '</ul>')
         first = occ[0]
-        back = u(f'/meqabyan/{first["book_id"]}/{first["chapter"]}'
+        first_prefix = _eth_text_prefix(first["book_id"])
+        back = u(f'/{first_prefix}/{first["book_id"]}/{first["chapter"]}'
                  f'#v{first["verse"]}')
         parts.append(f'<p><a href="{back}">← Back to the text</a></p>')
     parts.append('</div>')
