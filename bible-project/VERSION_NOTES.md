@@ -2,6 +2,51 @@
 
 Newest first. Each entry is the version as tagged in the repository.
 
+## v.Xmas.0 — 2026-12-24
+
+**The Charles MEDIUMs ruling executed; Enoch/Jubilees residue round 2
+applied; 4 Baruch embeddings completed. Records only — the corpus is
+unchanged at 89 books / 42,086 verses.**
+
+- **Charles MEDIUMs (`CHARLES_MEDIUMS_LIST_2026-12-24.md`,
+  `CHARLES_MEDIUMS_APPLY_2026-12-24.md`; list CSV shipped
+  alongside):** Kit ruled the 37 multi-event forms in directly, and
+  the 1,059 single-event forms in after a verse audit. The audit
+  passed 606 clean and fixed 125 wordings; **731 were applied**.
+  **328 pulls stay unglossed**, named in the apply dossier for Kit's
+  list (largest class: the single alignment event had landed on a
+  neighbouring token; then ኢ-negation ignored by the gloss, names
+  read as common words and the reverse, OCR garble). Three of the 37
+  carried lowercase name transliterations and were applied
+  capitalized as proper names per the layer convention (ራሔል
+  "Rachel", ለላባ "Laban", ስምዖን "Simeon").
+- **Residue round 2 (`RESIDUE_ROUND2_2026-12-24.md`, with its apply
+  record; candidate and pull-out CSVs shipped alongside):** the
+  3,170 forms left unglossed by round 1 were re-run through cascades
+  unlocked by round 1's 536 new glosses plus surface-form variant
+  mining — **111 candidates (14 HIGH, 97 MEDIUM)**. A 100% sample
+  audit during the research pass pulled 31 catches into the 48
+  pull-outs; at apply, the verse audit passed 84, fixed 27 wordings,
+  and pulled none — **all 111 applied**. The cascade resource is
+  saturated (proven by a counterfactual run against the round-1
+  layer): 3,011 forms remain, and the frontier is external evidence
+  (Leslau/ILL/outreach) and Kit's held lists. **ሰቡዓተ flag
+  resolved:** the form round 1 was said to have glossed "seven"
+  where Jubilees 3:11 reads "weeks" was in fact a round-1 pull-out,
+  never applied; the actually-glossed ሰብዓተ "seven" was verified
+  at all 10 of its tokens — no applied error, nothing corrected.
+- **Gloss layer:** 13,769 → **14,648 rows / 14,201 glossed forms /
+  33,498 tokens** across the two applies; the kjv_words.strongs FK
+  gate held at **176,042** throughout, quick_check ok, read-backs
+  byte-exact.
+- **Embeddings (`EMBEDDINGS_QUEUE2_2026-12-24.md`):** the only
+  embeddable gap in the admitted Queue-2 set was **4 Baruch (book
+  101)**, now complete — **198/198 Ge'ez verses and 1,770/1,770
+  interlinear units** embedded (bge-m3), run at a ~50% CPU cap with
+  no thermal-watcher trip. The other Queue-2 books are English-only
+  in the corpus and stay unembedded under the standing decision that
+  the English verse store is YLT-only.
+
 ## v2026.12.22.5 — 2026-12-23
 
 **4 Ezra completed and live in production; the Enoch/Jubilees residue
