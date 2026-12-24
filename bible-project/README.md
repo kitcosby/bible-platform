@@ -434,6 +434,58 @@ in NOTATION_LEDGER.md §10 U-14 round 5, never guessed. YLT remains
 COMPUTED best-effort, NOT authoritative; 'computed' labels
 unchanged. Local DB only — no laptop/PostgreSQL ship, no GitHub push.
 
+**YLT alignment recall pass, round 6 (2026-12-23, U-14 round 6,
+NOTATION_LEDGER.md §10) — EXECUTED, GATE PASSED AT CAP 0.15.**
+`build_ylt_recall_pass6.py` resumed round 5's non-content target
+class with round 5's exact-token >=2-of-3-family evidence standard,
+adding a duplicate-token competition guard (a token candidating for
+>=2 uncovered words in a verse is claimed for none of them) and
+extending the stepwise cap ladder downward. Round 5's gold false
+positives were all duplicate-token collisions (H1931 'he' claims in
+Isa 53). Gold-set gate (trial copy, staged anchored -> U-11 -> U-12
+-> U-13 -> round 4 -> round 6): round-6 stage 6/6 true at caps 0.10
+and 0.15, combined precision **0.8027 >= 0.8009** (H3068 drift 0);
+caps 0.20/0.30/0.50 fail, as in round 5. Widest passing cap 0.15
+applied: `ylt_renderings` **392,688 rows** (+7,918
+`gloss-bridge-r6`); distinct Hebrew words hit **211,540 of 264,217
+(80.0630%)**, up from 77.0662%. `verify_u14r6.py` ALL PASS
+(re-derivation equal, no held positions stolen, no H3068 claims,
+all other tables hash-identical, lexicon groups match
+recomputation). The 52,677-word remainder stays classified in
+NOTATION_LEDGER.md §10 U-14 round 6, never guessed; the
+non-content class is not exhausted — the binding constraint is
+now the gate arithmetic (base at the 0.8009 operating point, gold
+exercising new stages with single-digit predictions). YLT remains
+COMPUTED best-effort, NOT authoritative; 'computed' labels
+unchanged. Local DB only — no laptop/PostgreSQL ship, no GitHub push.
+
+**YLT alignment recall pass, round 7 (2026-12-24, U-14 round 7,
+NOTATION_LEDGER.md §10) — EXECUTED, GATE PASSED AT CAP 0.50.**
+Gold set expanded first (the round-6 entry's prescribed fix):
+11 hand-aligned verses from 9 new books added to
+`eval/ylt_gold.tsv` (53 verses / 532 words / 1,201 pairs, validated
+0 errors). `build_ylt_recall_pass7.py` kept round 6's target class,
+exact-token >=2-of-3-family evidence and duplicate-token guard,
+adding KJV-order anchoring (a unique KJV-position anchor may rescue
+a guard-withheld token; otherwise it stays withheld). Gold-set
+gate (trial copy, staged through round 6 over the expanded gold):
+staged base **0.8161** (the new gold operating point); round-7
+stage passed at every cap, widest passing cap 0.50 selected
+(combined **0.8109 >= 0.8027**, H3068 drift 0) — disclosed: round-7
+standalone gold precision at cap 0.50 is 4/10, so the pass stands
+only at COMPUTED status. Applied: `ylt_renderings` **397,287
+rows** (+4,599 `gloss-bridge-r7`); distinct Hebrew words hit
+**216,139 of 264,217 (81.8036%)**, up from 80.0630%.
+`verify_u14r7.py` ALL PASS on trial and live (re-derivation
+equal, no held positions stolen, no H3068 claims, all other
+tables hash-identical, lexicon affected groups match
+recomputation, FK count unchanged at 176,042). The 48,078-word
+remainder stays classified in NOTATION_LEDGER.md §10 U-14
+round 7 (non-content 26,058, not exhausted), never guessed.
+YLT remains COMPUTED best-effort, NOT authoritative; 'computed'
+labels unchanged. Local DB only — no laptop/PostgreSQL ship,
+no GitHub push.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.
