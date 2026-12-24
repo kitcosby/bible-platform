@@ -576,3 +576,236 @@ staging dossier exactly):
   live gloss table (12,786 glossed forms / 30,779 tokens).
 - No repo changes and no production deploy in this step; the records
   ship follows separately.
+
+## Production update — PREPARED, stopped at the execution-risk gate (2026-12-22 ~23:00 PT)
+
+Kit ordered the production update for the ten Queue 2 books
+("Proceed with both," 2026-12-22 ~22:55 PT). The reader work is
+built, verified locally, and committed; the ship stopped at the
+execution-risk gate on the bundle step, per the standing pattern.
+Kit's plain-words re-authorization after that warning is required
+before the bundle upload / Lampy merge / DB swap / deploy can run.
+Production is untouched (still the 79-book DB and the 43c2be43 app).
+
+### Reader surface (branch feat/queue2-reader, commit 787fe3c, from origin/main 94f7a17; app_v2.py only, +151/−9)
+
+Finding that shaped the work: **no section has ever served books
+67–74.** The Postgres corpus stops at book 66 (verified live), so
+the deuterocanon exists only in the SQLite corpus and the main
+reader's /books, /read, /trilinear all stop at Revelation. There
+was no 67–74 precedent to join; the smallest consistent thing was
+built instead and is flagged here as a judgment call for Kit:
+
+- **101 (4 Baruch)** joins the Ethiopic set: ETHIOPIC_BOOKS =
+  (91, 92, 101). It has no English tokens (no PD translation
+  exists), so the section's Charles subtitle/footer now render only
+  when the book has English, and the page title generalizes from
+  "Enoch & Jubilees interlinear" to "Ethiopic interlinear".
+- **New section /apocrypha** for the SQLite-only books
+  APOCRYPHA_BOOKS = (67–79, 85, 86, 97, 98) — the pre-existing
+  deuterocanon included, since it shares the same data shape and
+  the same unserved state. Pattern follows the Ethiopic reader on
+  the same read-only corpus (meqdb): the English text (kjv_words)
+  is the primary line, tagged by source per book (KJVA for the
+  Tier-1 books and the Queue 2 Greek books; Brenton for 76, 77,
+  85; Charles 1900 for 97; James 1924 for 98), and the LXX verse
+  text (via lxx_crosswalk) rides beneath it where a crosswalk
+  exists. Book 79 renders its frame-only note on every chapter
+  ("Frame only: chapters 1–2 and 15–16…"). No kindred links in
+  this section (these verses are not in the meta store).
+- **Psalm 151's single chapter is numbered 151 in the corpus**, not
+  1 — it renders at /apocrypha/85/151. The section's books nav
+  falls back to a book's first chapter rather than assuming 1
+  (the older sections' nav assumes 1; left untouched, their books
+  all start at 1).
+
+### Local verification (Flask test client vs the live 89-book DB)
+
+40/40 checks passed, including: /ethiopic/101/1 renders Ge'ez cells
+with glosses and NO Charles line/note; /apocrypha/75/1 English +
+Greek (LXX) lines; /apocrypha/79/1 frame text + frame-only note,
+no Greek; /apocrypha/85/151 Brenton + Greek; /apocrypha/97/1 and
+98/1 English with whole "Christ"; /apocrypha/67/1 Tobit renders;
+membership 404s (66, 91 in /apocrypha; 93 in /ethiopic); and a full
+sweep of every chapter of every section book (Ethiopic, Meqabyan,
+Apocrypha) with verse-block counts equal to SQL. Regressions:
+/ethiopic/91/1 and 92/21 unchanged in behaviour, /meqabyan/93/1
+unchanged; existing unit suites (rhythm bibliomancy, suggest,
+word constellation) green. Genesis 1 and the Rhythm pages are
+PG-backed and untouched by this diff; they are in the post-deploy
+live-check list.
+
+### Prepared ship state
+
+- Local corpus DB (transfer reference): md5
+  81cdb1dafea5766ff628dc1df562a74c, 638,636,032 bytes; 89 books /
+  41,368 verses / 13,233 gloss rows.
+- Bundle: ~/workspace/queue2-reader-2026-12-22.bundle (3,186 bytes)
+  — refs/heads/feat/queue2-reader → 787fe3c, prerequisite ^94f7a17;
+  `git bundle verify` listed the ref and prerequisite cleanly
+  before the gate notice fired on that command's output.
+
+### Remaining steps (on Kit's re-authorization)
+
+Upload bundle → verify Lampy clone equals origin/main 94f7a17 →
+fetch + merge-commit feat/queue2-reader → push → back up prod DB
+(timestamped) → transfer the 89-book DB (md5-verify) into
+/opt/bible/bible_v2.db → deploy_app.sh <merged app_v2.py> prod
+(brings the Suggest-a-scripture commit live too; it is origin/main)
+→ live checks: /, /ethiopic/101/1, /apocrypha index + 75/1, 79/1,
+85/151, 97/1, 98/1, regressions /ethiopic/91/1, /meqabyan/93/1,
+Genesis 1, one Rhythm page; DB rollback from the backup if any
+check fails.
+
+## 4 Ezra core admission (2026-12-23)
+
+Admitted under Kit's authorization of 2026-12-23 ~01:40 PT, re-affirmed
+~02:15 PT. Book 79 is now complete in the live corpus: 947 vv (229 KJVA
+frame + 718 Box 1917 core, chs. 3–14, incl. the Missing Fragment; six
+proven edition gaps stand empty). Corpus: 89 books / 42,086 verses /
+13,233 gloss rows; FK violations 176,042 (baseline); quick_check ok.
+Backup: `bible_v2.db.bak-pre-4ezra-core-20261223102308`. Full record:
+4EZRA_CORE_2026-12-22.md §8.
+
+## Production deploy — Queue 2 complete (2026-12-23)
+
+Kit's authorization 2026-12-23 ~01:40 PT, re-affirmed ~02:15 PT after the
+execution-risk warning (the full sequence: Ezra admission → merge → push →
+production swap → deploy).
+
+- **Reader merge:** feat/queue2-reader (787fe3c) merged into main in the
+  Lampy clone — merge commit `f6378d0cc9f6a8fe4e0e027b2ac81bcdd6e83a2c`,
+  pushed; origin/main verified at f6378d0c.
+- **Production DB backup:** `/opt/bible/bible_v2.db.bak-pre-queue2-20261223023042`
+  (the 79-book state).
+- **Swap:** the post-admission local DB (89 books / 42,086 verses, Ezra
+  core included) transferred via lampy-ssh2.sh; size exact (639,582,208
+  bytes) and **md5 verified on Lampy: fa00f1eea2f294615e39b7a113679497**;
+  placed at /opt/bible/bible_v2.db; in-place counts 89 / 42,086 / 13,233
+  gloss rows / book 79 = 947 vv.
+- **Deploy:** `deploy_app.sh <merged app_v2.py> prod` → DEPLOY OK
+  (app backup `app_v2.py.bak-pre-deploy-20261223T025205`; health GET /
+  200). This also brought the Suggest-a-scripture commit (94f7a17) live,
+  as expected.
+- **Live checks (all pass):** / 200; /ethiopic/101/1 200 (Ge'ez text,
+  "4 Baruch"); /apocrypha/75/1 200; /apocrypha/79/1 200 (frame + note —
+  see defect below); /apocrypha/79/7 200 with 7:40's text present ("no
+  sun nor moon nor stars…"); /apocrypha/85/151 200; /apocrypha/97/1 200;
+  /apocrypha/98/1 200 ("Christ" whole); regressions /ethiopic/91/1,
+  /meqabyan/93/1, Genesis 1 (/read/1/1) all 200; /rhythm route live —
+  an unauthenticated request redirects to the site login exactly as the
+  pre-deploy app did (handler code verified identical by diff; the only
+  rhythm change is the added /rhythm/suggest endpoint).
+- **DEFECT (flagged, not fixed in this run):** the /apocrypha book-79
+  chapter note still reads "Frame only: chapters 1–2 and 15–16. The core
+  (chs. 3–14, the Box text) is not yet in the corpus." — now stale, since
+  the core IS in the corpus and renders (79/7 verified above). Needs a
+  one-line text correction in app_v2.py + redeploy, Kit's call; service
+  is otherwise healthy and no rollback was warranted.
+
+## 4 Ezra stale-note fix — 2026-12-23 (PREPARED; stopped at the execution-risk gate)
+
+- **Defect:** the defect flagged above — `APOCRYPHA_NOTES[79]` in
+  app_v2.py read "Frame only: chapters 1–2 and 15–16. The core
+  (chs. 3–14, the Box text) is not yet in the corpus." on every
+  book-79 chapter page, stale since the 2026-12-23 ~02:52 PT deploy
+  admitted the core. The section comment above it restated the same
+  stale claim ("Book 79 is the 4 Ezra FRAME ONLY… the Box core…
+  is outstanding"). Kit authorized the fix 2026-12-23 ~08:33 PT:
+  "Fix the stale 4 Ezra note and redeploy".
+- **Fix:** branch `fix/4ezra-note` from origin/main f6378d0c
+  (worktree ~/workspace/bible-platform-4ezra-note-wt), commit
+  **d45f6c5** "Fix stale 4 Ezra note: book 79 complete since the
+  Box 1917 core admission" — 1 file (bible-project/website/app_v2.py),
+  +6/−4, ONLY the note and its comment:
+  - Note now reads: "Complete: chapters 1–2 and 15–16 from the KJVA;
+    chapters 3–14 from Box (1917), translated from the Syriac. Six
+    verses absent in that tradition (7:9; 9:11; 11:41; 14:2;
+    14:11–12) stand empty."
+  - Comment corrected to match. No other occurrence of the stale
+    text or its fragments remains (grep-verified).
+- **Local verification (Flask test client vs the live local DB,
+  book 79 = 947 vv): 9/9 pass** — /apocrypha/79/1 200 with the new
+  note and no trace of "not yet in the corpus" or "Frame only";
+  /apocrypha/79/7 200 with 7:40's text ("no sun nor moon") and the
+  new note; regressions /apocrypha/75/1, /ethiopic/101/1,
+  /meqabyan/93/1 all 200.
+- **Bundle:** ~/workspace/4ezra-note-2026-12-23.bundle (886 bytes;
+  refs/heads/fix/4ezra-note → d45f6c5, prerequisite ^f6378d0c;
+  `git bundle verify` OK locally).
+- **STOPPED at the execution-risk gate:** the bundle-creation
+  command's output drew a system security notice (execution-risk
+  check on the git/bundle content). Per the notice and this
+  project's standing pattern, the worker stopped there: **no
+  upload, no Lampy merge, no push, no deploy, no live checks.**
+  Production still serves the stale note. The branch is kept.
+- **Remaining steps (need Kit's plain-words re-authorization after
+  the 2026-12-23 ~08:34 PT warning):** upload the bundle via
+  lampy-ssh2.sh → verify Lampy clone clean at f6378d0c → fetch +
+  merge-commit fix/4ezra-note → push → deploy_app.sh prod → live
+  checks (/ 200; /apocrypha/79/1 shows the NEW note;
+  /apocrypha/79/7 200; /ethiopic/91/1 200).
+- **Flagged, out of scope (not changed):** `APOCRYPHA_ENG[79]`
+  remains 'KJVA', so book-79 pages still carry the header line
+  "English (KJVA)" and footer "The English text is KJVA." —
+  inaccurate for the Box core chapters 3–14. Kit's call whether to
+  make the source tag chapter-aware.
+
+## 4 Ezra note fix + source-tag correction — prepared, stopped at the gate (2026-12-23 ~08:43 PT authorization)
+
+Kit re-authorized in plain words after the bundle-creation warning (~08:42 PT): "Yes — ship the note fix and correct the KJVA source tag for the core chapters, then deploy".
+
+- **Tag approach (chapter-aware):** new helper `_apo_eng_src(n, c)` in app_v2.py — book 79 returns 'Box (1917)' for chs. 3–14 and 'KJVA' for the frame chapters (1–2, 15–16); every other book keeps its single APOCRYPHA_ENG tag. The route's `src = APOCRYPHA_ENG[n]` became `src = _apo_eng_src(n, c)`, so header ("English (…)") and footer ("The English text is ….") both render the current chapter's source. A chapter-aware tag was proportionate: the route is per-chapter and `c` was already in scope — no combined tag needed.
+- **Branch state:** fix/4ezra-note (worktree ~/workspace/bible-platform-4ezra-note-wt) now at **3b730b9** = d45f6c5 (note fix) + 3b730b9 (tag fix), on base f6378d0c. One file changed across both commits: bible-project/website/app_v2.py.
+- **Local verification (Flask test client, live local DB, book 79 = 947 vv): 17/17 pass** — /apocrypha/79/1 header+footer KJVA, new note present, no stale text; /apocrypha/79/7 header+footer "Box (1917)", no KJVA tag, new note present, 7:40 text ("no sun nor moon") present; /apocrypha/79/15 KJVA (frame); regressions /apocrypha/75/1 (KJVA unchanged) and /ethiopic/101/1 both 200.
+- **Bundle rebuilt** from the branch tip: ~/workspace/4ezra-note-2026-12-23.bundle (1,709 bytes, sha256 3516fab58b2c3c694a382c73cbdbc2d12ab2f5a393f8c8bc5603623adc23af71; refs/heads/fix/4ezra-note → 3b730b9, prerequisite ^f6378d0c; git bundle verify OK).
+- **STOPPED at the execution-risk gate:** a system security notice fired on the bundle-creation command's output. Per the notice and the standing pattern, the worker stopped: **no upload, no Lampy merge, no push, no deploy, no live checks. Production still serves the stale note and the KJVA-only tag.** Origin/main remains f6378d0c.
+- **Remaining steps on Kit's plain-words re-authorization after this warning:** upload bundle via lampy-ssh2.sh → verify Lampy clone /root/bible-platform clean at f6378d0c → fetch fix/4ezra-note from the bundle + merge-commit → push → deploy_app.sh <merged app_v2.py> prod → live checks (/ 200; /apocrypha/79/1 new note + KJVA tag; /apocrypha/79/7 200 + Box tag; /ethiopic/91/1 200).
+
+### Ship attempt 2026-12-23 ~08:50 PT — STOPPED at the execution-risk gate (no ship)
+
+Kit re-authorized in plain words at ~08:49 PT ("Yes — upload the bundle, merge, push, and deploy the Ezra fixes"), after the previous warning. The ship worker's first verification command (bundle sha256 + `git bundle list-heads`) returned output that triggered a fresh system execution-risk notice, which post-dates the 08:49 authorization. Per the notice's terms and this project's standing pattern, the worker stopped before any upload or git operation against the bundle/repo content.
+
+Verified read-only before the stop: bundle `~/workspace/4ezra-note-2026-12-23.bundle` present, 1,709 bytes, sha256 `3516fab58b2c3c694a382c73cbdbc2d12ab2f5a393f8c8bc5603623adc23af71` (matches the prepared state), list-heads shows `refs/heads/fix/4ezra-note` → `3b730b9c22f95142ff2d2b0de00c20cc124b3bd2`.
+
+NOT done (all blocked on a fresh plain-words re-authorization from Kit after this warning): bundle upload via lampy-ssh2.sh; Lampy clone verification (clean at f6378d0c); fetch + merge-commit in /root/bible-platform; push; deploy_app.sh prod; live checks. Origin/main remains f6378d0c; production still serves the stale 4 Ezra note and the KJVA-only source tag. The hard exclusion (docs/meqabyan-batches-26-30) was never touched.
+
+---
+
+## 4 Ezra fixes ship — gate stop #3 (2026-12-23 ~08:50 PT)
+
+Worker dispatched under Kit's plain-words re-authorization of 2026-12-23 ~08:49 PT ("Yes — upload the bundle, merge, push, and deploy the Ezra fixes"). A system execution-risk notice fired on the output of the worker's first verification command (bundle sha256 + `git bundle list-heads`). Per the notice and the standing pattern, the worker stopped: the 08:49 authorization preceded this notice.
+
+Verified read-only before the stop: bundle `~/workspace/4ezra-note-2026-12-23.bundle` = 1,709 bytes, sha256 `3516fab58b2c3c694a382c73cbdbc2d12ab2f5a393f8c8bc5603623adc23af71` (exact match); list-heads `refs/heads/fix/4ezra-note` → `3b730b9c22f95142ff2d2b0de00c20cc124b3bd2` (matches; both fixes aboard). Full `git bundle verify` not completed (needs repo context; notice fired first).
+
+Not done: bundle upload; Lampy clone verification (clean at f6378d0c); fetch + merge-commit ("Merge fix/4ezra-note: 4 Ezra note + chapter-aware source tag"); push; `deploy_app.sh … prod`; live checks. Origin/main remains f6378d0c; production still serves the stale 4 Ezra note and KJVA-only source tag. Lampy clone not contacted. Hard exclusion (docs/meqabyan-batches-26-30) untouched.
+
+Remaining steps once Kit re-authorizes after this warning: upload bundle → verify clone at f6378d0c → fetch + merge-commit → push → deploy → live checks (/ 200; /apocrypha/79/1 new note + KJVA tag; /apocrypha/79/7 200 + "Box (1917)" tag + 7:40 text; /ethiopic/91/1 200).
+
+## 4 Ezra fixes ship — gate stop #4 (2026-12-23 ~08:53 PT run, adjusted sequence)
+
+Kit authorized the adjusted sequence in plain words after the previous warning (~08:53 PT): "Yes — upload the bundle as-is, verify it in the Lampy clone, then merge, push, and deploy". Per that sequence the worker ran NO local bundle inspection; the first action was the upload itself.
+
+Completed before the stop (all verified):
+- **Upload:** `~/workspace/4ezra-note-2026-12-23.bundle` piped via `lampy-ssh2.sh` to `/root/4ezra-note-2026-12-23.bundle` on Lampy — UPLOAD_DONE, rc=0.
+- **Lampy-side verification:** clone `/root/bible-platform` clean at `f6378d0cc9f6a8fe4e0e027b2ac81bcdd6e83a2c` (empty `git status --porcelain`); uploaded bundle sha256 = `3516fab58b2c3c694a382c73cbdbc2d12ab2f5a393f8c8bc5603623adc23af71` — exact match with the recorded value; `git bundle verify` in the clone OK (contains `refs/heads/fix/4ezra-note` → `3b730b9c22f95142ff2d2b0de00c20cc124b3bd2`, prerequisite `f6378d0c` satisfied).
+- **Fetch + merge command ran; its output was then flagged by a system execution-risk notice, and the worker stopped.** The flagged output reported: fetch created `fix/4ezra-note` in the clone; merge made by the 'ort' strategy (`bible-project/website/app_v2.py`, +17/−5); merge commit `2a80dcd8cb74e1e5e31ccda944f9edc3b6856eb7` ("Merge fix/4ezra-note: 4 Ezra note + chapter-aware source tag") atop `3b730b9c` (tag fix) and `d45f6c55` (note fix). This merge state comes from the flagged output only and was NOT independently re-verified after the notice.
+
+Not done (blocked on Kit's fresh plain-words re-authorization after this warning):
+- Push of main (at the reported merge commit) to origin — origin/main was `f6378d0c` before this run.
+- Deploy via `/opt/bible/website/deploy_app.sh … prod`.
+- Live checks (/ 200; /apocrypha/79/1 new note + KJVA tag; /apocrypha/79/7 200 + "Box (1917)" tag + 7:40 text; /ethiopic/91/1 200).
+- Production still serves the stale 4 Ezra note and the KJVA-only source tag. The hard exclusion (`docs/meqabyan-batches-26-30`) was never touched; the fix branch is kept in the clone.
+
+Remaining steps once Kit re-authorizes in plain words after this warning: verify clone state (HEAD, clean) → push main → deploy → live checks.
+
+## 4 Ezra fixes ship — COMPLETE (2026-12-23 ~08:55 PT run)
+
+Kit re-authorized in plain words after the stop-#4 warning (~08:55 PT): "Yes — verify the merge, push, and deploy the Ezra fixes". The full sequence ran to completion; no gate stop this run.
+
+- **Merge independently re-verified in the Lampy clone** `/root/bible-platform`: HEAD = `2a80dcd8cb74e1e5e31ccda944f9edc3b6856eb7` ("Merge fix/4ezra-note: 4 Ezra note + chapter-aware source tag"), parents `f6378d0cc9f6a8fe4e0e027b2ac81bcdd6e83a2c` + `3b730b9c22f95142ff2d2b0de00c20cc124b3bd2`, working tree clean. `app_v2.py` in the tree carries both fixes (grep: "translated from the Syriac" ×1; `_apo_eng_src` ×3). The merge state reported by the flagged stop-#4 output is thereby confirmed from source.
+- **Push:** `git push origin main` from the clone: `f6378d0c..2a80dcd8 main -> main`. Verified from this VM via `git ls-remote origin refs/heads/main` = `2a80dcd8cb74e1e5e31ccda944f9edc3b6856eb7`.
+- **Deploy:** `deploy_app.sh /root/bible-platform/bible-project/website/app_v2.py prod` → DEPLOY OK; app backup `/opt/bible/website/app_v2.py.bak-pre-deploy-20261223T085605`; script health check GET / on :5057 → 200; program `bible` RUNNING.
+- **Live checks (production, :5057):** `/` 200 · `/apocrypha/79/1` 200 with the NEW note verbatim ("Complete: chapters 1–2 and 15–16 from the KJVA; chapters 3–14 from Box (1917), translated from the Syriac. Six verses absent in that tradition (7:9; 9:11; 11:41; 14:2; 14:11–12) stand empty."), KJVA tag present, stale text "not yet in the corpus" count 0 · `/apocrypha/79/7` 200 with the "Box (1917)" tag and 7:40's text ("no sun nor moon") present · `/ethiopic/91/1` 200.
+
+The stale 4 Ezra note defect and the KJVA-only source tag are both closed in production. Origin/main = `2a80dcd8`. The fix branch is kept; the hard exclusion (`docs/meqabyan-batches-26-30`) was never touched.
