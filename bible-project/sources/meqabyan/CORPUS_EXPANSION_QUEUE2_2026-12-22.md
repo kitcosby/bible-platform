@@ -809,3 +809,16 @@ Kit re-authorized in plain words after the stop-#4 warning (~08:55 PT): "Yes —
 - **Live checks (production, :5057):** `/` 200 · `/apocrypha/79/1` 200 with the NEW note verbatim ("Complete: chapters 1–2 and 15–16 from the KJVA; chapters 3–14 from Box (1917), translated from the Syriac. Six verses absent in that tradition (7:9; 9:11; 11:41; 14:2; 14:11–12) stand empty."), KJVA tag present, stale text "not yet in the corpus" count 0 · `/apocrypha/79/7` 200 with the "Box (1917)" tag and 7:40's text ("no sun nor moon") present · `/ethiopic/91/1` 200.
 
 The stale 4 Ezra note defect and the KJVA-only source tag are both closed in production. Origin/main = `2a80dcd8`. The fix branch is kept; the hard exclusion (`docs/meqabyan-batches-26-30`) was never touched.
+
+## Research records ship (v2026.12.22.5) — COMPLETE 2026-12-23 ~22:39 PT
+
+Kit re-authorized in plain words after the execution-risk warning ("Yes — push main and tag v2026.12.22.5"). The finishing worker verified the Lampy clone state from source before acting, then completed the remaining steps:
+
+- **Clone state verified:** `/root/bible-platform` HEAD = `04358a129b40b1c9b9203dbf8ce340ed5ab7a566` ("Merge records/research-2026-12-23: research records (v2026.12.22.5)"), working tree clean (`git status --porcelain` empty).
+- **Push:** `git push origin main` from the clone: `2a80dcd8..04358a12 main -> main`.
+- **Tag:** `v2026.12.22.5` created on `04358a12` in the Lampy clone and pushed (`[new tag] v2026.12.22.5`).
+- **ls-remote verification from this VM:**
+  - `04358a129b40b1c9b9203dbf8ce340ed5ab7a566  refs/heads/main`
+  - `04358a129b40b1c9b9203dbf8ce340ed5ab7a566  refs/tags/v2026.12.22.5`
+
+Origin/main = `04358a12`; tag `v2026.12.22.5` points at the same merge commit. The records branch is kept; the hard exclusion (`docs/meqabyan-batches-26-30`) was never touched. No production deploy — records only. The v2026.12.22.5 research records ship is closed.
