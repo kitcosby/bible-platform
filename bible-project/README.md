@@ -486,6 +486,33 @@ YLT remains COMPUTED best-effort, NOT authoritative; 'computed'
 labels unchanged. Local DB only — no laptop/PostgreSQL ship,
 no GitHub push.
 
+**YLT alignment recall pass, round 8 (2026-12-25, U-14 round 8,
+NOTATION_LEDGER.md §10) — GATE FAILED AT EVERY CAP; NO LIVE
+CHANGE.** Gold set expanded first (the planned gate
+strengthening): 9 hand-aligned verses from 8 new books added to
+`eval/ylt_gold.tsv` (62 verses / 643 words / 1,442 pairs,
+validated 0 errors). `build_ylt_recall_pass8.py` kept rounds
+5–7's target class (uncovered non-content words), exact-token
+≥2-of-3-family evidence, duplicate-token guard and KJV-order
+anchoring, widening the window stepwise beyond round 7's cap
+0.50 (caps 0.60 / 0.75 / 1.00). Gold-set gate (staged through
+round 7 over the expanded gold; BOTH conditions required —
+combined ≥ **0.8109** AND round-8 standalone ≥ round 7's
+**0.4000**, H3068 drift 0): the expanded gold's staged base
+measures 0.7828, and the round-8 stage added only false
+positives at every cap (standalone 0.0000; combined
+0.7804 / 0.7796 / 0.7772) — FAIL at every cap, so nothing was
+applied (round-5 precedent); live DB md5-identical to backup
+`bible_v2.db.bak-u14r8-pre`. Coverage unchanged:
+`ylt_renderings` **397,287 rows**; distinct Hebrew words hit
+**216,139 of 264,217 (81.8036%)**. The 48,078-word remainder
+stays classified in NOTATION_LEDGER.md §10 U-14 round 8
+(non-content 26,058, now gate-failed at the widened window —
+a future round needs a new method element, not a wider
+window), never guessed. YLT remains COMPUTED best-effort,
+NOT authoritative; 'computed' labels unchanged. Local DB
+only — no laptop/PostgreSQL ship, no GitHub push.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.

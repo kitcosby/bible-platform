@@ -915,3 +915,24 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   classified in NOTATION_LEDGER.md §10 U-14 round 5, never
   guessed. YLT remains COMPUTED best-effort, NOT authoritative;
   'computed' labels unchanged. Local DB only — no PG ship, no push.
+
+- **U-14 YLT recall pass, round 8 (2026-12-25) — GATE FAILED, NO
+  LIVE CHANGE** — gold set expanded first (9 hand-aligned verses,
+  8 new books; 62 verses / 643 words / 1,442 pairs, validated 0
+  errors). `build_ylt_recall_pass8.py` targeted the 26,058
+  uncovered non-content morph-class words with rounds 5–7's
+  exact-token ≥2-of-3-family evidence, duplicate-token guard and
+  KJV-order anchoring, widening the window beyond round 7's cap
+  0.50 (caps 0.60/0.75/1.00). Strengthened gold gate (BOTH
+  combined ≥ 0.8109 AND round-8 standalone ≥ round 7's 0.4000,
+  H3068 drift 0): staged base on the expanded gold 0.7828;
+  round-8 stage added only false positives at every cap
+  (standalone 0.0000; combined 0.7804/0.7796/0.7772), so nothing
+  was applied; live DB md5-identical to backup
+  `bible_v2.db.bak-u14r8-pre`. Coverage unchanged:
+  `ylt_renderings` **397,287 rows**; distinct Hebrew words hit
+  **216,139 of 264,217 = 81.8036%**; `lexicon_ylt_rendering`
+  255,803 rows (112,735 groups). Remainder 48,078 words
+  classified in NOTATION_LEDGER.md §10 U-14 round 8, never
+  guessed. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged. Local DB only — no PG ship, no push.

@@ -1,8 +1,9 @@
 # YLT↔Hebrew alignment gold set (`ylt_gold.tsv`)
 
 Hand-aligned evaluation set for U-1 (2026-09-24), expanded for YLT
-alignment repair round 2 (2026-11-05) and again for U-14 round 7
-(2026-12-24). 53 verses, 532 Hebrew words, 1,201
+alignment repair round 2 (2026-11-05), again for U-14 round 7
+(2026-12-24), and again for U-14 round 8 (2026-12-25). 62 verses,
+643 Hebrew words, 1,442
 expected `(word_id, ylt_word_pos)` pairs, validated against
 `bible_v2.db` with 0 integrity errors (every row's verse, word_pos,
 pointed form and Strong's match the DB; the 4 round-1 rows whose
@@ -24,6 +25,14 @@ the current DB values; no `ylt_pos` changed):
   Validated 0 errors (verse/word_pos/pointed/Strong's integrity,
   every verse complete); bracketed insertions ([am], [is]) unmapped
   per the policy below.
+
+- Round-8 expansion (2026-12-25, 9 verses / 111 words / 241 pairs,
+  8 further books, chosen for non-content-class richness):
+  Joshua 1:9; Ruth 1:16; Job 19:25; Lamentations 3:22–23;
+  Ezekiel 36:26; Haggai 2:8; Zechariah 4:6; Malachi 3:10.
+  Validated 0 errors (verse/word_pos/pointed/Strong's integrity,
+  every verse complete; no YLT token assigned to two Hebrew
+  words in the new verses).
 
 Columns: `book, chapter, verse, word_id, word_pos, hebrew, strongs, ylt_pos, note`.
 `ylt_pos` is a comma-separated list of 1-based YLT token positions, or empty
