@@ -513,6 +513,40 @@ window), never guessed. YLT remains COMPUTED best-effort,
 NOT authoritative; 'computed' labels unchanged. Local DB
 only — no laptop/PostgreSQL ship, no GitHub push.
 
+**YLT alignment recall pass, round 9 (2026-12-26, U-14 round 9,
+NOTATION_LEDGER.md §10) — GATE FAILED AT EVERY CAP; NO LIVE
+CHANGE.** Gold set expanded first: 8 hand-aligned verses from
+8 new books added to `eval/ylt_gold.tsv` (70 verses / 766
+words / 1,695 pairs, validated 0 errors).
+`build_ylt_recall_pass9.py` kept rounds 5–7's target class,
+exact-token ≥2-of-3-family evidence, duplicate-token guard and
+KJV-order anchoring, and added the one new method element
+round 8's entry prescribed: morphology-conditioned
+closed-class evidence — a candidate token survives only if it
+belongs to the closed-class English list for the word's own
+OSHB morph class (`morph_segments`: preposition / pronoun /
+conjunction / particle-subtype mappings; content segments admit
+nothing; the direct object marker admits no token). Caps kept
+at round 7's ladder 0.15 / 0.30 / 0.50 (round 8's wider windows
+not retried). Live dry-run derivation yields 307 / 393 / 417
+candidate rows, but the gold-set gate (staged through round 7
+over the expanded gold; BOTH combined ≥ the staged base
+measured on that gold, 0.7719, AND round-9 standalone ≥ round
+7's **0.4000**, H3068 drift 0) failed at every cap: in staged
+order the round-9 stage added 0 predictions, and in a
+diagnostic run after the round-6 stage its standalone
+precision was only 0.1667 (cap 0.30) / 0.1111 (cap 0.50) —
+morphology conditioning at this granularity is not
+precision-improving on gold. Nothing was applied (round-5/8
+precedent); live DB md5-identical to backup
+`bible_v2.db.bak-u14r9-pre`. Coverage unchanged:
+`ylt_renderings` **397,287 rows**; distinct Hebrew words hit
+**216,139 of 264,217 (81.8036%)**. The 48,078-word remainder
+stays classified in NOTATION_LEDGER.md §10 U-14 round 9,
+never guessed. YLT remains COMPUTED best-effort, NOT
+authoritative; 'computed' labels unchanged. Local DB only —
+no laptop/PostgreSQL ship, no GitHub push.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.
