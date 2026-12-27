@@ -547,6 +547,30 @@ never guessed. YLT remains COMPUTED best-effort, NOT
 authoritative; 'computed' labels unchanged. Local DB only —
 no laptop/PostgreSQL ship, no GitHub push.
 
+**YLT alignment recall pass, round 10 (2026-12-27, U-14 round 10,
+NOTATION_LEDGER.md §10) — EXECUTED; GATE PASSED AT ALL CAPS
+(THIN GOLD EXERCISE DISCLOSED); +166 ROWS.** Gold set expanded
+first: 8 hand-aligned verses from 1 Chronicles and Ezra added
+to `eval/ylt_gold.tsv` (78 verses / 929 words / 2,029 pairs,
+validated 0 errors). `build_ylt_recall_pass10.py` kept rounds
+5–7's target class and exact-token evidence and added evidence
+family #4 — the empirical modal YLT rendering of the word's own
+Strong's number (>50% share over ≥10 shipped aligned instances);
+a claim requires ≥2 of 4 families including family 4. Caps
+0.15 / 0.30 / 0.50 only; H3068 guard absolute. Gate passed at
+every cap (round-10 stage 1 pred / 1 true, standalone 1.0000;
+combined 0.7587 ≥ staged base 0.7585; H3068 drift 0) — disclosed:
+the gold set exercises round 10 with a single prediction, so
+precision evidence is thin. Applied +166 `gloss-bridge-r10`
+rows; `verify_u14r10.py` ALL PASS on trial copy and live DB.
+Coverage: `ylt_renderings` **397,453 rows**; distinct Hebrew
+words hit **216,305 of 264,217 (81.8664%)**;
+`lexicon_ylt_rendering` 255,926 rows / 112,856 groups. The
+47,912-word remainder stays classified in NOTATION_LEDGER.md
+§10 U-14 round 10, never guessed. U-14 is NOT closed — closure
+remains Kit's call. YLT remains COMPUTED best-effort, NOT
+authoritative; 'computed' labels unchanged.
+
 ## Website (built 2026-09-22, Flask + SQLite)
 
 - Over each Hebrew word: a drop-down box for choosing that word's rendering.

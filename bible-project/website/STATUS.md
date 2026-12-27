@@ -936,6 +936,32 @@ Corpus `bible.db` stays READ-ONLY. Website storage:
   classified in NOTATION_LEDGER.md §10 U-14 round 8, never
   guessed. YLT remains COMPUTED best-effort, NOT authoritative;
   'computed' labels unchanged. Local DB only — no PG ship, no push.
+- **U-14 YLT recall pass, round 10 (2026-12-27) — EXECUTED,
+  GATE PASSED (thin gold exercise disclosed)** — gold set expanded
+  first (8 hand-aligned verses from 1 Chronicles and Ezra, 2 new
+  books; 78 verses / 929 words / 2,029 pairs, validated 0 errors).
+  `build_ylt_recall_pass10.py` targeted the 26,058 uncovered
+  non-content morph-class words with rounds 5–7's exact-token
+  evidence plus the new family #4 rounds 8/9 prescribed: the
+  empirical modal YLT rendering of the word's own Strong's number
+  (>50% share over >=10 shipped aligned instances); a claim
+  required >=2 of 4 families including family 4. Caps
+  0.15/0.30/0.50 only; H3068 guard absolute. Gate (combined >=
+  staged-through-round-7 base on the expanded gold, 0.7585, AND
+  round-10 standalone >= 0.4000, H3068 drift 0): round-10 stage
+  1 pred / 1 true at every cap (standalone 1.0000; combined
+  0.7587) — PASS, widest cap 0.50 selected; disclosed: the gold
+  set exercises round 10 with a single prediction, so the
+  precision evidence is thin. Applied: **+166 `gloss-bridge-r10`
+  rows**; `verify_u14r10.py` ALL PASS on trial copy and live DB
+  (first live verify run interrupted by a runtime restart after
+  7 PASS checks, re-run in full to ALL PASS). Coverage:
+  `ylt_renderings` **397,453 rows**; distinct Hebrew words hit
+  **216,305 of 264,217 = 81.8664%**; `lexicon_ylt_rendering`
+  255,926 rows (112,856 groups). Remainder 47,912 words
+  classified in NOTATION_LEDGER.md §10 U-14 round 10, never
+  guessed. YLT remains COMPUTED best-effort, NOT authoritative;
+  'computed' labels unchanged. Local DB only — no PG ship, no push.
 - **U-14 YLT recall pass, round 9 (2026-12-26) — GATE FAILED, NO
   LIVE CHANGE** — gold set expanded first (8 hand-aligned verses,
   8 new books; 70 verses / 766 words / 1,695 pairs, validated 0
