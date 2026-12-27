@@ -4,8 +4,9 @@ Hand-aligned evaluation set for U-1 (2026-09-24), expanded for YLT
 alignment repair round 2 (2026-11-05), again for U-14 round 7
 (2026-12-24), again for U-14 round 8 (2026-12-25), and again for
 U-14 round 9 (2026-12-26), and again for U-14 round 10
-(2026-12-27). 78 verses,
-929 Hebrew words, 2,029
+(2026-12-27), and again for U-14 round 11
+(2026-12-27). 110 verses,
+1,319 Hebrew words, 2,841
 expected `(word_id, ylt_word_pos)` pairs, validated against
 `bible_v2.db` with 0 integrity errors (every row's verse, word_pos,
 pointed form and Strong's match the DB; the 4 round-1 rows whose
@@ -52,6 +53,27 @@ the current DB values; no `ylt_pos` changed):
   words in the new verses; the only unassigned YLT tokens are
   the bracketed insertions [is], [are], [at], [art] and [it is],
   unmapped per the policy below).
+
+- Round-11 expansion (2026-12-27, 32 verses / 390 words / 812 pairs
+  across 17 books, chosen for phrase-transfer density — verses
+  containing round-10-remainder words inside repeated Hebrew
+  sequences, per the round-11 design's gold fix):
+  Genesis 4:6, 4:9; Exodus 3:3, 7:1, 11:1, 12:43; Leviticus 3:2,
+  4:1, 14:1; Numbers 3:5; Joshua 5:9, 6:2; Judges 1:4, 3:11;
+  Ruth 3:1, 3:18; 1 Samuel 1:26, 3:11; 2 Samuel 1:13;
+  1 Kings 3:22, 8:31; 2 Kings 3:7; 2 Chronicles 1:12;
+  Esther 1:13, 6:3; Job 2:2, 3:2; Ecclesiastes 3:22;
+  Jeremiah 1:9, 3:11; Ezekiel 8:5, 8:8.
+  Validated 0 errors (verse/word_pos/pointed/Strong's integrity,
+  every verse complete; no YLT token assigned to two Hebrew
+  words in the new verses; no bracketed insertions occur in the
+  new verses, so every YLT token is assigned). Twelve further
+  probed verses were dropped before alignment because the stored
+  Hebrew and YLT texts stand in different versifications
+  (Deuteronomy 13:6; Exodus 8:18; Leviticus 6:3; Numbers 17:4;
+  2 Kings 12:20; 2 Chronicles 2:1; 1 Chronicles 6:3; Nehemiah
+  4:16, 4:17; Ecclesiastes 5:16; Psalms 30:5) or the word list
+  carries duplicated unpointed records (2 Samuel 5:2).
 
 Columns: `book, chapter, verse, word_id, word_pos, hebrew, strongs, ylt_pos, note`.
 `ylt_pos` is a comma-separated list of 1-based YLT token positions, or empty

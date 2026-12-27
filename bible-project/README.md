@@ -547,6 +547,48 @@ never guessed. YLT remains COMPUTED best-effort, NOT
 authoritative; 'computed' labels unchanged. Local DB only —
 no laptop/PostgreSQL ship, no GitHub push.
 
+**YLT alignment recall pass, round 11 (2026-12-27, U-14 round 11,
+NOTATION_LEDGER.md §10) — GATE FAILED AT EVERY CAP; NO LIVE
+CHANGE.** Executed per the Kit-approved design
+(`U14_ROUND11_DESIGN_2026-12-27.md`). Step-0 census first: of
+the 25,892 remainder words, 657 have an exact-trigram source
+occurrence covered by an eligible-provenance row (human-anchored
+and early-round labels only — `bridged`, `propagated`,
+`gloss-bridge`, `gloss-bridge-r2`, `gloss-bridge-r3`; rounds ≥ 4
+excluded), 245 of them with the transferred token unclaimed
+in-window at cap 0.50; the bigram fallback adds 162 in-window;
+total reachable 407, above the design's 200-word floor. Gold set
+expanded first: 32 hand-aligned verses across 17 books added to
+`eval/ylt_gold.tsv` (110 verses / 1,319 words / 2,841 pairs,
+validated 0 errors), chosen for phrase-transfer density; 12
+further probed verses were dropped for Hebrew/YLT versification
+offset or duplicated word records and never force-aligned.
+`build_ylt_recall_pass11.py` kept families 1–4 exactly as round
+10 and added family #5, cross-verse exact-phrase transfer
+(trigram; bigram fallback = same following word only), and
+family #6, verse-level LXX corroboration via `lxx_crosswalk` +
+`lxx_words.gloss` (corroboration only — the design's premise
+correction stands: no per-word LXX alignment exists for the
+canon). Claim paths kept distinct: path A = the round-10 rule;
+path B = family 5 + ≥1 of families 1–4 or 6. All standing
+guards verbatim; caps 0.15/0.30/0.50 only. The gold-set gate
+(staged through round 7 over the expanded gold; base 1,949
+pred / 1,460 true = 0.7491) failed at every cap: cap 0.15 —
+28 pred / 13 true, standalone 0.4643, combined 0.7451; cap
+0.30 — 34/15, standalone 0.4412, combined 0.7438; cap 0.50 —
+38/16, standalone 0.4211, combined 0.7428; H3068 drift 0 at
+every cap. The pre-registered minimum exercise was met
+(28/34/38 ≥ 25 — not a THIN outcome) and every prediction came
+via path B, so family #5 was genuinely exercised: its
+standalone precision clears the 0.4000 floor but sits far below
+the staged base, so the combined-precision condition fails at
+every cap. Nothing was applied (round-5/8/9 precedent); the
+live DB md5 was re-verified unchanged. Coverage unchanged:
+397,453 rows, 216,305/264,217 = 81.8664%. Remainder unchanged
+at 47,912 (non-content class 25,892 now also recorded as
+gate-failed under phrase transfer). U-14 remains open; closure
+is Kit's call alone.
+
 **YLT alignment recall pass, round 10 (2026-12-27, U-14 round 10,
 NOTATION_LEDGER.md §10) — EXECUTED; GATE PASSED AT ALL CAPS
 (THIN GOLD EXERCISE DISCLOSED); +166 ROWS.** Gold set expanded
