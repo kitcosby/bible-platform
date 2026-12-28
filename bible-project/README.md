@@ -547,6 +547,19 @@ never guessed. YLT remains COMPUTED best-effort, NOT
 authoritative; 'computed' labels unchanged. Local DB only —
 no laptop/PostgreSQL ship, no GitHub push.
 
+**U-14 CLOSED (2026-12-28, Kit's ruling: "Close U-14 on this
+record").** Final coverage: `ylt_renderings` **397,453 rows**;
+distinct Hebrew words hit **216,305 of 264,217 (81.8664%)**. The
+47,912-word remainder stands classified in NOTATION_LEDGER.md
+§10, never guessed. Rounds 8 and 9 failed at every cap; round
+10 passed (thin gold exercise disclosed) and applied +166 rows;
+round 11 failed at every cap with family #5 genuinely
+exercised. U-14 reopens only on a genuinely new evidence source
+whose standalone precision can approach the staged base — a
+canon-wide Hebrew-to-LXX word alignment is the named candidate,
+a project of its own, not a round. YLT remains COMPUTED
+best-effort, NOT authoritative.
+
 **YLT alignment recall pass, round 11 (2026-12-27, U-14 round 11,
 NOTATION_LEDGER.md §10) — GATE FAILED AT EVERY CAP; NO LIVE
 CHANGE.** Executed per the Kit-approved design
