@@ -315,6 +315,22 @@ YLT renderings were rebuilt from it, and both tables were synced to the
 website database. YLT remains computed best-effort, NOT authoritative — see
 `NOTATION_LEDGER.md` §10 for the full record.
 
+**Greek–Hebrew gloss bridge (2026-12-28, NOTATION_LEDGER.md §16).** The
+full-canon Hebrew→LXX bridge was built per its design (Kit approved the
+full build over the design's pilot recommendation). Stage 0 repaired the
+verse crosswalk by content-anchored support (2,289 repairs, Psalms and
+Jeremiah the bulk; the missing Ezra/Nehemiah crosswalk built new, 455
+verses) and Stage 1 published the set-valued Dice-corrected seed
+concordance (`hebrew_lxx_concordance`, 54,780 rows). The word-level
+matcher was gated on 894 hand-aligned gold links: precision 0.9361
+passed, recall 0.5570 failed the pre-registered 0.75 gate, so **no
+machine alignment rows were applied** — `hebrew_lxx_alignment` contains
+only the hand-aligned gold rows (method `gh-gold`). The failure is
+decomposed in the build dossier (the KJV-pivot corroboration leg is
+empty for books 1–39 in this DB; the F1 thresholds exclude a fifth of
+true counterparts). Bridge outputs are COMPUTED best-effort, never
+authoritative; the gold rows are CHECKED.
+
 **Split-multi YLT conversion (2026-12-04, NOTATION_LEDGER.md §12).** The
 135 maqqef-chain words whose Strong's was filled as a composite value
 under the §12 split_multi_strongs ruling received their YLT follow-through
